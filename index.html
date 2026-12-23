@@ -3592,7 +3592,7 @@ function dlLoad(cb){
   DLQ.push(cb);
 }
 function dlUserApi(path,body){return authHdr().then(function(hd){return adPost(path,body,'',hd)}).then(function(d){if(d._status===401)throw new Error(d.error||'Your sign-in has expired. Sign in again.');if(d._nojson)throw new Error('The server does not know Dictation Lab yet.');return d})}
-function dlAsk(o){uiAsk({title:o.title,text:o.text||'',ok:o.ok||'OK',cancel:o.cancel||'Cancel',danger:!!o.danger,onOk:o.onOk})}
+function dlAsk(o){uiAsk({title:o.title,text:o.text||'',ok:o.ok||'OK',cancel:o.cancel||'Cancel',danger:!!o.danger,must:o.must||'',onOk:o.onOk,onCancel:o.onCancel})}
 function dlSubOf(ex){if(!U)return null;var L=attemptsOf(U.email).filter(function(a){return a.ex===ex.id&&a.kind==='dictation'});return L.length?L[L.length-1]:null}
 /* Dictation = "write the script" (owner 11/2026): listen, write the WHOLE recording in one box, submit. The server marks every word
    (dictation/script.js) and the AI explains the mistakes + picks new words; the result uses the Writing feedback (aiHTML: Corrections,
@@ -5881,7 +5881,7 @@ function uiGate(t,o){if(UIGO&&UIGO===t){UIGO=null;return false}
   uiAsk(Object.assign({},o,{onOk:function(){if(t.isConnected===false||!t.click){toast('The page changed. Press the button again.');return}UIGO=t;t.click();UIGO=null}}));return true}
 // Esc closes the box first (before any other Esc handler); Tab stays inside it; Enter in the "type DELETE" field = OK
 document.addEventListener('keydown',function(e){if(!UIA)return;var r=UIR;
-  if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();uiClose();return}
+  if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();var oc=UIA&&UIA.onCancel;uiClose();if(oc)oc();return}
   if(e.key==='Enter'&&e.target&&e.target.id==='uiIn'){e.preventDefault();uiAct('ui-ok');return}
   if(e.key==='Tab'&&r&&r.querySelectorAll){var F=[].slice.call(r.querySelectorAll('button,input')),i=F.indexOf(document.activeElement);if(!F.length)return;
     if(e.shiftKey&&i<=0){e.preventDefault();F[F.length-1].focus()}else if(!e.shiftKey&&i===F.length-1){e.preventDefault();F[0].focus()}}},true);
@@ -7394,7 +7394,7 @@ function xSave(){
     if(!rl(customDocs))rl(localCustom);XED=null;rebuildCustom();toast('Exercise updated.');renderLib()};
   if(dbh&&E.docId)dbh.doc('exercises/'+E.docId).set(upd).then(done,done);else done();
 }
-var APP_VERSION='2026-12-23d'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-23e'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;

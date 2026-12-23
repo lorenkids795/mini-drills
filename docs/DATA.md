@@ -119,3 +119,5 @@ Prompt AI (`AI_PROMPT`) và schema (`AI_SCHEMA`) nằm ở server, không ở cl
 **Khóa đăng nhập (MD-5, 12/2026)**: `checkPassword(env,email,pw,ip)` dùng 3 bộ đếm KV: `rl:<email>:<ip>` (10 lần/15 phút), `rlip:<ip>` (50 lần/giờ, mọi email), `rlg:<email>` (100 lần/giờ, mọi mạng). Đúng mật khẩu chỉ xóa `rl:<email>:<ip>`. `clearLocks(env,email)` (admin reset/mở khóa/kick) xóa `rlg:`, `rl:<email>` cũ và mọi `rl:<email>:*` (dùng `MD_KV.list`).
 
 **Rủi ro đã biết (không đổi nếu chưa duyệt)**: người cùng mạng (cùng Wi-Fi) vẫn khóa tạm được nhau; `/api/register` với `nameId` không kiểm mã lớp (phải biết id); `/api/env` công khai project/branch/sha (không có bí mật).
+
+**Dictation xóa mềm (12/2026)**: `dlLessons/<lid>.deleted=true` (+ `deletedTs`, `deletedBy`) = bài bị admin xóa; không xóa phiên bản hay bài làm học sinh. Khôi phục: xóa trường `deleted` (và Publish lại nếu cần).

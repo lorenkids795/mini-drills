@@ -55,15 +55,15 @@ async function audit(D, env, lid, op, by, extra) { const ts = Date.now(); await 
 export async function dlStaff(D, env, request, body) {
   const by = await D.staffEmail(env, request); if (!by) return D.json({ error: 'Your session ended. Enter your password to continue.', needUnlock: true }, 401);
   const op = body.op;
-  if (op === 'list') { const rows = await D.fsList(env, 'dlLessons'); return D.json({ lessons: rows.map((r) => ({ lid: r.id, title: r.title, cur: r.cur, approved: r.approved || 0, approvedMode: r.approvedMode || '', published: r.published || 0, exId: r.exId || '', gate: r.gate || '', ts: r.ts })) }); }
-  if (op === 'get') { const lid = String(body.lid || ''); if (!ID.test(lid)) return D.fail('Bad lesson id.'); const L = await D.fsGet(env, 'dlLessons', lid); if (!L) return D.fail('Not found.', 404); const n = Number(body.n) || L.data.cur; const v = await loadVersion(D, env, lid, n); if (!v) return D.fail('Not found.', 404); return D.json({ lesson: Object.assign({ lid }, L.data), version: v }); }
+  if (op === 'list') { const rows = (await D.fsList(env, 'dlLessons')).filter((r) => !r.deleted); return D.json({ lessons: rows.map((r) => ({ lid: r.id, title: r.title, cur: r.cur, approved: r.approved || 0, approvedMode: r.approvedMode || '', published: r.published || 0, exId: r.exId || '', gate: r.gate || '', ts: r.ts })) }); }
+  if (op === 'get') { const lid = String(body.lid || ''); if (!ID.test(lid)) return D.fail('Bad lesson id.'); const L = await D.fsGet(env, 'dlLessons', lid); if (!L || L.data.deleted) return D.fail('Not found.', 404); const n = Number(body.n) || L.data.cur; const v = await loadVersion(D, env, lid, n); if (!v) return D.fail('Not found.', 404); return D.json({ lesson: Object.assign({ lid }, L.data), version: v }); }
   if (op !== 'save') return D.fail('Unknown action.');
   if (typeof body.script === 'string') return saveScript(D, env, body, by);
   const json = String(body.json || ''); if (!json || json.length > DL_MAX_JSON) return D.fail('The lesson file is empty or larger than 900 KB.');
   const val = validateDictationJson(json, { schema: SCHEMA });
   if (!val.valid) return D.json({ error: 'The lesson does not pass the validator.', code: 'invalid', gate: val.semantic?.gate ?? null, schemaErrors: (val.schemaErrors || []).slice(0, 30), errors: (val.semantic?.errors || []).slice(0, 30) }, 400);
   let lid = String(body.lid || ''); const now = Date.now(); let L = null;
-  if (lid) { if (!ID.test(lid)) return D.fail('Bad lesson id.'); L = await D.fsGet(env, 'dlLessons', lid); if (!L) return D.fail('Not found.', 404); }
+  if (lid) { if (!ID.test(lid)) return D.fail('Bad lesson id.'); L = await D.fsGet(env, 'dlLessons', lid); if (!L || L.data.deleted) return D.fail('Not found.', 404); }
   else lid = 'l' + now.toString(36) + Math.floor(Math.random() * 1e6).toString(36);
   const n = (L ? Number(L.data.cur) || 0 : 0) + 1; const gate = val.semantic.gate; const audited = gate === 'GATE_PASS' || gate === 'GATE_PASS_WITH_EXCLUSIONS';
   const deselected = (Array.isArray(body.deselected) ? body.deselected : []).map(String).filter((x) => /^[A-Za-z0-9_-]{1,40}$/.test(x)).slice(0, 2000);
@@ -83,7 +83,7 @@ async function saveScript(D, env, body, by) {
   if (script.length > MAX_SCRIPT_CHARS) return D.fail('The script is too long (20,000 characters at most).');
   if (compareScript(script, '').words.script < 5) return D.fail('Paste the script of the recording first (5 words at least).');
   let lid = String(body.lid || ''); const now = Date.now(); let L = null;
-  if (lid) { if (!ID.test(lid)) return D.fail('Bad lesson id.'); L = await D.fsGet(env, 'dlLessons', lid); if (!L) return D.fail('Not found.', 404); }
+  if (lid) { if (!ID.test(lid)) return D.fail('Bad lesson id.'); L = await D.fsGet(env, 'dlLessons', lid); if (!L || L.data.deleted) return D.fail('Not found.', 404); }
   else lid = 'l' + now.toString(36) + Math.floor(Math.random() * 1e6).toString(36);
   const n = (L ? Number(L.data.cur) || 0 : 0) + 1; const audited = body.checked === true; const gate = audited ? 'SCRIPT_CHECKED' : 'SCRIPT_UNCHECKED';
   const audio = /^\/api\/audio\/[A-Za-z0-9_-]{22}$/.test(String(body.audio || '')) ? String(body.audio) : '';
@@ -107,6 +107,17 @@ export async function dlAdmin(D, env, body) {
   }
   const by = D.adminEmail(env); const lid = String(body.lid || ''); if (!ID.test(lid)) return D.fail('Bad lesson id.');
   const L = await D.fsGet(env, 'dlLessons', lid); if (!L) return D.fail('Not found.', 404); const now = Date.now();
+  if (body.op === 'delete') { // soft delete (admin only): hides the lesson and removes the public entry; versions, submissions and student data are kept
+    const exId = L.data.exId || 'dl-' + lid; const ref = 'c_' + exId;
+    let liveHw = 0; try { liveHw = (await D.fsList(env, 'assignments')).filter((a) => a && Array.isArray(a.ex) && a.ex.indexOf(ref) >= 0 && Number(a.due) > now).length; } catch (e) { liveHw = 0; }
+    if (body.dry) return D.json({ ok: true, liveHw, published: L.data.published || 0 });
+    if (!L.data.deleted) {
+      if (L.data.exId) await D.fsDelete(env, 'exercises', L.data.exId);
+      await D.fsUpdate(env, 'dlLessons', lid, { deleted: true, deletedTs: now, deletedBy: by, published: 0, ts: now }); await audit(D, env, lid, 'delete', by, { liveHw });
+    }
+    return D.json({ ok: true, liveHw });
+  }
+  if (L.data.deleted && (body.op === 'approve' || body.op === 'publish')) return D.fail('This lesson was deleted.', 409);
   if (body.op === 'approve') {
     const n = Number(body.n); if (n !== Number(L.data.cur)) return D.fail('Only the newest version can be approved. Reload the lesson.', 409);
     const mode = body.mode === 'homework' ? 'homework' : 'practice'; const v = await loadVersion(D, env, lid, n); if (!v) return D.fail('Not found.', 404);

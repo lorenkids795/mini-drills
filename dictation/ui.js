@@ -43,7 +43,7 @@ function css() {
 .dl-actions{display:flex;justify-content:flex-end;gap:var(--sp-3,12px);margin-top:var(--sp-2,8px)}.dl-actions .btn{min-height:44px}.dl-actions .btn.pri{min-width:160px;font-weight:700}
 .dl .btn:disabled{opacity:var(--dis-op,.5);cursor:not-allowed}
 .dl-author .dl-lessons{margin-top:0;padding-top:var(--sp-5,24px)}.dl-author .dl-cards{grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:var(--sp-4,16px)}
-.dl-author .dl-card{padding:var(--sp-4,16px);gap:var(--sp-3,12px)}.dl-author .dl-card .dl-row:last-child{margin-top:var(--sp-2,8px);gap:var(--sp-2,8px)}.dl-author .dl-card .dl-row .btn{min-height:44px}.dl-author .dl button.dl-unpub,.dl-author button.dl-unpub{margin-left:auto}
+.dl-author .dl-card{padding:var(--sp-4,16px);gap:var(--sp-3,12px)}.dl-author .dl-card .dl-row:last-child{margin-top:var(--sp-2,8px);gap:var(--sp-2,8px)}.dl-author .dl-card .dl-row .btn{min-height:44px}.dl-author .dl button.dl-unpub,.dl-author button.dl-unpub{margin-left:auto}.dl-author button.dl-del{margin-left:auto;color:var(--bad,#b3261e);border-color:var(--bad,#b3261e);min-height:44px}.dl-author button.dl-unpub+button.dl-del{margin-left:var(--sp-2,8px)}
 .dl-author .dl-editbar{padding:var(--sp-3,12px) var(--sp-4,16px);gap:var(--sp-3,12px)}.dl-guide .dl-row{margin-top:var(--sp-2,8px)}
 .dl-pvbox{width:min(1100px,94vw);max-height:min(88vh,900px);padding:var(--sp-5,24px);display:flex;flex-direction:column;overflow:hidden}
 .dl-pvhead{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-3,12px);margin-bottom:var(--sp-4,16px)}.dl-pvhead h3{margin:0;font-size:var(--fs-lg,1.15rem);overflow-wrap:anywhere}
@@ -296,6 +296,20 @@ export function mountAuthor(el, o) {
     catch (e) { say("Not saved: " + (e.message || e), "dl-err"); }
   }
   const adm = (body, q) => o.ask({ title: q, ok: "Yes", onOk: async () => { try { await o.adminApi("admin/dictation", body); o.toast && o.toast("Done."); loadList(); } catch (e) { say(String(e.message || e), "dl-err"); } } });
+  /* Delete (admin, soft): dry run -> confirm (must:'DELETE' via window.uiAsk when reachable, else o.ask with danger, else confirm) -> delete */
+  async function delLesson(L, bt) {
+    if (bt) bt.disabled = true;
+    try {
+      const dry = await o.adminApi("admin/dictation", { op: "delete", lid: L.lid, dry: true });
+      const live = Number(dry && dry.liveHw) || 0;
+      const text = "Delete “" + L.title + "”? It disappears from Lessons" + (dry && dry.published ? ", and is removed from the Library" : "") + ". Students' submitted work is kept." + (live > 0 ? " Warning: " + live + " homework still open uses it — students will not be able to open it." : "");
+      const go = async () => { try { await o.adminApi("admin/dictation", { op: "delete", lid: L.lid }); if (S.lid === L.lid) newLesson(); else closePv(); say("Deleted.", "dl-ok"); o.toast && o.toast("Deleted."); loadList(); } catch (e) { say(String(e.message || e), "dl-err"); if (bt) bt.disabled = false; } };
+      const cfg = { title: "Delete lesson", text, ok: "Delete", danger: true, must: "DELETE", onOk: go, onCancel: () => { if (bt) bt.disabled = false; } };
+      if (typeof window.uiAsk === "function") window.uiAsk(cfg);
+      else if (o.ask) o.ask(cfg);
+      else if (window.confirm(text)) go(); else if (bt) bt.disabled = false;
+    } catch (e) { say(String(e.message || e), "dl-err"); if (bt) bt.disabled = false; }
+  }
   const when = (ts) => { const d = ts ? new Date(ts) : null; return d && !isNaN(d) ? d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : ""; };
   function drawList() {
     if (!S.lessons.length) { list.replaceChildren(h("p", { class: "dl-muted" }, "No lessons yet.")); return; }
@@ -311,7 +325,7 @@ export function mountAuthor(el, o) {
         return h("div", { class: "dl-card" + (mine ? " editing" : "") }, h("b", { title: "#" + String(L.lid).slice(0, 4) }, L.title), h("p", { class: "dl-meta" }, meta),
           h("div", { class: "dl-pills" }, aud ? pill("Checked against audio", "on") : pill("Practice only", "", "Homework needs the script checked against the audio."), mine ? pill("Editing", "acc") : null),
           h("div", { class: "dl-row" }, primary, hw, prac, pubOld, btn("Edit", () => edit(L.lid), "btn sm"),
-            L.published ? btn("Unpublish", () => adm({ op: "unpublish", lid: L.lid }, "Remove “" + L.title + "” from the Library? Submitted results are kept."), "btn sm dl-unpub") : null)); })));
+            L.published ? btn("Unpublish", () => adm({ op: "unpublish", lid: L.lid }, "Remove “" + L.title + "” from the Library? Submitted results are kept."), "btn sm dl-unpub") : null, btn("Delete", (e) => delLesson(L, e.currentTarget), "btn sm dl-del", { "aria-label": "Delete " + L.title }))); })));
   }
   async function loadList() {
     try { const r = await o.staffApi("dictation/staff", { op: "list" }); S.lessons = (r.lessons || []).sort((x, y) => (y.ts || 0) - (x.ts || 0)); } catch (e) { list.replaceChildren(h("p", { class: "dl-err", text: "Could not load the lessons: " + (e.message || e) })); return; }

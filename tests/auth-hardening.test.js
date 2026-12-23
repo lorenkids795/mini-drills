@@ -131,7 +131,7 @@ const wrong = async (B, em, ip, n) => { for (let i = 0; i < n; i++) await B.T.ch
     B.KV['jn:x'] = '60'; assert.strictEqual((await call(B, '/api/names?code=ABCD2345')).status, 429);
     assert.strictEqual((await call(B, '/api/names?code=bad')).status, 400);
   });
-  await t('API_VERSION bumped', () => { assert.ok(/const API_VERSION = '2026-12-23a'/.test(SRC)); });
+  await t('API_VERSION bumped', () => { { const m = /const API_VERSION = '(\d{4}-\d{2}-\d{2}[a-z]?)'/.exec(SRC); assert.ok(m && m[1] >= '2026-12-23a', 'API_VERSION at least 2026-12-23a'); }; });
 
   out.forEach((l) => console.log(l)); console.log('---- ' + pass + '/' + (pass + fail) + ' passed'); process.exit(fail ? 1 : 0);
 })();

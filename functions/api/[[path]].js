@@ -1162,7 +1162,7 @@ async function rosterRow(env, email) {
 }
 
 // Shown in Admin → Users, so the admin can see that the latest functions/ folder is deployed. Change it with each server update.
-const API_VERSION = '2026-12-23a';
+const API_VERSION = '2026-12-23b';
 
 async function adminKick(env, body) {
   const email = normEmail(body.email);

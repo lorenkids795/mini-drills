@@ -72,6 +72,21 @@ const t = (name, fn) => T.push([name, fn]);
     assert.strictEqual((await S.dlAdmin(D, env, { op: 'approve', lid: sv.data.lid, n: 1, mode: 'homework' })).status, 409, 'old version');
     assert.strictEqual((await S.dlAdmin(D, env, { op: 'approve', lid: sv.data.lid, n: 2, mode: 'homework' })).status, 200);
   });
+  t('admin delete: dry counts live homework only; soft delete removes the exercise, hides from list/get, keeps versions; idempotent; no approve/publish after', async () => {
+    const X = await setup(); const D = X.D, env = X.env, lid = X.lid;
+    await D.fsPut(null, 'assignments', 'A2', { cls: 'C1', start: X.now - 9e6, due: X.now - 1000, ex: ['c_' + X.exId] }); await D.fsPut(null, 'assignments', 'A3', { cls: 'C1', start: X.now, due: X.now + 9e6, ex: ['c_other'] });
+    const dry = await S.dlAdmin(D, env, { op: 'delete', lid, dry: true }); assert.strictEqual(dry.status, 200); assert.strictEqual(dry.data.liveHw, 1); assert.strictEqual(dry.data.published, 1);
+    assert.ok(X.db.exercises[X.exId] && !X.db.dlLessons[lid].data.deleted, 'dry changes nothing');
+    const r = await S.dlAdmin(D, env, { op: 'delete', lid }); assert.strictEqual(r.status, 200); assert.strictEqual(r.data.ok, true);
+    assert.ok(!X.db.exercises[X.exId], 'exercise removed'); assert.strictEqual(X.db.dlLessons[lid].data.deleted, true); assert.strictEqual(X.db.dlLessons[lid].data.published, 0);
+    assert.ok(X.db.dlVersions[lid + '_1'], 'versions kept'); assert.ok(Object.values(X.db.audit).some((a) => a.data.op === 'delete' && a.data.liveHw === 1));
+    assert.strictEqual((await S.dlStaff(D, env, staff, { op: 'list' })).data.lessons.length, 0);
+    assert.strictEqual((await S.dlStaff(D, env, staff, { op: 'get', lid })).status, 404);
+    assert.strictEqual((await S.dlAdmin(D, env, { op: 'delete', lid })).status, 200, 'idempotent');
+    for (const op of ['approve', 'publish']) { const a = await S.dlAdmin(D, env, { op, lid, n: 1, mode: 'homework', bookId: 'cam21', testId: 't4' }); assert.strictEqual(a.status, 409); assert.strictEqual(a.data.error, 'This lesson was deleted.'); }
+    assert.strictEqual((await S.dlStaff(D, env, staff, { op: 'save', lid, script: SCRIPT })).status, 404);
+    assert.strictEqual((await S.dlStaff(D, env, {}, { op: 'list' })).status, 401, 'non-staff refused here; admin ops are behind adminKeyOk in the router');
+  });
   t('the Library entry and every response before a check carry no script', async () => {
     const X = await setup({ mode: 'practice' }); assert.deepStrictEqual(leaks(X.db.exercises[X.exId].data), []);
     const p = await S.dlPractice(X.D, X.env, stu('a@x.test'), { exId: X.exId }); assert.strictEqual(p.status, 200); assert.deepStrictEqual(leaks(p.data), []); assert.ok(p.data.words >= 15);

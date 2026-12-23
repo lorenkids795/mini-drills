@@ -760,3 +760,11 @@ Deploy `index.html` **và** `functions/` (Diagnostics: "app 2026-11-06b · serve
 - [ ] Link tham gia (join link) mới mở: tự điền mã, tự tải tên lớp, chỉ cần chọn tên; link sai báo lỗi và quay về đăng nhập.
 - [ ] "My teacher already added my email" ẩn phần mã/tên, nút đổi thành "I have a class code"; đăng ký bằng email đã được GV thêm thành công; bấm lại quay về nhập mã.
 - [ ] Lớp chưa có mã (GV chưa tạo join link): học sinh không tra được tên, cần GV tạo mã ở Class settings; 390px không tràn ngang, đọc được bằng screen reader.
+
+## Dictation — xóa bài (12/2026)
+- [ ] Admin: Create > Listening > Dictation > Lessons: mỗi thẻ có nút Delete (đỏ, ≥44px); cạnh Unpublish không dính nhau; 390px không tràn.
+- [ ] Bấm Delete: hộp hỏi yêu cầu gõ DELETE; gõ sai báo lỗi; Cancel/nền mờ mở lại nút. (Esc: xem lỗi đã báo, nút có thể vẫn khóa.)
+- [ ] Bài đã Publish + có bài giao còn hạn: hộp cảnh báo số bài giao đang dùng; sau xóa bài biến khỏi Lessons và Library.
+- [ ] Học sinh đã nộp bài đó: Results/Marking/lịch sử vẫn còn; HS mở bài giao cũ báo "not set up as homework".
+- [ ] Đang sửa đúng bài vừa xóa: form về trạng thái bài mới; bài khác: chỉ đóng popup.
+- [ ] Giáo viên (không phải admin) gọi /api/admin/dictation bị từ chối.
