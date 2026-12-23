@@ -768,3 +768,4 @@ Deploy `index.html` **và** `functions/` (Diagnostics: "app 2026-11-06b · serve
 - [ ] Học sinh đã nộp bài đó: Results/Marking/lịch sử vẫn còn; HS mở bài giao cũ báo "not set up as homework".
 - [ ] Đang sửa đúng bài vừa xóa: form về trạng thái bài mới; bài khác: chỉ đóng popup.
 - [ ] Giáo viên (không phải admin) gọi /api/admin/dictation bị từ chối.
+- [ ] Admin chưa mở khóa tab Admin (hoặc quá 12h): bấm Delete hiện hộp "Enter your admin password"; sai mật khẩu báo lỗi ngay trong hộp; đúng thì tự chạy tiếp; Cancel thì nút Delete mở lại, console không còn 401 lặp.

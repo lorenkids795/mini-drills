@@ -3500,18 +3500,20 @@ function staffApi(path,body){
 }
 function staffChk(d){if(!d._ok){var er=new Error(d.error||'Something went wrong. Try again.');er.code=d.code||'';er.status=d._status;throw er}return d}
 var STFQ=null; // the waiting callbacks of the password box
-function staffUnlock(onOk,onNo){
-  STFQ={ok:onOk,no:onNo};var old=$('#stfModal');if(old)old.remove();
-  document.body.insertAdjacentHTML('beforeend','<div class="modal" id="stfModal" role="dialog" aria-modal="true" aria-labelledby="stfT"><div class="mbox" style="width:min(420px,100%)"><h3 id="stfT" style="font-size:var(--fs-lg);margin-bottom:8px">Enter your password to continue</h3><p>Your teacher session has ended. This keeps uploads and the AI tools safe.</p>'+
-    '<label class="field" for="stfPw">Password<input id="stfPw" type="password" autocomplete="current-password"></label><p class="msg" id="stfMsg" aria-live="polite" style="color:var(--bad);min-height:1.3em;margin:8px 0 0"></p>'+
+function staffUnlock(onOk,onNo,adm){
+  STFQ={ok:onOk,no:onNo,adm:!!adm};var old=$('#stfModal');if(old)old.remove();
+  document.body.insertAdjacentHTML('beforeend','<div class="modal" id="stfModal" role="dialog" aria-modal="true" aria-labelledby="stfT"><div class="mbox" style="width:min(420px,100%)"><h3 id="stfT" style="font-size:var(--fs-lg);margin-bottom:8px">'+(adm?'Enter your admin password':'Enter your password to continue')+'</h3><p>'+(adm?'Admin actions need your admin password (it lasts 12 hours).':'Your teacher session has ended. This keeps uploads and the AI tools safe.')+'</p>'+
+    '<label class="field" for="stfPw">'+(adm?'Admin password':'Password')+'<input id="stfPw" type="password" autocomplete="current-password"></label><p class="msg" id="stfMsg" aria-live="polite" style="color:var(--bad);min-height:1.3em;margin:8px 0 0"></p>'+
     '<div class="actions"><button class="btn pri" type="button" data-act="stf-ok">Continue</button><button class="btn" type="button" data-act="stf-cancel">Cancel</button></div></div></div>');
   var i=$('#stfPw');if(i)i.focus();
 }
 function staffUnlockRun(btn){
   var pw=($('#stfPw')&&$('#stfPw').value)||'',m=$('#stfMsg');if(!pw){if(m)m.textContent='Enter your password.';return}
   if(btn){btn.disabled=true;btn.textContent='Checking…'}
-  adPost('staff/unlock',{email:U.email,password:pw},'').then(function(d){
-    if(!d._ok||!d.staffKey){if(btn){btn.disabled=false;btn.textContent='Continue'}if(m)m.textContent=d.error||'Something went wrong. Try again.';return}
+  var adm=!!(STFQ&&STFQ.adm); /* admin unlock (adminApi outside the Admin tab) */
+  (adm?adPost('admin/unlock',{password:pw},''):adPost('staff/unlock',{email:U.email,password:pw},'')).then(function(d){
+    if(adm&&d._ok&&d.adminKey){try{sessionStorage.setItem('md-akey',d.adminKey)}catch(e){}AD.locked=false;var q0=STFQ;STFQ=null;var md0=$('#stfModal');if(md0)md0.remove();toast('Admin tools unlocked.');if(q0&&q0.ok)q0.ok();return}
+    if(adm||!d._ok||!d.staffKey){if(btn){btn.disabled=false;btn.textContent='Continue'}if(m)m.textContent=d.error||'Something went wrong. Try again.';return}
     try{sessionStorage.setItem('md-skey',d.staffKey)}catch(e){}
     var q=STFQ;STFQ=null;var md=$('#stfModal');if(md)md.remove();toast('Unlocked.');if(q&&q.ok)q.ok();
   },function(e){if(btn){btn.disabled=false;btn.textContent='Continue'}if(m)m.textContent=e.message});
@@ -3522,7 +3524,8 @@ function audAct(a,t){
   if(a==='stf-cancel'){var q=STFQ;STFQ=null;var md=$('#stfModal');if(md)md.remove();if(q&&q.no)q.no();return true}
   return false;
 }
-document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='stfPw'){e.preventDefault();staffUnlockRun($('#stfModal [data-act="stf-ok"]'))}});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='stfPw'){e.preventDefault();staffUnlockRun($('#stfModal [data-act="stf-ok"]'))}
+  else if(e.key==='Escape'&&$('#stfModal')){e.preventDefault();e.stopImmediatePropagation();var q=STFQ;STFQ=null;$('#stfModal').remove();if(q&&q.no)q.no()}});
 
 /* ---------- Player ---------- */
 var normT=function(s){return String(s==null?'':s).toLowerCase().replace(/[’‘]/g,"'").replace(/£/g,'').trim().replace(/\s+/g,' ').replace(/\.$/,'')};
@@ -7394,7 +7397,7 @@ function xSave(){
     if(!rl(customDocs))rl(localCustom);XED=null;rebuildCustom();toast('Exercise updated.');renderLib()};
   if(dbh&&E.docId)dbh.doc('exercises/'+E.docId).set(upd).then(done,done);else done();
 }
-var APP_VERSION='2026-12-23e'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-23f'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;
@@ -8704,10 +8707,12 @@ function adPost(path,body,key,more){
   },function(){throw new Error('No connection. Check your internet and try again.')});
 }
 // Every admin call goes through here. Demo: local fake data. Real site: X-Admin-Key from the admin login (sessionStorage).
-function adminApi(path,body){
+function adminApi(path,body,again){
   if(DEMO)return new Promise(function(ok,no){setTimeout(function(){try{ok(demoAdminRun(path,body||{}))}catch(e){no(e)}},250)});
   var key='';try{key=sessionStorage.getItem('md-akey')||''}catch(e){}
   return adPost(path,body,key).then(function(d){
+    /* outside the Admin tab (e.g. Create > Dictation): ask for the admin password here, then retry once */
+    if(d._status===401&&d.needUnlock&&TAB!=='admin'&&!again){AD.locked=true;return new Promise(function(ok,no){staffUnlock(function(){adminApi(path,body,true).then(ok,no)},function(){no(new Error(d.error))},true)})}
     if(d._status===401&&d.needUnlock){AD.locked=true;AD.modal=null;if(TAB==='admin')renderAdmin();throw new Error(d.error)}
     // no JSON / unknown route = the site was deployed without the latest functions/ folder
     if(d._nojson||(d._status===404&&d.error==='Not found.'))throw new Error('The server does not know this action yet ('+path+', code: http'+d._status+'). The site runs server '+(AD.ver||'(older, no version number)')+' and app '+APP_VERSION+': the functions/ folder of this version was not deployed. Deploy it and try again.');
