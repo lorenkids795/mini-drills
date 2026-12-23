@@ -742,6 +742,10 @@ Deploy `index.html` **và** `functions/` (Diagnostics: "app 2026-11-06b · serve
 - [ ] Extra practice: mục "N already in …" là khung gập (≥ 44px, bàn phím mở được); Reading "Advanced (JSON)" mặc định đóng; Writing "Show example" mở ra nút điền ví dụ biểu đồ.
 - [ ] Không còn các câu hướng dẫn thừa (Each Add makes…, Attached to…, With the answers…, đoạn 3 bước Reading); Writing chỉ "Paste the task as JSON."
 - [ ] 390px và ≥ 1280px, sáng/tối: công tắc, khung gập không dính nút; Ctrl+F5 → Admin › Users hiện 2026-12-23d.
+- [ ] Thanh trên Create: [Preview][Add] cùng một hàng, dòng "→ …" nằm dưới, căn phải (390px: hai nút giãn đều, chữ căn trái, không tràn). Preview xám "(generate first)" / Writing "(check the JSON first)" khi chưa có gì để xem; có bài thì "Preview · ready".
+- [ ] Listening kiểu Dictation: thanh trên không có nút Preview (chỉ Preview trong khung Dictation); chuyển 5-stage ↔ Dictation thì Preview hiện/ẩn đúng ngay.
+- [ ] Popup Preview: chân popup chỉ có Add (không có Preview thứ hai); chế độ sửa bài: "Save changes" + "Cancel edit" nằm cùng hàng ở cả thanh trên và chân popup; đóng popup trả focus về nút Preview.
+
 ## Bảo mật đăng nhập + đăng ký bằng mã lớp (MD-5, MD-6, 12/2026)
 
 - [ ] Nhập sai mật khẩu 10 lần với một email từ mạng A: báo "Too many tries"; từ mạng khác (4G) cùng email vẫn đăng nhập được bằng mật khẩu đúng.

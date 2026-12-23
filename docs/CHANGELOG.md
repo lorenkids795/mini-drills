@@ -580,3 +580,5 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - `md-backend.js`: form "First time here?" đổi ô chọn lớp thành ô **Class code** + nút **Find my class**; nút chuyển "My teacher already added my email"; join link tự điền mã và tìm lớp; `checkStatus` gửi Bearer token. `?v=2026-12-23a`.
    - Lớp chưa có mã: giáo viên phải bấm Class settings › Join link › Create join link thì học sinh mới đăng ký bằng tên được.
    - Test: `tests/auth-hardening.test.js` (mới), cập nhật `sign-in`, `dash-join-mark`; TESTING.md mục "Bảo mật đăng nhập + đăng ký bằng mã lớp".
+
+115. **Create — nút Preview cạnh Add (12/2026)**: `cpAddBarHTML(pv)` vẽ [Preview][Add] cùng hàng (`.cpbtns`), dòng "→ …" (`.cpalbl`) bên dưới; chân popup gọi `cpAddBarHTML('')` (không có Preview). `cpPvBtnHTML` trả `''` khi Listening đang chọn Dictation (`CP.ltype==='dl'`, Dictation có Preview riêng); nút khóa ghi "Preview (generate first)" / Writing "Preview (check the JSON first)". `cpLType` gọi `renderAddTop`. Bỏ CSS `.cpact` không còn dùng.

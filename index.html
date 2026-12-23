@@ -560,7 +560,7 @@ td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:now
 .cpPvHd{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-4);flex-wrap:wrap;padding:var(--sp-4) var(--sp-5);border-bottom:1px solid var(--line);background:var(--surface)}.cpPvHd h3{margin:0}.cpPvHd .cpt{margin:0}.cpPvX{min-width:44px;min-height:44px}
 .cpPvBody{flex:1 1 auto;overflow:auto;padding:var(--sp-5);min-height:120px}
 .cpPvFt{display:flex;justify-content:flex-end;padding:var(--sp-4) var(--sp-5);border-top:1px solid var(--line);background:var(--surface)}.cpPvFt:empty{display:none}.cpPvFt .cpaddbar{margin-top:0}
-.cpact{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}.cpact .btn{min-height:44px}.cprdy{color:var(--ok);font-weight:600}
+.cprdy{color:var(--ok);font-weight:600}
 body.cppvlock{overflow:hidden}
 @media (max-width:640px){.cpPv{padding:0}.cpPvBox{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:none;border-radius:0;border:0}.cpPvHd{padding:var(--sp-4)}.cpPvBody{padding:var(--sp-4)}.cpPvFt{padding:var(--sp-4)}}
 /* Create › Pick a free slot (Book select + Test 1-4 + one row of Part / Passage / Task slots) */
@@ -577,7 +577,8 @@ body.cppvlock{overflow:hidden}
 .cpsb span{display:block;font-size:var(--fs-body);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cpsb:not(.f) span{color:var(--muted)}
 .cpwarn{background:var(--hl-soft);color:var(--ink);border:1px solid var(--warn);border-radius:var(--r-md);padding:10px 12px;font-size:var(--fs-sm);margin-top:10px}
-.cpaddbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.cpaddbar{display:flex;flex-direction:column;align-items:flex-end;gap:var(--sp-1);margin-top:var(--sp-3)}.cpbtns{display:flex;align-items:center;justify-content:flex-end;gap:var(--sp-2);flex-wrap:wrap}.cpbtns .btn{min-height:44px}.cpalbl{text-align:right}
+@media (max-width:640px){.cpaddbar{align-items:stretch}.cpbtns .btn{flex:1 1 auto}.cpalbl{text-align:left}}
 .cpslhd{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}.cpslhd h3{margin:0}#cpAddTop .cpaddbar{margin-top:0}#cpAddTop .cpok{margin:6px 0 0}
 .rdrv .rdnote{margin:8px 0 0;color:var(--muted);font-size:var(--fs-body);line-height:1.6}.rdrv .rdnote.warn{color:var(--warn)}
 .rdrv .rdmain{margin-top:10px}
@@ -5214,9 +5215,11 @@ function cpWarnUpdate(){var w=$('#cpWarn');if(w)w.innerHTML=cpWarnHTML();renderA
 function cpOk(){return !!(CP.last&&!CP.last.errs.length&&parsed)}
 function cpValid(){return cpOk()&&!(CP.skill==='reading'&&(RD.busy||RV.busy||(RD.job&&!rdApproved())))}
 function cpHasPrev(){return !!CP.last}
-function cpPvBtnHTML(){var h=cpHasPrev();return '<button type="button" class="btn sm" data-act="cp-pv-open" aria-haspopup="dialog"'+(h?'':' disabled title="Nothing to preview yet"')+'>'+(h?'Preview · <span class="cprdy">ready</span>':'Preview')+'</button>'}
-function renderAddTop(){var box=$('#cpAddTop');if(!box)return;var bar=cpAddBarHTML();box.innerHTML='<div class="cpact">'+cpPvBtnHTML()+'</div>'+bar;
-  var ft=$('#cpPvFt'),cut=bar.indexOf('<'+'p class="okmsg');if(ft)ft.innerHTML=(cut<0?bar:bar.slice(0,cut)).replace('id="cpAddBar"','');
+function cpPvBtnHTML(){if(CP.skill==='listening'&&CP.ltype==='dl')return ''; /* Dictation has its own Preview inside its box */
+  var h=cpHasPrev(),need=CP.skill==='writing'?'check the JSON first':'generate first';
+  return '<button type="button" class="btn sm" data-act="cp-pv-open" aria-haspopup="dialog"'+(h?'':' disabled title="Nothing to preview yet: '+need+'"')+'>'+(h?'Preview · <span class="cprdy">ready</span>':'Preview ('+need+')')+'</button>'}
+function renderAddTop(){var box=$('#cpAddTop');if(!box)return;var bar=cpAddBarHTML(cpPvBtnHTML());box.innerHTML=bar;
+  var fb=cpAddBarHTML(''),ft=$('#cpPvFt'),cut=fb.indexOf('<'+'p class="okmsg');if(ft)ft.innerHTML=(cut<0?fb:fb.slice(0,cut)).replace('id="cpAddBar"','');
   if(EDIT&&cpValid()){['#cpAddTop','#cpPvFt'].forEach(function(q){var b=$(q+' [data-act="add-ex"]');if(b){b.textContent='Save changes';b.insertAdjacentHTML('afterend',' <button class="btn" data-act="ex-cancel" type="button">Cancel edit</button>')}})}
   if(!cpHasPrev())cpPvClose()}
 var CPPV_BACK=null;
@@ -5227,10 +5230,10 @@ document.addEventListener('keydown',function(e){var m=$('#cpPv');if(!m||m.hidden
   if(e.key==='Tab'){if($('#uiDlg')||$('#rmSheet'))return;var q=m.querySelectorAll('button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'),L=[];for(var i=0;i<q.length;i++){if(q[i].offsetParent!==null||q[i]===document.activeElement)L.push(q[i])}
     if(!L.length)return;var a=document.activeElement,first=L[0],last=L[L.length-1];if(!m.contains(a)){e.preventDefault();first.focus();return}
     if(e.shiftKey&&a===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&a===last){e.preventDefault();first.focus()}}});
-function cpAddBarHTML(){
+function cpAddBarHTML(pv){ /* pv = Preview button HTML, drawn left of Add on the same row (top bar only) */
   var o=cpSlotInfo(),ok=o.ok&&cpValid();
   if(!cpValid()){o.label=CP.skill==='reading'&&(RD.busy||RV.busy)?'Wait until every part is written':CP.skill==='reading'&&RD.job&&cpOk()&&!rdApproved()?'Approve Medium first (Review Medium)':CP.last&&CP.last.errs.length?'Fix the lesson before adding':(CP.slot?o.label+' · generate a lesson first':'')}
-  return '<div class="cpaddbar" id="cpAddBar">'+(o.label?'<small class="muted">→ '+esc(o.label)+'</small>':'')+'<button class="btn pri" data-act="add-ex" type="button"'+(ok?'':' disabled')+'>'+esc(CP.adding?'Adding…':o.btn)+'</button></div>'+(CP.msg?'<p class="okmsg cpok" role="status">'+esc(CP.msg)+'</p>':'');
+  return '<div class="cpaddbar" id="cpAddBar"><div class="cpbtns">'+(pv||'')+'<button class="btn pri" data-act="add-ex" type="button"'+(ok?'':' disabled')+'>'+esc(CP.adding?'Adding…':o.btn)+'</button></div>'+(o.label?'<small class="muted cpalbl">→ '+esc(o.label)+'</small>':'')+'</div>'+(CP.msg?'<p class="okmsg cpok" role="status">'+esc(CP.msg)+'</p>':'');
 }
 function cpWideSync(){CP.wide=false} /* old wide mode removed: the preview is a popup now (#cpPv) */
 // CP.raw = the JSON text of the exercise (written by Auto-create; there is no hand-pasted JSON box any more)
@@ -5303,7 +5306,7 @@ function renderLType(){
   b.hidden=CP.skill!=='listening'||!ltypeOK();if(b.hidden)return;
   b.innerHTML='<div class="seg" role="group" aria-label="Listening exercise type"><button type="button" data-act="cp-ltype" data-v="l5" aria-pressed="'+(CP.ltype==='l5')+'">5-stage lesson</button><button type="button" data-act="cp-ltype" data-v="dl" aria-pressed="'+(CP.ltype==='dl')+'">Dictation</button></div>';
 }
-function cpLType(v){if(v!=='l5'&&v!=='dl')return;if(v==='dl'&&!ltypeOK())return;CP.ltype=v;renderLType();renderAudBox();renderAutoL();renderDlBox()}
+function cpLType(v){if(v!=='l5'&&v!=='dl')return;if(v==='dl'&&!ltypeOK())return;CP.ltype=v;renderLType();renderAudBox();renderAutoL();renderDlBox();renderAddTop()}
 function renderCpPrompt(){
   CP.preset=CP.skill==='listening'?'l5':(cpPresets()[CP.skill]||[{id:''}])[0].id;
   if(CP.skill==='speaking')CP.skill='listening';var sk=$('#cpSkills');if(sk)sk.innerHTML=CP_SK.filter(function(x){return x[0]!=='speaking'}).map(function(x){return '<button type="button" role="tab" data-act="cp-skill" data-v="'+x[0]+'" aria-selected="'+(CP.skill===x[0])+'">'+x[1]+'</button>'}).join('');
