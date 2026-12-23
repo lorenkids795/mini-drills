@@ -21,7 +21,7 @@ function app(o) {
   return { B, T: B.T, seen, ex };
 }
 const settle = async (A) => { for (let i = 0; i < 60 && (A.T.RD.busy || A.T.RV.busy); i++) await A.B.flush(); };
-const act = async (A, a, ds) => { const r = A.T.rdRvAct(a, { dataset: ds || {} }); await settle(A); return r; };
+const act = async (A, a, ds) => { const fbBox = A.B.W.document.getElementById('rdFb'); if (fbBox) fbBox.value = A.T.RV.fb; /* the panel now really draws into #rdRvBox, so the fake textarea exists: give it what the teacher typed */ const r = A.T.rdRvAct(a, { dataset: ds || {} }); await settle(A); return r; };
 const gen = async (A) => { A.T.rdGen(); await settle(A); };
 const C2_LONG = (k, r) => { if (k === 'deep') r.deep.exercises.completion.items[1].answer = 'significant investment in'; };
 
@@ -34,7 +34,7 @@ const C2_LONG = (k, r) => { if (k === 'deep') r.deep.exercises.completion.items[
     assert.ok(/What should AI change\?/.test(h) && /data-act="rd-fb" disabled/.test(h), 'feedback box, button off while empty');
     assert.ok(!/data-act="rd-der"/.test(h) && !/class="rdvers"/.test(h), 'no Easy / Hard actions or version list before approval');
     await act(A, 'rd-der', { v: 'easy' }); assert.strictEqual(A.seen.length, 3, 'no Easy before approval');
-    const src = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'); assert.ok(/box\.insertAdjacentHTML\('afterbegin',rdRvHTML\(\)\)/.test(src), 'panel sits in the preview column (stays when the editor is hidden)');
+    const src = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'); assert.ok(/<div id="rdRvBox" hidden><\/div>/.test(src) && /function rdRvDraw\(\)\{var b=\$\('#rdRvBox'\)/.test(src), 'D2: the Review Medium panel sits on the Create page (#rdRvBox), not in the Preview popup');
   });
   await t('Apply feedback with AI: one revise request per part with the current part, passage and feedback; proposal with changes; Accept replaces Medium; Undo restores', async () => {
     const A = app({ rev: (k, b) => { const c = clone(b.current); if (k === 'deep') c.deep.exercises.completion.items[0].prompt_with_blank = 'Copenhagen built ______ lanes so that cyclists stay safe.'; return { status: 200, body: { out: c } }; } });

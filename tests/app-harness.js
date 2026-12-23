@@ -1,6 +1,6 @@
 // Shared test harness: runs the REAL app script of index.html in Node with a small fake DOM.
 // boot({user, hooks, demo}) → {W, T, el, press, change, input, flush}. T = the internal functions named in `hooks`.
-// Node built-ins only. Used by tests/reading.test.js (admin-kick.test.js keeps its own copy).
+// opt.rand = seed for a repeatable Math.random (then B.reseed(n) restarts it). Node built-ins only. Used by tests/reading.test.js (admin-kick.test.js keeps its own copy).
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..');
@@ -33,6 +33,9 @@ function boot(opt) {
   W.window = W; W.calls = []; W.reply = () => ({ status: 200, body: { ok: true } });
   W.fetch = (url, o) => { W.calls.push({ url, opt: o }); const r = W.reply(url, o); return Promise.resolve({ ok: r.status < 400, status: r.status, json: () => Promise.resolve(JSON.parse(JSON.stringify(r.body))) }); };
   const ctx = vm.createContext(W);
+  // opt.rand = a seed: Math.random becomes a repeatable generator (answer options are shuffled with it), so two drawings of the same exercise can be compared;
+  // the returned reseed(n) restarts the sequence. Without opt.rand nothing changes.
+  if (opt.rand != null) vm.runInContext('var __rs=' + (opt.rand >>> 0) + ';Math.random=function(){__rs=(Math.imul(__rs,1664525)+1013904223)>>>0;return __rs/4294967296};', ctx);
   ['md-chart.js', 'md-hw.js', 'lm-content.js', 'lm-engine.js', 'lm-unit2.js', 'lm-unit0.js'].forEach((f) => vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx));
   vm.runInContext(SRC, ctx, { filename: 'index.html#app' });
   const T = W.__T; T.setU(Object.assign({ cls: '' }, user));
@@ -44,6 +47,6 @@ function boot(opt) {
   const flush = async () => { for (let k = 0; k < 3; k++) { await new Promise((r) => setTimeout(r, 5)); for (let i = 0; i < 12; i++) await new Promise((r) => setImmediate(r)); } };
   // the app's confirm box (uiAsk / uiGate): asking() = the open question or '', ok() / cancel() answer it
   const asking = () => { const r = els.uiDlg; return r && r.parentNode && /data-act="ui-ok"/.test(r.innerHTML) ? (r.innerHTML.match(/<h3 id="uiDT">([^<]*)/) || [])[1] || '?' : ''; };
-  return { W, T, el, press, change: fire('change'), input: fire('input'), flush, toast: () => el('toast').textContent, asking, ok: () => press({ act: 'ui-ok' }), cancel: () => press({ act: 'ui-cancel' }) };
+  return { W, T, el, press, reseed: (n) => vm.runInContext('__rs=' + (n >>> 0) + ';', ctx), change: fire('change'), input: fire('input'), flush, toast: () => el('toast').textContent, asking, ok: () => press({ act: 'ui-ok' }), cancel: () => press({ act: 'ui-cancel' }) };
 }
 module.exports = { boot, html, ROOT };

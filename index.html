@@ -580,7 +580,7 @@ body.cppvlock{overflow:hidden}
 .cpaddbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
 .cpslhd{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}.cpslhd h3{margin:0}#cpAddTop .cpaddbar{margin-top:0}#cpAddTop .cpok{margin:6px 0 0}
 .rdrv .rdnote{margin:8px 0 0;color:var(--muted);font-size:var(--fs-body);line-height:1.6}.rdrv .rdnote.warn{color:var(--warn)}
-.rdrv .rdmain{margin-top:10px}.rdrv.cmp{padding-bottom:10px}.rdrv.cmp .rdflow{margin-bottom:4px}
+.rdrv .rdmain{margin-top:10px}
 .rdvers{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
 .rdv{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:var(--fs-body)}.rdv:last-child{border-bottom:0}
 .rdv b{min-width:5.5em}.rdv .rdperr{flex-basis:100%}.rdv.ok span{color:var(--good)}.rdv.err span{color:var(--bad)}.rdv.old span{color:var(--warn)}.rdv.busy span,.rdv.none span{color:var(--muted)}
@@ -619,15 +619,14 @@ pre.prompt{margin:0 0 10px;background:var(--surface);border:1px solid var(--line
 .cpt.sub button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .create textarea.bad{border-color:var(--bad)}
 .cperr{margin:10px 0 0;border:1px solid var(--bad);background:var(--bad-bg);border-radius:var(--r-md);padding:10px 14px;color:var(--bad);font-size:var(--fs-body)}.cperr .errs{margin:6px 0 0}
-.pvframe{border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--bg);margin-top:10px}
-.pvbar{display:flex;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--surface);font-size:var(--fs-xs);color:var(--muted)}
+.pvframe{border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--bg)}
+.pvbar{display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-2) var(--sp-4);border-bottom:1px solid var(--line);background:var(--surface);font-size:var(--fs-xs);color:var(--muted)}
 .pvdot{width:8px;height:8px;border-radius:50%;background:var(--good)}
-.pvpane{padding:14px 16px}
-.pvrm>.pane.rm{border:0;padding:0;max-width:none;background:none;border-radius:0}
-.pvaud .pvtrack{flex:1;height:6px;border-radius:var(--r-sm);background:var(--line);min-width:60px}
-.pvaud .abtn[disabled]{opacity:.55;cursor:not-allowed}
+.pvpane{padding:var(--sp-4)}
+.pvhost>.pane.rm{border:0;padding:0;max-width:none;background:none;border-radius:0}
+#createPrev{display:flex;flex-direction:column;gap:var(--sp-4)}#createPrev>*{margin:0}#createPrev .cplv{margin:0}
+#rdRvBox .rdrv{margin:0}
 button.lsstep{background:none;font:inherit;font-size:var(--fs-sm);cursor:pointer}button.lsstep.cur{background:var(--ink)}
-.pvmsg{margin:10px 0 0;font-size:var(--fs-body);font-weight:600;color:var(--muted)}
 @keyframes cpfade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:no-preference){.cpanim{animation:cpfade .18s ease}}
 .okmsg{margin:10px 0 0;color:var(--good);font-size:var(--fs-body);font-weight:600}
@@ -1852,11 +1851,12 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
         <div class="step alstep" id="alBox" hidden></div>
         <div class="step alstep" id="dlBox" hidden></div>
         <div class="step alstep" id="rdBox" hidden></div>
+        <div id="rdRvBox" hidden></div>
         <div class="step alstep" id="wsBox" hidden></div>
       </div>
     </div>
     <div class="modal cpPv" id="cpPv" hidden role="dialog" aria-modal="true" aria-labelledby="cpPvT"><div class="mbox cpPvBox">
-      <div class="cpPvHd"><h3 id="cpPvT">Preview</h3><div class="cpt" id="cpView" role="tablist" aria-label="Preview mode"><button type="button" role="tab" data-act="cp-view" data-v="sum" aria-selected="true">Summary View</button><button type="button" role="tab" data-act="cp-view" data-v="stu" aria-selected="false">Student View Preview</button></div><button type="button" class="btn sm cpPvX" data-act="cp-pv-close" aria-label="Close preview">✕</button></div>
+      <div class="cpPvHd"><h3 id="cpPvT">Preview</h3><button type="button" class="btn sm cpPvX" data-act="cp-pv-close" aria-label="Close preview">✕</button></div>
       <div class="cpPvBody"><div id="createPrev"></div></div>
       <div class="cpPvFt" id="cpPvFt"></div>
     </div></div>
@@ -1982,7 +1982,9 @@ EXS.ra1={id:'ra1',skill:'speaking',title:'Read aloud: The Honey Bee Decline',kin
 var customEx=[],customMap={},localCustom=[],customDocs=[],EDIT=null,DELC=null,LIBX={},XED=null;
 // the title of an exercise; one that no longer exists shows a readable fallback, never its internal id (c_…)
 function exName(id){var e=exOf(id);return e?e.title:'Removed exercise'}
-var exOf=function(id){return EXS[id]||customMap[id]||null};
+/* PV = the Create preview (null when closed): the draft lesson drawn by the student's own renderer. While PV is set NOTHING is saved, whoever is signed in (see pvStart / the PV guards). */
+var PV=null;
+var exOf=function(id){return EXS[id]||customMap[id]||(PV&&PV.ex&&PV.ex.id===id?PV.ex:null)||null};
 var qOf=function(exId,qid){var e=exOf(exId);if(!e)return null;for(var i=0;i<e.qs.length;i++)if(e.qs[i].id===qid)return e.qs[i];return null};
 var tagOf=function(exId,qid){var q=qOf(exId,qid);return q?q.tag:null};
 var graded=function(e){return e&&(e.kind==='list'||e.kind==='cloze'||e.kind==='lesson'||e.kind==='reading-ms')};
@@ -2026,24 +2028,28 @@ function exJSON(d){
     if(q.type==='gap')o.ans=q.ans;else if(q.type==='tfng')o.ans=['True','False','Not Given'][q.ans];else{o.opts=q.opts;o.ans=q.ans}
     if(q.tag&&q.tag!==DEFTAG[q.type])o.tag=q.tag;return o})};
 }
+// one exercises document -> one Library exercise (null for Dictation, which has its own entry); rebuildCustom and the Create preview (PV) share it
+function exFromDoc(d){
+  if(d.kind==='dictation'){ // Dictation Lab: the lesson and its answers stay on the server; this is only the Library entry
+    return {id:'c_'+d.id,bookId:d.bookId,testId:d.testId,cat:String(d.cat||''),skill:'listening',title:d.title,kind:'dictation',hint:'',qs:[],dl:{lid:String(d.dlId||''),ver:+d.dlVer||0,homework:d.dlMode==='homework',label:String(d.dlLabel||''),audio:String(d.audio||'')},part:+d.part||0,docId:d.docId||null};
+  }
+  var skill=d.skill==='listening'?'listening':(d.skill==='writing'||d.skill==='speaking'?d.skill:'reading');
+  if(d.kind==='writing'||d.kind==='speaking'){
+    var w={id:'c_'+d.id,bookId:d.bookId,testId:d.testId,cat:String(d.cat||''),skill:skill,title:d.title,kind:d.kind,hint:d.hint||'',qs:[]};
+    if(d.kind==='writing'){w.prompt=d.prompt||'';w.minWords=d.minWords||150;w.table=tblOf(d);var chd=chOf(d);if(chd)w.chart=chd;if(d.writingModule)w.writingModule=String(d.writingModule)}else{w.part1=d.part1||[];w.cue=d.cue||{title:'',points:[]}}
+    w.part=+d.part||0;w.docId=d.docId||null;return w;
+  }
+  var o={id:'c_'+d.id,bookId:d.bookId,testId:d.testId,cat:String(d.cat||''),skill:skill,title:d.title,kind:'list',hint:'',qs:d.qs||[],material:{type:skill==='listening'?'audio':'passage',labelled:true,paras:String(d.material||'').split(/\n\s*\n/).filter(Boolean),lines:String(d.material||'').split(/\n+/).filter(Boolean).map(function(t){var m=t.match(/^([A-Za-z ]{1,14}):\s*(.*)$/);return m?[m[1],m[2]]:['',t]})}};
+  o.audio=d.audio||'';
+  if(d.lesson){o.kind='lesson';o.lesson=d.lesson}
+  if(d.rlesson){o.kind='reading-ms';o.rl=d.rlesson;o.qs=rmQs(d.rlesson);o.hint=RM_HINT;if(d.rlevels&&typeof d.rlevels==='object')o.rlv=d.rlevels}
+  o.part=+d.part||0;o.docId=d.docId||null;return o;
+}
 function rebuildCustom(){
   customEx=[];customMap={};
   customDocs.concat(localCustom).forEach(function(d){
-    if(d.kind==='dictation'){ // Dictation Lab: the lesson and its answers stay on the server; this is only the Library entry
-      var dw={id:'c_'+d.id,bookId:d.bookId,testId:d.testId,cat:String(d.cat||''),skill:'listening',title:d.title,kind:'dictation',hint:'',qs:[],dl:{lid:String(d.dlId||''),ver:+d.dlVer||0,homework:d.dlMode==='homework',label:String(d.dlLabel||''),audio:String(d.audio||'')},part:+d.part||0,docId:d.docId||null};
-      customEx.push(dw);customMap[dw.id]=dw;return;
-    }
-    var skill=d.skill==='listening'?'listening':(d.skill==='writing'||d.skill==='speaking'?d.skill:'reading');
-    if(d.kind==='writing'||d.kind==='speaking'){
-      var w={id:'c_'+d.id,bookId:d.bookId,testId:d.testId,cat:String(d.cat||''),skill:skill,title:d.title,kind:d.kind,hint:d.hint||'',qs:[]};
-      if(d.kind==='writing'){w.prompt=d.prompt||'';w.minWords=d.minWords||150;w.table=tblOf(d);var chd=chOf(d);if(chd)w.chart=chd;if(d.writingModule)w.writingModule=String(d.writingModule)}else{w.part1=d.part1||[];w.cue=d.cue||{title:'',points:[]}}
-      w.part=+d.part||0;w.docId=d.docId||null;customEx.push(w);customMap[w.id]=w;return;
-    }
-    var o={id:'c_'+d.id,bookId:d.bookId,testId:d.testId,cat:String(d.cat||''),skill:skill,title:d.title,kind:'list',hint:'',qs:d.qs||[],material:{type:skill==='listening'?'audio':'passage',labelled:true,paras:String(d.material||'').split(/\n\s*\n/).filter(Boolean),lines:String(d.material||'').split(/\n+/).filter(Boolean).map(function(t){var m=t.match(/^([A-Za-z ]{1,14}):\s*(.*)$/);return m?[m[1],m[2]]:['',t]})}};
-    o.audio=d.audio||'';
-    if(d.lesson){o.kind='lesson';o.lesson=d.lesson}
-    if(d.rlesson){o.kind='reading-ms';o.rl=d.rlesson;o.qs=rmQs(d.rlesson);o.hint=RM_HINT;if(d.rlevels&&typeof d.rlevels==='object')o.rlv=d.rlevels}
-    o.part=+d.part||0;o.docId=d.docId||null;customEx.push(o);customMap[o.id]=o;
+    var o=exFromDoc(d);if(!o)return;
+    customEx.push(o);customMap[o.id]=o;
   });
 }
 
@@ -2364,6 +2370,7 @@ function usePass(){
     no(er&&er.code==='permission-denied'?'This late pass could not be used: you may have used it this month already, or the new deadline has passed. Reload and check.':'No connection. Check your internet and try again.')});
 }
 function imDone(id){
+  if(PV)return; // Create preview: nothing is saved
   var a=allAsgs().filter(function(x){return x.id===id})[0];if(!a)return;
   var S=asgState(a,U.email),left=S.pr.t-S.pr.d;
   if(left>0){DONEMSG[id]=left+' exercise'+(left>1?'s':'')+' still to do. Finish them, or choose "I need more time".';return renderLib()}
@@ -3457,6 +3464,7 @@ var REC_LEAVE='You have a recording that is not saved yet. Leave without it?';
 
 // Upload one audio Blob -> {id, url, size}. XHR so the progress can be shown. Demo: a local blob: link, nothing is sent.
 function audioUpload(blob,kind,prog){
+  if(PV)return Promise.reject(new Error('Preview: nothing is uploaded.')); // Create preview: no upload, not even in demo
   return new Promise(function(ok,no){
     if(DEMO){var p=0,iv=setInterval(function(){p=Math.min(100,p+20);if(prog)prog(p);if(p>=100){clearInterval(iv);ok({id:'demo'+Date.now().toString(36),url:URL.createObjectURL(blob),size:blob.size,demo:true})}},150);return}
     idTok().then(function(tok){
@@ -3672,28 +3680,30 @@ function renderDlBox(){
   b.innerHTML='<h3>Dictation lesson</h3><p class="muted">Loading…</p>';
   dlLoad(function(){var el=$('#dlBox');if(el)window.MD_DL.mountAuthor(el,{staffApi:staffApi,adminApi:adminApi,uploadAudio:function(f){return audioUpload(f,'lesson')},getSlot:dlSlot,ask:dlAsk,toast:toast,renderResult:function(el,r){el.innerHTML=dlResultHTML(r,null,r.script,'pva')}})});
 }
+function libHost(){return PV?document.getElementById('pvHost'):$('#libBody')} // where an exercise is drawn: the Library page, or the Create preview popup
+function pvTop(){var b=PV&&document.querySelector('.cpPvBody');if(b)b.scrollTop=0;else window.scrollTo&&window.scrollTo(0,0)}
 function renderPlayer(){
   var ex=exOf(NAV.ex);done=false;
   if(REC_EX!==NAV.ex){recClearAll();REC_EX=NAV.ex} // recorders belong to one exercise
-  var C=exCtx(NAV.ex,NAV.asg),lk=C.lock;PCTX=C.ctx?C.ctx.id:'';if(WNEW!==NAV.ex)WNEW=null;if(WVER&&WVER.ex!==NAV.ex)WVER=null;
+  var C=PV?{open:[],ctx:null,lock:null}:exCtx(NAV.ex,NAV.asg),lk=C.lock;PCTX=C.ctx?C.ctx.id:'';if(WNEW!==NAV.ex)WNEW=null;if(WVER&&WVER.ex!==NAV.ex)WVER=null;
   if(lk&&!((ex.kind==='writing'||ex.kind==='speaking'||ex.kind==='readaloud')&&mySub(ex.id))){
-    $('#libBody').innerHTML='<div class="pane single"><div class="phead"><span class="chip">'+SNAME[ex.skill]+'</span><h2>'+esc(ex.title)+'</h2></div>'+ctxBarHTML(C,ex.id)+'<div class="actions"><button class="btn" data-act="nav" data-book="'+NAV.book+'" data-test="'+NAV.test+'" data-skill="'+NAV.skill+'" type="button">Back to the list</button></div></div>';
+    libHost().innerHTML='<div class="pane single"><div class="phead"><span class="chip">'+SNAME[ex.skill]+'</span><h2>'+esc(ex.title)+'</h2></div>'+ctxBarHTML(C,ex.id)+'<div class="actions"><button class="btn" data-act="nav" data-book="'+NAV.book+'" data-test="'+NAV.test+'" data-skill="'+NAV.skill+'" type="button">Back to the list</button></div></div>';
     return;
   }
-  var teacher=U.role==='teacher',ban=lk?'':ctxBarHTML(C,ex.id); // teachers preview: nothing is saved (saveAttempt is skipped for teachers), no banner
+  var teacher=U.role==='teacher',ban=lk||PV?'':ctxBarHTML(C,ex.id); // teachers preview: nothing is saved (saveAttempt is skipped for teachers), no banner
   var head='<div class="phead"><span class="chip">'+SNAME[ex.skill]+'</span><h2>'+esc(ex.title)+'</h2><p>'+esc(ex.hint)+'</p></div>';
   var tail='<div class="actions"><button class="btn pri" data-act="submit" id="submit" type="button">Submit answers</button><span class="saved" id="saveMsg"></span></div><div id="result"></div>';
   if(ex.kind==='writing')return renderWriting(ex,head,ban);
   if(ex.kind==='speaking'||ex.kind==='readaloud')return renderSpeaking(ex,head,ban);
   if(ex.kind==='lesson')return renderLesson(ex,head,ban);
-  if(ex.kind==='reading-ms')return renderRLesson(ex,head,ban);
+  if(ex.kind==='reading-ms')return renderRLesson(ex,head,ban,PV?'pvHost':null);
   if(ex.kind==='dictation')return renderDictation(ex,head,ban,C);
   if(ex.skill==='listening'){
     var tr=(ex.material.lines||[]).map(function(l){return '<div>'+(l[0]?'<b>'+esc(l[0])+'</b>':'')+esc(l[1])+'</div>'}).join('');
-    $('#libBody').innerHTML='<div class="pane single">'+head+ban+audioBar()+'<details class="tdet"><summary>Show transcript to try the demo</summary><div class="tr">'+tr+'</div></details>'+demoBarHTML('qs')+qHTML(ex)+tail+'</div>';
+    libHost().innerHTML='<div class="pane single">'+head+ban+audioBar()+'<details class="tdet"><summary>Show transcript to try the demo</summary><div class="tr">'+tr+'</div></details>'+demoBarHTML('qs')+qHTML(ex)+tail+'</div>';
     initAudio();return;
   }
-  $('#libBody').innerHTML='<div class="ptabs" role="tablist"><button role="tab" data-act="pane" data-pane="m" aria-selected="'+(PANE==='m')+'">Passage</button><button role="tab" data-act="pane" data-pane="q" aria-selected="'+(PANE==='q')+'">Questions</button></div>'+
+  libHost().innerHTML='<div class="ptabs" role="tablist"><button role="tab" data-act="pane" data-pane="m" aria-selected="'+(PANE==='m')+'">Passage</button><button role="tab" data-act="pane" data-pane="q" aria-selected="'+(PANE==='q')+'">Questions</button></div>'+
   '<div class="player" id="player" data-pane="'+PANE+'"><div class="pane mat">'+passageHTML(ex.material)+'</div><div class="pane qpane">'+head+ban+demoBarHTML('qs')+qHTML(ex)+tail+'</div></div>';
 }
 // questions of the open auto-graded exercise that have no answer yet (same fields gradeNow reads)
@@ -3716,7 +3726,7 @@ function gradeNow(){
     if(ok)score++;return {q:q,ok:ok,given:given};
   });
   done=true;var dmb=$('#dmBar');if(dmb)dmb.remove();
-  var gate=U.role==='student'&&!passPct(score,res.length)&&!peekUse();
+  var gate=!PV&&U.role==='student'&&!passPct(score,res.length)&&!peekUse(); // preview (author): answers are always shown, Answer Peek is never used
   (gate?[]:res).forEach(function(r){
     var q=r.q;
     if(q.type==='mcq'||q.type==='tfng'){$$('input[name="'+q.id+'"]').forEach(function(i,k){var l=i.closest('.opt');i.disabled=true;if(k===q.ans)l.classList.add('good');else if(k===r.given)l.classList.add('bad')})}
@@ -3730,12 +3740,13 @@ function gradeNow(){
   (wk.length?'<div class="tags"><span>Review:</span>'+wk.map(function(t){return '<span class="tag">'+esc(t)+(wrong[t]>1?' ×'+wrong[t]:'')+'</span>'}).join('')+'</div>':'<p style="margin:0">No mistakes. Nice work.</p>')+nextBtns()+'</div>';
   $('#submit').disabled=true;
   var rb=$('#result .result');if(rb)rb.insertAdjacentHTML('afterbegin',resultStateHTML(score,res.length,answered,res.length));
-  if(U.role==='teacher')return;
+  if(PV||!U||U.role==='teacher')return; // Create preview: nothing is saved (also not for a student / tester)
   var ft=!attemptsOf(U.email).some(function(a){return a.ex===ex.id});$('#saveMsg').textContent='Saving…';
   saveAttempt({email:U.email,student:U.name,course:U.course,cls:U.cls,ex:ex.id,score:score,total:res.length,answered:answered,required:res.length,items:res.map(function(r){return {i:r.q.id,ok:r.ok?1:0}}),ts:Date.now()}).then(function(how){var m=$('#saveMsg');if(m)m.textContent=how==='db'?'Saved to your class history.':'Kept for this session only (no data store).'});onAttemptSaved(ex,score,res.length,ft);
 }
-function peekUse(){var p=myProf();if(p.peek>0){p.peek--;putProf(p);toast('👀 Answer Peek used');return true}return false}
+function peekUse(){if(PV)return false;var p=myProf();if(p.peek>0){p.peek--;putProf(p);toast('👀 Answer Peek used');return true}return false}
 function nextBtns(noRetry){
+  if(PV)return '<div class="actions">'+(noRetry?'':'<button class="btn" data-act="retry" type="button">Try again</button>')+'</div>'; // preview: this draft is in no list, so no Next / Back to list
   var ids=exIds(NAV.book,NAV.test,NAV.skill),nx=ids[ids.indexOf(NAV.ex)+1];
   return '<div class="actions">'+(noRetry?'':'<button class="btn" data-act="retry" type="button">Try again</button>')+(nx?'<button class="btn pri" data-act="next" data-ex="'+nx+'" type="button">Next: '+esc(exOf(nx).title)+'</button>':'<button class="btn pri" data-act="nav" data-book="'+NAV.book+'" data-test="'+NAV.test+'" data-skill="'+NAV.skill+'" type="button">Back to list</button>')+'</div>';
 }
@@ -3743,6 +3754,7 @@ var lastRef=null;
 // (11/2026) a student's attempt carries asg = the assignment it is done for ('' = free practice) and sts = the server's time
 // (rules: sts == request.time; a linked attempt is refused after that assignment's deadline + late pass)
 function saveAttempt(rec){
+  if(PV)return Promise.resolve('pv'); // last guard: the Create preview never writes an attempt
   if(U&&U.role==='student'&&rec.email===U.email)rec.asg=PCTX||'';
   var FV=dbh&&window.firebase&&firebase.firestore&&firebase.firestore.FieldValue,out=rec;
   if(FV&&U&&U.role==='student')out=Object.assign({},rec,{sts:FV.serverTimestamp()});
@@ -3754,7 +3766,7 @@ function saveAttempt(rec){
 /* ---------- Demo helper (teachers and admins only, never students, also in demo mode) ----------
    demoBarHTML(k) draws the bar; demoFill(mode,k) asks the filler DFILL[k] to fill the stage or part on screen.
    A filler gets g() = "should the next item be right?" (alternates, so Half wrong = about 50% right, rounded up) and dfWrong(). */
-function demoOk(){return !!(U&&(U.role==='teacher'||testerEm()[String(U.email||'').toLowerCase()]))} // teachers, admins and shadow testers
+function demoOk(){return !!(PV||U&&(U.role==='teacher'||testerEm()[String(U.email||'').toLowerCase()]))} // teachers, admins and shadow testers
 function demoBarHTML(k){return demoOk()?'<div class="lsdemo" id="dmBar" role="group" aria-label="Demo helper">Demo helper <button class="btn sm" data-act="demo-fill" data-m="ok" data-k="'+k+'" type="button">All correct</button><button class="btn sm" data-act="demo-fill" data-m="half" data-k="'+k+'" type="button">Half wrong</button></div>':''}
 function dfNorm(x){return String(x==null?'':x).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
 function dfWrong(right,pool){ // a real word that is not one of the accepted answers
@@ -4038,7 +4050,7 @@ function aiSay(msg,code,retry){var b=$('#fixes');if(b)b.innerHTML='<p class="sav
 // The server waits up to 5 minutes for Gemini; after 30 s the message says it is still working.
 var AIR=null,aiSlowT=null;
 function aiRun(){
-  var R=AIR,box=$('#fixes');if(!R||!box)return;
+  var R=AIR,box=$('#fixes');if(PV||!R||!box)return; // preview: the AI is never called
   box.innerHTML='<p class="saved" id="aiWait" aria-live="polite">Checking your writing with AI. This usually takes 5 to 30 seconds…</p>';
   clearTimeout(aiSlowT);aiSlowT=setTimeout(function(){var w=$('#aiWait');if(w&&AIR===R)w.textContent='Still checking… long answers can take a few minutes. You can stay on this page.'},30000);
   authHdr().then(function(ah){return adPost('ai/correct',{attemptId:R.id,task:R.ex.prompt||'',exTitle:R.ex.title||'',tzo:new Date().getTimezoneOffset()},'',ah)}).then(function(d){
@@ -4052,7 +4064,7 @@ function aiRun(){
   },function(){clearTimeout(aiSlowT);if(AIR===R)aiSay('Could not reach the server. Your answer is saved.','offline',true)});
 }
 function autoFix(text,ex,how){
-  var box=$('#fixes');if(!box)return;
+  var box=$('#fixes');if(PV||!box)return;
   var wait='<p class="saved" aria-live="polite">Checking your writing with AI. This takes about 5 to 20 seconds…</p>';
   if(DEMO){
     box.innerHTML=wait;
@@ -4068,12 +4080,12 @@ function autoFix(text,ex,how){
 }
 function showWL(msg,bad){var e=$('#wLock');if(e){e.textContent=msg;e.className='banner lockmsg'+(bad?' bad':'')}}
 function leaveEvt(){
-  if(!WL.on||done||!U||U.role!=='student'||!NAV.ex)return;
+  if(PV||!WL.on||done||!U||U.role!=='student'||!NAV.ex)return;
   var n=Date.now();if(n-WL.t<1500)return;WL.t=n;WL.n++;
   var key='md-wl-'+U.email+'-'+NAV.ex;
   if(WL.n>=3){
     WL.n=0;lsSet(key,'0');var t=$('#wText');
-    if(t){t.value='';lsSet('md-draft-'+U.email+'-'+NAV.ex,'');updWords()}
+    if(t){t.value='';if(!PV)lsSet('md-draft-'+U.email+'-'+NAV.ex,'');updWords()}
     showWL('You left the page 3 times, so the exercise restarted from the beginning.',true);
   }else{lsSet(key,String(WL.n));showWL('You left the page ('+WL.n+'/3). On the 3rd time you will have to start over.',true)}
 }
@@ -4124,9 +4136,9 @@ function renderWriting(ex,head,ban){
     return renderSubmittedWriting(ex,head,ban,pick||sub,lk,subs);
   }
   if(sub)ban+='<p class="banner">New version: your earlier submission is kept. <button class="linkish" data-act="w-view" type="button">Back to my submission</button></p>';
-  var key='md-draft-'+U.email+'-'+ex.id,draft=lsGet(key)||'',lock=U.role==='student';
+  var key='md-draft-'+U.email+'-'+ex.id,draft=PV?'':lsGet(key)||'',lock=!PV&&U.role==='student'; // preview: no saved draft, no leave-the-page rule
   WL.n=lock?(+lsGet('md-wl-'+U.email+'-'+ex.id)||0):0;WL.on=lock;if(lock){setLock(true);$('#crumbs').innerHTML=''}
-  $('#libBody').innerHTML='<div class="pane single">'+head+ban+(lock?'<p class="banner lockmsg" id="wLock">Stay on this page until you submit. If you leave it 3 times, the exercise restarts.'+(WL.n?' Left so far: '+WL.n+'/3.':'')+'</p>':'')+writingTask(ex)+
+  libHost().innerHTML='<div class="pane single">'+head+ban+(lock?'<p class="banner lockmsg" id="wLock">Stay on this page until you submit. If you leave it 3 times, the exercise restarts.'+(WL.n?' Left so far: '+WL.n+'/3.':'')+'</p>':'')+writingTask(ex)+
   (t1On(ex)?'<div class="t1grid"><div><label class="lbl" for="wText">Your overview</label>':'<label class="lbl" for="wText">Your answer</label>')+'<textarea class="wbox" id="wText" spellcheck="true">'+esc(draft)+'</textarea>'+(t1On(ex)?'</div>'+t1PanelHTML(ex)+'</div>':'')+'<div class="wmeta"><span id="wCount"></span><span id="wDraft">Drafts save automatically on this device.</span></div>'+
   '<div class="actions"><button class="btn pri" data-act="sub-w" id="submit" type="button">Submit essay</button><span class="saved" id="saveMsg"></span></div><div id="result"></div></div>';
   updWords();
@@ -4138,9 +4150,9 @@ function updWords(){
 function submitWriting(){
   if(done)return;var ex=exOf(NAV.ex),t=$('#wText').value;
   if(!wordCount(t)){$('#saveMsg').textContent='Write something before you submit.';return}
-  done=true;WL.on=false;setLock(false);WNEW=null;WVER=null;if(U.role==='student'){lsSet('md-wl-'+U.email+'-'+ex.id,'0');lsSet('md-draft-'+U.email+'-'+ex.id,'')}$('#wText').readOnly=true;$('#submit').disabled=true;
-  $('#result').innerHTML='<div class="result"><p style="margin:0"><b>Submitted.</b> Your teacher will review it.</p><div id="fixes"></div>'+nextBtns(U.role==='student')+'</div>';
-  if(U.role==='teacher')return;
+  done=true;WL.on=false;setLock(false);WNEW=null;WVER=null;if(!PV&&U.role==='student'){lsSet('md-wl-'+U.email+'-'+ex.id,'0');lsSet('md-draft-'+U.email+'-'+ex.id,'')}$('#wText').readOnly=true;$('#submit').disabled=true;
+  $('#result').innerHTML='<div class="result"><p style="margin:0"><b>Submitted.</b> Your teacher will review it.</p><div id="fixes"></div>'+nextBtns(!PV&&U.role==='student')+'</div>';
+  if(PV||!U||U.role==='teacher')return; // Create preview: no save, no AI check
   saveAttempt({email:U.email,student:U.name,course:U.course,cls:U.cls,ex:ex.id,score:0,total:0,items:[],kind:'submission',text:t,words:wordCount(t),ts:Date.now()}).then(function(h){var m=$('#saveMsg');if(m)m.textContent=h==='db'?'Saved.':'Kept for this session only.';autoFix(t,ex,h)});onAttemptSaved(ex,0,0,false);
 }
 // Recorder parts: Part 1 / Part 2 (/ Part 3) = 3 / 3 / 4 minutes; read aloud 2 minutes; any other shape: 1 recording, 5 minutes
@@ -4211,8 +4223,8 @@ function submitSpeaking(gate){ // gate = the Submit button (the question is aske
   if(RECV){er.textContent='Stop the recording first.';return}
   if(Object.keys(REC).some(function(k){var st=REC[k].st;return st==='done'||st==='err'||st==='up'})&&(gate?uiGate(gate,{title:'Submit without the unsaved recording?',text:'A recording is not saved yet (press "Use this recording" to keep it).',ok:'Submit without it',cancel:'Go back'}):!confirm('A recording is not saved yet (press "Use this recording"). Submit without it?')))return;
   er.textContent='';done=true;clearTimer();$('#submit').disabled=true;if(li)li.readOnly=true;WNEW=null;WVER=null;
-  $('#result').innerHTML='<div class="result"><p style="margin:0"><b>Submitted.</b> Your teacher will listen and give feedback.</p>'+nextBtns(U.role==='student')+'</div>';
-  if(U.role==='teacher')return;
+  $('#result').innerHTML='<div class="result"><p style="margin:0"><b>Submitted.</b> Your teacher will listen and give feedback.</p>'+nextBtns(!PV&&U.role==='student')+'</div>';
+  if(PV||!U||U.role==='teacher')return;
   var rec={email:U.email,student:U.name,course:U.course,cls:U.cls,ex:ex.id,score:0,total:0,items:[],kind:'submission',notes:($('#spNotes')&&$('#spNotes').value)||'',ts:Date.now()};
   if(link)rec.link=link;if(au.length)rec.audio=au;
   saveAttempt(rec).then(function(h){var m=$('#saveMsg');if(m)m.textContent=h==='db'?'Saved.':'Kept for this session only.';
@@ -5138,16 +5150,7 @@ function exExtra(rec,d){
   else if(d.kind==='speaking'){rec.kind='speaking';rec.part1=d.part1;rec.cue=d.cue;rec.hint=d.hint||''}
   return rec;
 }
-function previewHTML(d){
-  if(d.kind==='writing'||d.kind==='speaking')return wsPreview(d);
-  if(d.lesson)return lessonPreview(d);
-  if(d.rlesson)return rlessonPreview(d);
-  var ex={id:'prev',skill:d.skill,title:d.title,kind:'list',qs:d.qs};
-  var ans=d.qs.map(function(q,i){return (i+1)+'. '+(q.type==='gap'?q.ans.join(' / '):q.opts[q.ans])}).join('  ·  ');
-  return '<p class="okmsg">Format OK: '+d.qs.length+' questions, skill: '+d.skill+'.</p><div class="pane" style="margin-top:10px"><div class="phead"><h2>'+esc(d.title)+'</h2></div>'+qHTML(ex).replace(/ data-id=/g,' disabled data-id=')+'<p class="saved" style="margin-top:8px"><b>Answer key:</b> '+esc(ans)+'</p></div>'+
-  addBarHTML();
-}
-var CP={skill:'listening',preset:'l5',view:'sum',draft:{},last:null,pvSt:0};
+var CP={skill:'listening',preset:'l5',draft:{},last:null};
 /* ---- Create › slot map: the destination (Book → Test → Part / Passage / Task) is chosen first ----
    CP.book / CP.test / CP.slot = one source for the destination (kept in localStorage md-cpbt). Slots come from the real exercises
    (exIds = built-in + teachers' exercises): an exercise with exercises.part sits in that slot; one without part fills the first free slot. */
@@ -5208,7 +5211,6 @@ function renderXSlot(){
 }
 function cpWarnUpdate(){var w=$('#cpWarn');if(w)w.innerHTML=cpWarnHTML();renderAddTop()}
 // the ONLY Add / Replace button lives at the top of "Pick a free slot" (#cpAddTop); previews no longer draw one, so it cannot be pressed twice
-function addBarHTML(){return ''}
 function cpOk(){return !!(CP.last&&!CP.last.errs.length&&parsed)}
 function cpValid(){return cpOk()&&!(CP.skill==='reading'&&(RD.busy||RV.busy||(RD.job&&!rdApproved())))}
 function cpHasPrev(){return !!CP.last}
@@ -5218,8 +5220,8 @@ function renderAddTop(){var box=$('#cpAddTop');if(!box)return;var bar=cpAddBarHT
   if(EDIT&&cpValid()){['#cpAddTop','#cpPvFt'].forEach(function(q){var b=$(q+' [data-act="add-ex"]');if(b){b.textContent='Save changes';b.insertAdjacentHTML('afterend',' <button class="btn" data-act="ex-cancel" type="button">Cancel edit</button>')}})}
   if(!cpHasPrev())cpPvClose()}
 var CPPV_BACK=null;
-function cpPvOpen(){var m=$('#cpPv');if(!m||!cpHasPrev())return;CPPV_BACK=document.activeElement;m.hidden=false;document.body.classList.add('cppvlock');var x=$('#cpPv [data-act="cp-pv-close"]');if(x){try{x.focus({preventScroll:true})}catch(e){}}}
-function cpPvClose(){var m=$('#cpPv');if(!m||m.hidden)return;m.hidden=true;document.body.classList.remove('cppvlock');var b=$('#cpAddTop [data-act="cp-pv-open"]')||CPPV_BACK;CPPV_BACK=null;if(b&&b.focus){try{b.focus({preventScroll:true})}catch(e){}}}
+function cpPvOpen(){var m=$('#cpPv');if(!m||!cpHasPrev())return;CPPV_BACK=document.activeElement;m.hidden=false;document.body.classList.add('cppvlock');pvStart();var x=$('#cpPv [data-act="cp-pv-close"]');if(x){try{x.focus({preventScroll:true})}catch(e){}}}
+function cpPvClose(){var m=$('#cpPv');if(!m||m.hidden){if(PV)pvEnd();return}pvEnd();m.hidden=true;document.body.classList.remove('cppvlock');var b=$('#cpAddTop [data-act="cp-pv-open"]')||CPPV_BACK;CPPV_BACK=null;if(b&&b.focus){try{b.focus({preventScroll:true})}catch(e){}}}
 document.addEventListener('keydown',function(e){var m=$('#cpPv');if(!m||m.hidden)return;
   if(e.key==='Escape'){if($('#uiDlg')||$('#rmSheet'))return;e.preventDefault();cpPvClose();return}
   if(e.key==='Tab'){if($('#uiDlg')||$('#rmSheet'))return;var q=m.querySelectorAll('button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'),L=[];for(var i=0;i<q.length;i++){if(q[i].offsetParent!==null||q[i]===document.activeElement)L.push(q[i])}
@@ -5232,21 +5234,52 @@ function cpAddBarHTML(){
 }
 function cpWideSync(){CP.wide=false} /* old wide mode removed: the preview is a popup now (#cpPv) */
 // CP.raw = the JSON text of the exercise (written by Auto-create; there is no hand-pasted JSON box any more)
-function checkJSON(txt){if(txt!=null)CP.raw=txt;var r=parseAI(CP.raw||'');if(r.data&&r.data.skill==='listening'&&!r.data.audio&&CP.aud)r.data.audio=CP.aud.url;parsed=r.data||null;CP.last=r;CP.pvSt=0;renderPrev()}
+function checkJSON(txt){if(txt!=null)CP.raw=txt;var r=parseAI(CP.raw||'');if(r.data&&r.data.skill==='listening'&&!r.data.audio&&CP.aud)r.data.audio=CP.aud.url;parsed=r.data||null;CP.last=r;renderPrev()}
 function renderPrev(){
   var box=$('#createPrev'),r=CP.last;if(!box)return;
-  $$('#cpView button').forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.v===CP.view))});
   if(!r)box.innerHTML='';
   else if(r.errs.length)box.innerHTML='<div class="cperr" role="alert"><b>Invalid format: fix '+r.errs.length+' issue'+(r.errs.length>1?'s':'')+' before adding.</b><ul class="errs">'+r.errs.map(function(e){return '<li>'+esc(e)+'</li>'}).join('')+'</ul></div>';
-  else if(CP.view==='stu'){
-    // the real student screen; a problem drawing it is shown here (never a silent fall back to the Summary View)
-    try{box.innerHTML='<p class="okmsg">Format OK. This is how students will see it.</p>'+(r.data.kind==='reading-ms'?cpLvHTML():'')+pvHTML(r.data);if(r.data.kind==='reading-ms')rmPreview(r.data)}
-    catch(e){try{console.error('[preview]',e)}catch(x){}box.innerHTML='<div class="cperr" role="alert"><b>The student preview could not be drawn.</b><p>'+esc((e&&e.message)||'Unknown error')+'</p><p class="muted">The lesson data is unchanged. Switch to Summary View to check it, or press Try again.</p><button type="button" class="btn sm" data-act="cp-view" data-v="stu">Try again</button></div>'}}
-  else box.innerHTML=previewHTML(r.data);
-  if(r&&r.errs.length&&CP.view==='stu')box.insertAdjacentHTML&&box.insertAdjacentHTML('beforeend','<p class="muted">The Student View Preview appears once these problems are fixed.</p>');
-  if(CP.skill==='reading'&&RD.job&&rdMedDone(RD.job)&&box.insertAdjacentHTML)box.insertAdjacentHTML('afterbegin',rdRvHTML());
+  else{
+    var d=r.data,warn='',gp=d.lesson?dictGaps(d.lesson.stage_3_dictation.cloze_material):[];
+    if(d.rwarn&&d.rwarn.length)warn+='<div class="lswarn"><b>Fixed or left out automatically:</b><ul>'+d.rwarn.map(function(w){return '<li>'+esc(w)+'</li>'}).join('')+'</ul></div>';
+    if(gp.length)warn+='<p class="err"><b>Dictation heads-up:</b> sentences '+gp.join(', ')+' have no blank (4 or more in a row). Ask the AI to add blanks there.</p>';
+    box.innerHTML=(d.kind==='reading-ms'?cpLvHTML():'')+warn+'<div class="pvframe"><div class="pvbar"><span class="pvdot" aria-hidden="true"></span>Student view · preview only, nothing is saved</div><div class="pvpane pvhost" id="pvHost"></div></div>';
+  }
+  rdRvDraw();
+  var m=$('#cpPv');
+  if(m&&!m.hidden&&r&&!r.errs.length)pvStart(); // the popup is open: (re)draw the student screen in it
+  else if(PV)pvEnd();
   var fr=$('#createPrev .pvframe');if(fr)fr.classList.add('cpanim');
   renderAddTop();cpWideSync();
+}
+/* ---- Create › Preview = the student's own screen (renderPlayer / renderLesson / renderRLesson / renderWriting) drawn in #pvHost ----
+   PV (see exOf) = {ex: the draft as a Library exercise (id c_pv), nav / pane / done: what the Library had, restored by pvEnd}.
+   While PV is set NOTHING is saved or sent, for any role (guards: saveAttempt, the finish functions, XP, spins, flashcards, Error Notebook, upload, AI). */
+function pvEx(){return exFromDoc(Object.assign({id:'pv',bookId:CP.book,testId:CP.test,part:0},cpDocOf(parsed)))}
+function pvStart(){
+  var r=CP.last;if(!r||r.errs.length||!parsed){if(PV)pvEnd();return}
+  if(!PV){
+    PV={ex:null,nav:NAV,pane:PANE,done:done}; // PV is set first: from here on nothing is written
+    stopAudio();clearTimer();recClearAll();var lb=$('#libBody');if(lb)lb.innerHTML=''; // the Library page may not share ids (#submit, #result, #aud, question ids)
+    NAV={book:CP.book,test:CP.test,skill:CP.skill,ex:'c_pv',asg:null};PANE='q';
+  }
+  PV.ex=pvEx();pvRender();
+}
+function pvRender(){
+  if(!PV)return;var host=document.getElementById('pvHost');if(!host)return;var k=PV.ex.kind;
+  if(k==='speaking'||k==='dictation'){host.innerHTML='<p class="muted">Preview is not available for this type yet.</p>';return}
+  try{renderPlayer()}
+  catch(e){try{console.error('[preview]',e)}catch(x){}host.innerHTML='<div class="cperr" role="alert"><b>The student preview could not be drawn.</b><p>'+esc((e&&e.message)||'Unknown error')+'</p><p class="muted">The lesson data is unchanged.</p><button type="button" class="btn sm" data-act="cp-pv-retry">Try again</button></div>'}
+}
+function pvEnd(){
+  if(!PV)return;
+  stopAudio();clearTimer();recClearAll();REC_EX=null;
+  if(RM&&RM.root){rmTStop();rmSheetClose();RM=null}
+  delete RMT[PV.ex.id];Object.keys(RMH).forEach(function(k){if(k.indexOf('pv:')===0)delete RMH[k]});
+  if(LS&&LS.ex===PV.ex)LS=null;
+  WL.on=false;setLock(false);AIR=null;
+  NAV=PV.nav;PANE=PV.pane;done=PV.done;PV=null;
+  var h=document.getElementById('pvHost');if(h)h.innerHTML=''; // the Library draws itself again when its tab opens
 }
 /* ---- Create: skill prompts (editable by admins) ---- */
 function cpPresets(){
@@ -5363,7 +5396,7 @@ function rdCountHTML(){
   return '<span><span class="mono">'+c.w+'</span> words · <span class="mono">'+c.p+'</span> paragraph'+(c.p===1?'':'s')+'</span>'+(w.length?'<span class="low">'+esc(w.join(', '))+': best with 3–12 paragraphs and up to 1200 words</span>':'');
 }
 function renderRdBox(){
-  var b=$('#rdBox');if(!b)return;b.hidden=CP.skill!=='reading';if(b.hidden)return;
+  var b=$('#rdBox');if(!b)return;b.hidden=CP.skill!=='reading';if(b.hidden){rdRvDraw();return}
   if(!$('#rdTx'))b.innerHTML='<h3>Auto-create a reading lesson (AI)</h3>'+
     '<label class="lbl" for="rdTx">1. Passage</label><textarea id="rdTx" spellcheck="false" placeholder="Paste the reading passage. Leave a blank line between paragraphs.">'+esc(RD.tx||'')+'</textarea>'+
     '<div class="wmeta" id="rdCnt"></div>'+
@@ -5374,6 +5407,7 @@ function renderRdBox(){
     '<textarea id="rdJson" spellcheck="false" aria-label="Lesson JSON" placeholder="{&quot;title&quot;: &quot;…&quot;, &quot;sums&quot;: […], &quot;prons&quot;: […], …}">'+esc(RD.json||'')+'</textarea>'+
     '<div class="row"><button class="btn sm" type="button" data-act="rd-check">Check JSON</button></div></details>';
   rdStatus();if(!RD.job&&!RD.imp&&!CP.last)rdJobRestore();
+  rdRvDraw();
 }
 function rdStatus(){
   var m=$('#rdMsg'),g=$('#rdGo'),c=$('#rdCnt');
@@ -5568,12 +5602,12 @@ function rdJobEnd(){
   var J=RD.job;RD.busy=false;clearTimeout(RD.slowT);
   var f=rdFails().map(function(q){return RLV_NAME[q[0]]+' · '+RD_PNAME[q[1]]}),med=rdMedDone(J)&&cpOk();
   var got=RD_ORDER.filter(function(l){return l==='medium'?med:!!(RD.lv&&RD.lv[l]&&RD.lv[l].st==='ok'&&!rdOutdated(l))}).map(function(l){return RLV_NAME[l]});
-  if(med&&!rdApproved()){RD.bad=!!f.length;RD.msg='Medium draft ready. Review it next to the preview (Review Medium), then press Approve Medium.'+(f.length?' Not finished: '+f.join(', ')+'.':'')}
+  if(med&&!rdApproved()){RD.bad=!!f.length;RD.msg='Medium draft ready. Review it below (Review Medium), then press Approve Medium.'+(f.length?' Not finished: '+f.join(', ')+'.':'')}
   else if(med&&!f.length){RD.bad=false;RD.msg='Ready: '+got.join(', ')+'. Check the preview, pick a slot, then press Add.'}
   else if(med){RD.bad=true;RD.msg='Ready: '+got.join(', ')+'. Not finished: '+f.join(', ')+'. Press Retry failed part, or add now (students of a missing version get Medium).'}
   else{RD.bad=true;RD.msg=(f.length?'Not finished: '+f.join(', ')+'. ':'')+'Medium is needed before you can add the lesson. Finished parts are kept: press Retry failed part.'}
   rdStatus();rdLvDraw();rdRvDraw();
-  var pv=$('#createPrev');if(med&&pv&&pv.scrollIntoView)pv.scrollIntoView({behavior:reducedMotion()?'auto':'smooth',block:'start'});
+  var pv=$('#rdRvBox');if(med&&pv&&pv.scrollIntoView)pv.scrollIntoView({behavior:reducedMotion()?'auto':'smooth',block:'start'});
 }
 /* Review Medium: Medium draft → fix issues → Approve Medium → Easy / Hard (from the approved Medium) → Add.
    Proposals from the AI (teacher feedback or "Fix with AI") are checked with the same rules first and only replace Medium when the teacher accepts.
@@ -5600,7 +5634,7 @@ function rdRvFlowHTML(J){var ok=rdApproved(),der=RD_ORDER.filter(function(l){ret
 // review = Medium not approved (fix issues, feedback, Approve) · derive = approved, no Easy / Hard yet (Generate Easy & Hard)
 // versions = Easy / Hard being written, failed or outdated · ready = every version checked (Add to Library).
 // After approval the review tools fold into "Edit approved Medium" (RV.edit); a change there needs a new approval and makes
-// Easy / Hard outdated (rdOutdated). Student View Preview and Hide editor get the compact panel (status + main action only).
+// Easy / Hard outdated (rdOutdated). The panel is on the Create page, under the lesson box; the Preview popup only shows the student screen.
 function rdStage(J){if(!rdApproved())return 'review';var E=['easy','hard'],x=function(l){return RD.lv&&RD.lv[l]},any=function(l,st){return RD_PARTS.some(function(k){return J.pt[l][k].st===st})};
   if(E.some(function(l){return any(l,'busy')||(any(l,'wait')&&RD.busy)}))return 'versions';
   if(E.every(function(l){return x(l)&&x(l).st==='ok'&&!rdOutdated(l)}))return 'ready';
@@ -5636,22 +5670,21 @@ function rdRvToolsHTML(J){var I=rdIssues(),sig=rdMedSig(J),bl=I.errs.length>0,bu
   if(J.hist&&J.hist.length)h+='<div class="row rdundo"><button type="button" class="btn sm" data-act="rd-undo"'+(busy||P?' disabled':'')+'>Undo · restore previous version</button></div>';
   return h}
 // one list of versions (the only place their status is shown); a per-version button only when it failed or is outdated
-function rdVersHTML(J,compact){var busy=!!(RD.busy||RV.busy);
+function rdVersHTML(J){var busy=!!(RD.busy||RV.busy);
   return '<ul class="rdvers" aria-label="Versions"><li class="rdv ok"><b>Medium</b><span>✓ Approved</span></li>'+['easy','hard'].map(function(l){var v=rdVerState(J,l),btn='';
-    if(!compact&&!busy){if(v.k==='old')btn='<button type="button" class="btn sm" data-act="rd-der" data-v="'+l+'">Generate again</button><button type="button" class="btn sm" data-act="rd-keep" data-v="'+l+'">Keep this version</button>'}
+    if(!busy){if(v.k==='old')btn='<button type="button" class="btn sm" data-act="rd-der" data-v="'+l+'">Generate again</button><button type="button" class="btn sm" data-act="rd-keep" data-v="'+l+'">Keep this version</button>'}
     var why=v.k==='err'?RD_PARTS.filter(function(k){return J.pt[l][k].st==='err'}).map(function(k){return '<small class="alerr rdperr">'+RLV_NAME[l]+' · '+RD_PNAME[k]+': '+esc(J.pt[l][k].msg||'Failed.')+'</small>'}).join(''):'';
     return '<li class="rdv '+v.k+'"><b>'+RLV_NAME[l]+'</b><span>'+({ok:'✓ ',err:'✗ ',busy:'… ',old:'! ',none:'○ '})[v.k]+esc(v.t)+'</span>'+btn+why+'</li>'}).join('')+'</ul>'}
 function rdRvHTML(){var J=RD.job;if(!J||!rdMedDone(J))return '';
-  var I=rdIssues(),sig=rdMedSig(J),st=rdStage(J),bl=I.errs.length>0,lo=I.left.length>0&&J.ackLeft!==sig,busy=!!(RD.busy||RV.busy),P=J.prop,compact=CP.view==='stu'||!!CP.wide;
+  var I=rdIssues(),sig=rdMedSig(J),st=rdStage(J),bl=I.errs.length>0,lo=I.left.length>0&&J.ackLeft!==sig,busy=!!(RD.busy||RV.busy),P=J.prop;
   if(st!=='review'&&!rdApproved())RV.edit=false;
   var pill=st==='review'?((bl||lo)?['bad','Draft']:['pend','Needs review']):st==='ready'?['ok','Ready to add']:st==='versions'&&['easy','hard'].some(function(l){return rdVerState(J,l).k==='err'})?['bad','Needs attention']:['ok','Medium approved'];
-  var h='<section class="rdrv'+(compact?' cmp':'')+'" id="rdRv" aria-labelledby="rdRvH"><div class="rdrvhd"><h3 id="rdRvH">Reading lesson</h3><span class="pill '+pill[0]+'">'+pill[1]+'</span></div>'+rdRvFlowHTML(J);
+  var h='<section class="rdrv" id="rdRv" aria-labelledby="rdRvH"><div class="rdrvhd"><h3 id="rdRvH">Reading lesson</h3><span class="pill '+pill[0]+'">'+pill[1]+'</span></div>'+rdRvFlowHTML(J);
   var main='',note='',sl=cpSlotInfo();
   if(st==='review'){
     var n=I.errs.length+(lo?I.left.length:0);
-    note=busy?'':P?'An AI proposal is waiting for you below.':bl?n+' problem'+(n>1?'s':'')+' to fix before approving.':lo?'Some items were left out: fix them, or tick “Keep the lesson without…”.':'Check the lesson in Student View Preview, then approve it.';
+    note=busy?'':P?'An AI proposal is waiting for you below.':bl?n+' problem'+(n>1?'s':'')+' to fix before approving.':lo?'Some items were left out: fix them, or tick “Keep the lesson without…”.':'Check the lesson in Preview, then approve it.';
     main='<button type="button" class="btn pri" data-act="rd-appr"'+(busy||P||bl||lo?' disabled':'')+'>Approve Medium</button>';
-    if(compact&&(n||P))main='<button type="button" class="btn pri" data-act="rd-open">Review and fix issues</button>';
   }else if(st==='derive'){note='Easy and Hard are made from the approved Medium. You can also add the lesson now: students of every level then get Medium.';
     main='<button type="button" class="btn pri" data-act="rd-der" data-v="both"'+(busy?' disabled':'')+'>Generate Easy &amp; Hard</button>';
   }else if(st==='versions'){var E=['easy','hard'].map(function(l){return [l,rdVerState(J,l)]});
@@ -5661,18 +5694,17 @@ function rdRvHTML(){var J=RD.job;if(!J||!rdMedDone(J))return '';
     else{var miss=E.filter(function(x){return x[1].k==='none'}).map(function(x){return x[0]});if(miss.length){note='One version is still missing.';main='<button type="button" class="btn pri" data-act="rd-der" data-v="'+miss[0]+'"'+(busy?' disabled':'')+'>Generate '+RLV_NAME[miss[0]]+'</button>'}}
   }else{note='Every version is checked. Students get the version of their level (set in Classes › Class settings).';
     main=sl.ok&&cpValid()?'<button type="button" class="btn pri" data-act="add-ex"'+(CP.adding?' disabled':'')+'>'+esc(CP.adding?'Adding…':sl.btn+' · '+sl.label)+'</button>':'<button type="button" class="btn pri" data-act="cp-goadd">Pick a slot to add it ↑</button>'}
-  if(st!=='review')h+=rdVersHTML(J,compact);
+  if(st!=='review')h+=rdVersHTML(J);
   h+=(note?'<p class="rdnote">'+esc(note)+'</p>':'')+(RV.busy?'<p class="saved" role="status">'+esc(RV.busy)+'</p>':RV.err?'<p class="alerr" role="alert">'+esc(RV.err)+'</p>':'');
-  var sec=st!=='review'&&!compact?'<button type="button" class="btn" data-act="rd-edit" aria-expanded="'+!!RV.edit+'">'+(RV.edit?'Close Medium editing':'Edit approved Medium')+'</button>':'';
-  if(compact&&st!=='review')sec='<button type="button" class="btn" data-act="rd-open">Open lesson workflow</button>';
+  var sec=st!=='review'?'<button type="button" class="btn" data-act="rd-edit" aria-expanded="'+!!RV.edit+'">'+(RV.edit?'Close Medium editing':'Edit approved Medium')+'</button>':'';
   if(main||sec)h+='<div class="actions rdmain">'+main+sec+'</div>';
-  if(!compact&&(st==='review'||RV.edit)){
+  if(st==='review'||RV.edit){
     if(st!=='review')h+='<p class="rdnote warn">Editing Medium: any accepted change needs a new approval, and Easy / Hard made from this Medium become outdated.</p>';
     h+=rdRvToolsHTML(J)}
-  var dg=compact?[]:rdSteps().filter(function(q){var x=J.pt[q[0]][q[1]];return x.msg||x.model});
+  var dg=rdSteps().filter(function(q){var x=J.pt[q[0]][q[1]];return x.msg||x.model});
   if(dg.length)h+='<details class="rddiag"><summary>Technical details</summary><ul>'+dg.map(function(q){var x=J.pt[q[0]][q[1]];return '<li>'+RLV_NAME[q[0]]+' · '+RD_PNAME[q[1]]+': '+esc(x.st)+(x.code?' · code '+esc(x.code):'')+(x.model?' · '+esc(x.model):'')+(x.msg?' · '+esc(x.msg):'')+'</li>'}).join('')+'</ul></details>';
   return h+'</section>'}
-function rdRvDraw(){var p=$('#rdRv');if(p)p.outerHTML=rdRvHTML();else if(RD.job&&rdMedDone(RD.job))renderPrev()}
+function rdRvDraw(){var b=$('#rdRvBox');if(!b)return;var h=CP.skill==='reading'?rdRvHTML():'';b.hidden=!h;b.innerHTML=h} // the review panel lives on the Create page (not in the Preview popup)
 // revise some Medium parts (teacher feedback or check problems), one request per part; the result is a proposal, never applied by itself
 function rdRevise(parts,fb,issues){var J=RD.job;if(!J||RD.busy||RV.busy||J.prop)return;
   var outs={},fails=[],i=0,before=rdMedOuts(J),oldW=rdIssues();
@@ -5688,7 +5720,7 @@ function rdRevise(parts,fb,issues){var J=RD.job;if(!J||RD.busy||RV.busy||J.prop)
     J.prop={parts:got,outs:outs,fb:fb||'',fails:fails,check:{errs:chk.errs||[]},diff:rdDiff(before,cand),fixed:fixed,still:still};rdRvDraw()};
   next()}
 function rdRvAct(a,t){var J=RD.job;if(!J)return false;
-  if(a==='rd-open'){CP.view='sum';if(CP.wide){CP.wide=false;cpWideSync()}renderPrev();cpPvOpen();var p=$('#rdRv');if(p&&p.scrollIntoView)p.scrollIntoView({block:'start'});return true}
+  
   if(a==='rd-edit'){RV.edit=!RV.edit;rdRvDraw();return true}
   if(a==='rd-fb'){var ta=$('#rdFb');if(ta)RV.fb=ta.value;if(!RV.fb.trim())return true;rdRevise(RV.scope==='all'?RD_PARTS.slice():[RV.scope],RV.fb.trim(),[]);return true}
   if(a==='rd-fix'||a==='rd-fixall'){var I=rdIssues(),L=I.errs.concat(I.left),pick=a==='rd-fix'?[L[+t.dataset.i]].filter(Boolean):L;if(!pick.length)return true;
@@ -5770,93 +5802,15 @@ document.addEventListener('input',function(e){
   var id=e.target&&e.target.id;
   if(id==='alTitle'||id==='alTr'||id==='alQ'){AL[id==='alTitle'?'title':id==='alTr'?'tr':'q']=e.target.value;alSave();if(id==='alTitle')cpWarnUpdate()}
 });
-/* ---- Create: Student View preview (preview only, nothing is saved) ---- */
-function pvMat(d){return {type:d.skill==='listening'?'audio':'passage',labelled:true,paras:String(d.material||'').split(/\n\s*\n/).filter(Boolean),lines:String(d.material||'').split(/\n+/).filter(Boolean).map(function(t){var m=t.match(/^([A-Za-z ]{1,14}):\s*(.*)$/);return m?[m[1],m[2]]:['',t]})}}
-function pvAudio(d){
-  return '<div class="abar pvaud"><div class="arow"><button class="abtn" type="button" disabled aria-label="Back 5 seconds">−5s</button><button class="abtn play" type="button" disabled aria-label="Play">▶</button><button class="abtn" type="button" disabled aria-label="Forward 5 seconds">+5s</button><div class="pvtrack" aria-hidden="true"></div><span class="atime">0:00 / --:--</span></div><p class="muted" style="margin:6px 0 0;font-size:var(--fs-sm)">Audio player placeholder. '+(d&&d.audio?'File: '+esc(d.audio):'No audio link yet: students hear the recording you add to the exercise.')+'</p></div>';
-}
-function pvRadios(name,opts,cor){
-  return '<div class="opts">'+opts.map(function(o,k){return '<label class="opt"><input type="radio" name="pv_'+esc(name)+'" value="'+k+'" data-cor="'+(k===cor?1:0)+'"><span>'+esc(o)+'</span></label>'}).join('')+'</div>';
-}
-function pvGap(ans){return '<input class="gap" data-pa="'+esc(ans)+'" style="--w:'+gapW({ans:[ans]})+'ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer">'}
-function pvBlanks(txt,answers){var parts=String(txt).split(/_{3,}/),h='';parts.forEach(function(x,i){h+=lsLab(x);if(i<parts.length-1)h+=pvGap(answers[i]!=null?answers[i]:'')});return h}
-function pvStage(d,st){
-  var L=d.lesson,h='';
-  if(st===0){
-    h+='<p class="muted">Guess the meaning from the context, then answer the check question.</p>';
-    L.stage_1_vocabulary.forEach(function(v,i){
-      h+='<div class="lsc"><div class="lsw"><b>'+(i+1)+'. '+esc(v.target_word)+'</b></div><p class="ex">'+lsHl(v.context_sentence,v.target_word)+'</p><p class="lsq">What does it mean?</p>'+pvRadios('v'+i+'g',v.guessing_options,v.correct_option_index)+'<p class="lsq">'+esc(v.ccq.question)+'</p>'+pvRadios('v'+i+'c',v.ccq.options,v.ccq.correct_index)+'</div>';
-    });
-  }
-  if(st===1){
-    h+='<h3 class="lsh">2.1 Highlight the part that confirms the answer</h3><p class="muted">Students tap the words in the transcript that prove the answer.</p>';
-    L.stage_2_autopsy.paraphrase_highlight.forEach(function(p,i){h+='<div class="lsc"><p class="lsq"><b>'+(i+1)+'.</b> '+esc(p.question_text)+'</p><div class="lsseg">'+esc(String(p.transcript_segment).replace(/\n+/g,' '))+'</div></div>'});
-    h+='<h3 class="lsh">2.2 Trap alert</h3>';
-    L.stage_2_autopsy.trap_alert.forEach(function(p,i){h+='<div class="lsc"><div class="lsseg">'+lsLab(p.transcript_segment)+'</div><p class="lsq"><b>'+(i+1)+'.</b> '+esc(p.question)+'</p>'+pvRadios('t'+i,p.options,p.correct_index)+'</div>'});
-  }
-  if(st===2)h+='<p class="muted">Listen and fill in the blanks.</p>'+pvAudio(d)+'<div class="lsseg lscl" style="margin-top:10px">'+pvBlanks(L.stage_3_dictation.cloze_material,L.stage_3_dictation.answers)+'</div>';
-  if(st===3)h+=pvAudio(d)+'<p class="muted" style="margin-top:10px">Complete the summary. Word bank:</p><div class="wchips" style="margin-bottom:10px">'+L.stage_4_summary.summary_answers.slice().sort().map(function(w){return '<span class="wc">'+esc(w)+'</span>'}).join('')+'</div><div class="lsseg">'+pvBlanks(L.stage_4_summary.guided_summary_text,L.stage_4_summary.summary_answers)+'</div>';
-  if(st===4){
-    var R=L.stage_5_retest;
-    h+=pvAudio(d)+'<h3 class="lsh">'+esc(R.title)+'</h3><p class="muted">'+esc(R.instructions)+'</p>'+R.questions.map(function(q,j){
-      var t=String(q).replace(/^\s*\d+\s*[.)]\s*/,''),ans=R.answers[j],parts=t.split(/_{2,}/),body=parts.length>1?parts.map(function(x,i){return esc(x)+(i<parts.length-1?pvGap(ans):'')}).join(''):esc(t)+' '+pvGap(ans);
-      return '<div class="qrow"><span class="qn">'+(j+1)+'</span><span>'+body+'</span></div>'}).join('');
-  }
-  return h;
-}
-function pvHTML(d){
-  // reading lesson: the real student screen (renderRLesson) is drawn into #pvRm by rmPreview after this HTML is in place
-  if(d.kind==='reading-ms')return '<div class="pvframe"><div class="pvbar"><span class="pvdot" aria-hidden="true"></span>Student view · preview only, nothing is saved</div><div class="pvpane pvrm" id="pvRm"></div></div>';
-  var kind=d.kind||'list',h='',st=CP.pvSt;
-  var head='<div class="phead"><span class="chip">'+esc(SNAME[d.skill]||d.skill)+'</span><h2>'+esc(d.title)+'</h2>'+(d.hint?'<p>'+esc(d.hint)+'</p>':'')+'</div>';
-  if(kind==='writing'){
-    h=writingTask(d)+(t1On(d)?'<div class="t1grid"><div><label class="lbl" for="pvW">Your overview</label><textarea class="wbox" id="pvW" spellcheck="true"></textarea></div>'+t1PanelHTML(d)+'</div>':'<label class="lbl" for="pvW">Your answer</label><textarea class="wbox" id="pvW" spellcheck="true"></textarea>')+'<div class="wmeta"><span id="pvWc"><span class="mono">0</span> words <span class="low">· minimum '+d.minWords+'</span></span><span>Drafts save automatically on this device.</span></div><div class="actions"><button class="btn pri" data-act="pv-submit" type="button">Submit essay</button></div>';
-  }else if(kind==='speaking'){
-    h='<h3 style="font-size:var(--fs-md)">Part 1</h3><ol class="sp-q">'+d.part1.map(function(q){return '<li>'+esc(q)+'</li>'}).join('')+'</ol><h3 style="font-size:var(--fs-md)">Part 2</h3><div class="cue"><b>'+esc(d.cue.title)+'</b><div style="margin-top:6px">You should say:</div><ul>'+d.cue.points.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'+
-    '<div class="arow"><button class="btn sm" type="button" disabled>Start 1:00 preparation</button><span class="timer">1:00</span></div><label class="lbl" for="pvN">Notes (for your preparation only)</label><textarea class="wbox" id="pvN" style="min-height:90px"></textarea><label class="lbl" for="pvL">Vocaroo link</label><input class="linkin" id="pvL" placeholder="https://vocaroo.com/..." autocomplete="off"><p class="err" id="pvErr"></p><div class="actions"><button class="btn pri" data-act="pv-submit" type="button">Submit recordings</button></div>';
-  }else if(kind==='lesson'){
-    var bar='<div class="lsbar" role="tablist" aria-label="Lesson stages">'+STG.map(function(n,i){return '<button type="button" role="tab" class="lsstep'+(i===st?' cur':'')+'" aria-selected="'+(i===st)+'" data-act="pv-stage" data-i="'+i+'">'+(i+1)+'. '+n+'</button>'}).join('')+'</div>';
-    h=bar+demoBarHTML('pvl')+'<div id="lsBody">'+pvStage(d,st)+'</div><div class="actions"><button class="btn pri" data-act="pv-check" type="button">Check answers</button>'+(st<4?'<button class="btn" data-act="pv-stage" data-i="'+(st+1)+'" type="button">Next: '+STG[st+1]+' →</button>':'')+'</div>';
-  }else{
-    var ex={id:'prev',skill:d.skill,title:d.title,kind:'list',qs:d.qs},body=demoBarHTML('pv')+qHTML(ex);
-    if(d.skill==='listening')h=pvAudio(d)+'<details class="tdet"><summary>Show transcript</summary><div class="tr">'+pvMat(d).lines.map(function(l){return '<div>'+(l[0]?'<b>'+esc(l[0])+'</b>':'')+esc(l[1])+'</div>'}).join('')+'</div></details>'+body;
-    else h='<div class="pane mat" style="margin-bottom:12px">'+passageHTML(pvMat(d))+'</div>'+body;
-    h+='<div class="actions"><button class="btn pri" data-act="pv-check" type="button">Submit answers</button></div>';
-  }
-  return '<div class="pvframe"><div class="pvbar"><span class="pvdot" aria-hidden="true"></span>Student view · preview only, nothing is saved</div><div class="pane single pvpane" id="pvPane">'+head+h+'<div id="pvRes" aria-live="polite"></div></div></div>';
-}
-function pvMark(el,ok){el.classList.remove('ok','bad');el.classList.add(ok?'ok':'bad')}
-function pvCheck(){
-  var root=$('#pvPane'),d=CP.last&&CP.last.data,ok=0,tot=0;if(!root||!d)return;
-  if(!d.kind||d.kind==='list'){
-    d.qs.forEach(function(q){
-      var good;tot++;
-      if(q.type==='gap'){var el=$('[data-id="'+q.id+'"]',root);good=gapOk(q,el.value);pvMark(el,good)}
-      else if(q.type==='match'){var se=$('[data-id="'+q.id+'"]',root);good=+se.value===q.ans;pvMark(se,good)}
-      else{var c=$('input[name="'+q.id+'"]:checked',root);good=!!c&&+c.value===q.ans;$$('input[name="'+q.id+'"]',root).forEach(function(i,k){var l=i.closest('.opt');l.classList.remove('good','bad');if(c&&k===q.ans)l.classList.add('good');else if(c&&+c.value===k)l.classList.add('bad')})}
-      if(good)ok++;
-    });
-  }else{
-    var names={};$$('input[type=radio]',root).forEach(function(r){names[r.name]=1});
-    Object.keys(names).forEach(function(n){
-      var c=$('input[name="'+n+'"]:checked',root);tot++;if(c&&c.getAttribute('data-cor')==='1')ok++;
-      $$('input[name="'+n+'"]',root).forEach(function(r){var l=r.closest('.opt');l.classList.remove('good','bad');if(c&&r.getAttribute('data-cor')==='1')l.classList.add('good');else if(c&&r===c)l.classList.add('bad')});
-    });
-    $$('input[data-pa]',root).forEach(function(i){tot++;var good=lsOkText(i.value,i.getAttribute('data-pa'));if(good)ok++;pvMark(i,good)});
-  }
-  $('#pvRes').innerHTML='<p class="pvmsg">Preview result: '+ok+'/'+tot+' correct. Nothing was saved.</p>';
-}
-function pvSubmit(){
-  var d=CP.last&&CP.last.data,r=$('#pvRes');if(!d||!r)return;
-  if(d.kind==='writing'){var w=$('#pvW');if(!wordCount(w.value)){r.innerHTML='<p class="err">Write something before you submit.</p>';return}r.innerHTML='<p class="pvmsg">Submitted in preview ('+wordCount(w.value)+' words). Nothing was saved.</p>';return}
-  var l=$('#pvL').value.trim();
-  if(!/^https?:\/\/(www\.)?(vocaroo\.com|voca\.ro)\/\S+/i.test(l)){$('#pvErr').textContent='Paste a Vocaroo link, for example https://vocaroo.com/abc123.';r.innerHTML='';return}
-  $('#pvErr').textContent='';r.innerHTML='<p class="pvmsg">Submitted in preview. Nothing was saved.</p>';
-}
-function wsPreview(d){
-  var w=d.kind==='writing';
-  return '<p class="okmsg">Format OK: '+(w?'Writing task, minimum '+d.minWords+' words'+(d.table?', with a data table':'')+(d.chart?', with a line chart'+(d.writingModule?' (module '+esc(d.writingModule)+')':''):''):'Speaking drill, '+d.part1.length+' Part 1 questions and a Part 2 cue card')+'.</p><div class="pane" style="margin-top:10px"><div class="phead"><span class="chip">'+SNAME[d.skill]+'</span><h2>'+esc(d.title)+'</h2></div>'+
-    (w?writingTask(d)+(t1On(d)?t1PanelHTML(d):''):'<ol class="sp-q">'+d.part1.map(function(q){return '<li>'+esc(q)+'</li>'}).join('')+'</ol><div class="cue"><b>'+esc(d.cue.title)+'</b><ul>'+d.cue.points.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>')+'</div>'+addBarHTML();
+// the content of an exercises document made from the checked draft (addExercise saves it; the preview PV draws the same data)
+function cpDocOf(p){
+  var rec={skill:p.skill,title:p.title,material:p.material,qs:p.qs};
+  if(p.lesson)rec.lesson=p.lesson;
+  if(p.rlesson)rec.rlesson=p.rlesson;
+  if(p.rlesson){var rlv=rdLevels();if(rlv)rec.rlevels=rlv} // Easy / Hard versions made with this lesson (Medium = rlesson)
+  exExtra(rec,p);
+  rec.audio=p.audio||'';
+  return rec;
 }
 function addExercise(gate){ // gate = the Add button (the replace question is asked in the app's own box)
   if(!parsed||CP.adding)return;
@@ -5866,13 +5820,8 @@ function addExercise(gate){ // gate = the Add button (the replace question is as
   if(old){var na=realAttempts().filter(function(a){return a.ex===old.id}).length;
     var rq={title:'Replace “'+old.title+'”?',text:na?'Students already have '+na+' attempt'+(na>1?'s':'')+' on it; they will point to the new lesson.':'',ok:'Replace',danger:true};
     if(gate?uiGate(gate,rq):!confirm(rq.title+(rq.text?' '+rq.text:'')))return}
-  var xb=CP.book===XTRA,rec={bookId:CP.book,testId:CP.test,part:xb?exIds(XTRA,CP.test,CP.skill).length+1:CP.slot,skill:parsed.skill,title:parsed.title,material:parsed.material,qs:parsed.qs,ts:Date.now()};
+  var xb=CP.book===XTRA,rec=Object.assign({bookId:CP.book,testId:CP.test,part:xb?exIds(XTRA,CP.test,CP.skill).length+1:CP.slot,ts:Date.now()},cpDocOf(parsed));
   if(xb)rec.cat=tName(CP.test);
-  if(parsed.lesson)rec.lesson=parsed.lesson;
-  if(parsed.rlesson)rec.rlesson=parsed.rlesson;
-  if(parsed.rlesson){var rlv=rdLevels();if(rlv)rec.rlevels=rlv} // Easy / Hard versions made with this lesson (Medium = rlesson)
-  exExtra(rec,parsed);
-  rec.audio=parsed.audio||'';
   if(EDIT){
     var E=EDIT,upd=Object.assign({},rec,{ts:E.ts||rec.ts}),done=function(){
       var rl=function(l){for(var i=0;i<l.length;i++)if(l[i].id===E.id){l[i]=Object.assign({id:E.id,docId:E.docId},upd);return true}return false};
@@ -6120,10 +6069,7 @@ document.addEventListener('click',function(e){
   if(a==='cp-pv-close')return cpPvClose();
   if(a==='cp-goadd'){cpPvClose();var sc0=$('#cpSlotCard');if(sc0&&sc0.scrollIntoView)sc0.scrollIntoView({block:'start'});var ab=$('#cpAddTop [data-act="add-ex"]');if(ab){try{ab.focus({preventScroll:true})}catch(x){}}return}
   if(a==='cp-lv'){if(!(U&&U.role==='teacher'))return;RM_TLV=t.dataset.v;return renderPrev()}
-  if(a==='cp-view'){CP.view=t.dataset.v;if(!CP.last&&String(CP.raw||'').trim())return checkJSON();return renderPrev()}
-  if(a==='pv-stage'){CP.pvSt=+t.dataset.i;return renderPrev()}
-  if(a==='pv-check')return pvCheck();
-  if(a==='pv-submit')return pvSubmit();
+  if(a==='cp-pv-retry')return pvRender();
   if(a==='add-ex')return addExercise(t);
 });
 // Sign out (header ⎋ and the sidebar): ask first only when work is in progress (a recording not saved yet, or a
@@ -6162,7 +6108,7 @@ document.addEventListener('input',function(e){
   if(e.target.id==='csColor'||e.target.id==='csName'){var pc=$('#csPrev');if(pc){var cc=$('#csColor').value;pc.querySelector('.covl').style.background=cc;pc.querySelector('.cn').textContent=$('#csName').value}}
   if(e.target.id==='spLink'){var pv=$('#spPrev');if(pv)pv.innerHTML=vocEmbed(e.target.value);spSync()}
   if(e.target.id==='mkLink'){MK.link=e.target.value.trim();var lp=$('#mkLinkPrev');if(lp)lp.innerHTML=VOCRE.test(MK.link)?vocEmbed(MK.link):''}
-  if(e.target.id==='wText'){lsSet('md-draft-'+U.email+'-'+NAV.ex,e.target.value);updWords()}
+  if(e.target.id==='wText'){if(!PV)lsSet('md-draft-'+U.email+'-'+NAV.ex,e.target.value);updWords()}
 });
 document.addEventListener('paste',function(e){
   if(!MK.open||!e.clipboardData)return;
@@ -6255,6 +6201,7 @@ function setCard(rec){
   if(dbh){try{dbh.doc('cards/'+rec.id).set(plain).then(function(){},function(){setStatus('local')})}catch(e){setStatus('local')}}
 }
 function saveCard(entry){
+  if(PV){toast('Preview: flashcards are not saved.');return false}
   if(!U||U.role!=='student'){toast('Preview mode: cards are saved for students only.');return false}
   var id=slug(U.email)+'_'+String(entry.w).replace(/\//g,'-'); // a "/" would make an invalid document path
   if(cardList(U.email).some(function(c){return c.word===entry.w})){toast('Already in your flashcards.');return false}
@@ -6426,6 +6373,7 @@ function enSentence(text,orig){
 }
 // Demo / offline: one localErr entry per mistake of this attempt (same ids as the server: email_attempt_i)
 function errAddLocal(ai,text,ex,aid){
+  if(PV)return 0;
   var now=Date.now(),t=dayStart(),n=0;
   (ai.corrections||[]).forEach(function(c,i){
     var id=slug(U.email)+'_'+aid+'_'+i;n++;if(errById(id))return;
@@ -6757,10 +6705,12 @@ function rollStreak(p){
   return p;
 }
 function addXP(n,why){
+  if(PV)return;
   var p=myProf(),up=gainXP(p,n);putProf(p);
   toast(up?'🎉 Rank up! You are now '+lvOf(p.xp).name:'+'+n+' XP · '+why);
 }
 function grantSpin(key,cap,label){
+  if(PV)return false;
   var p=myProf(),mk=monthKey(Date.now()),e=p.earn[mk]||(p.earn[mk]={s:0,h:0,p:0});
   if((e[key]||0)>=cap)return false;
   e[key]=(e[key]||0)+1;p.spins++;putProf(p);toast('🎡 +1 spin · '+label);return true;
@@ -6777,6 +6727,7 @@ function markDaily(type,xp){
   if(first&&p.streak%4===0)grantSpin('s',4,p.streak+'-day streak');
 }
 function onAttemptSaved(ex,score,total,firstTry){
+  if(PV)return;
   if(!U||U.role!=='student')return;
   // Every attempt earns XP (xpForExercise). A Writing/Speaking submission (also a new version) counts as a pass.
   // Under 70% gives its XP once per exercise per week (p.wk.low), so pressing Try again cannot farm XP.
@@ -6791,6 +6742,7 @@ function onAttemptSaved(ex,score,total,firstTry){
 }
 // "I'm done" (only possible at 100%, see imDone): hwDone XP once per homework week (week of the assignment start)
 function onHwDone(asgId){
+  if(PV)return;
   var p=myProf(),a=allAsgs().filter(function(x){return x.id===asgId})[0],wk='hw_'+(a&&a.start?iso(weekStartDate(new Date(a.start))):thisWk());
   if(p.awarded['h_'+asgId]||p.awarded[wk])return;
   p.awarded['h_'+asgId]=1;p.awarded[wk]=1;putProf(p);addXP(xpv('hwDone'),'homework done');grantSpin('h',5,'100% of the week\'s homework');
@@ -7429,7 +7381,7 @@ function xSave(){
     if(!rl(customDocs))rl(localCustom);XED=null;rebuildCustom();toast('Exercise updated.');renderLib()};
   if(dbh&&E.docId)dbh.doc('exercises/'+E.docId).set(upd).then(done,done);else done();
 }
-var APP_VERSION='2026-12-23b'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-23c'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;
@@ -7593,17 +7545,6 @@ function dictGaps(txt){
   if(run>=4)bad.push((start+1)+'–'+ss.length);
   return bad;
 }
-function lessonPreview(d){
-  var L=d.lesson,c=function(n,t){return '<li><b>'+n+'</b> '+t+'</li>'};
-  return '<p class="okmsg">Format OK: Listening lesson with 5 stages, '+d.qs.length+' scored items.</p><div class="pane" style="margin-top:10px"><div class="phead"><span class="chip">Listening</span><h2>'+esc(d.title)+'</h2></div><ol class="lsprev">'+
-  c('Vocabulary',L.stage_1_vocabulary.map(function(v){return esc(v.target_word)}).join(', ')+' (guess meaning + CCQ + flashcard)')+
-  c('Autopsy',L.stage_2_autopsy.paraphrase_highlight.length+' highlight tasks, '+L.stage_2_autopsy.trap_alert.length+' trap alerts')+
-  c('Dictation',L.stage_3_dictation.answers.length+' blanks')+
-  c('Summary',L.stage_4_summary.summary_answers.length+' blanks with word bank')+
-  c('Re-test',L.stage_5_retest.questions.length+' new questions')+'</ol></div>'+
-  (function(){var b=dictGaps(d.lesson.stage_3_dictation.cloze_material);return b.length?'<p class="err" style="margin:10px 0 0"><b>Dictation heads-up:</b> sentences '+b.join(', ')+' have no blank (4 or more in a row). Ask the AI to add blanks there.</p>':''})()+
-  addBarHTML();
-}
 /* ---- helpers ---- */
 var normQ=function(s){return String(s).replace(/[’‘]/g,"'").replace(/[“”]/g,'"').toLowerCase()};
 /* AI answers often change a comma, a quote, spacing or add a speaker label in highlight_target. lsFind looks for the same
@@ -7737,20 +7678,21 @@ function lsBody(){
   return h;
 }
 function lsDraw(){
-  var st=LS.st,bar='<div class="lsbar">'+STG.map(function(n,i){return '<span class="lsstep'+(i===st?' cur':(LS.chk[i]?' dn':''))+'"'+(i===st?' aria-current="step"':'')+' title="'+n+'">'+(LS.chk[i]&&i!==st?'✓ ':(i+1)+'. ')+n+'</span>'}).join('')+'</div>';
+  var st=LS.st,bar='<div class="lsbar">'+STG.map(function(n,i){var lb=(LS.chk[i]&&i!==st?'✓ ':(i+1)+'. ')+n; /* preview (author shortcut): every stage can be opened */
+    return PV?'<button type="button" class="lsstep'+(i===st?' cur':(LS.chk[i]?' dn':''))+'" data-act="ls-goto" data-i="'+i+'"'+(i===st?' aria-current="step"':'')+' title="'+n+'">'+lb+'</button>':'<span class="lsstep'+(i===st?' cur':(LS.chk[i]?' dn':''))+'"'+(i===st?' aria-current="step"':'')+' title="'+n+'">'+lb+'</span>'}).join('')+'</div>';
   var ids=lsIds(st),sc=ids.filter(function(x){return LS.res[x]}).length,chk=LS.chk[st],act;
   var chip='<span class="btn pri lsscore">Stage '+(st+1)+': '+sc+'/'+ids.length+'</span> ',demo=!chk?demoBarHTML('ls'):'';
   if(LS.fail===st)act='<div class="actions">'+chip+'<button class="btn" data-act="ls-retry" type="button">Try again</button></div><p class="muted" style="margin:6px 0 0">You need at least 70% to move on. The correct answers stay hidden until you reach it, so listen again and retry.</p>';
-  else if(!chk)act='<div class="actions"><button class="btn pri" data-act="ls-check" type="button">Check answers</button></div>';
+  else if(!chk)act='<div class="actions">'+(PV&&st<4?'<button class="btn" data-act="ls-goto" data-i="'+(st+1)+'" type="button">Next: '+STG[st+1]+' →</button>':'')+'<button class="btn pri" data-act="ls-check" type="button">Check answers</button></div>';
   else act='<div class="actions">'+chip+(st<4?'<button class="btn pri" data-act="ls-next" type="button">Next: '+STG[st+1]+' →</button>':'')+'</div>';
-  $('#libBody').innerHTML='<div class="pane single ls">'+LS.head+LS.ban+bar+'<div id="lsBody">'+(chk?'':demo)+lsBody()+'</div>'+act+'<div id="result">'+(LS.final||'')+'</div></div>';
+  libHost().innerHTML='<div class="pane single ls">'+LS.head+LS.ban+bar+'<div id="lsBody">'+(chk?'':demo)+lsBody()+'</div>'+act+'<div id="result">'+(LS.final||'')+'</div></div>';
   if(st>=2)initAudio();
 }
 function renderLesson(ex,head,ban){
   var L=ex.lesson,o={};
   L.stage_1_vocabulary.forEach(function(v,i){o['v'+i+'g']=lsShuf(v.guessing_options.length);o['v'+i+'c']=lsShuf(v.ccq.options.length)});
   L.stage_2_autopsy.trap_alert.forEach(function(p,i){o['t'+i]=lsShuf(p.options.length)});
-  LS={ex:ex,L:L,st:0,chk:[0,0,0,0,0],ans:{},res:{},hl:{},ord:o,bank:lsShuf(L.stage_4_summary.summary_answers.length).map(function(k){return L.stage_4_summary.summary_answers[k]}),head:head,ban:ban,student:!!(U&&U.role==='student'),teacher:!!(U&&U.role==='teacher'),final:'',fail:-1};
+  LS={ex:ex,L:L,st:0,chk:[0,0,0,0,0],ans:{},res:{},hl:{},ord:o,bank:lsShuf(L.stage_4_summary.summary_answers.length).map(function(k){return L.stage_4_summary.summary_answers[k]}),head:head,ban:ban,student:!!PV||!!(U&&U.role==='student'),teacher:!PV&&!!(U&&U.role==='teacher'),final:'',fail:-1};
   lsDraw();
 }
 function lsCheck(){
@@ -7759,7 +7701,7 @@ function lsCheck(){
   $$('#lsBody input.gap').forEach(function(i){LS.ans[i.dataset.id]=i.value});
   lsIds(st).forEach(function(id){LS.res[id]=!!lsGrade(id)});
   var ids=lsIds(st),sc=ids.filter(function(x){return LS.res[x]}).length;
-  if(!passPct(sc,ids.length)){LS.fail=st;lsDraw();return}
+  if(!PV&&!passPct(sc,ids.length)){LS.fail=st;lsDraw();return} // preview: no 70% gate (author shortcut)
   LS.fail=-1;LS.chk[st]=1;
   if(st===4)lsFinish();
   lsDraw();
@@ -7771,7 +7713,7 @@ function lsFinish(){
   var wrong={};ex.qs.forEach(function(q){if(!LS.res[q.id])wrong[q.tag]=(wrong[q.tag]||0)+1});var wk=Object.keys(wrong);
   LS.final='<div class="result"><div class="score"><b>'+score+'/'+total+'</b><span class="muted">'+pct+'%</span></div><p class="muted" style="margin:6px 0">'+esc(per)+'</p>'+
   (wk.length?'<div class="tags"><span>Review:</span>'+wk.map(function(t){return '<span class="tag">'+esc(t)+(wrong[t]>1?' ×'+wrong[t]:'')+'</span>'}).join('')+'</div>':'<p style="margin:0">No mistakes. Nice work.</p>')+'<span class="saved" id="saveMsg"></span>'+nextBtns()+'</div>';
-  if(!U||U.role==='teacher')return;
+  if(PV||!U||U.role==='teacher')return; // Create preview: nothing is saved
   var ft=!attemptsOf(U.email).some(function(a){return a.ex===ex.id});
   var ansd=all.filter(function(x){var v=LS.ans[x];return v!=null&&v!==-1&&String(v).trim()!==''}).length;
   saveAttempt({email:U.email,student:U.name,course:U.course,cls:U.cls,ex:ex.id,score:score,total:total,answered:ansd,required:total,items:ex.qs.map(function(q){return {i:q.id,ok:LS.res[q.id]?1:0}}),ts:Date.now()}).then(function(how){var m=$('#saveMsg');if(m)m.textContent=how==='db'?'Saved to your class history.':'Kept for this session only (no data store).'});
@@ -7802,8 +7744,9 @@ function lsAct(a,t){
   if(!LS)return true;
   if(a==='ls-hw'){var i=+t.dataset.i,w=+t.dataset.w;if(LS.chk[1]||LS.fail===1)return true;LS.hl[i]=LS.hl[i]||{};LS.hl[i][w]=!LS.hl[i][w];t.classList.toggle('on',!!LS.hl[i][w]);return true}
   if(a==='ls-check'){lsCheck();return true}
+  if(a==='ls-goto'){if(PV){LS.st=Math.max(0,Math.min(4,+t.dataset.i||0));LS.fail=-1;lsDraw();pvTop()}return true}
   if(a==='ls-retry'){lsIds(LS.st).forEach(function(id){delete LS.ans[id];delete LS.res[id]});LS.fail=-1;lsDraw();return true}
-  if(a==='ls-next'){LS.st++;lsDraw();window.scrollTo&&window.scrollTo(0,0);return true}
+  if(a==='ls-next'){LS.st++;lsDraw();pvTop();return true}
   if(a==='ls-replay'){var au2=$('#aud');if(au2){au2.currentTime=0;au2.play().catch(function(){})}return true}
   if(a==='ls-saveall'){var n=0;LS.L.stage_1_vocabulary.forEach(function(v){var f=v.flashcard;if(saveCard({w:v.target_word,ipa:'',pos:f.word_family||'',en:f.meaning_en,vi:f.meaning_vi||'',ex:f.new_example||v.context_sentence,syn:[],ant:[]}))n++});if(n)toast(n+' word'+(n>1?'s':'')+' saved to Flashcards.');return true}
   return true;
@@ -8080,7 +8023,7 @@ var EXAMPLE_R=JSON.stringify({title:'Cycling in the City',
   bank:['congestion','investment','protected','steep','electric','mainstream','regional']},
  wprompt:'Should your city spend more on cycling lanes?',wguide:['Who would use the new lanes?','What problems could they cause?','Is there a cheaper way to cut traffic?']},null,2);
 /* ---- state, grading ---- */
-// root = id of the element to draw in (Create › Student View Preview); default #libBody
+// root = id of the element to draw in (Create › Preview: 'pvHost'); default #libBody
 // Stage 1 of the demo lesson in the old format (before 10/2026), to check that old lessons still open
 var EXAMPLE_R_OLD={sums:['Cities invest in cycling to ease traffic, at a cost','One city shows that safe lanes can win over commuters','Geography and climate can limit how far the idea spreads','New technology may widen who can cycle','Drivers should pay higher taxes to fund new roads'],
  why:['The opening states the aim (less congestion) and the catch (investment).','Copenhagen is the example; its protected lanes explain the result.','"However" introduces the critics; hills and weather are the obstacles.','"Nevertheless" turns back to a solution: electric bikes.']};
@@ -8089,17 +8032,17 @@ var EXAMPLE_R_OLD={sums:['Cities invest in cycling to ease traffic, at a cost','
 // no level = Medium). Teachers switch versions with the Easy / Medium / Hard buttons (RM_TLV). A missing version falls back to Medium.
 var RLV=['easy','medium','hard'],RLV_NAME={easy:'Easy',medium:'Medium',hard:'Hard'},SLV={beginner:'easy',intermediate:'medium',advanced:'hard'},SLV_NAME={beginner:'Beginner',intermediate:'Intermediate',advanced:'Advanced'},RM_TLV='medium';
 function stuLevel(em){var r=allRoster().filter(function(x){return x.email===em})[0];var l=r&&r.level;return SLV[l]?l:''}
-function rlPick(ex){var want=U&&U.role==='student'?(SLV[stuLevel(U.email)]||'medium'):RM_TLV,v=ex.rlv||{};
+function rlPick(ex){var want=!PV&&U&&U.role==='student'?(SLV[stuLevel(U.email)]||'medium'):RM_TLV,v=ex.rlv||{};
   if(want!=='medium'&&v[want])return {lv:want,D:v[want]};return {lv:'medium',D:ex.rl}}
 function renderRLesson(ex,head,ban,root){
   var pick=rlPick(ex),D=pick.D,ord=function(n){return lsShuf(n)};
   // only one reading screen at a time (the Library one and the preview use the same element ids)
-  var other=root?$('#libBody .pane.rm'):$('#pvRm .pane.rm');if(other&&other.parentNode)other.parentNode.innerHTML='';
+  var other=root?$('#libBody .pane.rm'):$('#pvHost .pane.rm');if(other&&other.parentNode)other.parentNode.innerHTML='';
   if(RM)rmTStop();
   RM={ex:ex,D:D,root:root||null,st:0,chk:[0,0,0,0],fail:-1,o:{},k:{},tf:{},h:{},mi:{},pr:{},g:{},c:{},w:{},res:{},wtext:'',fin:false,sel:null,head:head,ban:ban,
     sumOrd:D.sums?ord(D.sums.length):[],hOrd:D.deep?ord(D.deep.head.opts.length):[],bankOrd:ord(D.cloze.bank.length),
     gOrd:D.words.map(function(x){return ord(x.opts.length)}),cOrd:D.pairs.map(function(){return ord(D.pairs.length+1)}),pOrd:D.prons.map(function(x){return ord(x.opts.length)}),
-    t:RMT[ex.id]||0,trun:false,t0:0,student:!!(U&&U.role==='student'),justDragged:0,lv:pick.lv,full:false};
+    t:RMT[ex.id]||0,trun:false,t0:0,student:!!PV||!!(U&&U.role==='student'),justDragged:0,lv:pick.lv,full:false};
   var hk=RM.root?'pv:'+ex.id+':'+RM.lv:ex.id+':'+RM.lv;RM.hl=RMH[hk]||(RMH[hk]=rmHlLoad());
   RM.tipOpen=!!(RM.student&&!RM.root&&!rdPref().tip); // first Reading lesson of a student: the highlighting tip (once per account)
   rmTStart();rmDraw();
@@ -8254,7 +8197,7 @@ function rmHlLoad(){var k=rmHlKey(),o={};if(k){try{o=JSON.parse(localStorage.get
 function rmHlSave(){var k=rmHlKey();if(!k)return;try{localStorage.setItem(k,JSON.stringify(RM.hl))}catch(e){}}
 function rdPrefLs(){try{return JSON.parse(localStorage.getItem('md-rdpref:'+nEm(U&&U.email))||'{}')||{}}catch(e){return {}}}
 function rdPref(){var l=rdPrefLs(),r=U&&U.role==='student'?(myProf().rdPref||{}):{},hl=r.hl||l.hl;return {hl:/^(off|quick|choose)$/.test(hl||'')?hl:'quick',tip:!!(r.tip||l.tip)}}
-function rdPrefSet(o){var n=Object.assign(rdPref(),o);try{localStorage.setItem('md-rdpref:'+nEm(U&&U.email),JSON.stringify(n))}catch(e){}if(U&&U.role==='student'&&!DEMO_NOPROF()){var p=myProf();p.rdPref=n;putProf(p)}}
+function rdPrefSet(o){var n=Object.assign(rdPref(),o);try{localStorage.setItem('md-rdpref:'+nEm(U&&U.email),JSON.stringify(n))}catch(e){}if(!PV&&U&&U.role==='student'&&!DEMO_NOPROF()){var p=myProf();p.rdPref=n;putProf(p)}}
 function DEMO_NOPROF(){return !U||U.role!=='student'}
 function hlFix(key,plain){var L=(RM&&RM.hl&&RM.hl[key])||[],out=[];
   L.forEach(function(r){if(!r||!r.q)return;if(plain.slice(r.s,r.e)===r.q){out.push(r);return}var i=plain.indexOf(r.q);if(i>=0)out.push({s:i,e:i+r.q.length,c:r.c,q:r.q})});
@@ -8442,7 +8385,7 @@ function rmDraw(){
   host.innerHTML='<div class="pane single rm'+(st<2&&!RM.fin?' rmwide':'')+'" style="--rmfs:'+RFS[rmFsIdx()][1]+'">'+RM.ban+'<div class="rmtop">'+rmHeadHTML()+'</div>'+'<div id="rmBody">'+[rmStage1,rmStage2,rmStage3,rmStage4][st]()+'</div>'+act+'<div id="result">'+(RM.fin?rmFinal():'')+'</div></div>';
   rmFit();
 }
-// Create › Student View Preview: the same student screen, drawn in #pvRm, nothing is saved (rmFinish saves for students only)
+// Create › Preview: the same student screen is drawn in #pvHost by renderRLesson (root 'pvHost'); nothing is saved (PV guards)
 /* ---- reading timer: starts when the lesson opens, ⏸/▶, stops at Finish; leaving the lesson stops it (RMT keeps the seconds for this session) ---- */
 function rmClock(t){t=Math.max(0,Math.floor(t||0));return pad(Math.floor(t/60))+':'+pad(t%60)}
 function rmTSec(){return RM?(RM.trun?Math.floor((Date.now()-RM.t0)/1000):RM.t):0}
@@ -8457,12 +8400,6 @@ function rmTimerHTML(){var on=RM.trun;return '<div class="rmtimer" id="rmTimer">
 function cpLvHTML(){var lv=rdLevels()||{},cur=RLV.indexOf(RM_TLV)>=0&&(RM_TLV==='medium'||lv[RM_TLV])?RM_TLV:'medium'; // no Easy / Hard yet = {} (null used to throw)
   return '<div class="cplv"><span class="lulbl">Preview level</span><div class="seg" role="group" aria-label="Preview level">'+RLV.map(function(l){var has=l==='medium'||!!lv[l];
     return '<button type="button" data-act="cp-lv" data-v="'+l+'" aria-pressed="'+(cur===l&&has)+'"'+(has?'':' disabled title="No '+RLV_NAME[l]+' version was generated"')+'>'+RLV_NAME[l]+'</button>'}).join('')+'</div><span class="muted">Only this preview changes. Nothing is saved.</span></div>'}
-function rmPreview(d){
-  delete RMT.prev;
-  var lv=rdLevels()||{};
-  renderRLesson({id:'prev',skill:'reading',title:d.title,kind:'reading-ms',rl:d.rlesson,rlv:lv,qs:d.qs},'<div class="phead"><span class="chip">Reading</span><h2>'+esc(d.title)+'</h2><p>'+esc(RM_HINT)+'</p></div>','','pvRm');
-  RM.pv=d;
-}
 // back to the top of the stage (page top, or the top of the preview box)
 function rmTop(){var el=RM&&RM.root&&document.getElementById(RM.root);if(el){if(el.scrollIntoView)el.scrollIntoView({block:'start'})}else if(window.scrollTo)window.scrollTo(0,0)}
 var RM_PANES=['.rm .rmdeep>.rmpsg','.rm .rmdeep>.rmqs'];
@@ -8492,7 +8429,7 @@ function rmFinish(){
   for(var st=0;st<4;st++){var a=rmIds(D,st);all=all.concat(a);stages.push({name:RST[st],score:a.filter(function(x){return RM.res[x]}).length,total:a.length})}
   all.forEach(function(x){if(!RM.res[x]){var k=RTAGS[x.charAt(0)];tags[k]=(tags[k]||0)+1}});
   var score=all.filter(function(x){return RM.res[x]}).length,total=all.length;
-  if(!U||U.role==='teacher')return;
+  if(PV||!U||U.role==='teacher')return; // Create preview: nothing is saved
   var ft=!attemptsOf(U.email).some(function(a){return a.ex===ex.id});
   saveAttempt({email:U.email,student:U.name,course:U.course,cls:U.cls,ex:ex.id,skill:'reading',score:score,total:total,answered:all.filter(function(x){return rmIdAns(x)}).length,required:total,items:all.map(function(x){return {i:x,ok:RM.res[x]?1:0}}),
     stages:stages,tags:tags,readSec:RM.t,level:RM.lv,output:{prompt:D.wprompt,text:RM.wtext.trim(),used:rmUsed(RM.wtext)},ts:Date.now()}).then(function(how){var m=$('#saveMsg');if(m)m.textContent=how==='db'?'Saved to your class history.':'Kept for this session only (no data store).'});
@@ -8588,8 +8525,8 @@ function rmAct(a,t){
     RM.fail=-1;RM.chk[RM.st]=0;rmDraw();rmTop();return true}
   if(a==='rm-goto'){RM.st=+t.dataset.i;RM.fail=-1;RM.fin=false;rmSheetClose();rmDraw();rmTop();return true}
   if(a==='rm-next'){RM.st++;rmDraw();rmTop();return true}
-  if(a==='rm-restart'){if(RM.pv)rmPreview(RM.pv);rmTop();return true}
-  if(a==='rm-lv'){if(RM.student)return true;RM_TLV=t.dataset.v;if(RM.pv)rmPreview(RM.pv);else renderPlayer();return true}
+  if(a==='rm-restart'){if(PV)pvRender();rmTop();return true}
+  if(a==='rm-lv'){if(RM.student)return true;RM_TLV=t.dataset.v;renderPlayer();return true}
   if(a==='rm-full'){RM.full=!RM.full;rmDraw();return true}
   if(a==='rm-finish'){rmFinish();return true}
   if(a==='rm-saveall'){var n2=0;D.words.forEach(function(x){if(saveCard({w:x.w,ipa:'',pos:x.pos||x.fam||'',en:x.en,vi:x.vi||'',ex:x.ex||rmSentOf(x.p,x.w,D),syn:[],ant:[]}))n2++});if(n2)toast(n2+' word'+(n2>1?'s':'')+' saved to Flashcards.');return true}
@@ -8607,13 +8544,6 @@ function rmAct(a,t){
   if(a==='rm-tipshow'){RM.tipOpen=true;RM.fsOpen=false;rmToolsDraw();return true}
   if(a==='rm-tmr'){if(RM.trun)rmTStop();else rmTStart();var tm=$('#rmTimer');if(tm){tm.outerHTML=rmTimerHTML();var tb=$('#rmTimer .rmtp');if(tb){try{tb.focus({preventScroll:true})}catch(x){}}}return true}
   return true;
-}
-// reading lesson preview in Create (summary view)
-function rlessonPreview(d){
-  var D=d.rlesson,c=function(n,t){return '<li><b>'+n+'</b> '+t+'</li>'};
-  return '<p class="okmsg">Format OK: Reading lesson with 4 stages, '+d.qs.length+' scored items.</p>'+(d.rwarn&&d.rwarn.length?'<div class="lswarn"><b>Fixed or left out automatically:</b><ul>'+d.rwarn.map(function(w){return '<li>'+esc(w)+'</li>'}).join('')+'</ul></div>':'')+'<div class="pane" style="margin-top:10px"><div class="phead"><span class="chip">Reading</span><h2>'+esc(d.title)+'</h2></div><ol class="lsprev">'+
-    c('Deep reading',D.deep?[D.deep.comp?D.deep.comp.items.length+' completion':'',D.deep.tfng?D.deep.tfng.items.length+' True/False/Not Given':'','3 matching headings ('+D.deep.head.opts.length+' headings)',D.deep.info?D.deep.info.items.length+' matching information':''].filter(Boolean).join(' · '):D.paras.length+' paragraphs to match with a heading (1 extra)')+c('Pronouns',D.prons.map(function(x){return esc(x.w)}).join(', '))+
-    c('Vocabulary',D.words.map(function(x){return esc(x.w)}).join(', ')+' + '+D.pairs.length+' paraphrases')+c('Output',(D.cloze.bank.length-1)+' summary blanks + "'+esc(D.wprompt)+'"')+'</ol></div>'+addBarHTML();
 }
 
 /* ---------- Admin: Guide, Users, Teachers, My account ---------- */

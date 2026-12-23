@@ -47,7 +47,7 @@
 | Speaking marking v4 | 4687 | spInit, spAuto, spOverall, spModalHTML, spDraw, spAct, spGrade | SP_RB, SPG | sp-*, save-grade |
 | Writing marking | 4811 | wcInit, wcSel, wcDraw, wcAct, wModalHTML, modalHTML, mkList, renderMark, saveGrade | MK_TST | wc-*, stk-*, mclose |
 | Roster (CSV) | 4978 | parseCSV, importCSV, rosterStudents, renderRoster | | |
-| Create | 5028–5857 | parseAI, parseWS, renderSlotMap, renderXSlot, cpValid, renderAddTop, checkJSON, renderPrev, cpSkill, renderAudBox, renderAutoL, alGen, renderRdBox, rdBuild, rdRun, rdRvHTML, rdRevise, rdImport, pvHTML, wsPreview, **addExercise** | CP, AL, RD, RV, WSD | add-ex, cp-*, al-*, rd-*, ws-*, pv-* |
+| Create | 5028–5857 | parseAI, parseWS, renderSlotMap, renderXSlot, cpValid, renderAddTop, checkJSON, renderPrev, preview học sinh thật: PV/pvStart/pvRender/pvEnd/libHost/exFromDoc/cpDocOf (popup #cpPv; chặn ghi ở saveAttempt + caller), cpSkill, renderAudBox, renderAutoL, alGen, renderRdBox, rdBuild, rdRun, rdRvHTML, rdRevise, rdImport, **addExercise** | CP, AL, RD, RV, WSD | add-ex, cp-*, al-*, rd-*, ws-*, |
 | Hộp xác nhận chung | 5858 | uiAsk, uiDraw, uiAct, **uiGate** | UIA, UIGO | ui-ok, ui-cancel, ui-box |
 | Shell | 5890–6153 | applyTheme, sbSet, sbInit, **tabsFor**, wheelOn, tabsDraw, **showTab**, joinCheck, **signIn**, refreshLive; listener click (~5968, gọi `extAct` trong try), change, input, paste, keydown | SB, HWA_TABS, WHEEL_STUDENTS | tab, logout |
 | Vocabulary / flashcards | 6154 | lookupWord, showPop, setCard, rateCard, reviewHTML, rvRate, renderCards | DICT, CV, VP | vp-*, rv-*, card-del |

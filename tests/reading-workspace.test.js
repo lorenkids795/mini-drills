@@ -137,7 +137,7 @@ t('settings (11/2026): learners (student, tester) see no level; staff keep Versi
   assert.strictEqual((h.match(/class="muted rmhlhelp"/g) || []).length, 1);
   assert.ok(/data-act="rm-hlclr">Remove all my highlights</.test(h) && !/Show the highlighting tip|id="dmBar"/.test(h), 'learner: no staff tools');
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  assert.ok(/if\(a==='rm-lv'\)\{if\(RM\.student\)return true;/.test(html) && /function rlPick\(ex\)\{var want=U&&U\.role==='student'\?\(SLV\[stuLevel\(U\.email\)\]/.test(html), 'a learner cannot switch versions (the level comes from the roster row)');
+  assert.ok(/if\(a==='rm-lv'\)\{if\(RM\.student\)return true;/.test(html) && /function rlPick\(ex\)\{var want=!PV&&U&&U\.role==='student'\?\(SLV\[stuLevel\(U\.email\)\]/.test(html), 'a learner cannot switch versions (the level comes from the roster row)');
 });
 t('selecting text never opens the dictionary inside Reading; "Look up" is a separate button', () => {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');

@@ -720,3 +720,15 @@ Deploy `index.html` **và** `functions/` (Diagnostics: "app 2026-11-06b · serve
 - [ ] Mở popup rồi đổi skill, hoặc chuyển tab khác (Library…): popup tự đóng, nền cuộn lại bình thường.
 - [ ] Add khi slot đã có bài (hộp hỏi thay thế): Esc chỉ đóng hộp hỏi; Tab/Enter trong hộp hoạt động (không bị nhảy về popup).
 - [ ] Sáng/tối, 390px và ≥ 1280px: khoảng cách đều giữa khối, không nút dính nhau; Ctrl+F5 → Admin › Users hiện 2026-12-23b.
+
+## Create — Preview = màn hình học sinh (12/2026)
+
+- [ ] Mỗi loại (Reading list, Listening list, Listening lesson 5 bước, Reading lesson, Writing Task 2, Writing Task 1 biểu đồ): Preview mở đúng màn hình học sinh (cùng giao diện bài đã Add trong Library); Speaking/Dictation: dòng "Preview is not available for this type yet".
+- [ ] Làm hết bài trong preview (chấm list, Submit essay, Check từng stage, Finish Reading) rồi đóng popup: Leaderboard/XP/spin/Flashcards/Error Notebook/Marking KHÔNG có gì mới; Library > Admin xem bài làm không thấy bản ghi mới.
+- [ ] Lối tắt tác giả: Listening lesson bấm chọn bất kỳ stage (và "Next") không cần đạt 70%; Reading lesson nhảy giai đoạn được; đáp án hiện luôn, không tốn Answer Peek.
+- [ ] Writing preview: gõ, Submit → chỉ "Submitted"; không có khung AI "fixes"; đóng/mở lại popup: ô viết trống, không bộ đếm "rời trang 3 lần"; sau đó mở Writing thật trong Library: không có bản nháp lạ.
+- [ ] Đóng popup (✕, nền, Esc) rồi vào Library: bài đang xem trước đó hiện lại bình thường; làm 1 bài thật bằng tài khoản HS: Vẫn lưu attempt + XP như cũ (sau khi đã dùng preview).
+- [ ] Add ở chân popup thêm đúng 1 bài; bài mới trong Library giống hệt preview (tiêu đề, câu hỏi, Easy/Hard của Reading).
+- [ ] Reading: bảng duyệt (Approve Medium, góp ý AI) nằm trên trang Create dưới khung bài (không trong popup); Approve vẫn hoạt động; mở popup khi đang duyệt không mất trạng thái.
+- [ ] Mở popup, đổi skill / sang tab khác: popup tự đóng; mở DevTools > Network khi làm bài preview: không có request /api/ai, /api/audio, Firestore write.
+- [ ] 390px và ≥ 1280px, sáng/tối: popup đầy màn hình ở 390px, focus trở về nút Preview, Esc trong bảng chọn heading chỉ đóng bảng. (Mục cũ "Summary/Student View Preview" ở phần trước đã lỗi thời.)

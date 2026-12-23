@@ -18,7 +18,7 @@ t('PASS is 70 % for every auto-graded score: 69 % no, 70 % yes, 78 % yes; no ans
 });
 t('one source: XP, Reading and Listening stage gates and Recent results all use PASS_PCT (no other 70 % maths left)', () => {
   assert.ok(/passed=sub\|\|passPct\(score,total\)/.test(html));
-  assert.ok(/if\(!RM\.root&&!passPct\(sc,a\.length\)\)/.test(html) && /if\(!passPct\(sc,ids\.length\)\)\{LS\.fail=st/.test(html));
+  assert.ok(/if\(!RM\.root&&!passPct\(sc,a\.length\)\)/.test(html) && /if\(!PV&&!passPct\(sc,ids\.length\)\)\{LS\.fail=st/.test(html));
   assert.ok(/var RS_PASS_PCT=PASS_PCT,/.test(html));
   assert.ok(!/score\/total>=\.7|sc\/a\.length<\.7|sc\/ids\.length<\.7/.test(html));
   assert.ok(!/PASS_PCT\s*=\s*(?!70;)[^,;]*xpv|config\/pass/.test(html), 'not read from settings: nobody can change it');

@@ -1,4 +1,4 @@
-// Create › Reading: Student View Preview really renders (no Easy / Hard yet, before approval), the state-aware workflow panel,
+// Create › Reading: the Preview popup really renders the student screen (no Easy / Hard yet, before approval), the state-aware workflow panel,
 // the calmer Reading lesson markup, the Tester "—" class cell, and the Homework Assistant role from the token.
 // Real app code (tests/app-harness.js) with a fake /api/ai/reading. No network. Run: node tests/create-reading-ui.test.js
 'use strict';
@@ -6,7 +6,7 @@ const assert = require('assert'), fs = require('fs'), path = require('path');
 const { boot, ROOT } = require('./app-harness.js');
 let pass = 0, fail = 0; const out = [];
 async function t(name, fn) { try { await fn(); pass++; out.push('PASS ' + name); } catch (e) { fail++; out.push('FAIL ' + name + ' -> ' + e.message); } }
-const HOOKS = 'get RD(){return RD},get CP(){return CP},get RV(){return RV},get RM(){return RM},rdGen:rdGen,rdRvAct:rdRvAct,rdRvHTML:rdRvHTML,rdStage:rdStage,rdLvHTML:rdLvHTML,rdLevels:rdLevels,rdIssues:rdIssues,rdMedSig:rdMedSig,' +
+const HOOKS = 'get RD(){return RD},get CP(){return CP},get RV(){return RV},get RM(){return RM},get PV(){return PV},rdGen:rdGen,rdRvAct:rdRvAct,rdRvHTML:rdRvHTML,rdStage:rdStage,rdLvHTML:rdLvHTML,rdLevels:rdLevels,rdIssues:rdIssues,rdMedSig:rdMedSig,' +
   'cpValid:cpValid,cpLvHTML:cpLvHTML,renderPrev:renderPrev,EXAMPLE_R:EXAMPLE_R,rdBuildDemoTx:rdBuildDemoTx,get parsed(){return parsed},get AD(){return AD},adListHTML:adListHTML,setRM:function(x){RM_TLV=x}';
 const PARTS = { deep: ['deep'], vocab: ['title', 'prons', 'words'], output: ['pairs', 'pdist', 'cloze', 'wprompt', 'wguide'] };
 const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -26,19 +26,19 @@ const gen = async (A) => { A.T.rdGen(); await settle(A); const J = A.T.RD.job, I
     const A = app(); await gen(A); assert.strictEqual(A.T.rdLevels(), null);
     const h = A.T.cpLvHTML(); assert.ok(/data-v="medium" aria-pressed="true"/.test(h) && /data-v="easy" aria-pressed="false" disabled/.test(h));
   });
-  await t('Student View Preview of an unapproved Medium draft = the interactive lesson (passage, questions, step menu, dock), not the summary', async () => {
+  await t('Preview popup of an unapproved Medium draft = the interactive student lesson (passage, questions, step menu, dock), not a summary; no Summary View tab', async () => {
     const A = app(); await gen(A); assert.ok(A.T.CP.last && !A.T.CP.last.errs.length && A.T.rdStage(A.T.RD.job) === 'review');
-    A.B.press({ act: 'cp-view', v: 'stu' }); const pv = A.B.el('pvRm').innerHTML, box = A.B.el('createPrev').innerHTML;
-    assert.ok(A.T.CP.view === 'stu' && box.includes('id="pvRm"') && !/class="pvsum|Summary of the lesson/.test(box));
+    A.B.press({ act: 'cp-pv-open' }); const pv = A.B.el('pvHost').innerHTML, box = A.B.el('createPrev').innerHTML;
+    assert.ok(box.includes('id="pvHost"') && !/class="pvsum|Summary of the lesson/.test(box) && !/data-act="cp-view"/.test(A.B.el('cpPv').innerHTML + box));
     assert.ok(/class="rmtop"/.test(pv) && /id="rmStepSel"/.test(pv) && /class="rmpsg"/.test(pv) && /class="rmqs"/.test(pv) && /class="rmdock"/.test(pv) && /class="gap rmk/.test(pv), 'real student screen');
-    assert.ok(A.T.RM.root === 'pvRm', 'drawn as a preview (rmFinish saves for students only)');
-    A.B.press({ act: 'cp-view', v: 'sum' }); assert.ok(A.T.CP.view === 'sum' && !A.B.el('createPrev').innerHTML.includes('id="pvRm"') && A.T.CP.slot === 1 && A.T.RD.job, 'back to Summary: slot and draft kept');
+    assert.ok(A.T.RM.root === 'pvHost' && A.T.PV, 'drawn as a preview (PV set: nothing is saved)');
+    A.B.press({ act: 'cp-pv-close' }); assert.ok(!A.T.PV && A.B.el('pvHost').innerHTML === '' && A.T.CP.slot === 1 && A.T.RD.job, 'closed: draft and slot kept');
   });
   await t('Easy / Medium / Hard switch changes the real lesson content in the preview', async () => {
     const A = app(); await gen(A); act(A, 'rd-appr'); act(A, 'rd-der', { v: 'both' }); await settle(A);
     assert.ok(A.T.rdLevels().easy && A.T.rdLevels().hard);
     A.T.RD.lv.easy.rl = Object.assign(clone(A.T.RD.lv.easy.rl), { title: 'EASY VERSION' });
-    A.B.press({ act: 'cp-view', v: 'stu' }); A.B.press({ act: 'cp-lv', v: 'easy' });
+    A.B.press({ act: 'cp-pv-open' }); A.B.press({ act: 'cp-lv', v: 'easy' });
     assert.ok(A.T.RM.lv === 'easy' && /aria-pressed="true"[^>]*>Easy</.test(A.T.cpLvHTML()));
     A.B.press({ act: 'cp-lv', v: 'medium' }); assert.strictEqual(A.T.RM.lv, 'medium'); A.T.setRM('medium');
   });
@@ -54,11 +54,11 @@ const gen = async (A) => { A.T.rdGen(); await settle(A); const J = A.T.RD.job, I
     h = A.T.rdRvHTML(); assert.ok(/class="pill ok">Ready to add/.test(h) && /data-act="cp-goadd">Pick a slot/.test(h) && A.T.cpValid(), 'no book picked: points to the slot');
     A.T.CP.book = 'cam21'; A.T.CP.test = 't4'; h = A.T.rdRvHTML(); assert.ok(/data-act="add-ex">Add to Passage 1 · Cam 14 · Test 1/.test(h) || /data-act="add-ex">(Add|Replace)/.test(h), h.slice(h.indexOf('rdmain'), h.indexOf('rdmain') + 200));
   });
-  await t('compact panel in Student View / Hide editor: status + main action only (no feedback box, no technical details)', async () => {
-    const A = app(); await gen(A); A.T.CP.view = 'stu'; let h = A.T.rdRvHTML();
-    assert.ok(/class="rdrv cmp"/.test(h) && !/id="rdFb"/.test(h) && !/rddiag/.test(h) && /data-act="rd-appr"/.test(h));
-    act(A, 'rd-appr'); h = A.T.rdRvHTML(); assert.ok(/data-act="rd-open"/.test(h) && !/data-act="rd-edit"/.test(h));
-    act(A, 'rd-open'); assert.ok(A.T.CP.view === 'sum' && !A.T.CP.wide);
+  await t('Review Medium panel (D2) is on the Create page (#rdRvBox), full size, and not in the Preview popup', async () => {
+    const A = app(); await gen(A); let h = A.B.el('rdRvBox').innerHTML;
+    assert.ok(/id="rdRv"/.test(h) && !/class="rdrv cmp"/.test(h) && /id="rdFb"/.test(h) && /data-act="rd-appr"/.test(h), 'full panel: feedback box + Approve Medium');
+    A.B.press({ act: 'cp-pv-open' }); assert.ok(!/id="rdRv"|data-act="rd-appr"/.test(A.B.el('pvHost').innerHTML + A.B.el('cpPv').innerHTML), 'popup = student screen only');
+    A.B.press({ act: 'cp-pv-close' }); act(A, 'rd-appr'); h = A.B.el('rdRvBox').innerHTML; assert.ok(/data-act="rd-edit"/.test(h) && !/data-act="rd-open"/.test(h));
   });
   await t('Generate again on an existing Medium asks first (no accidental regeneration)', async () => {
     const A = app(); await gen(A); const n = A.seen.length; A.B.press({ act: 'rd-gen' }); assert.ok(/Generate a new lesson\?/.test(A.B.asking())); A.B.cancel(); await settle(A); assert.strictEqual(A.seen.length, n);
