@@ -572,3 +572,11 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - Test mới `tests/create-preview.test.js` (HTML preview = HTML học sinh cho 6 mẫu; 0 lần ghi với student/tester; đóng popup thì Library lưu bình thường); harness `opt.rand`. APP_VERSION 2026-12-23c.
 
 113. **Create — dọn khối thừa (12/2026)**: Listening có công tắc `#cpTypeBox` "5-stage lesson" | "Dictation" (`CP.ltype`, `renderLType`, `cpLType`, `cp-ltype`; Dictation chỉ admin) — chỉ hiện khung của loại đang chọn (`#audBox`+`#alBox` hoặc `#dlBox`, mount một lần). Bỏ chữ hướng dẫn thừa ("Each Add makes…", "Attached to…", "With the answers…", đoạn 3 bước Reading; Writing còn "Paste the task as JSON."). "Already in" gập vào `details.cpxd`; Reading "Advanced (JSON)" gập; ví dụ Writing trong `details.wsx`. Ẩn tab Speaking (chưa có form; fallback về listening, code Speaking giữ nguyên). APP_VERSION 2026-12-23d.
+
+114. **Bảo mật đăng nhập + đăng ký bằng mã lớp (Jira MD-5, MD-6, 12/2026)**:
+   - Server `checkPassword(env,email,pw,ip)`: khóa theo email + IP (`rl:<email>:<ip>` 10/15 phút) thay vì chỉ theo email; thêm `rlip:<ip>` 50/giờ và `rlg:<email>` 100/giờ. `clearLocks()` thay mọi chỗ xóa `rl:` cũ. `ip` truyền từ router vào login/staffUnlock/resetPassword/adminPassword/adminUnlock.
+   - `verifyIdToken` tách khỏi `idUser` (idUser vẫn từ chối tài khoản off/moved/kicked). `/api/status` chỉ đọc email trong token, không token → `{ok}`.
+   - `/api/names?code=` cần mã lớp (`classByCode` dùng chung với `/api/join`), trả `{cls,title,names}` của một lớp, bỏ `course`. API_VERSION 2026-12-23a.
+   - `md-backend.js`: form "First time here?" đổi ô chọn lớp thành ô **Class code** + nút **Find my class**; nút chuyển "My teacher already added my email"; join link tự điền mã và tìm lớp; `checkStatus` gửi Bearer token. `?v=2026-12-23a`.
+   - Lớp chưa có mã: giáo viên phải bấm Class settings › Join link › Create join link thì học sinh mới đăng ký bằng tên được.
+   - Test: `tests/auth-hardening.test.js` (mới), cập nhật `sign-in`, `dash-join-mark`; TESTING.md mục "Bảo mật đăng nhập + đăng ký bằng mã lớp".

@@ -93,9 +93,9 @@ const counts = (h) => (h.match(/(\d+) submitted · (\d+) marked/) || []).slice(1
     const r = await go('abcdefgh'); assert.ok(r.s === 200 && r.d.cls === '67PM' && r.d.title === '6/7 PM', JSON.stringify(r));
     for (let i = 0; i < 60; i++) await go('QQQQQQQQ', '9.9.9.9'); assert.strictEqual((await go('ABCDEFGH', '9.9.9.9')).s, 429);
   });
-  await t('sign-in page: a join link keeps the code and opens "First time here?" with the class chosen (name still from the class list)', () => {
+  await t('sign-in page: a join link keeps the code and opens "First time here?" with rCode prefilled and runs Find (name still from the class list)', () => {
     const b = fs.readFileSync(path.join(ROOT, 'md-backend.js'), 'utf8');
-    assert.ok(/sessionStorage\.setItem\('md-join', jcode\)/.test(b) && /fetch\(API \+ '\/join\?code='/.test(b) && /rClass\.value = d\.cls; fillNames\(\);/.test(b) && /already has an account\. Sign in/.test(b));
+    assert.ok(/sessionStorage\.setItem\('md-join', jcode\)/.test(b) && /fetch\(API \+ '\/join\?code='/.test(b) && /rCode\.value = jcode;\s*findClass\(\)/.test(b) && /already has an account\. Sign in/.test(b));
   });
   out.forEach((l) => console.log(l)); console.log('---- ' + pass + '/' + (pass + fail) + ' passed'); process.exit(fail ? 1 : 0);
 })();

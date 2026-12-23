@@ -28,7 +28,7 @@ import { dlStaff, dlAdmin, dlPractice, dlHomework, dlRaw, dlReapMaybe, dlCheck }
 // teacher check in the app and in firestore.rules keeps working.
 // KV keys:
 //   acct:<email>   { salt, hash, ts }            password
-//   rl:<email>     wrong-password counter (10 = locked 15 minutes)
+//   rl:<email>:<ip> wrong-password counter per email + IP (10 = locked 15 minutes); rlip:<ip> 50/hour any email; rlg:<email> 100/hour any IP
 //   staff          { "<email>": { name, ts } }   teachers added by the admin
 //   off:<email>    '1' = paused, 'moved:<new>'   blocks login; the app checks /api/status every 10 minutes
 //   adm:<key>      ADMIN_EMAIL, 12 h             admin session key, sent as X-Admin-Key to /api/admin/*
@@ -62,7 +62,8 @@ async function firebaseKeys() {
   FB_KEYS_AT = Date.now();
   return FB_KEYS;
 }
-async function idUser(env, request) {
+// Verifies the Firebase ID token only (signature, audience, expiry). Does NOT look at paused / moved / kicked: /api/status needs those accounts too.
+async function verifyIdToken(env, request) {
   const m = /^Bearer\s+([A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+)$/.exec(request.headers.get('Authorization') || '');
   if (!m) return null;
   const parts = m[1].split('.');
@@ -87,6 +88,12 @@ async function idUser(env, request) {
   } catch (e) { return null; }
   const em = normEmail(pay.em);
   if (!emailOk(em)) return null;
+  return { em, role: String(pay.role || ''), uid: String(pay.sub) };
+}
+async function idUser(env, request) {
+  const v = await verifyIdToken(env, request);
+  if (!v) return null;
+  const em = v.em;
   // (11/2026) a valid token of an account the admin kicked / paused / moved is refused (Firebase keeps old sessions alive):
   // no uploads, Lucky Wheel, late-pass items, AI or assistant data from an old session. One KV read.
   if (env.MD_KV && (await offState(env, em))) return null;
@@ -491,11 +498,11 @@ async function staffEmail(env, request) {
 }
 const staffLocked = () => json({ error: 'Your session ended. Enter your password to continue.', needUnlock: true }, 401);
 // POST /api/staff/unlock { email, password } -> { staffKey }
-async function staffUnlock(env, body) {
+async function staffUnlock(env, body, ip) {
   const email = normEmail(body.email);
   if (!emailOk(email)) return fail('Enter a valid email.');
   await seedAdmin(env, email);
-  const st = await checkPassword(env, email, String(body.password || ''));
+  const st = await checkPassword(env, email, String(body.password || ''), ip);
   if (st === 'locked') return fail('Too many tries. Wait 15 minutes and try again.', 429);
   if (st !== 'ok') return fail('Wrong password.', 401);
   const off = await offState(env, email);
@@ -820,9 +827,12 @@ async function listNames(env) {
     .sort((a, b) => (a.cls + a.name).localeCompare(b.cls + b.name));
 }
 
-// 'ok' | 'bad' | 'locked'. Ten wrong tries lock the email for 15 minutes.
-async function checkPassword(env, email, pw) {
-  if ((await count(env, 'rl:' + email)) >= 10) return 'locked';
+// 'ok' | 'bad' | 'locked'. Three counters (MD-5): 10 wrong tries from one IP on one email lock that pair for 15 minutes, 50 wrong from one IP
+// (any email) lock the IP for an hour, 100 wrong on one email (any IP) lock it for an hour. A stranger can no longer lock a student out alone.
+async function checkPassword(env, email, pw, ip) {
+  ip = String(ip || 'x');
+  const kPair = 'rl:' + email + ':' + ip, kIp = 'rlip:' + ip, kG = 'rlg:' + email;
+  if ((await count(env, kPair)) >= 10 || (await count(env, kIp)) >= 50 || (await count(env, kG)) >= 100) return 'locked';
   const acct = await env.MD_KV.get('acct:' + email, 'json');
   let ok = false;
   if (acct) {
@@ -831,20 +841,32 @@ async function checkPassword(env, email, pw) {
   } else {
     await hashPassword(pw); // keep timing similar
   }
-  if (!ok) { await bump(env, 'rl:' + email, 900); return 'bad'; }
-  await env.MD_KV.delete('rl:' + email);
+  if (!ok) { await bump(env, kPair, 900); await bump(env, kIp, 3600); await bump(env, kG, 3600); return 'bad'; }
+  await env.MD_KV.delete(kPair); // only this pair; the hourly IP / email counters keep counting
   return 'ok';
+}
+// Admin actions (new password, kick, ...) clear every lock of an email: global counter, legacy key, and each per-IP pair key.
+async function clearLocks(env, email) {
+  await env.MD_KV.delete('rlg:' + email);
+  await env.MD_KV.delete('rl:' + email);
+  let cursor;
+  for (let i = 0; i < 50 && typeof env.MD_KV.list === 'function'; i++) {
+    const r = await env.MD_KV.list(cursor ? { prefix: 'rl:' + email + ':', cursor } : { prefix: 'rl:' + email + ':' });
+    for (const k of (r && r.keys) || []) await env.MD_KV.delete(k.name);
+    if (!r || r.list_complete || !r.cursor) break;
+    cursor = r.cursor;
+  }
 }
 async function savePassword(env, email, pw) {
   const h = await hashPassword(pw);
   await env.MD_KV.put('acct:' + email, JSON.stringify({ salt: h.salt, hash: h.hash, ts: Date.now() }));
 }
 
-async function login(env, body) {
+async function login(env, body, ip) {
   const email = normEmail(body.email), pw = String(body.password || '');
   if (!emailOk(email) || !pw) return fail('Enter your email and password.');
   await seedAdmin(env, email);
-  const st = await checkPassword(env, email, pw);
+  const st = await checkPassword(env, email, pw, ip);
   if (st === 'locked') return fail('Too many tries. Wait 15 minutes and try again.', 429);
   if (st !== 'ok') return fail('Wrong email or password.', 401);
   const off = await offState(env, email);
@@ -916,7 +938,7 @@ async function register(env, body, ip) {
 }
 
 // A teacher sets a new password for a student (or another teacher). The teacher proves who they are with their own password.
-async function resetPassword(env, body) {
+async function resetPassword(env, body, ip) {
   const admin = normEmail(body.email), apw = String(body.password || '');
   const target = normEmail(body.target), npw = String(body.newPassword || '');
   const me = await roleOf(env, admin);
@@ -924,14 +946,14 @@ async function resetPassword(env, body) {
   if (!emailOk(target)) return fail('Enter the student email.');
   if (target === adminEmail(env)) return fail('Only the admin can change the admin password.', 403);
   if (npw.length < 6) return fail('The new password needs at least 6 characters.');
-  const st = await checkPassword(env, admin, apw);
+  const st = await checkPassword(env, admin, apw, ip);
   if (st === 'locked') return fail('Too many tries. Wait 15 minutes and try again.', 429);
   if (st !== 'ok') return fail('Your teacher password is wrong.', 401);
   const tr = await roleOf(env, target);
   if (!tr) return fail('That email is not on the class list.', 404);
   if (tr.role !== 'student') return fail('Only student passwords can be reset here. Teacher passwords are changed by the admin (Admin › Users).', 403);
   await savePassword(env, target, npw);
-  await env.MD_KV.delete('rl:' + target);
+  await clearLocks(env, target);
   return json({ ok: true });
 }
 
@@ -961,19 +983,19 @@ async function adminUsers(env) {
 }
 
 // Set a new password for anyone. For the admin's own account the current password is needed too.
-async function adminPassword(env, body) {
+async function adminPassword(env, body, ip) {
   const email = normEmail(body.email), pw = String(body.newPassword || '');
   if (!emailOk(email)) return fail('Enter a valid email.');
   if (pw.length < 6) return fail('The new password needs at least 6 characters.');
   if (email === adminEmail(env)) {
-    const st = await checkPassword(env, email, String(body.oldPassword || ''));
+    const st = await checkPassword(env, email, String(body.oldPassword || ''), ip);
     if (st === 'locked') return fail('Too many tries. Wait 15 minutes and try again.', 429);
     if (st !== 'ok') return fail('Your current password is wrong.', 401);
   } else if (!(await roleOf(env, email)) && !(await rosterRow(env, email))) {
     return fail('This email is not a student or teacher in the app.', 404);
   }
   await savePassword(env, email, pw);
-  await env.MD_KV.delete('rl:' + email);
+  await clearLocks(env, email);
   return json({ ok: true });
 }
 
@@ -1006,7 +1028,7 @@ async function adminTeachers(env, body) {
     st[email] = { name, ts: Date.now() };
     await env.MD_KV.put('staff', JSON.stringify(st));
     await savePassword(env, email, pw);
-    await env.MD_KV.delete('rl:' + email);
+    await clearLocks(env, email);
     await env.MD_KV.delete('off:' + email);
     return json({ ok: true });
   }
@@ -1020,11 +1042,11 @@ async function adminTeachers(env, body) {
   return fail('Unknown action.');
 }
 
-async function adminUnlock(env, body) {
+async function adminUnlock(env, body, ip) {
   const ad = adminEmail(env);
   if (!ad) return fail('ADMIN_EMAIL is not set on Cloudflare.', 403);
   await seedAdmin(env, ad);
-  const st = await checkPassword(env, ad, String(body.password || ''));
+  const st = await checkPassword(env, ad, String(body.password || ''), ip);
   if (st === 'locked') return fail('Too many tries. Wait 15 minutes and try again.', 429);
   if (st !== 'ok') return fail('Wrong admin password.', 401);
   return json({ adminKey: await newAdminKey(env, ad) });
@@ -1140,7 +1162,7 @@ async function rosterRow(env, email) {
 }
 
 // Shown in Admin → Users, so the admin can see that the latest functions/ folder is deployed. Change it with each server update.
-const API_VERSION = '2026-11-13d';
+const API_VERSION = '2026-12-23a';
 
 async function adminKick(env, body) {
   const email = normEmail(body.email);
@@ -1173,7 +1195,7 @@ async function adminKick(env, body) {
   }
   if (row) await fsDelete(env, 'roster', row.id);
   await env.MD_KV.delete('acct:' + email);
-  await env.MD_KV.delete('rl:' + email);
+  await clearLocks(env, email);
   await env.MD_KV.put('off:' + email, 'kicked'); // open devices are signed out by /api/status
   const purged = teacher ? null : await purgeStudent(env, email);
   return json({ ok: true, role: teacher ? 'teacher' : 'student', envTeacher, purged });
@@ -2537,14 +2559,29 @@ async function adminAiTest(env, body) {
 // the class preselected (names from the Google Sheet / names list), or a check for a signed-in student. Codes are 8 random characters
 // saved on classes/{slug} by a teacher; unknown codes and archived classes are refused; 60 lookups per IP per hour.
 async function joinLookup(env, request, url) {
-  const code = String(url.searchParams.get('code') || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-  if (!/^[A-HJ-NP-Z2-9]{8}$/.test(code)) return fail('This join link is not valid. Ask your teacher for the current link.', 400);
+  const r = await classByCode(env, request, url.searchParams.get('code'));
+  if (r.res) return r.res;
+  return json({ cls: String(r.c.cls), title: String(r.c.title || r.c.cls) });
+}
+// Shared by /api/join and /api/names (MD-6): normalise + validate the code, 60 lookups per IP per hour (key jn:<ip>), find the class.
+// -> { c } or { res } (a ready error answer: 400 / 429 / 404 / 410).
+async function classByCode(env, request, raw, noCodeMsg) {
+  const code = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (!/^[A-HJ-NP-Z2-9]{8}$/.test(code)) return { res: fail(noCodeMsg || 'This join link is not valid. Ask your teacher for the current link.', 400) };
   const ip = request.headers.get('CF-Connecting-IP') || 'x';
-  if ((await bump(env, 'jn:' + ip, 3600)) > 60) return fail('Too many tries. Wait an hour and try again.', 429);
+  if ((await bump(env, 'jn:' + ip, 3600)) > 60) return { res: fail('Too many tries. Wait an hour and try again.', 429) };
   const c = (await fsQueryDocs(env, 'classes', 'code', code)).filter((d) => d && d.cls)[0];
-  if (!c) return fail('This join code does not match any class. Ask your teacher for the current link.', 404);
-  if (c.status === 'archived') return fail('This class is closed. Ask your teacher.', 410);
-  return json({ cls: String(c.cls), title: String(c.title || c.cls) });
+  if (!c) return { res: fail('This join code does not match any class. Ask your teacher for the current link.', 404) };
+  if (c.status === 'archived') return { res: fail('This class is closed. Ask your teacher.', 410) };
+  return { c };
+}
+// GET /api/names?code=XXXXXXXX -> { cls, title, names: [{ id, name }] }: unclaimed names of the class that owns the code (MD-6).
+async function namesForCode(env, request, url) {
+  const r = await classByCode(env, request, url.searchParams.get('code'), 'Enter your class code. Your teacher has it (Class settings \u203a Join link).');
+  if (r.res) return r.res;
+  const cls = String(r.c.cls);
+  const names = (await listNames(env)).filter((n) => n.cls === cls).map((n) => ({ id: n.id, name: n.name }));
+  return json({ cls, title: String(r.c.title || cls), names });
 }
 
 // POST /api/whoami (Authorization: Bearer <Firebase ID token>) -> { role: 'admin'|'teacher'|'assistant'|'student'|'', adm }
@@ -2863,7 +2900,7 @@ async function adminStaging(env, body) {
     await fsPut(env, 'roster', oldId, { email: em, name: 'QA Legacy Student', cls: 'Test', course: '', role: 'student', ts: now - 30 * D, staging: true, qa: true });
     let password = '(unchanged: it already has one)';
     if (body.newPassword === true || !(await env.MD_KV.get('acct:' + em))) { password = stgPassword(); await savePassword(env, em, password); }
-    await env.MD_KV.delete('off:' + em); await env.MD_KV.delete('rl:' + em);
+    await env.MD_KV.delete('off:' + em); await clearLocks(env, em);
     return json({ ok: true, email: em, oldId, password, purged });
   }
   if (op === 'bulk') { // 620 attempts for one made-up student: checks there is no 500 cap anywhere
@@ -2921,11 +2958,13 @@ export async function onRequest(ctx) {
     if (!est.ok) return json({ error: (est.env === 'staging' ? 'Staging is not set up safely, so nothing runs: ' : 'Environment problem: ') + est.problems.join('; ') + '.', code: 'env', env: est.env }, 503);
     env = envScope(env, est);
     if (!env.MD_KV || !env.FIREBASE_PROJECT_ID || !env.FIREBASE_PRIVATE_KEY) return fail('Server is not configured yet.', 500);
-    if (route === 'names' && request.method === 'GET') return json(await listNames(env));
+    if (route === 'names' && request.method === 'GET') return await namesForCode(env, request, url);
     if (route === 'join' && request.method === 'GET') return await joinLookup(env, request, url);
     if (route === 'status' && request.method === 'GET') {
-      const em = normEmail(url.searchParams.get('em'));
-      const s = emailOk(em) ? await offState(env, em) : '';
+      // MD-6: only the signed-in user's own state (the ?em= value is ignored); no valid token -> plain { ok }, nothing about any account.
+      // verifyIdToken, not idUser: a paused / moved / kicked account must still learn its state.
+      const who = await verifyIdToken(env, request);
+      const s = who ? await offState(env, who.em) : '';
       const st = {}; st[s || 'ok'] = true; // { ok } | { off } | { moved } | { kicked }
       // P-05: every signed-in app calls this every 10 minutes, so the hourly Dictation raw-answer cleanup rides on it (after the reply)
       if (dlReapMaybe) { const job = dlReapMaybe(dlDeps(), env).catch(() => null); if (ctx.waitUntil) ctx.waitUntil(job); }
@@ -2943,11 +2982,11 @@ export async function onRequest(ctx) {
     try { body = await request.json(); } catch (e) { return fail('Bad request.'); }
     const ip = request.headers.get('CF-Connecting-IP') || 'x';
     if (route === 'whoami') return await whoami(env, request);
-    if (route === 'login') return await login(env, body);
+    if (route === 'login') return await login(env, body, ip);
     if (route === 'register') return await register(env, body, ip);
-    if (route === 'reset') return await resetPassword(env, body);
-    if (route === 'admin/unlock') return await adminUnlock(env, body);
-    if (route === 'staff/unlock') return await staffUnlock(env, body);
+    if (route === 'reset') return await resetPassword(env, body, ip);
+    if (route === 'admin/unlock') return await adminUnlock(env, body, ip);
+    if (route === 'staff/unlock') return await staffUnlock(env, body, ip);
     if (route === 'ai/correct') return await aiCorrect(env, request, body);
     if (route === 'spin') return await spinWheel(env, request, body);
     if (route === 'pass') return await passItem(env, request, body);
@@ -2975,7 +3014,7 @@ export async function onRequest(ctx) {
       if (route === 'admin/extlegacy') return await adminExtLegacy(env, body);
       if (route === 'admin/rosterids') return await adminRosterIds(env, body);
       if (route === 'admin/users') return await adminUsers(env);
-      if (route === 'admin/password') return await adminPassword(env, body);
+      if (route === 'admin/password') return await adminPassword(env, body, ip);
       if (route === 'admin/active') return await adminActive(env, body);
       if (route === 'admin/teachers') return await adminTeachers(env, body);
       if (route === 'admin/assistants') return await adminAssistants(env, body);

@@ -742,3 +742,17 @@ Deploy `index.html` **và** `functions/` (Diagnostics: "app 2026-11-06b · serve
 - [ ] Extra practice: mục "N already in …" là khung gập (≥ 44px, bàn phím mở được); Reading "Advanced (JSON)" mặc định đóng; Writing "Show example" mở ra nút điền ví dụ biểu đồ.
 - [ ] Không còn các câu hướng dẫn thừa (Each Add makes…, Attached to…, With the answers…, đoạn 3 bước Reading); Writing chỉ "Paste the task as JSON."
 - [ ] 390px và ≥ 1280px, sáng/tối: công tắc, khung gập không dính nút; Ctrl+F5 → Admin › Users hiện 2026-12-23d.
+## Bảo mật đăng nhập + đăng ký bằng mã lớp (MD-5, MD-6, 12/2026)
+
+- [ ] Nhập sai mật khẩu 10 lần với một email từ mạng A: báo "Too many tries"; từ mạng khác (4G) cùng email vẫn đăng nhập được bằng mật khẩu đúng.
+- [ ] Đăng nhập đúng sau vài lần sai: bộ đếm cặp email+mạng được xóa, đăng nhập bình thường.
+- [ ] Admin › Users › đặt mật khẩu mới (hoặc Kick) cho học sinh đang bị khóa: học sinh đăng nhập lại được ngay, từ mọi mạng.
+- [ ] Admin unlock / Teacher unlock / Reset password sai mật khẩu nhiều lần: vẫn bị khóa 15 phút như cũ.
+- [ ] Học sinh đang mở tab, admin Pause (hoặc Move/Kick): trong ≤ 10 phút tab tự đăng xuất và báo lý do.
+- [ ] Mở /api/status?em=<email bất kỳ> không kèm đăng nhập: chỉ trả {"ok":true}, không lộ trạng thái tài khoản.
+- [ ] Đăng ký: ô "Class code" + nút "Find my class"; nhập đúng mã (Enter cũng được) hiện "Class: <tên lớp>" và danh sách tên chưa có tài khoản; chọn tên + email + mật khẩu rồi vào app.
+- [ ] Mã sai / lớp đã đóng / mã trống: báo lỗi rõ, danh sách tên vẫn bị khóa; mở /api/names không có ?code= báo lỗi 400.
+- [ ] Lớp đã hết tên: báo "Everyone in ... already has an account".
+- [ ] Link tham gia (join link) mới mở: tự điền mã, tự tải tên lớp, chỉ cần chọn tên; link sai báo lỗi và quay về đăng nhập.
+- [ ] "My teacher already added my email" ẩn phần mã/tên, nút đổi thành "I have a class code"; đăng ký bằng email đã được GV thêm thành công; bấm lại quay về nhập mã.
+- [ ] Lớp chưa có mã (GV chưa tạo join link): học sinh không tra được tên, cần GV tạo mã ở Class settings; 390px không tràn ngang, đọc được bằng screen reader.
