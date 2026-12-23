@@ -30,6 +30,14 @@
 ## Token cỡ chữ / bo góc
 `--fs-xs .78 · --fs-sm .84 · --fs-body .9 · --fs-md 1 · --fs-lg 1.15rem`; `--r-xs 4 · --r-sm 8 · --r-md 12 · --r-lg 16px · --r-pill`. Không thêm cỡ lẻ (trừ chữ bài đọc, biểu đồ, Leaderboard, trang đăng nhập). Font: `--font` Be Vietnam Pro, `--mono` IBM Plex Mono.
 
+## Spacing (12/2026)
+Thang `--sp-1 4px · --sp-2 8px · --sp-3 12px · --sp-4 16px · --sp-5 24px · --sp-6 32px` (khai báo trong `:root` index.html; `dictation/ui.js` dùng `var(--sp-*, <px>)` có dự phòng). Quy tắc:
+- Trong nhóm (nhãn↔ô, chip, nút cạnh nhau) `--sp-2`; giữa phần tử trong thẻ `--sp-3`; padding thẻ `--sp-4` (điện thoại) / `--sp-5` (≥ 1024px).
+- **Giữa các khối/section `--sp-5`**; tiêu đề section: trên `--sp-5`, dưới `--sp-2`. Khoảng giữa nhóm luôn ≥ 2× khoảng trong nhóm.
+- Container dùng `gap` (flex/grid), tránh margin rải rác; không khối/nút dính nhau.
+- Độ rộng: văn bản đọc ≤ 72ch; form tạo bài ≤ 720px; popup lớn `min(1100px,94vw)` × `min(88vh,…)`, 390px = toàn màn hình.
+- Nút: tối đa 1 nút nền đặc (CTA) mỗi vùng; phụ = viền `.btn.sm`; xóa/gỡ = `.btn.bad`/link, đặt xa CTA.
+
 ## Component dùng chung
 `.btn` (`.sm`, `.sec`, `.bad`, `.iconbtn`; cao ≥ 40px, cảm ứng ≥ 44px) · `.pill` (`.role`, `.tst`, `.pend`) · `.seg` (nút liền) · `.lucard` · `.essay` (bài viết) · `.modal`/`.mbox` · `#uiDlg` (hộp xác nhận chung `uiAsk`/`uiGate`) · `.msheet` (bottom sheet) · `.fxpop` (popover) · icon SVG nét (`ICO_EDIT`, `ICO_DEL`, `ICO_SPK`, `ICO_GEAR`, `ICO_FLAME`, `SKSVG`, `DICO`, `LM_ICO`).
 

@@ -37,6 +37,22 @@ function css() {
 .dl-cards{display:grid;gap:10px}.dl-card{border:1px solid var(--line);border-radius:var(--r-md,12px);padding:12px;display:grid;gap:8px;background:var(--surface)}.dl-card b{overflow-wrap:anywhere}.dl-pills{display:flex;flex-wrap:wrap;gap:6px}.dl-pill{font-size:var(--fs-xs,.78rem);padding:2px 8px;border-radius:999px;border:1px solid var(--line-2,var(--line));color:var(--muted)}.dl-pill.on{border-color:var(--good);color:var(--good)}
 .dl-list label{overflow-wrap:anywhere}
 .dl-hide{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;opacity:0}.dl-aud{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.dl-chk{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:4px 0;cursor:pointer;line-height:1.5;overflow-wrap:anywhere}.dl-chk input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent)}.dl-editbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--accent);border-radius:var(--r-sm,8px);background:var(--surface-2,var(--surface))}.dl-editbar[hidden]{display:none}.dl-lessons{border-top:1px solid var(--line);margin-top:10px;padding-top:14px}.dl-card .dl-row{gap:8px}.dl-card.editing{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.dl-meta{margin:0;color:var(--muted);font-size:var(--fs-sm,.84rem);line-height:1.5}.dl-pill.warn{border-color:var(--warn);color:var(--warn)}.dl-pill.acc{border-color:var(--accent);color:var(--accent);font-weight:700}.dl button.dl-unpub{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+/* author box (Create > Listening > Dictation): spacing tokens with fallbacks; student preview popup */
+.dl-author{gap:var(--sp-5,24px)}.dl-author .dl-sec h3{margin:0 0 var(--sp-3,12px)}.dl-form{display:grid;gap:var(--sp-4,16px);max-width:720px}
+.dl-author textarea.dl-script{min-height:220px;resize:vertical}.dl-meta2{gap:var(--sp-3,12px)}
+.dl-actions{display:flex;justify-content:flex-end;gap:var(--sp-3,12px);margin-top:var(--sp-2,8px)}.dl-actions .btn{min-height:44px}.dl-actions .btn.pri{min-width:160px;font-weight:700}
+.dl .btn:disabled{opacity:var(--dis-op,.5);cursor:not-allowed}
+.dl-author .dl-lessons{margin-top:0;padding-top:var(--sp-5,24px)}.dl-author .dl-cards{grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:var(--sp-4,16px)}
+.dl-author .dl-card{padding:var(--sp-4,16px);gap:var(--sp-3,12px)}.dl-author .dl-card .dl-row:last-child{margin-top:var(--sp-2,8px);gap:var(--sp-2,8px)}.dl-author .dl-card .dl-row .btn{min-height:44px}.dl-author .dl button.dl-unpub,.dl-author button.dl-unpub{margin-left:auto}
+.dl-author .dl-editbar{padding:var(--sp-3,12px) var(--sp-4,16px);gap:var(--sp-3,12px)}.dl-guide .dl-row{margin-top:var(--sp-2,8px)}
+.dl-pvbox{width:min(1100px,94vw);max-height:min(88vh,900px);padding:var(--sp-5,24px);display:flex;flex-direction:column;overflow:hidden}
+.dl-pvhead{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-3,12px);margin-bottom:var(--sp-4,16px)}.dl-pvhead h3{margin:0;font-size:var(--fs-lg,1.15rem);overflow-wrap:anywhere}
+.dl-pvx{min-width:44px;min-height:44px;flex:none}.dl-pvx:hover{background:var(--surface-2,var(--surface))}.dl-pvbox button:focus-visible,.dl-pvbody:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.dl-pvbody{overflow:auto;flex:1;min-height:0;width:100%;max-width:760px;margin:0 auto;gap:var(--sp-4,16px);align-content:start}.dl-pvbody textarea{min-height:200px}
+@media (min-width:1280px){.dl-author .dl-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.dl-author textarea.dl-script{min-height:180px}.dl-actions{flex-direction:column-reverse}.dl-actions .btn{width:100%;min-height:48px}
+.modal.dl-pv{padding:0}.dl-pvbox{width:100vw;height:100dvh;max-height:100dvh;border-radius:0;padding:var(--sp-4,16px)}.dl-pvbody textarea{min-height:40vh}
+.dl-pvcta{position:sticky;bottom:0;background:var(--surface);padding:var(--sp-3,12px) 0}.dl-pvbody:has(textarea:focus) .dl-pvcta{position:static}.dl-pvcta .btn{width:100%;min-height:48px}}
 .dl-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}.dl-list li{display:flex;gap:8px;align-items:flex-start}.dl-table{width:100%;border-collapse:collapse}.dl-table td,.dl-table th{border-top:1px solid var(--line);padding:6px;text-align:left;vertical-align:top;font-size:var(--fs-sm,.84rem)}` }));
 }
 
@@ -224,57 +240,76 @@ const SAMPLE = "ANNA: Hello, I would like to join the photography club.\n\nTOM: 
 export function mountAuthor(el, o) {
   // (11/2026, owner) "write the script" lessons: the teacher pastes the script of the recording; students write it all; the server marks it.
   css(); const S = { lid: "", audio: "", lessons: [], msg: null, words: 0, up: false, ttl: "", n: 0, loaded: false, shownLid: "" };
-  const root = h("div", { class: "dl" }); el.replaceChildren(root);
+  const root = h("div", { class: "dl dl-author" }); el.replaceChildren(root);
   const title = h("input", { type: "text", "aria-label": "Lesson title", placeholder: "Lesson title" });
-  const src = h("textarea", { rows: 10, spellcheck: "false", "aria-label": "Script of the recording", placeholder: "Paste the script of the recording here. One speaker turn per paragraph; “TOM:” labels are optional and are not marked." });
+  const src = h("textarea", { rows: 9, class: "dl-script", spellcheck: "false", "aria-label": "Script of the recording", placeholder: "Paste the script. One paragraph per speaker turn." });
   const attest = h("input", { type: "checkbox", id: "dlAttest" }), checked = h("input", { type: "checkbox", id: "dlChecked" });
   const file = h("input", { type: "file", accept: "audio/*", class: "dl-hide", tabindex: "-1", "aria-label": "Lesson audio file" });
-  const audBtn = btn("Choose audio file", () => file.click(), "btn sm"), audTxt = h("span", { class: "dl-muted", "aria-live": "polite" });
+  const audBtn = btn("Choose audio file", () => file.click(), "btn sm"), audTxt = h("span", { class: "dl-muted", "aria-live": "polite" }), wc = h("span", { class: "dl-muted", id: "dlAuthWc" });
   const editBar = h("div", { class: "dl-editbar", hidden: true });
-  const out = h("div", {}); const preview = h("div", {}); const list = h("div", {});
+  const out = h("div", { class: "dl-form-out" }); const list = h("div", {});
+  let pvEl = null, pvKey = null, pvOpener = null, pvOv = "";
   const say = (text, cls) => { S.msg = { text, cls }; drawOut(); };
   file.addEventListener("change", async () => { const f = file.files[0]; if (!f) return; S.up = true; S.fname = f.name; say("Uploading audio…"); try { const r = await o.uploadAudio(f); S.audio = r.url; S.up = false; say("Audio uploaded."); } catch (e) { S.up = false; say("Audio upload failed: " + (e.message || e), "dl-err"); } file.value = ""; drawOut(); });
   src.addEventListener("input", () => { S.words = compareScript(src.value, "").words.script; drawOut(); });
   function drawOut() {
     audBtn.textContent = S.audio ? "Change audio" : "Choose audio file"; audBtn.disabled = S.up;
-    audTxt.textContent = S.up ? "Uploading…" : S.audio ? (S.fname ? S.fname + " · Audio ready" : "Audio ready") : "No audio yet (students need it)";
-    editBar.hidden = !S.lid; if (S.lid) editBar.replaceChildren(h("span", {}, "Editing: " + (S.ttl || title.value || "lesson") + (S.n ? " · version " + S.n : "")), btn("Start a new lesson", newLesson, "btn sm"));
+    audTxt.textContent = S.up ? "Uploading…" : S.audio ? (S.fname ? S.fname + " · Audio ready" : "Audio ready") : "No audio yet";
+    editBar.hidden = !S.lid; if (S.lid) editBar.replaceChildren(h("span", {}, "Editing: " + (S.ttl || title.value || "lesson") + (S.n ? " · v " + S.n : "")), btn("Start new", newLesson, "btn sm"));
     if (S.loaded && S.shownLid !== S.lid) { S.shownLid = S.lid; drawList(); }
     const kids = [];
     if (S.msg) kids.push(h("p", { class: S.msg.cls || "dl-muted", role: "status" }, S.msg.text));
-    kids.push(h("p", { class: "dl-muted" }, S.words + " words to write"));
-    kids.push(h("div", { class: "dl-row" }, btn("Preview as a student", previewIt, "btn", { disabled: S.words < 5 }), btn(S.lid ? "Save as a new version" : "Save lesson", save, "btn pri", { disabled: S.words < 5 })));
+    wc.textContent = S.words + " words";
+    const few = S.words < 5, dis = few ? { disabled: true, title: "Write at least 5 words first", "aria-describedby": "dlAuthWc" } : {};
+    kids.push(h("div", { class: "dl-actions" }, btn("Preview", previewIt, "btn", dis), btn(S.lid ? "Save new version" : "Save lesson", save, "btn pri", dis)));
     out.replaceChildren(...kids);
   }
-  // the student screen, marked here on the device (no AI, nothing saved); o.renderResult draws it exactly like the student result
-  function previewIt() {
-    const box = h("textarea", { rows: 6, spellcheck: "false", autocomplete: "off", "aria-label": "Write what you hear (preview)" }); const res = h("div", {});
-    preview.replaceChildren(h("div", { class: "dl-card" }, h("b", {}, "Student preview · nothing is saved"), S.audio ? audioPlayer(S.audio) : h("p", { class: "dl-muted" }, "No audio yet."), box,
-      h("div", { class: "dl-row" }, btn("Check (preview)", () => { const r = compareScript(src.value, box.value); r.script = src.value; r.ai = { corrections: r.corrections, vocabulary_upgrades: [] }; if (o.renderResult) o.renderResult(res, r); else res.textContent = r.pct + "%"; }, "btn pri")), res));
+  // the student screen in a large popup, marked here on the device (no AI, nothing saved); o.renderResult draws it like the student result
+  function closePv() {
+    if (!pvEl) return; document.removeEventListener("keydown", pvKey, true); pvEl.remove(); pvEl = null; document.body.style.overflow = pvOv;
+    const op = pvOpener; pvOpener = null; if (op && op.isConnected) op.focus();
   }
-  function newLesson() { S.lid = ""; S.audio = ""; S.fname = ""; S.ttl = ""; S.n = 0; S.words = 0; title.value = ""; src.value = ""; checked.checked = false; preview.replaceChildren(); say("New lesson."); }
+  function previewIt() {
+    if (pvEl) return;
+    pvOpener = document.activeElement; pvOv = document.body.style.overflow;
+    const box = h("textarea", { rows: 9, spellcheck: "false", autocomplete: "off", "aria-label": "Write what you hear (preview)" }); const res = h("div", { "aria-live": "polite" });
+    const body = h("div", { class: "dl dl-pvbody", tabindex: "-1" }, h("p", { class: "dl-muted" }, "Nothing is saved."), S.audio ? audioPlayer(S.audio) : h("p", { class: "dl-muted" }, "No audio yet."), box,
+      h("div", { class: "dl-row dl-pvcta" }, btn("Check (preview)", () => { const r = compareScript(src.value, box.value); r.script = src.value; r.ai = { corrections: r.corrections, vocabulary_upgrades: [] }; if (o.renderResult) o.renderResult(res, r); else res.textContent = r.pct + "%"; }, "btn pri")), res);
+    const xb = btn("✕", closePv, "btn sm iconbtn dl-pvx", { "aria-label": "Close preview" });
+    const modal = h("div", { class: "modal dl-pv", role: "dialog", "aria-modal": "true", "aria-labelledby": "dlPvT" }, h("div", { class: "mbox dl-pvbox" }, h("div", { class: "dl-pvhead" }, h("h3", { id: "dlPvT" }, "Student preview — " + (title.value.trim() || "Untitled")), xb), body));
+    modal.addEventListener("click", (e) => { if (e.target === modal) closePv(); });
+    pvKey = (e) => {
+      const dlg = document.getElementById("uiDlg"); if (dlg && !dlg.hidden) return; /* a confirm box on top owns Esc and Tab */
+      if (e.key === "Escape") { e.preventDefault(); closePv(); return; }
+      if (e.key !== "Tab") return;
+      const f = [...modal.querySelectorAll('button:not([disabled]),textarea,a[href],audio[controls],input,[tabindex]:not([tabindex="-1"])')].filter((x) => x.offsetParent !== null || x === document.activeElement); if (!f.length) return;
+      const first = f[0], last = f[f.length - 1], act = document.activeElement;
+      if (e.shiftKey && (act === first || !modal.contains(act))) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && (act === last || !modal.contains(act))) { e.preventDefault(); first.focus(); }
+    };
+    document.addEventListener("keydown", pvKey, true); document.body.style.overflow = "hidden"; document.body.append(modal); pvEl = modal; xb.focus();
+  }
+  function newLesson() { S.lid = ""; S.audio = ""; S.fname = ""; S.ttl = ""; S.n = 0; S.words = 0; title.value = ""; src.value = ""; checked.checked = false; closePv(); say("New lesson."); }
   async function save() {
-    if (!attest.checked) return say("Tick “I may use this recording and script with my class” first.", "dl-err");
+    if (!attest.checked) return say("Tick “I may use this recording and script” first.", "dl-err");
     try { const r = await o.staffApi("dictation/staff", { op: "save", lid: S.lid || undefined, title: title.value, script: src.value, checked: checked.checked, audio: S.audio }); S.lid = r.lid; S.ttl = title.value; S.n = r.n;
-      say("Saved version " + r.n + (r.audited ? " (checked against the audio: can be homework)." : " (not checked against the audio: practice only).") + " Approve it below before students can use it.", "dl-ok"); loadList(); }
+      say("Saved v " + r.n + (r.audited ? " (checked against the audio: can be homework)." : " (not checked against the audio: practice only).") + " Next: Approve below.", "dl-ok"); loadList(); }
     catch (e) { say("Not saved: " + (e.message || e), "dl-err"); }
   }
   const adm = (body, q) => o.ask({ title: q, ok: "Yes", onOk: async () => { try { await o.adminApi("admin/dictation", body); o.toast && o.toast("Done."); loadList(); } catch (e) { say(String(e.message || e), "dl-err"); } } });
   const when = (ts) => { const d = ts ? new Date(ts) : null; return d && !isNaN(d) ? d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : ""; };
   function drawList() {
-    if (!S.lessons.length) { list.replaceChildren(h("p", { class: "dl-muted" }, "No dictation lessons yet. Follow the steps above to make the first one.")); return; }
-    const pill = (t, cls) => h("span", { class: "dl-pill" + (cls ? " " + cls : "") }, t);
+    if (!S.lessons.length) { list.replaceChildren(h("p", { class: "dl-muted" }, "No lessons yet.")); return; }
+    const pill = (t, cls, tip) => h("span", { class: "dl-pill" + (cls ? " " + cls : ""), title: tip || null }, t);
     list.replaceChildren(h("div", { class: "dl-cards" }, ...S.lessons.map((L) => { const aud = ["GATE_PASS", "GATE_PASS_WITH_EXCLUSIONS", "SCRIPT_CHECKED"].includes(L.gate); const fresh = L.approved === L.cur; const mine = S.lid === L.lid;
-        const meta = ["Version " + L.cur, L.approved ? "Approved v" + L.approved + " (" + L.approvedMode + ")" : "Not approved", L.published ? "In the Library (v" + L.published + ")" : "Not in the Library", when(L.ts) ? "Saved " + when(L.ts) : "", "#" + String(L.lid).slice(0, 4)].filter(Boolean).join(" · ");
-        const pub = (cls) => btn("Publish to the selected slot", () => { const sl = o.getSlot ? o.getSlot() : null; if (!sl) return say("Pick a free Listening slot (book, test, part) or an Extra practice category at the top of Create first.", "dl-err"); adm({ op: "publish", lid: L.lid, bookId: sl.book, testId: sl.test, part: sl.part, cat: sl.cat || "" }, "Publish approved version " + L.approved + " of “" + L.title + "” to " + sl.label + "?"); }, cls);
+        const meta = ["v " + L.cur, L.approved ? "Approved v" + L.approved + " (" + L.approvedMode + ")" : "Not approved", L.published ? "In Library v" + L.published : "", when(L.ts)].filter(Boolean).join(" · ");
+        const pub = (cls) => btn("Publish", () => { const sl = o.getSlot ? o.getSlot() : null; if (!sl) return say("Pick a free Listening slot (book, test, part) or an Extra practice category at the top of Create first.", "dl-err"); adm({ op: "publish", lid: L.lid, bookId: sl.book, testId: sl.test, part: sl.part, cat: sl.cat || "" }, "Publish approved version " + L.approved + " of “" + L.title + "” to " + sl.label + "?"); }, cls);
         const canPub = L.approved && L.published !== L.approved; /* primary only when not yet in the Library at this version */
         const primary = !fresh ? btn("Approve for practice", () => adm({ op: "approve", lid: L.lid, n: L.cur, mode: "practice" }, "Approve version " + L.cur + " of “" + L.title + "” for practice?"), "btn sm pri") : canPub ? pub("btn sm pri") : null;
         const pubOld = L.approved && !(fresh && canPub) ? pub("btn sm") : null;
         const prac = fresh && L.approvedMode === "homework" ? btn("Approve for practice", () => adm({ op: "approve", lid: L.lid, n: L.cur, mode: "practice" }, "Approve version " + L.cur + " of “" + L.title + "” for practice?"), "btn sm") : null;
         const hw = !aud ? null : (fresh && L.approvedMode === "homework") ? null : btn("Approve for homework", () => adm({ op: "approve", lid: L.lid, n: L.cur, mode: "homework" }, "Approve version " + L.cur + " of “" + L.title + "” for homework? Students will be marked on it."), "btn sm");
-        return h("div", { class: "dl-card" + (mine ? " editing" : "") }, h("b", {}, L.title), h("p", { class: "dl-meta" }, meta),
-          h("div", { class: "dl-pills" }, aud ? pill("Checked against audio", "on") : pill("Practice only"), mine ? pill("Editing", "acc") : null),
-          aud ? null : h("p", { class: "dl-muted" }, "Homework needs the script checked against the audio."),
+        return h("div", { class: "dl-card" + (mine ? " editing" : "") }, h("b", { title: "#" + String(L.lid).slice(0, 4) }, L.title), h("p", { class: "dl-meta" }, meta),
+          h("div", { class: "dl-pills" }, aud ? pill("Checked against audio", "on") : pill("Practice only", "", "Homework needs the script checked against the audio."), mine ? pill("Editing", "acc") : null),
           h("div", { class: "dl-row" }, primary, hw, prac, pubOld, btn("Edit", () => edit(L.lid), "btn sm"),
             L.published ? btn("Unpublish", () => adm({ op: "unpublish", lid: L.lid }, "Remove “" + L.title + "” from the Library? Submitted results are kept."), "btn sm dl-unpub") : null)); })));
   }
@@ -284,23 +319,21 @@ export function mountAuthor(el, o) {
   }
   async function edit(lid) {
     try { const r = await o.staffApi("dictation/staff", { op: "get", lid }); const v = r.version; S.lid = lid; S.ttl = v.title || ""; S.n = v.n; S.fname = ""; title.value = v.title || ""; S.audio = v.audio || ""; attest.checked = true; checked.checked = !!v.audited;
-      src.value = typeof v.script === "string" ? v.script : oldScript(v); S.words = compareScript(src.value, "").words.script; preview.replaceChildren();
+      src.value = typeof v.script === "string" ? v.script : oldScript(v); S.words = compareScript(src.value, "").words.script; closePv();
       say("Editing “" + v.title + "” (version " + v.n + "). Saving creates a new version that needs approval again."); } catch (e) { say(String(e.message || e), "dl-err"); }
   }
   const oldScript = (v) => { try { const d = JSON.parse(v.json); const off = new Set(v.deselected || []); return d.transcript.sentences.filter((x) => x.enabled !== false && !off.has(x.id)).map((x) => x.cleanText).join(" "); } catch { return ""; } };
-  const guide = h("details", { class: "dl-guide", open: !store.get("md-dlguide2") || null, ontoggle: (e) => store.set("md-dlguide2", e.target.open ? 0 : 1) }, h("summary", {}, "How to make a dictation exercise (5 steps)"),
+  const guide = h("details", { class: "dl-guide" }, h("summary", {}, "How it works"),
     h("ol", {},
-      h("li", {}, h("b", {}, "Pick a slot "), "(book, test, Listening Part) or an Extra practice category at the top of Create. That is where students will find it."),
-      h("li", {}, h("b", {}, "Type a title and paste the script "), "of the recording. Students will write the whole script; capital letters, punctuation and “TOM:” labels are not marked, spelling and word endings are."),
-      h("li", {}, h("b", {}, "Upload the audio "), "(mp3 / m4a). Tick “I may use this recording…”. Tick “I checked the script against the audio” only if every word matches the recording: that is needed for homework."),
-      h("li", {}, h("b", {}, "Try it "), "with ", h("b", {}, "Preview as a student"), ", then ", h("b", {}, "Save lesson"), "."),
-      h("li", {}, "In ", h("b", {}, "Lessons"), " below: ", h("b", {}, "Approve for practice"), " (or for homework), then ", h("b", {}, "Publish to the selected slot"), ". To give it as homework, add it to an assignment in Classes.")),
-    h("p", { class: "dl-muted" }, "After a student submits, the app marks every word, the AI explains each mistake (also in Vietnamese) and suggests new words from the script; the mistakes go to the student's Error Notebook."),
-    h("div", { class: "dl-row" }, btn("Fill in a sample script", () => { title.value = "Sample: joining a club"; src.value = SAMPLE; attest.checked = true; S.words = compareScript(SAMPLE, "").words.script; say("Sample filled in (no audio: preview only)."); }, "btn sm")));
-  root.append(h("section", { class: "dl-sec" }, h("h3", {}, "Dictation lesson"), guide, editBar,
-      title, src, h("div", { class: "dl-aud" }, audBtn, file, audTxt),
-      h("label", { class: "dl-chk" }, attest, h("span", {}, "I may use this recording and script with my class")), h("label", { class: "dl-chk" }, checked, h("span", {}, "I checked the script against the audio (needed for homework)")),
-      out, preview),
+      h("li", {}, "Pick a slot at the top of Create."),
+      h("li", {}, "Add title, script and audio; tick the two boxes."),
+      h("li", {}, "Preview, Save, then Approve and Publish in Lessons.")),
+    h("div", { class: "dl-row" }, btn("Fill in a sample", () => { title.value = "Sample: joining a club"; src.value = SAMPLE; attest.checked = true; S.words = compareScript(SAMPLE, "").words.script; say("Sample filled in (no audio: preview only)."); }, "btn sm")));
+  root.append(h("section", { class: "dl-sec" }, h("h3", {}, "Dictation lesson"),
+      h("div", { class: "dl-form" }, guide, editBar, title, src, h("div", { class: "dl-aud dl-meta2" }, audBtn, file, audTxt, wc),
+        h("label", { class: "dl-chk" }, attest, h("span", {}, "I may use this recording and script")), h("label", { class: "dl-chk" }, checked, h("span", {}, "Script checked against the audio (needed for homework)")),
+        out)),
     h("section", { class: "dl-sec dl-lessons" }, h("h3", {}, "Lessons"), list));
+  list.replaceChildren(h("p", { class: "dl-muted", "aria-live": "polite" }, "Loading…"));
   drawOut(); loadList();
 }

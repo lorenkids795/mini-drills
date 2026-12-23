@@ -694,3 +694,16 @@ Deploy `index.html` **và** `functions/` (Diagnostics: "app 2026-11-06b · serve
 - [ ] Mở một bài bằng Edit: thanh "Editing: … · version N" + "Start a new lesson"; bấm "Start a new lesson" xóa tiêu đề, script, audio, tick, preview và thanh biến mất; thẻ bài đang sửa có viền accent + pill "Editing".
 - [ ] Mỗi thẻ chỉ một nút nền đặc: chưa duyệt = "Approve for practice"; đã duyệt chưa đăng = "Publish…"; không có nút bị làm mờ; "Approve for homework" chỉ khi script đã kiểm với audio; bản cũ đã duyệt có nút Publish phụ.
 - [ ] Unpublish (viền đỏ) hỏi trước, bài biến khỏi Library, kết quả đã nộp còn; Publish khi chưa chọn slot báo lỗi rõ.
+
+## Dictation — kết quả + khung tạo bài + popup Preview (12/2026)
+
+- [ ] Học sinh nộp bài dictation: 3 ô điểm cách đều, "Passed/Not passed" có chữ + dấu ✓/✗ (không chỉ màu); nút "Write it again" (một nút nền đặc) nằm ngay dưới điểm; 390px: ô thứ 3 chiếm cả hàng, nút full-width.
+- [ ] Bài trống / quá khác / dưới 10%: chỉ 1 câu thông báo, không lặp script hai lần, không lỗi console; "Script of the recording" vẫn mở được.
+- [ ] Giáo viên xem kết quả: không có nút "Write it again", có dòng "Submitted…"; "Submitted answers" chỉ hiện cho staff, học sinh không thấy.
+- [ ] Writing: mở một kết quả Writing — bố cục y như cũ, "Corrected essay" hiện và nút Copy vẫn chép được; trong Dictation không thấy khối Corrected essay.
+- [ ] Create › Dictation: khoảng cách giữa khối đều, ≥ 1280px danh sách bài 2 cột, 390px 1 cột, nút Preview/Save disabled có tooltip khi < 5 từ.
+- [ ] Preview: mở popup lớn (390px full màn hình); Esc đóng; nút ✕ đóng; Tab không thoát khỏi popup; đóng xong focus về nút Preview; nền không cuộn khi mở, cuộn lại bình thường sau khi đóng; mở/đóng 10 lần vẫn đúng.
+- [ ] Trong popup: Check (preview) hiện kết quả như học sinh, không có nút "Write it again", không lưu gì (Lessons không đổi); bấm "Start new"/Edit khi popup mở thì popup đóng.
+- [ ] Mở hộp xác nhận (Unpublish) khi popup đang mở: Esc chỉ đóng hộp xác nhận, không đóng popup.
+- [ ] Chế độ tối: chữ/viền trong popup và kết quả đọc rõ; tick 2 ô "attest/checked" vẫn lưu đúng.
+- [ ] Ctrl+F5 sau deploy: Admin › Users hiện APP_VERSION 2026-12-23a (module ui.js nạp mới qua bridge.js?v=).

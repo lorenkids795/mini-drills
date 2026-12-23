@@ -59,18 +59,20 @@ try {
   out.noRedo = (await post("dictation/practice", { exId: "${exId}" }))._status === 403 && (await post("dictation/submit", { exId: "${exId}", asgId: "A1", text: "again" })).status === "duplicate";
   // 3. authoring: script -> preview (marked on the device) -> save -> list
   const A = document.getElementById("a"); M.mountAuthor(A, { staffApi: (p, b) => okOr(p, b), adminApi: (p, b) => okOr(p, b), uploadAudio: async () => ({ url: "" }), getSlot: () => ({ book: "cam21", test: "t4", part: 2, label: "Cam 21 · Test 4 · Part 2" }), ask, toast: () => {} });
-  out.authorGuide = /How to make a dictation exercise/.test(txt(A));
+  out.authorGuide = /How it works/.test(txt(A));
   const src = A.querySelector("textarea"); src.value = "TOM: The museum opens at nine and closes at five on weekdays."; src.dispatchEvent(new Event("input")); A.querySelector("input[type=text]").value = "Museum";
-  out.authorWords = /11 words to write/.test(txt(A));
-  [...A.querySelectorAll("button")].find((b) => b.textContent === "Preview as a student").click(); await wait(30);
-  const pv = [...A.querySelectorAll("textarea")][1]; pv.value = "The museum open at nine"; [...A.querySelectorAll("button")].find((b) => b.textContent === "Check (preview)").click(); await wait(30);
-  out.authorPreview = /Student preview/.test(txt(A)) && /\\d+%/.test(txt(A));
+  out.authorWords = /11 words/.test(txt(A));
+  [...A.querySelectorAll("button")].find((b) => b.textContent === "Preview").click(); await wait(30);
+  const PV = document.querySelector(".modal.dl-pv"); /* the preview is a popup on <body>, not inside the author box */
+  const pv = PV && PV.querySelector("textarea"); pv.value = "The museum open at nine"; [...PV.querySelectorAll("button")].find((b) => b.textContent === "Check (preview)").click(); await wait(30);
+  out.authorPreview = !!PV && PV.getAttribute("role") === "dialog" && !!PV.querySelector("[aria-label=\"Close preview\"]") && /Student preview/.test(PV.textContent) && /\\d+%/.test(PV.textContent);
+  document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })); await wait(30); out.authorPreviewEsc = !document.querySelector(".modal.dl-pv");
   [...A.querySelectorAll("button")].find((b) => /Save lesson/.test(b.textContent)).click(); await wait(200); out.authorNeedsRights = /Tick “I may use/.test(txt(A));
   A.querySelector("#dlAttest").click(); [...A.querySelectorAll("button")].find((b) => /Save lesson/.test(b.textContent)).click(); await wait(400);
-  out.authorSaved = /Saved version 1/.test(txt(A)) && /practice only/.test(txt(A)) && /Museum/.test(txt(A)) && !!A.querySelector(".dl-card");
-  out.authorHomeworkBlockedForUnchecked = ![...A.querySelectorAll("button")].some((b) => b.textContent === "Approve for homework") && /Homework needs the script checked/.test(txt(A));
+  out.authorSaved = /Saved v 1/.test(txt(A)) && /practice only/.test(txt(A)) && /Museum/.test(txt(A)) && !!A.querySelector(".dl-card");
+  out.authorHomeworkBlockedForUnchecked = ![...A.querySelectorAll("button")].some((b) => b.textContent === "Approve for homework") && !!A.querySelector(".dl-pill[title*=\"Homework needs the script checked\"]");
   A.style.width = "340px"; await wait(50); out.authorFitsNarrowColumn = A.scrollWidth <= A.clientWidth + 1; A.style.width = "";
-  [...A.querySelectorAll("button")].find((b) => b.textContent === "Fill in a sample script").click(); await wait(30); out.authorSample = A.querySelector("input[type=text]").value === "Sample: joining a club" && /words to write/.test(txt(A));
+  [...A.querySelectorAll("button")].find((b) => b.textContent === "Fill in a sample").click(); await wait(30); out.authorSample = A.querySelector("input[type=text]").value === "Sample: joining a club" && / words/.test(txt(A));
   out.nodeGlobals = typeof process === "undefined";
 } catch (e) { out.error = String(e && e.stack || e); }
 const pre = document.createElement("pre"); pre.id = "selftest"; pre.textContent = JSON.stringify(out); document.body.append(pre);
