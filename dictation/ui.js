@@ -36,6 +36,7 @@ function css() {
 .dl-guide{border:1px solid var(--line);border-radius:var(--r-md,12px);padding:10px 14px;background:var(--surface-2,var(--surface))}.dl-guide summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}.dl-guide ol{margin:8px 0 4px;padding-left:1.3em;display:grid;gap:6px;line-height:1.6}.dl-guide p{margin:6px 0}
 .dl-cards{display:grid;gap:10px}.dl-card{border:1px solid var(--line);border-radius:var(--r-md,12px);padding:12px;display:grid;gap:8px;background:var(--surface)}.dl-card b{overflow-wrap:anywhere}.dl-pills{display:flex;flex-wrap:wrap;gap:6px}.dl-pill{font-size:var(--fs-xs,.78rem);padding:2px 8px;border-radius:999px;border:1px solid var(--line-2,var(--line));color:var(--muted)}.dl-pill.on{border-color:var(--good);color:var(--good)}
 .dl-list label{overflow-wrap:anywhere}
+.dl-hide{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;opacity:0}.dl-aud{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.dl-chk{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:4px 0;cursor:pointer;line-height:1.5;overflow-wrap:anywhere}.dl-chk input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent)}.dl-editbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--accent);border-radius:var(--r-sm,8px);background:var(--surface-2,var(--surface))}.dl-editbar[hidden]{display:none}.dl-lessons{border-top:1px solid var(--line);margin-top:10px;padding-top:14px}.dl-card .dl-row{gap:8px}.dl-card.editing{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.dl-meta{margin:0;color:var(--muted);font-size:var(--fs-sm,.84rem);line-height:1.5}.dl-pill.warn{border-color:var(--warn);color:var(--warn)}.dl-pill.acc{border-color:var(--accent);color:var(--accent);font-weight:700}.dl button.dl-unpub{background:transparent;color:var(--bad);border:1px solid var(--bad)}
 .dl-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}.dl-list li{display:flex;gap:8px;align-items:flex-start}.dl-table{width:100%;border-collapse:collapse}.dl-table td,.dl-table th{border-top:1px solid var(--line);padding:6px;text-align:left;vertical-align:top;font-size:var(--fs-sm,.84rem)}` }));
 }
 
@@ -222,20 +223,26 @@ const answerText = (r) => (r.answer ?? r.text ?? r.chosen ?? (Array.isArray(r.an
 const SAMPLE = "ANNA: Hello, I would like to join the photography club.\n\nTOM: Great. We meet on Thursday evenings at seven o'clock.\n\nANNA: Is there a membership fee?\n\nTOM: Yes, it costs twenty pounds a year, and new members get a free map of the city.";
 export function mountAuthor(el, o) {
   // (11/2026, owner) "write the script" lessons: the teacher pastes the script of the recording; students write it all; the server marks it.
-  css(); const S = { lid: "", audio: "", lessons: [], msg: null, words: 0 };
+  css(); const S = { lid: "", audio: "", lessons: [], msg: null, words: 0, up: false, ttl: "", n: 0, loaded: false, shownLid: "" };
   const root = h("div", { class: "dl" }); el.replaceChildren(root);
   const title = h("input", { type: "text", "aria-label": "Lesson title", placeholder: "Lesson title" });
   const src = h("textarea", { rows: 10, spellcheck: "false", "aria-label": "Script of the recording", placeholder: "Paste the script of the recording here. One speaker turn per paragraph; “TOM:” labels are optional and are not marked." });
   const attest = h("input", { type: "checkbox", id: "dlAttest" }), checked = h("input", { type: "checkbox", id: "dlChecked" });
-  const file = h("input", { type: "file", accept: "audio/*", "aria-label": "Lesson audio file" });
+  const file = h("input", { type: "file", accept: "audio/*", class: "dl-hide", tabindex: "-1", "aria-label": "Lesson audio file" });
+  const audBtn = btn("Choose audio file", () => file.click(), "btn sm"), audTxt = h("span", { class: "dl-muted", "aria-live": "polite" });
+  const editBar = h("div", { class: "dl-editbar", hidden: true });
   const out = h("div", {}); const preview = h("div", {}); const list = h("div", {});
   const say = (text, cls) => { S.msg = { text, cls }; drawOut(); };
-  file.addEventListener("change", async () => { const f = file.files[0]; if (!f) return; say("Uploading audio…"); try { const r = await o.uploadAudio(f); S.audio = r.url; say("Audio uploaded."); } catch (e) { say("Audio upload failed: " + (e.message || e), "dl-err"); } });
+  file.addEventListener("change", async () => { const f = file.files[0]; if (!f) return; S.up = true; S.fname = f.name; say("Uploading audio…"); try { const r = await o.uploadAudio(f); S.audio = r.url; S.up = false; say("Audio uploaded."); } catch (e) { S.up = false; say("Audio upload failed: " + (e.message || e), "dl-err"); } file.value = ""; drawOut(); });
   src.addEventListener("input", () => { S.words = compareScript(src.value, "").words.script; drawOut(); });
   function drawOut() {
+    audBtn.textContent = S.audio ? "Change audio" : "Choose audio file"; audBtn.disabled = S.up;
+    audTxt.textContent = S.up ? "Uploading…" : S.audio ? (S.fname ? S.fname + " · Audio ready" : "Audio ready") : "No audio yet (students need it)";
+    editBar.hidden = !S.lid; if (S.lid) editBar.replaceChildren(h("span", {}, "Editing: " + (S.ttl || title.value || "lesson") + (S.n ? " · version " + S.n : "")), btn("Start a new lesson", newLesson, "btn sm"));
+    if (S.loaded && S.shownLid !== S.lid) { S.shownLid = S.lid; drawList(); }
     const kids = [];
     if (S.msg) kids.push(h("p", { class: S.msg.cls || "dl-muted", role: "status" }, S.msg.text));
-    kids.push(h("p", { class: "dl-muted" }, S.words + " words to write" + (S.audio ? " · audio added" : " · no audio yet (students need it)")));
+    kids.push(h("p", { class: "dl-muted" }, S.words + " words to write"));
     kids.push(h("div", { class: "dl-row" }, btn("Preview as a student", previewIt, "btn", { disabled: S.words < 5 }), btn(S.lid ? "Save as a new version" : "Save lesson", save, "btn pri", { disabled: S.words < 5 })));
     out.replaceChildren(...kids);
   }
@@ -245,27 +252,38 @@ export function mountAuthor(el, o) {
     preview.replaceChildren(h("div", { class: "dl-card" }, h("b", {}, "Student preview · nothing is saved"), S.audio ? audioPlayer(S.audio) : h("p", { class: "dl-muted" }, "No audio yet."), box,
       h("div", { class: "dl-row" }, btn("Check (preview)", () => { const r = compareScript(src.value, box.value); r.script = src.value; r.ai = { corrections: r.corrections, vocabulary_upgrades: [] }; if (o.renderResult) o.renderResult(res, r); else res.textContent = r.pct + "%"; }, "btn pri")), res));
   }
+  function newLesson() { S.lid = ""; S.audio = ""; S.fname = ""; S.ttl = ""; S.n = 0; S.words = 0; title.value = ""; src.value = ""; checked.checked = false; preview.replaceChildren(); say("New lesson."); }
   async function save() {
     if (!attest.checked) return say("Tick “I may use this recording and script with my class” first.", "dl-err");
-    try { const r = await o.staffApi("dictation/staff", { op: "save", lid: S.lid || undefined, title: title.value, script: src.value, checked: checked.checked, audio: S.audio }); S.lid = r.lid;
+    try { const r = await o.staffApi("dictation/staff", { op: "save", lid: S.lid || undefined, title: title.value, script: src.value, checked: checked.checked, audio: S.audio }); S.lid = r.lid; S.ttl = title.value; S.n = r.n;
       say("Saved version " + r.n + (r.audited ? " (checked against the audio: can be homework)." : " (not checked against the audio: practice only).") + " Approve it below before students can use it.", "dl-ok"); loadList(); }
     catch (e) { say("Not saved: " + (e.message || e), "dl-err"); }
   }
+  const adm = (body, q) => o.ask({ title: q, ok: "Yes", onOk: async () => { try { await o.adminApi("admin/dictation", body); o.toast && o.toast("Done."); loadList(); } catch (e) { say(String(e.message || e), "dl-err"); } } });
+  const when = (ts) => { const d = ts ? new Date(ts) : null; return d && !isNaN(d) ? d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : ""; };
+  function drawList() {
+    if (!S.lessons.length) { list.replaceChildren(h("p", { class: "dl-muted" }, "No dictation lessons yet. Follow the steps above to make the first one.")); return; }
+    const pill = (t, cls) => h("span", { class: "dl-pill" + (cls ? " " + cls : "") }, t);
+    list.replaceChildren(h("div", { class: "dl-cards" }, ...S.lessons.map((L) => { const aud = ["GATE_PASS", "GATE_PASS_WITH_EXCLUSIONS", "SCRIPT_CHECKED"].includes(L.gate); const fresh = L.approved === L.cur; const mine = S.lid === L.lid;
+        const meta = ["Version " + L.cur, L.approved ? "Approved v" + L.approved + " (" + L.approvedMode + ")" : "Not approved", L.published ? "In the Library (v" + L.published + ")" : "Not in the Library", when(L.ts) ? "Saved " + when(L.ts) : "", "#" + String(L.lid).slice(0, 4)].filter(Boolean).join(" · ");
+        const pub = (cls) => btn("Publish to the selected slot", () => { const sl = o.getSlot ? o.getSlot() : null; if (!sl) return say("Pick a free Listening slot (book, test, part) or an Extra practice category at the top of Create first.", "dl-err"); adm({ op: "publish", lid: L.lid, bookId: sl.book, testId: sl.test, part: sl.part, cat: sl.cat || "" }, "Publish approved version " + L.approved + " of “" + L.title + "” to " + sl.label + "?"); }, cls);
+        const canPub = L.approved && L.published !== L.approved; /* primary only when not yet in the Library at this version */
+        const primary = !fresh ? btn("Approve for practice", () => adm({ op: "approve", lid: L.lid, n: L.cur, mode: "practice" }, "Approve version " + L.cur + " of “" + L.title + "” for practice?"), "btn sm pri") : canPub ? pub("btn sm pri") : null;
+        const pubOld = L.approved && !(fresh && canPub) ? pub("btn sm") : null;
+        const prac = fresh && L.approvedMode === "homework" ? btn("Approve for practice", () => adm({ op: "approve", lid: L.lid, n: L.cur, mode: "practice" }, "Approve version " + L.cur + " of “" + L.title + "” for practice?"), "btn sm") : null;
+        const hw = !aud ? null : (fresh && L.approvedMode === "homework") ? null : btn("Approve for homework", () => adm({ op: "approve", lid: L.lid, n: L.cur, mode: "homework" }, "Approve version " + L.cur + " of “" + L.title + "” for homework? Students will be marked on it."), "btn sm");
+        return h("div", { class: "dl-card" + (mine ? " editing" : "") }, h("b", {}, L.title), h("p", { class: "dl-meta" }, meta),
+          h("div", { class: "dl-pills" }, aud ? pill("Checked against audio", "on") : pill("Practice only"), mine ? pill("Editing", "acc") : null),
+          aud ? null : h("p", { class: "dl-muted" }, "Homework needs the script checked against the audio."),
+          h("div", { class: "dl-row" }, primary, hw, prac, pubOld, btn("Edit", () => edit(L.lid), "btn sm"),
+            L.published ? btn("Unpublish", () => adm({ op: "unpublish", lid: L.lid }, "Remove “" + L.title + "” from the Library? Submitted results are kept."), "btn sm dl-unpub") : null)); })));
+  }
   async function loadList() {
     try { const r = await o.staffApi("dictation/staff", { op: "list" }); S.lessons = (r.lessons || []).sort((x, y) => (y.ts || 0) - (x.ts || 0)); } catch (e) { list.replaceChildren(h("p", { class: "dl-err", text: "Could not load the lessons: " + (e.message || e) })); return; }
-    const adm = (body, q) => o.ask({ title: q, ok: "Yes", onOk: async () => { try { await o.adminApi("admin/dictation", body); o.toast && o.toast("Done."); loadList(); } catch (e) { say(String(e.message || e), "dl-err"); } } });
-    if (!S.lessons.length) { list.replaceChildren(h("p", { class: "dl-muted" }, "No dictation lessons yet. Follow the steps above to make the first one.")); return; }
-    const pill = (t, on) => h("span", { class: "dl-pill" + (on ? " on" : "") }, t);
-    list.replaceChildren(h("div", { class: "dl-cards" }, ...S.lessons.map((L) => { const aud = ["GATE_PASS", "GATE_PASS_WITH_EXCLUSIONS", "SCRIPT_CHECKED"].includes(L.gate); const fresh = L.approved === L.cur;
-        return h("div", { class: "dl-card" }, h("b", {}, L.title), h("div", { class: "dl-pills" }, pill("Version " + L.cur), pill(aud ? "Checked against audio" : "Not checked · practice only", aud), pill(L.approved ? "Approved v" + L.approved + " · " + L.approvedMode : "Not approved", !!L.approved), pill(L.published ? "In the Library (v" + L.published + ")" : "Not in the Library", !!L.published)),
-          h("div", { class: "dl-row" }, btn("Edit", () => edit(L.lid), "btn sm"),
-            btn("Approve for practice", () => adm({ op: "approve", lid: L.lid, n: L.cur, mode: "practice" }, "Approve version " + L.cur + " of “" + L.title + "” for practice?"), "btn sm", { disabled: fresh && L.approvedMode === "practice" }),
-            btn("Approve for homework", () => adm({ op: "approve", lid: L.lid, n: L.cur, mode: "homework" }, "Approve version " + L.cur + " of “" + L.title + "” for homework? Students will be marked on it."), "btn sm", { disabled: !aud || (fresh && L.approvedMode === "homework"), title: aud ? "" : "Not checked against the audio: practice only" }),
-            btn("Publish to the selected slot", () => { const sl = o.getSlot ? o.getSlot() : null; if (!sl) return say("Pick a free Listening slot (book, test, part) or an Extra practice category at the top of Create first.", "dl-err"); adm({ op: "publish", lid: L.lid, bookId: sl.book, testId: sl.test, part: sl.part, cat: sl.cat || "" }, "Publish approved version " + L.approved + " of “" + L.title + "” to " + sl.label + "?"); }, "btn sm", { disabled: !L.approved }),
-            L.published ? btn("Unpublish", () => adm({ op: "unpublish", lid: L.lid }, "Remove “" + L.title + "” from the Library? Submitted results are kept."), "btn sm bad") : null)); })));
+    S.loaded = true; S.shownLid = S.lid; drawList();
   }
   async function edit(lid) {
-    try { const r = await o.staffApi("dictation/staff", { op: "get", lid }); const v = r.version; S.lid = lid; title.value = v.title || ""; S.audio = v.audio || ""; attest.checked = true; checked.checked = !!v.audited;
+    try { const r = await o.staffApi("dictation/staff", { op: "get", lid }); const v = r.version; S.lid = lid; S.ttl = v.title || ""; S.n = v.n; S.fname = ""; title.value = v.title || ""; S.audio = v.audio || ""; attest.checked = true; checked.checked = !!v.audited;
       src.value = typeof v.script === "string" ? v.script : oldScript(v); S.words = compareScript(src.value, "").words.script; preview.replaceChildren();
       say("Editing “" + v.title + "” (version " + v.n + "). Saving creates a new version that needs approval again."); } catch (e) { say(String(e.message || e), "dl-err"); }
   }
@@ -279,9 +297,10 @@ export function mountAuthor(el, o) {
       h("li", {}, "In ", h("b", {}, "Lessons"), " below: ", h("b", {}, "Approve for practice"), " (or for homework), then ", h("b", {}, "Publish to the selected slot"), ". To give it as homework, add it to an assignment in Classes.")),
     h("p", { class: "dl-muted" }, "After a student submits, the app marks every word, the AI explains each mistake (also in Vietnamese) and suggests new words from the script; the mistakes go to the student's Error Notebook."),
     h("div", { class: "dl-row" }, btn("Fill in a sample script", () => { title.value = "Sample: joining a club"; src.value = SAMPLE; attest.checked = true; S.words = compareScript(SAMPLE, "").words.script; say("Sample filled in (no audio: preview only)."); }, "btn sm")));
-  root.append(h("section", { class: "dl-sec" }, h("h3", {}, "Dictation lesson"), guide,
-      title, src, h("label", { class: "dl-opt" }, attest, "I may use this recording and script with my class"), h("label", { class: "dl-opt" }, checked, "I checked the script against the audio (needed for homework)"),
-      h("div", { class: "dl-row" }, h("span", { class: "dl-muted" }, "Audio:"), file), h("div", { class: "dl-row" }, btn("New lesson", () => { S.lid = ""; S.audio = ""; S.words = 0; title.value = ""; src.value = ""; checked.checked = false; preview.replaceChildren(); say("New lesson."); }, "btn sm")), out, preview),
-    h("section", { class: "dl-sec" }, h("h3", {}, "Lessons"), list));
+  root.append(h("section", { class: "dl-sec" }, h("h3", {}, "Dictation lesson"), guide, editBar,
+      title, src, h("div", { class: "dl-aud" }, audBtn, file, audTxt),
+      h("label", { class: "dl-chk" }, attest, h("span", {}, "I may use this recording and script with my class")), h("label", { class: "dl-chk" }, checked, h("span", {}, "I checked the script against the audio (needed for homework)")),
+      out, preview),
+    h("section", { class: "dl-sec dl-lessons" }, h("h3", {}, "Lessons"), list));
   drawOut(); loadList();
 }

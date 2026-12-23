@@ -68,7 +68,7 @@ try {
   [...A.querySelectorAll("button")].find((b) => /Save lesson/.test(b.textContent)).click(); await wait(200); out.authorNeedsRights = /Tick “I may use/.test(txt(A));
   A.querySelector("#dlAttest").click(); [...A.querySelectorAll("button")].find((b) => /Save lesson/.test(b.textContent)).click(); await wait(400);
   out.authorSaved = /Saved version 1/.test(txt(A)) && /practice only/.test(txt(A)) && /Museum/.test(txt(A)) && !!A.querySelector(".dl-card");
-  out.authorHomeworkBlockedForUnchecked = [...A.querySelectorAll("button")].filter((b) => b.textContent === "Approve for homework").some((b) => b.disabled);
+  out.authorHomeworkBlockedForUnchecked = ![...A.querySelectorAll("button")].some((b) => b.textContent === "Approve for homework") && /Homework needs the script checked/.test(txt(A));
   A.style.width = "340px"; await wait(50); out.authorFitsNarrowColumn = A.scrollWidth <= A.clientWidth + 1; A.style.width = "";
   [...A.querySelectorAll("button")].find((b) => b.textContent === "Fill in a sample script").click(); await wait(30); out.authorSample = A.querySelector("input[type=text]").value === "Sample: joining a club" && /words to write/.test(txt(A));
   out.nodeGlobals = typeof process === "undefined";

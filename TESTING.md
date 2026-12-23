@@ -686,3 +686,11 @@ Deploy `index.html` **và** `functions/` (Diagnostics: "app 2026-11-06b · serve
 
 ## Giai đoạn 3 — Đổi email (chưa làm)
 - [ ] Email cũ bị từ chối; email mới đăng nhập bằng **mật khẩu cũ**; XP, bài làm, flashcard còn nguyên.
+
+## Dictation — hộp tạo bài (admin, Create › Listening), bản gọn (12/2026)
+
+- [ ] 390px và ≥ 1280px, sáng + tối: thứ tự Tiêu đề → Script → Audio → 2 ô tick → trạng thái → Preview/Save; không tràn ngang, chữ đọc được.
+- [ ] "Choose audio file" chọn file: hiện "Uploading…" rồi "<tên file> · Audio ready", nút đổi thành "Change audio"; Tab chỉ dừng ở nút (không dừng ở ô file ẩn); chọn lại cùng file vẫn chạy.
+- [ ] Mở một bài bằng Edit: thanh "Editing: … · version N" + "Start a new lesson"; bấm "Start a new lesson" xóa tiêu đề, script, audio, tick, preview và thanh biến mất; thẻ bài đang sửa có viền accent + pill "Editing".
+- [ ] Mỗi thẻ chỉ một nút nền đặc: chưa duyệt = "Approve for practice"; đã duyệt chưa đăng = "Publish…"; không có nút bị làm mờ; "Approve for homework" chỉ khi script đã kiểm với audio; bản cũ đã duyệt có nút Publish phụ.
+- [ ] Unpublish (viền đỏ) hỏi trước, bài biến khỏi Library, kết quả đã nộp còn; Publish khi chưa chọn slot báo lỗi rõ.

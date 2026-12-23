@@ -1,0 +1,58 @@
+# DESIGN — màu, token, component, dark mode
+
+> Nguồn thật là `<style>` trong `index.html` (dòng ~22–50: `:root`, dark media, `[data-theme=dark]`; dòng ~1547–1554: biến phụ). Lịch sử đổi màu: docs/CHANGELOG.md mục 32, 33, 47, 60.
+
+## Biến màu chính (sáng → tối)
+
+| Biến | Sáng | Tối | Dùng cho |
+|---|---|---|---|
+| `--bg` | #f2f4f8 | #0f1420 | nền trang |
+| `--surface` / `--surface-2` | #fff / #fff | #171e2e / #1d2538 | thẻ / khối lồng trong khối |
+| `--elev` | #fff | #222c42 | popover, bottom sheet, menu |
+| `--ink` / `--muted` | #14213d / #535e74 | #e7ecf5 / #a6b0c5 | chữ / chữ phụ |
+| `--line` / `--line-2` / `--line-strong` | #d8dee8 / #858fa3 / #c5ccd9 | #2b3550 / #6b7899 / #5d6c95 | viền / viền ô nhập (3:1) / viền rõ |
+| `--accent` / `--accent-ink` | #2347d6 / #fff | #8fa8ff / #0f1420 | nút chính, focus |
+| `--hl` / `--hl-soft` | #ffe45c / #fff3b0 | #f2d264 / #3a3218 | highlight (logo dùng `#ffe928` cố định) |
+| `--good` `--good-bg` `--bad` `--bad-bg` `--bad-ink` `--warn` | | | đúng / sai / cảnh báo |
+| `--fill-bg` `--fill-line` | hl-soft + ink | surface-2 + accent | ô điền chỗ trống (không nền vàng ở dark) |
+| `--dis-op` | .5 | .72 | nút disabled |
+| `--ch0…3` | | | 4 đường biểu đồ |
+| `--ta/--tal`, `--cc/--ccl` | | | nhận xét Writing TA / CC |
+| `--mk-y/g/p/b` | | | bút tô Reading |
+| `--gold-* --silv-* --brz-*` | | | huy chương (màu riêng đã chốt) |
+| `--lm-w/l/r/s`, `--lm-amber`, `--you-bg`, `--track`, `--nav`, `--nav-ink` | | | Learning Materials, Leaderboard |
+| `--star`, `--done`, `--more` | | | sao chấm Speaking, nút Done / More time |
+
+**Thêm màu mới**: khai báo đủ 3 chỗ (`:root`, `@media (prefers-color-scheme: dark){:root:not([data-theme="light"])}`, `:root[data-theme="dark"]`), tương phản chữ ≥ 4.5:1 cả sáng và tối (`node tests/contrast.js`, `tests/contrast-rules.js`).
+
+**Màu viết cứng có chủ đích** (không đổi nếu không được yêu cầu): logo/nền `--hl` với chữ `#14213d`, nền `#ffe928` của logo đăng nhập, gradient tím hero Leaderboard + trang đăng nhập, chữ trắng trên ô kỹ năng L/R/W/S, tier quà, bìa sách `hsl(số sách × 47)`, avatar chữ.
+
+## Token cỡ chữ / bo góc
+`--fs-xs .78 · --fs-sm .84 · --fs-body .9 · --fs-md 1 · --fs-lg 1.15rem`; `--r-xs 4 · --r-sm 8 · --r-md 12 · --r-lg 16px · --r-pill`. Không thêm cỡ lẻ (trừ chữ bài đọc, biểu đồ, Leaderboard, trang đăng nhập). Font: `--font` Be Vietnam Pro, `--mono` IBM Plex Mono.
+
+## Component dùng chung
+`.btn` (`.sm`, `.sec`, `.bad`, `.iconbtn`; cao ≥ 40px, cảm ứng ≥ 44px) · `.pill` (`.role`, `.tst`, `.pend`) · `.seg` (nút liền) · `.lucard` · `.essay` (bài viết) · `.modal`/`.mbox` · `#uiDlg` (hộp xác nhận chung `uiAsk`/`uiGate`) · `.msheet` (bottom sheet) · `.fxpop` (popover) · icon SVG nét (`ICO_EDIT`, `ICO_DEL`, `ICO_SPK`, `ICO_GEAR`, `ICO_FLAME`, `SKSVG`, `DICO`, `LM_ICO`).
+
+⚠ Tên class đã bị CSS điện thoại dùng: **không dùng lại `.lt`, `.rl`, `.ic`**. `.rmhl` chỉ dùng trong `.rmhd2`.
+
+## Responsive
+Điện thoại `@media (max-width:640px)`, thử 390px; máy tính ≥ 1280px. Sidebar ≥ 1024px cột 208px, < 1024px drawer. Sticky ở đáy điện thoại không được che ô nhập (`:has(…:focus)`).
+
+## Nguyên tắc UI/UX (nguyên văn CLAUDE.md 5b cũ)
+
+Áp dụng mặc định mỗi khi tạo mới hoặc sửa trang, component hay tương tác, không chỉ cho một task, ở **mọi vai trò**: học sinh, giáo viên, admin, tester, Homework Assistant (và trang đăng nhập). Sticky control, animation, hiệu ứng chỉ dùng khi thật sự giúp việc học, không áp dụng máy móc từ trang thương mại điện tử. Nguồn: ghi chú "15 Product Page Mistakes + 3 Advanced Improvements" (10/2026); chỉ lấy **nguyên lý**, không chép mô-típ trang bán hàng vào web học tập.
+
+1. **Visual hierarchy**: mỗi màn hình/bước chỉ một tâm điểm và **một CTA chính** (Start / Check / Submit / Revise / Next); phân cấp bằng cỡ, độ đậm, màu. Tiêu đề nổi nhưng không "hét" (không ALL CAPS, không chiếm nửa màn hình).
+2. **Consistency**: dùng biến màu có sẵn (mục 5.4) và component có sẵn (`.btn`, `.pill`, `.seg`, `.lucard`…) trước khi tạo cái mới; một font (`--font`, `--mono` cho số/mã), icon SVG **nét** cùng stroke/cỡ (không trộn filled/outline, không emoji làm icon chức năng); radius, shadow, divider mảnh, spacing và lề trái theo cùng một hệ.
+3. **Readability & accessibility**: tương phản chữ ≥ 4.5:1 (chữ lớn/icon ≥ 3:1) ở **cả sáng và tối**, kể cả icon nằm trên ảnh/biểu đồ (cho nền hoặc viền); line-height đoạn văn ≥ 1.6; vùng bấm ≥ 44px; có focus-visible / hover / disabled rõ; đúng/sai không chỉ bằng màu (thêm ✓/✗ hoặc chữ); control có tên truy cập được (`aria-label`/`<label>`), bỏ nhãn thừa ngoài màn hình nhưng **không** bỏ nhãn cho trình đọc màn hình; tôn trọng `prefers-reduced-motion`.
+4. **Clarity & concision**: label, badge, hướng dẫn, CTA ngắn và đúng nghĩa, không lặp ("20% off", không "20% OFF DISCOUNT"); nút ghi rõ hành động và hệ quả (vd. "Submit test · 20 questions", không "Continue" mơ hồ khi thực ra là nộp bài); tên bài cố định, thông tin thay đổi (độ khó, số câu, mức, trạng thái) đặt riêng, không nhét vào tiêu đề.
+5. **Proximity & information flow**: sắp theo luồng **hiểu nhiệm vụ → làm → nhận feedback → sửa/tiếp tục**; metadata cần để quyết định (mục tiêu, độ khó, thời gian, tiến độ) nằm sát tên bài; feedback nằm **ngay cạnh** câu/ô trả lời; control cùng tác vụ đặt cạnh nhau; khoảng cách trong nhóm nhỏ hơn khoảng cách giữa các nhóm.
+6. **Responsive & real-content robustness**: thử 390px và ≥ 1280px, sáng/tối, nội dung dài/ngắn, tiếng Anh/Việt, biểu đồ/ảnh sáng-tối, trạng thái trống / lỗi / loading / disabled; không tràn ngang, không che nội dung, biểu đồ vẫn đọc đúng số, đơn vị, trục.
+7. **Reduce friction**: bớt thao tác thừa, giữ ngữ cảnh và tiến độ (vd. biểu đồ dính bên cạnh khi viết, thanh stage dính). Sticky bar, animation, preset chỉ thêm khi thật sự giảm thao tác; sticky ở đáy điện thoại không được che ô nhập/lựa chọn/bàn phím; không để "Next" thay "Revise" khi người học còn cần sửa.
+
+**Quy trình**
+- *Trước khi code*: nêu mục tiêu người dùng, vấn đề UI/UX cụ thể (màn hình → vị trí → bằng chứng → ảnh hưởng tới học sinh), component và biến màu đang có.
+- *Khi code*: giải pháp tối giản, nhất quán; không đổi logic chấm điểm, dữ liệu câu hỏi, quyền hay giao diện ngoài phạm vi task.
+- *Sau khi code*: tự rà 7 nguyên tắc, các trạng thái tương tác, mobile/desktop, sáng/tối; sửa lỗi tìm thấy. Phần tổng kết gửi người dùng nêu ngắn: **đã áp dụng nguyên tắc nào, đã kiểm tra gì (tự động / chưa xem trên trình duyệt), còn giới hạn gì**.
+- Xung đột với yêu cầu cụ thể: giải thích trade-off, chọn phương án giữ chức năng, dễ dùng và nhất quán; **không** ưu tiên "đẹp" nếu làm giảm hiệu quả học tập.
+
