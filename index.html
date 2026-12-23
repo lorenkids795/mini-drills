@@ -554,7 +554,15 @@ td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:now
 .exlist h4{font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:12px 0 4px}
 .exlist label{display:flex;gap:10px;align-items:center;padding:.3rem 0;font-size:var(--fs-body);cursor:pointer}
 .exlist input{accent-color:var(--accent)}
-.create{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding-top:18px}
+#v-create{display:flex;flex-direction:column;gap:var(--sp-5);max-width:960px;margin-inline:auto;width:100%}#v-create .cpslot{margin-top:0}
+.create{display:block;padding-top:0}#cpEditor{display:flex;flex-direction:column;gap:var(--sp-5)}#cpEditor>.step{margin:0}
+.cpPv{z-index:50;padding:var(--sp-4)}.cpPv[hidden]{display:none}.cpPvBox{width:min(1100px,94vw);max-height:min(88vh,900px);padding:0;display:flex;flex-direction:column;overflow:hidden}
+.cpPvHd{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-4);flex-wrap:wrap;padding:var(--sp-4) var(--sp-5);border-bottom:1px solid var(--line);background:var(--surface)}.cpPvHd h3{margin:0}.cpPvHd .cpt{margin:0}.cpPvX{min-width:44px;min-height:44px}
+.cpPvBody{flex:1 1 auto;overflow:auto;padding:var(--sp-5);min-height:120px}
+.cpPvFt{display:flex;justify-content:flex-end;padding:var(--sp-4) var(--sp-5);border-top:1px solid var(--line);background:var(--surface)}.cpPvFt:empty{display:none}.cpPvFt .cpaddbar{margin-top:0}
+.cpact{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}.cpact .btn{min-height:44px}.cprdy{color:var(--ok);font-weight:600}
+body.cppvlock{overflow:hidden}
+@media (max-width:640px){.cpPv{padding:0}.cpPvBox{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:none;border-radius:0;border:0}.cpPvHd{padding:var(--sp-4)}.cpPvBody{padding:var(--sp-4)}.cpPvFt{padding:var(--sp-4)}}
 /* Create › Pick a free slot (Book select + Test 1-4 + one row of Part / Passage / Task slots) */
 .cpslot{background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-lg);padding:16px;margin-top:6px}
 .cpslot h3{margin:0 0 12px}
@@ -571,8 +579,6 @@ td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:now
 .cpwarn{background:var(--hl-soft);color:var(--ink);border:1px solid var(--warn);border-radius:var(--r-md);padding:10px 12px;font-size:var(--fs-sm);margin-top:10px}
 .cpaddbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
 .cpslhd{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}.cpslhd h3{margin:0}#cpAddTop .cpaddbar{margin-top:0}#cpAddTop .cpok{margin:6px 0 0}
-.cpvhd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.cpvhd h3{margin:0}.cpvact{display:flex;gap:6px;flex-wrap:wrap}
-.create.cpwide{grid-template-columns:minmax(0,1fr)}.create.cpwide>#cpEditor{display:none}
 .rdrv .rdnote{margin:8px 0 0;color:var(--muted);font-size:var(--fs-body);line-height:1.6}.rdrv .rdnote.warn{color:var(--warn)}
 .rdrv .rdmain{margin-top:10px}.rdrv.cmp{padding-bottom:10px}.rdrv.cmp .rdflow{margin-bottom:4px}
 .rdvers{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
@@ -595,7 +601,6 @@ td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:now
 .rmpsgt{margin:0 0 6px}
 @media (max-width:640px){.rmhd2 .rmtools{width:100%;justify-content:flex-start}.rmstepsel{flex:1 1 auto}}
 .cpok{margin-top:8px}
-@media (max-width:900px){.create{grid-template-columns:minmax(0,1fr)}}
 .create h3{font-size:1.05rem;margin-bottom:6px}
 .create .step{margin-bottom:22px}
 .create p{margin:0 0 10px;color:var(--muted);font-size:var(--fs-body)}
@@ -1849,12 +1854,12 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
         <div class="step alstep" id="rdBox" hidden></div>
         <div class="step alstep" id="wsBox" hidden></div>
       </div>
-      <div>
-        <div class="cpvhd"><h3>Preview and add</h3><div class="cpvact"><button type="button" class="btn sm" id="cpGoAdd" data-act="cp-goadd" hidden>Add to slot ↑</button><button type="button" class="btn sm" id="cpWide" data-act="cp-wide" aria-pressed="false" aria-controls="cpEditor" hidden>Hide editor</button></div></div>
-        <div class="cpt" id="cpView" role="tablist" aria-label="Preview mode"><button type="button" role="tab" data-act="cp-view" data-v="sum" aria-selected="true">Summary View</button><button type="button" role="tab" data-act="cp-view" data-v="stu" aria-selected="false">Student View Preview</button></div>
-        <div id="createPrev"></div>
-      </div>
     </div>
+    <div class="modal cpPv" id="cpPv" hidden role="dialog" aria-modal="true" aria-labelledby="cpPvT"><div class="mbox cpPvBox">
+      <div class="cpPvHd"><h3 id="cpPvT">Preview</h3><div class="cpt" id="cpView" role="tablist" aria-label="Preview mode"><button type="button" role="tab" data-act="cp-view" data-v="sum" aria-selected="true">Summary View</button><button type="button" role="tab" data-act="cp-view" data-v="stu" aria-selected="false">Student View Preview</button></div><button type="button" class="btn sm cpPvX" data-act="cp-pv-close" aria-label="Close preview">✕</button></div>
+      <div class="cpPvBody"><div id="createPrev"></div></div>
+      <div class="cpPvFt" id="cpPvFt"></div>
+    </div></div>
   </section>
 
   </main>
@@ -5206,15 +5211,26 @@ function cpWarnUpdate(){var w=$('#cpWarn');if(w)w.innerHTML=cpWarnHTML();renderA
 function addBarHTML(){return ''}
 function cpOk(){return !!(CP.last&&!CP.last.errs.length&&parsed)}
 function cpValid(){return cpOk()&&!(CP.skill==='reading'&&(RD.busy||RV.busy||(RD.job&&!rdApproved())))}
-function renderAddTop(){var box=$('#cpAddTop');if(!box)return;box.innerHTML=cpAddBarHTML();
-  if(EDIT&&cpValid()){var b=$('#cpAddTop [data-act="add-ex"]');if(b){b.textContent='Save changes';b.insertAdjacentHTML('afterend',' <button class="btn" data-act="ex-cancel" type="button">Cancel edit</button>')}}}
+function cpHasPrev(){return !!CP.last}
+function cpPvBtnHTML(){var h=cpHasPrev();return '<button type="button" class="btn sm" data-act="cp-pv-open" aria-haspopup="dialog"'+(h?'':' disabled title="Nothing to preview yet"')+'>'+(h?'Preview · <span class="cprdy">ready</span>':'Preview')+'</button>'}
+function renderAddTop(){var box=$('#cpAddTop');if(!box)return;var bar=cpAddBarHTML();box.innerHTML='<div class="cpact">'+cpPvBtnHTML()+'</div>'+bar;
+  var ft=$('#cpPvFt'),cut=bar.indexOf('<'+'p class="okmsg');if(ft)ft.innerHTML=(cut<0?bar:bar.slice(0,cut)).replace('id="cpAddBar"','');
+  if(EDIT&&cpValid()){['#cpAddTop','#cpPvFt'].forEach(function(q){var b=$(q+' [data-act="add-ex"]');if(b){b.textContent='Save changes';b.insertAdjacentHTML('afterend',' <button class="btn" data-act="ex-cancel" type="button">Cancel edit</button>')}})}
+  if(!cpHasPrev())cpPvClose()}
+var CPPV_BACK=null;
+function cpPvOpen(){var m=$('#cpPv');if(!m||!cpHasPrev())return;CPPV_BACK=document.activeElement;m.hidden=false;document.body.classList.add('cppvlock');var x=$('#cpPv [data-act="cp-pv-close"]');if(x){try{x.focus({preventScroll:true})}catch(e){}}}
+function cpPvClose(){var m=$('#cpPv');if(!m||m.hidden)return;m.hidden=true;document.body.classList.remove('cppvlock');var b=$('#cpAddTop [data-act="cp-pv-open"]')||CPPV_BACK;CPPV_BACK=null;if(b&&b.focus){try{b.focus({preventScroll:true})}catch(e){}}}
+document.addEventListener('keydown',function(e){var m=$('#cpPv');if(!m||m.hidden)return;
+  if(e.key==='Escape'){if($('#uiDlg')||$('#rmSheet'))return;e.preventDefault();cpPvClose();return}
+  if(e.key==='Tab'){if($('#uiDlg')||$('#rmSheet'))return;var q=m.querySelectorAll('button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'),L=[];for(var i=0;i<q.length;i++){if(q[i].offsetParent!==null||q[i]===document.activeElement)L.push(q[i])}
+    if(!L.length)return;var a=document.activeElement,first=L[0],last=L[L.length-1];if(!m.contains(a)){e.preventDefault();first.focus();return}
+    if(e.shiftKey&&a===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&a===last){e.preventDefault();first.focus()}}});
 function cpAddBarHTML(){
   var o=cpSlotInfo(),ok=o.ok&&cpValid();
   if(!cpValid()){o.label=CP.skill==='reading'&&(RD.busy||RV.busy)?'Wait until every part is written':CP.skill==='reading'&&RD.job&&cpOk()&&!rdApproved()?'Approve Medium first (Review Medium)':CP.last&&CP.last.errs.length?'Fix the lesson before adding':(CP.slot?o.label+' · generate a lesson first':'')}
   return '<div class="cpaddbar" id="cpAddBar">'+(o.label?'<small class="muted">→ '+esc(o.label)+'</small>':'')+'<button class="btn pri" data-act="add-ex" type="button"'+(ok?'':' disabled')+'>'+esc(CP.adding?'Adding…':o.btn)+'</button></div>'+(CP.msg?'<p class="okmsg cpok" role="status">'+esc(CP.msg)+'</p>':'');
 }
-function cpWideSync(){var v=cpOk(),cr=$('#cpCreate'),on=!!(CP.wide&&v);if(cr)cr.classList.toggle('cpwide',on);
-  var w=$('#cpWide');if(w){w.hidden=!v;w.textContent=on?'Show editor':'Hide editor';w.setAttribute('aria-pressed',String(on))}var g=$('#cpGoAdd');if(g)g.hidden=!on}
+function cpWideSync(){CP.wide=false} /* old wide mode removed: the preview is a popup now (#cpPv) */
 // CP.raw = the JSON text of the exercise (written by Auto-create; there is no hand-pasted JSON box any more)
 function checkJSON(txt){if(txt!=null)CP.raw=txt;var r=parseAI(CP.raw||'');if(r.data&&r.data.skill==='listening'&&!r.data.audio&&CP.aud)r.data.audio=CP.aud.url;parsed=r.data||null;CP.last=r;CP.pvSt=0;renderPrev()}
 function renderPrev(){
@@ -5260,7 +5276,7 @@ function wsWriteHTML(){
     '<div class="actions"><button class="btn pri" data-act="ws-check" type="button">Check and preview</button><button class="btn" data-act="ws-ex" type="button">Fill in a line-chart example</button></div>';
 }
 function cpSkill(v){
-  if(v===CP.skill)return;CP.rawBy[CP.skill]=CP.raw||'';CP.skill=v;lsSet('md-cpskill',v);CP.slot=null;CP.msg='';
+  if(v===CP.skill)return;CP.rawBy[CP.skill]=CP.raw||'';CP.skill=v;lsSet('md-cpskill',v);CP.slot=null;CP.msg='';cpPvClose();
   CP.raw=CP.rawBy[v]||'';if(CP.raw)checkJSON();else{CP.last=null;parsed=null;renderPrev()}
   renderCpPrompt();
 }
@@ -5672,7 +5688,7 @@ function rdRevise(parts,fb,issues){var J=RD.job;if(!J||RD.busy||RV.busy||J.prop)
     J.prop={parts:got,outs:outs,fb:fb||'',fails:fails,check:{errs:chk.errs||[]},diff:rdDiff(before,cand),fixed:fixed,still:still};rdRvDraw()};
   next()}
 function rdRvAct(a,t){var J=RD.job;if(!J)return false;
-  if(a==='rd-open'){CP.view='sum';if(CP.wide){CP.wide=false;cpWideSync()}renderPrev();var p=$('#rdRv');if(p&&p.scrollIntoView)p.scrollIntoView({block:'start'});return true}
+  if(a==='rd-open'){CP.view='sum';if(CP.wide){CP.wide=false;cpWideSync()}renderPrev();cpPvOpen();var p=$('#rdRv');if(p&&p.scrollIntoView)p.scrollIntoView({block:'start'});return true}
   if(a==='rd-edit'){RV.edit=!RV.edit;rdRvDraw();return true}
   if(a==='rd-fb'){var ta=$('#rdFb');if(ta)RV.fb=ta.value;if(!RV.fb.trim())return true;rdRevise(RV.scope==='all'?RD_PARTS.slice():[RV.scope],RV.fb.trim(),[]);return true}
   if(a==='rd-fix'||a==='rd-fixall'){var I=rdIssues(),L=I.errs.concat(I.left),pick=a==='rd-fix'?[L[+t.dataset.i]].filter(Boolean):L;if(!pick.length)return true;
@@ -5860,12 +5876,12 @@ function addExercise(gate){ // gate = the Add button (the replace question is as
   if(EDIT){
     var E=EDIT,upd=Object.assign({},rec,{ts:E.ts||rec.ts}),done=function(){
       var rl=function(l){for(var i=0;i<l.length;i++)if(l[i].id===E.id){l[i]=Object.assign({id:E.id,docId:E.docId},upd);return true}return false};
-      if(!rl(customDocs))rl(localCustom);EDIT=null;rebuildCustom();var m=$('#addMsg');if(m)m.textContent='Saved.';toast('Exercise updated.')};
+      if(!rl(customDocs))rl(localCustom);EDIT=null;cpPvClose();rebuildCustom();var m=$('#addMsg');if(m)m.textContent='Saved.';toast('Exercise updated.')};
     if(dbh&&E.docId)dbh.doc('exercises/'+E.docId).set(upd).then(done,done);else done();
     return;
   }
   var where=bookShort(CP.book)+' · '+tName(CP.test)+' · '+SNAME[CP.skill]+(xb?'':' · '+CP_PF[CP.skill]+' '+CP.slot);
-  var fin=function(){CP.adding=false;CP.msg='Added “'+rec.title+'” to '+where+'.';if(xb)CP.xnew=null;rebuildCustom();renderSlotMap();cpWarnUpdate()};
+  var fin=function(){cpPvClose();CP.adding=false;CP.msg='Added “'+rec.title+'” to '+where+'.';if(xb)CP.xnew=null;rebuildCustom();renderSlotMap();cpWarnUpdate()};
   var loc=function(){
     if(old){[customDocs,localCustom].forEach(function(l){for(var i=0;i<l.length;i++)if('c_'+l[i].id===old.id)l[i]=Object.assign({id:l[i].id,docId:l[i].docId},rec)})}
     else localCustom.push(Object.assign({id:'l'+rec.ts},rec));fin()};
@@ -5936,7 +5952,7 @@ function tabsFor(){return U.role==='assistant'?[['hwa','Dashboard'],['hwa-asg','
 var WHEEL_STUDENTS=false;function wheelOn(){return WHEEL_STUDENTS||lmTester()}
 var TABK='';function tabsDraw(t){var L=tabsFor();TABK=L.map(function(x){return x[0]}).join();$('#tabs').innerHTML=L.map(function(x){return '<button role="tab" data-act="tab" data-tab="'+x[0]+'" aria-selected="'+(x[0]===t)+'">'+x[1]+'</button>'}).join('')}
 function showTab(t){
-  TAB=t;stopAudio();clearTimer();MK.open=false;recClearAll();
+  TAB=t;stopAudio();clearTimer();MK.open=false;recClearAll();if(t!=='create')cpPvClose();
   if(t!=='admin'){AD.modal=null;var amr=document.getElementById('adModalRoot');if(amr)amr.innerHTML=''} // leaving Admin closes its confirm box
   ['login','lib','cards','errors','ranks','wheel','bag','set','prize','xps','dash','asg','mark','roster','create','admin','hwa'].forEach(function(n){$('#v-'+n).hidden=true});
   if(!U){var lv=$('#v-login');lv.hidden=false;if(!DEMO&&lsGet('md-email')&&!window.MD_USER){lv.setAttribute('data-wait','');setTimeout(function(){lv.removeAttribute('data-wait')},10000)}else lv.removeAttribute('data-wait');$('#tabs').hidden=true;$('#who').hidden=true;$('#sbBtn').hidden=true;document.body.classList.remove('nav-on');document.body.classList.add('lg');sbInit();return}
@@ -5987,6 +6003,7 @@ function populateBookTest(){
 }
 
 document.addEventListener('click',function(e){
+  if(e.target.id==='cpPv')return cpPvClose();
   if(e.target.id==='mkModal'){MK.open=false;return renderMark()}
   if(e.target.id==='adModal')return closeAdModal();
   if(e.target.id==='enModal'){EN.confirm=false;return renderErrorsKeep()}
@@ -6098,8 +6115,10 @@ document.addEventListener('click',function(e){
   if(a==='rd-file'){if(RD.busy)return true;var rf=$('#rdFile');if(rf){rf.value='';rf.click()}return true}
   if(a==='al-gen')return alGen();
   if(a==='al-trn')return alTranscribe();
-  if(a==='cp-wide'){CP.wide=!CP.wide;cpWideSync();if(CP.skill==='reading')rdRvDraw();var wb=$('#cpWide');if(wb){try{wb.focus({preventScroll:true})}catch(x){}}return}
-  if(a==='cp-goadd'){var sc0=$('#cpSlotCard');if(sc0&&sc0.scrollIntoView)sc0.scrollIntoView({block:'start'});var ab=$('#cpAddTop [data-act="add-ex"]');if(ab){try{ab.focus({preventScroll:true})}catch(x){}}return}
+  if(a==='cp-wide')return cpPvOpen();
+  if(a==='cp-pv-open')return cpPvOpen();
+  if(a==='cp-pv-close')return cpPvClose();
+  if(a==='cp-goadd'){cpPvClose();var sc0=$('#cpSlotCard');if(sc0&&sc0.scrollIntoView)sc0.scrollIntoView({block:'start'});var ab=$('#cpAddTop [data-act="add-ex"]');if(ab){try{ab.focus({preventScroll:true})}catch(x){}}return}
   if(a==='cp-lv'){if(!(U&&U.role==='teacher'))return;RM_TLV=t.dataset.v;return renderPrev()}
   if(a==='cp-view'){CP.view=t.dataset.v;if(!CP.last&&String(CP.raw||'').trim())return checkJSON();return renderPrev()}
   if(a==='pv-stage'){CP.pvSt=+t.dataset.i;return renderPrev()}
@@ -7410,7 +7429,7 @@ function xSave(){
     if(!rl(customDocs))rl(localCustom);XED=null;rebuildCustom();toast('Exercise updated.');renderLib()};
   if(dbh&&E.docId)dbh.doc('exercises/'+E.docId).set(upd).then(done,done);else done();
 }
-var APP_VERSION='2026-12-23a'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-23b'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;

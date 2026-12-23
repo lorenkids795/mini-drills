@@ -707,3 +707,16 @@ Deploy `index.html` **và** `functions/` (Diagnostics: "app 2026-11-06b · serve
 - [ ] Mở hộp xác nhận (Unpublish) khi popup đang mở: Esc chỉ đóng hộp xác nhận, không đóng popup.
 - [ ] Chế độ tối: chữ/viền trong popup và kết quả đọc rõ; tick 2 ô "attest/checked" vẫn lưu đúng.
 - [ ] Ctrl+F5 sau deploy: Admin › Users hiện APP_VERSION 2026-12-23a (module ui.js nạp mới qua bridge.js?v=).
+
+## Create — một cột + Preview popup (12/2026)
+
+- [ ] Create mở ra một cột rộng (≤ 960px, giữa trang), không còn cột "Preview and add" bên phải, không còn nút "Hide editor"/"Add to slot ↑"; popup không tự mở khi tải trang hay khi tạo xong bài.
+- [ ] Nút "Preview" ở đầu "Pick a free slot": mờ (disabled, có tooltip) khi chưa có bài; có bài thì hiện "Preview · ready" (có chữ, không chỉ màu).
+- [ ] Popup: mở bằng Preview; ✕ (aria-label "Close preview"), bấm nền, Esc đều đóng; focus về nút Preview; nền không cuộn khi mở; Tab không thoát khỏi popup; 390px full màn hình.
+- [ ] Listening: tạo bài, Preview → Summary/Student View Preview đổi được; bấm Add ở chân popup thêm ĐÚNG 1 bài, popup tự đóng, thông báo "Added…" hiện ở trang.
+- [ ] Reading (Review Medium → "Open preview"): popup mở, Student View hiện màn học sinh thật; mở bảng chọn heading (sheet) trên popup rồi Esc: chỉ đóng sheet, Esc lần 2 mới đóng popup; Tab trong sheet không bị kéo ra.
+- [ ] Writing và Speaking: Preview hiện đúng đề/khung; Add ở chân popup hoạt động như nút Add ở trên.
+- [ ] Sửa bài cũ (Edit): chân popup có "Save changes" + "Cancel edit" giống nút ở trên; Save đóng popup, Cancel hoạt động.
+- [ ] Mở popup rồi đổi skill, hoặc chuyển tab khác (Library…): popup tự đóng, nền cuộn lại bình thường.
+- [ ] Add khi slot đã có bài (hộp hỏi thay thế): Esc chỉ đóng hộp hỏi; Tab/Enter trong hộp hoạt động (không bị nhảy về popup).
+- [ ] Sáng/tối, 390px và ≥ 1280px: khoảng cách đều giữa khối, không nút dính nhau; Ctrl+F5 → Admin › Users hiện 2026-12-23b.

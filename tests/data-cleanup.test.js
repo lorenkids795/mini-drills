@@ -135,8 +135,8 @@ const world = () => ({
     assert.ok(/<div class="cpslhd"><h3 id="cpSlotH">Pick a free slot<\/h3><div id="cpAddTop"><\/div><\/div>/.test(html)); assert.ok(/function addBarHTML\(\)\{return ''\}/.test(html));
     const B = boot({ hooks: 'renderAddTop:renderAddTop,get CP(){return CP}' }); B.T.showTab('create'); B.T.renderAddTop(); assert.ok(/data-act="add-ex" type="button" disabled/.test(B.el('cpAddTop').innerHTML));
   });
-  await t('Create: Hide editor / Show editor is a class switch only (no redraw, no AI call); Easy / Medium / Hard above the reading preview changes the preview only', async () => {
-    assert.ok(/\.create\.cpwide>#cpEditor\{display:none\}/.test(html) && /if\(a==='cp-wide'\)\{CP\.wide=!CP\.wide;cpWideSync\(\)/.test(html));
+  await t('Create: the old wide mode is gone (single column, preview is a popup); Easy / Medium / Hard above the reading preview changes the preview only', async () => {
+    assert.ok(!/\.create\.cpwide/.test(html) && /id="cpPv"/.test(html) && /if\(a==='cp-pv-open'\)return cpPvOpen\(\)/.test(html));
     assert.ok(/if\(a==='cp-lv'\)\{if\(!\(U&&U\.role==='teacher'\)\)return;RM_TLV=t\.dataset\.v;return renderPrev\(\)\}/.test(html), 'local preview only');
     const B = boot({ hooks: 'cpLvHTML:cpLvHTML,get RD(){return RD}' }); B.T.RD.lv = { easy: { st: 'ok', rl: { title: 'E' } } }; const h = B.T.cpLvHTML();
     assert.ok(/data-v="easy"[^>]*>Easy</.test(h) && /data-v="hard"[^>]*disabled/.test(h) && /Nothing is saved/.test(h));
