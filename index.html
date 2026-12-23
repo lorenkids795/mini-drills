@@ -1115,7 +1115,7 @@ h4.tk.sect{font-size:1.3rem;font-weight:800;text-transform:none;letter-spacing:-
 .lsc .opt.good,.lsc .opt.good:has(input:checked){background:var(--good-bg);border-color:var(--good);color:var(--good);font-weight:600}.lsc .opt.bad,.lsc .opt.bad:has(input:checked){background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
 .lsw b{font-size:1.2rem}.lsscore{cursor:default;display:inline-block}.lshw.tg.on{background:var(--good);color:var(--bg)}
 .cpxc{display:inline-flex;align-items:stretch}.cpxc .cptp{border-top-right-radius:0;border-bottom-right-radius:0;border-right:0}.cpxdel{min-width:40px;min-height:44px;padding:0 10px;font:inherit;font-size:var(--fs-lg);line-height:1;border:1px solid var(--line-2);border-radius:0 var(--r-md) var(--r-md) 0;background:var(--surface);color:var(--muted);cursor:pointer}.cpxdel:hover,.cpxdel:focus-visible{color:var(--bad);border-color:var(--bad)}.cpxc.on .cpxdel{border-color:var(--accent)}
-.cpxnew{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}.cpxnew input{min-height:40px;padding:6px 10px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);font:inherit;min-width:0;width:15em;max-width:100%}.cpxl{margin-top:12px}.cpxlist{margin:4px 0 8px;padding-left:1.2em}
+.cpxnew{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}.cpxnew input{min-height:40px;padding:6px 10px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);font:inherit;min-width:0;width:15em;max-width:100%}.cpxl{margin-top:var(--sp-3)}.cpxlist{margin:var(--sp-2) 0;padding-left:1.2em}.cpxd summary{cursor:pointer;color:var(--muted);min-height:44px;display:flex;align-items:center}.cptype{margin:0 0 var(--sp-3)}.cptype .seg{margin:0}.cptype .seg button{min-height:44px}.cptype .seg button[aria-pressed="true"]{background:var(--nav);color:var(--nav-ink)}.cptype .seg button:disabled{opacity:.5;cursor:not-allowed}.wsx summary{cursor:pointer;color:var(--muted);min-height:44px;display:flex;align-items:center}
 .attcap{margin:18px 0 8px;font-size:var(--fs-sm);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .dlsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:4px 0 14px}.dlsum div{border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;background:var(--surface)}.dlsum b{display:block;font-size:var(--fs-lg)}.dlsum span{color:var(--muted);font-size:var(--fs-sm)}
 .dlta{width:100%;box-sizing:border-box;min-height:240px;padding:12px 14px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);color:var(--ink);resize:vertical}.dlact{justify-content:space-between;align-items:center}.dlaud{margin:0 0 12px}
@@ -1847,6 +1847,7 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
     </div>
     <div class="create" id="cpCreate">
       <div id="cpEditor">
+        <div class="cptype" id="cpTypeBox" hidden></div>
         <div class="step alstep" id="audBox" hidden></div>
         <div class="step alstep" id="alBox" hidden></div>
         <div class="step alstep" id="dlBox" hidden></div>
@@ -3675,7 +3676,7 @@ function dlRawHTML(d){
 var DLB=false;
 function dlSlot(){if(!CP.slot)return null;if(CP.book===XTRA)return CP.test?{book:XTRA,test:CP.test,cat:tName(CP.test),part:exIds(XTRA,CP.test,'listening').length+1,label:'Extra practice · '+tName(CP.test)+' · Listening'}:null;return {book:CP.book,test:CP.test,part:CP.slot,label:bookShort(CP.book)+' · '+tName(CP.test)+' · Listening · Part '+CP.slot}}
 function renderDlBox(){
-  var b=$('#dlBox');if(!b)return;b.hidden=!(CP.skill==='listening'&&U&&U.adm);if(b.hidden||DLB)return;DLB=true;
+  var b=$('#dlBox');if(!b)return;b.hidden=!(CP.skill==='listening'&&U&&U.adm&&CP.ltype==='dl');if(b.hidden||DLB)return;DLB=true;
   if(DEMO){b.innerHTML='<h3>Dictation lesson</h3><p class="muted">Dictation Lab needs the live site.</p>';return}
   b.innerHTML='<h3>Dictation lesson</h3><p class="muted">Loading…</p>';
   dlLoad(function(){var el=$('#dlBox');if(el)window.MD_DL.mountAuthor(el,{staffApi:staffApi,adminApi:adminApi,uploadAudio:function(f){return audioUpload(f,'lesson')},getSlot:dlSlot,ask:dlAsk,toast:toast,renderResult:function(el,r){el.innerHTML=dlResultHTML(r,null,r.script,'pva')}})});
@@ -5204,8 +5205,7 @@ function renderXSlot(){
   var box=$('#cpSlots');if(!box)return;var h='<div class="cpxl">';
   if(!CP.test)h+='<p class="muted">Type a category name (for example Grammar, Vocabulary, Exam tips) and press “+ Add category”.</p>';
   else{var L=exIds(XTRA,CP.test,CP.skill);
-    h+=(L.length?'<p class="muted">Already in “'+esc(tName(CP.test))+'” · '+SNAME[CP.skill]+':</p><ul class="cpxlist">'+L.map(function(id){return '<li>'+esc(exOf(id).title)+'</li>'}).join('')+'</ul>':'<p class="muted">No '+SNAME[CP.skill]+' exercises in “'+esc(tName(CP.test))+'” yet.</p>')+
-      '<p class="muted">Each Add makes a new exercise in this category. Students find it in Library › Extra practice.</p>'}
+    h+=(L.length?'<details class="cpxd"><summary>'+L.length+' already in '+esc(tName(CP.test))+'</summary><ul class="cpxlist">'+L.map(function(id){return '<li>'+esc(exOf(id).title)+'</li>'}).join('')+'</ul></details>':'')}
   box.innerHTML=h+'</div><div id="cpWarn" aria-live="polite">'+cpWarnHTML()+'</div>';
   renderAddTop();
 }
@@ -5294,31 +5294,40 @@ function cpCur(){var l=cpPresets()[CP.skill]||[],i;for(i=0;i<l.length;i++)if(l[i
 // Create, one tab per skill: Listening = Audio + Auto-create 5-stage lesson; Reading = Auto-create reading lesson (rdBox);
 // Writing / Speaking = coming later (their prompts stay in cpPresets). Each skill keeps its own generated JSON (CP.rawBy).
 var CP_SK=[['listening','Listening'],['reading','Reading'],['writing','Writing'],['speaking','Speaking']];
-CP.skill=(function(){var v=lsGet('md-cpskill');return /^(listening|reading|writing|speaking)$/.test(v||'')?v:'listening'})();CP.rawBy={};
+CP.skill=(function(){var v=lsGet('md-cpskill');return /^(listening|reading|writing)$/.test(v||'')?v:'listening'})();CP.rawBy={};
+/* Listening has two editors, one shown at a time: CP.ltype 'l5' = 5-stage lesson (audio + auto-create), 'dl' = Dictation (admins only). It does not depend on the slot: dlSlot() takes any slot / category. */
+CP.ltype='l5';
+function ltypeOK(){return !!(U&&U.adm)}
+function renderLType(){
+  var b=$('#cpTypeBox');if(!b)return;if(CP.ltype==='dl'&&!ltypeOK())CP.ltype='l5';
+  b.hidden=CP.skill!=='listening'||!ltypeOK();if(b.hidden)return;
+  b.innerHTML='<div class="seg" role="group" aria-label="Listening exercise type"><button type="button" data-act="cp-ltype" data-v="l5" aria-pressed="'+(CP.ltype==='l5')+'">5-stage lesson</button><button type="button" data-act="cp-ltype" data-v="dl" aria-pressed="'+(CP.ltype==='dl')+'">Dictation</button></div>';
+}
+function cpLType(v){if(v!=='l5'&&v!=='dl')return;if(v==='dl'&&!ltypeOK())return;CP.ltype=v;renderLType();renderAudBox();renderAutoL();renderDlBox()}
 function renderCpPrompt(){
   CP.preset=CP.skill==='listening'?'l5':(cpPresets()[CP.skill]||[{id:''}])[0].id;
-  var sk=$('#cpSkills');if(sk)sk.innerHTML=CP_SK.map(function(x){return '<button type="button" role="tab" data-act="cp-skill" data-v="'+x[0]+'" aria-selected="'+(CP.skill===x[0])+'">'+x[1]+'</button>'}).join('');
-  renderSlotMap();renderAudBox();renderAutoL();renderRdBox();renderDlBox();
-  var ws=$('#wsBox');if(ws){ws.hidden=CP.skill!=='writing'&&CP.skill!=='speaking';if(!ws.hidden)ws.innerHTML=CP.skill==='writing'?wsWriteHTML():'<h3>'+esc(SNAME[CP.skill])+'</h3><p>Creating '+esc(SNAME[CP.skill])+' exercises here is coming soon.</p>'}
+  if(CP.skill==='speaking')CP.skill='listening';var sk=$('#cpSkills');if(sk)sk.innerHTML=CP_SK.filter(function(x){return x[0]!=='speaking'}).map(function(x){return '<button type="button" role="tab" data-act="cp-skill" data-v="'+x[0]+'" aria-selected="'+(CP.skill===x[0])+'">'+x[1]+'</button>'}).join('');
+  renderSlotMap();renderLType();renderAudBox();renderAutoL();renderRdBox();renderDlBox();
+  var ws=$('#wsBox');if(ws){ws.hidden=CP.skill!=='writing';if(!ws.hidden)ws.innerHTML=wsWriteHTML()}
 }
 // Create › Writing: a Writing task as JSON (title, prompt, minWords, optional table, optional line chart + writingModule "t1-overview")
 var WSD={json:lsGet('md-ws')||''};
 function wsWriteHTML(){
-  return '<h3>Writing task</h3><p class="muted">Paste the task as JSON, then press Check and preview. For a Task 1 line chart add "chart" (type "line", up to 4 lines) and "writingModule": "t1-overview".</p>'+
+  return '<h3>Writing task</h3><p class="muted">Paste the task as JSON.</p>'+
     '<textarea class="csv" id="wsJson" spellcheck="false" aria-label="Writing task JSON" style="min-height:220px" placeholder="{&quot;title&quot;: …, &quot;skill&quot;: &quot;writing&quot;, &quot;prompt&quot;: …}">'+esc(WSD.json)+'</textarea>'+
-    '<div class="actions"><button class="btn pri" data-act="ws-check" type="button">Check and preview</button><button class="btn" data-act="ws-ex" type="button">Fill in a line-chart example</button></div>';
+    '<div class="actions"><button class="btn pri" data-act="ws-check" type="button">Check and preview</button></div><details class="wsx"><summary>Show example</summary><div class="actions"><button class="btn sm" data-act="ws-ex" type="button">Fill in a line-chart example</button></div></details>';
 }
 function cpSkill(v){
-  if(v===CP.skill)return;CP.rawBy[CP.skill]=CP.raw||'';CP.skill=v;lsSet('md-cpskill',v);CP.slot=null;CP.msg='';cpPvClose();
+  if(v==='speaking')v='listening';if(v===CP.skill)return;CP.rawBy[CP.skill]=CP.raw||'';CP.skill=v;lsSet('md-cpskill',v);CP.slot=null;CP.msg='';cpPvClose();
   CP.raw=CP.rawBy[v]||'';if(CP.raw)checkJSON();else{CP.last=null;parsed=null;renderPrev()}
   renderCpPrompt();
 }
 // CP.aud = {id, url, ...}: audio uploaded in Create, added as audio_url to the Listening exercise (kept in localStorage md-craud)
 CP.aud=(function(){try{var o=JSON.parse(lsGet('md-craud')||'null');return o&&o.url?o:null}catch(e){return null}})();
 function renderAudBox(){
-  var b=$('#audBox');if(!b)return;b.hidden=CP.skill!=='listening';if(b.hidden)return;
+  var b=$('#audBox');if(!b)return;b.hidden=CP.skill!=='listening'||CP.ltype==='dl';if(b.hidden)return;
   if(REC.cr_aud&&$('#rec_cr_aud'))return; // already drawn (and the recorder state is alive)
-  b.innerHTML='<h3>Audio <small class="muted">(optional)</small></h3><p class="muted">mp3 / m4a / wav, 8 MB at most, or record here. Attached to the Listening exercise you add.</p>'+
+  b.innerHTML='<h3>Audio <small class="muted">(optional)</small></h3><p class="muted">mp3 / m4a / wav, 8 MB at most, or record here.</p>'+
     recorderHTML('cr_aud',{max:600,kind:'lesson',upload:true,saved:CP.aud,onChange:cpAudChanged})+'<p class="saved" id="audNote" style="margin:4px 0 0"></p>';
   cpAudNote();
 }
@@ -5341,14 +5350,14 @@ function cpAudApply(){
    LPROMPT or the admin's saved template) -> the JSON goes into step 2 and is checked by parseAI / parseLesson -> preview -> Add.
    Draft (title, transcript, questions) is kept in localStorage md-al. */
 var AL=(function(){var o={};try{o=JSON.parse(lsGet('md-al')||'{}')||{}}catch(e){o={}}o.busy=false;o.msg='';o.bad=false;return o})();
-function alShow(){return CP.skill==='listening'&&cpCur().id==='l5'}
+function alShow(){return CP.skill==='listening'&&CP.ltype!=='dl'&&cpCur().id==='l5'}
 function renderAutoL(){
   var b=$('#alBox');if(!b)return;b.hidden=!alShow();if(b.hidden)return;
   if(!$('#alTr'))b.innerHTML='<h3>Auto-create a 5-stage lesson (AI)</h3>'+
     '<label class="field" for="alTitle">Title (optional)<input id="alTitle" maxlength="120" autocomplete="off" value="'+esc(AL.title||'')+'"></label>'+
     '<div class="row" style="justify-content:space-between;align-items:end;margin:6px 0 0"><label class="lbl" for="alTr" style="margin:0">Transcript</label><button class="btn sm" type="button" data-act="al-trn" id="alTrn">Transcribe from audio (AI)</button></div><textarea id="alTr" spellcheck="false" placeholder="AMBER: Hello William, this is Amber…">'+esc(AL.tr||'')+'</textarea>'+
     '<details class="alq"'+(AL.q?' open':'')+'><summary>Original questions and answer key (optional, recommended)</summary><textarea id="alQ" aria-label="Original questions and answer key" spellcheck="false" placeholder="1. Name of the agency: ______  Answer: Bankside">'+esc(AL.q||'')+'</textarea>'+
-    '<p class="saved" style="margin:4px 0 0">With the answers, the dictation never blanks a word the original test already asked.</p></details>'+
+    '</details>'+
     '<div class="row" style="margin-top:10px"><button class="btn pri" type="button" data-act="al-gen" id="alGo">Generate 5-stage lesson</button><span class="saved" id="alMsg" aria-live="polite"></span></div>';
   alStatus();
 }
@@ -5402,7 +5411,7 @@ function renderRdBox(){
     '<div class="wmeta" id="rdCnt"></div>'+
     '<label class="lbl" for="rdTitle">2. Title (optional)</label><input class="linkin" id="rdTitle" maxlength="120" autocomplete="off" value="'+esc(RD.title||'')+'">'+
     '<p class="lbl">3. Generate</p><div class="row" style="margin-top:0"><button class="btn pri" type="button" data-act="rd-gen" id="rdGo">Generate reading lesson</button><span class="saved" id="rdMsg" aria-live="polite"></span></div><div id="rdLv">'+rdLvHTML()+'</div>'+
-    '<details class="alq"><summary>Advanced: make the lesson in another AI chat</summary><p class="saved">1. Paste the passage in step 1. 2. Copy the prompt, paste it in the AI chat and add the passage after it. 3. Save the answer as a .json file and upload it, or paste it below. Nothing is saved until you press Add.</p>'+
+    '<details class="alq"><summary>Advanced (JSON)</summary>'+
     '<div class="row" style="margin-top:4px"><button class="btn sm" type="button" data-act="rd-copy">Copy prompt (3 versions)</button><button class="btn sm" type="button" data-act="rd-file">Upload JSON file</button><input type="file" id="rdFile" accept=".json,application/json,text/plain" hidden aria-label="Lesson JSON file"><span class="saved" id="rdCopyMsg" aria-live="polite"></span></div>'+
     '<textarea id="rdJson" spellcheck="false" aria-label="Lesson JSON" placeholder="{&quot;title&quot;: &quot;…&quot;, &quot;sums&quot;: […], &quot;prons&quot;: […], …}">'+esc(RD.json||'')+'</textarea>'+
     '<div class="row"><button class="btn sm" type="button" data-act="rd-check">Check JSON</button></div></details>';
@@ -6039,6 +6048,7 @@ document.addEventListener('click',function(e){
   if(a==='save-asg')return saveAsg();
   if(a==='import-csv')return importCSV();
   if(a==='cp-skill')return cpSkill(t.dataset.v);
+  if(a==='cp-ltype')return cpLType(t.dataset.v);
   if(a==='ws-check'){var wj=$('#wsJson');WSD.json=wj?wj.value:'';lsSet('md-ws',WSD.json);checkJSON(WSD.json);var pv=$('#createPrev');if(pv&&pv.scrollIntoView)pv.scrollIntoView({block:'start',behavior:reducedMotion()?'auto':'smooth'});return}
   if(a==='ws-ex'){WSD.json=JSON.stringify(CH_EXAMPLE,null,2);lsSet('md-ws',WSD.json);var wj2=$('#wsJson');if(wj2)wj2.value=WSD.json;return}
   if(a==='cp-xcat'){var xi=$('#cpXCat'),xn=String(xi&&xi.value||'').replace(/\s+/g,' ').trim().slice(0,40),xk=xKey(xn);
@@ -7381,7 +7391,7 @@ function xSave(){
     if(!rl(customDocs))rl(localCustom);XED=null;rebuildCustom();toast('Exercise updated.');renderLib()};
   if(dbh&&E.docId)dbh.doc('exercises/'+E.docId).set(upd).then(done,done);else done();
 }
-var APP_VERSION='2026-12-23c'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-23d'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;

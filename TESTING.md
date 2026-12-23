@@ -732,3 +732,13 @@ Deploy `index.html` **và** `functions/` (Diagnostics: "app 2026-11-06b · serve
 - [ ] Reading: bảng duyệt (Approve Medium, góp ý AI) nằm trên trang Create dưới khung bài (không trong popup); Approve vẫn hoạt động; mở popup khi đang duyệt không mất trạng thái.
 - [ ] Mở popup, đổi skill / sang tab khác: popup tự đóng; mở DevTools > Network khi làm bài preview: không có request /api/ai, /api/audio, Firestore write.
 - [ ] 390px và ≥ 1280px, sáng/tối: popup đầy màn hình ở 390px, focus trở về nút Preview, Esc trong bảng chọn heading chỉ đóng bảng. (Mục cũ "Summary/Student View Preview" ở phần trước đã lỗi thời.)
+
+## Create — dọn khối thừa (12/2026)
+
+- [ ] Admin, Listening: có công tắc "5-stage lesson | Dictation" (≥ 44px, Tab + Enter/Space đổi được, aria-pressed). Mặc định 5-stage: thấy Audio + khung auto-create, KHÔNG thấy Dictation.
+- [ ] Chọn Dictation: chỉ thấy khung Dictation (không Audio/auto-create); chuyển qua lại nhiều lần: khung tác giả không bị nhân đôi, nội dung đang gõ vẫn còn.
+- [ ] Giáo viên thường (không adm): không có công tắc, chỉ 5-stage, không lỗi console. Tab Speaking không còn; localStorage md-cpskill="speaking" cũ → mở Create vẫn vào Listening bình thường.
+- [ ] Preview popup vẫn mở đúng cho 5-stage, Reading, Writing; Add ở popup thêm đúng 1 bài.
+- [ ] Extra practice: mục "N already in …" là khung gập (≥ 44px, bàn phím mở được); Reading "Advanced (JSON)" mặc định đóng; Writing "Show example" mở ra nút điền ví dụ biểu đồ.
+- [ ] Không còn các câu hướng dẫn thừa (Each Add makes…, Attached to…, With the answers…, đoạn 3 bước Reading); Writing chỉ "Paste the task as JSON."
+- [ ] 390px và ≥ 1280px, sáng/tối: công tắc, khung gập không dính nút; Ctrl+F5 → Admin › Users hiện 2026-12-23d.
