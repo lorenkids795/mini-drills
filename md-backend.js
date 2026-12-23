@@ -105,13 +105,19 @@
     var toTeach = h('button', { type: 'button', 'class': 'lglink', text: 'Teacher sign in' });
 
     /* student: first time */
-    var rClass = h('select', { id: 'rClass', name: 'rClass', required: 'required' });
-    var rName = h('select', { id: 'rName', name: 'rName', required: 'required' });
+    var rCode = h('input', { id: 'rCode', name: 'rCode', type: 'text', placeholder: 'e.g. AB2C3D4E', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', maxlength: '12', required: 'required' });
+    var rFind = h('button', { type: 'button', 'class': 'lgalt', text: 'Find my class' });
+    var rHint = h('p', { 'class': 'h', text: 'Your teacher gives you this code or a join link.' });
+    var rTitle = h('p', { 'class': 'h', 'aria-live': 'polite' });
+    var rName = h('select', { id: 'rName', name: 'rName', required: 'required', disabled: 'disabled' }, [h('option', { value: '', text: 'Find your class first' })]);
+    var rMode = h('button', { type: 'button', 'class': 'lglink', text: 'My teacher already added my email' });
+    var byEmail = false;
+    var codeBoxes = [field('Class code', rCode), rFind, rHint, rTitle, field('Your name', rName)];
     var rEmail = inp('rEmail', 'email', 'you@example.com', 'email');
     var rPass = inp('rPass', 'password', 'At least 6 characters', 'new-password');
     var rBtn = h('button', { type: 'submit', 'class': 'lgbtn', text: 'Create my password' });
     var formReg = h('form', { hidden: 'hidden' }, [
-      field('Class', rClass), field('Your name', rName), field('Your email', rEmail), field('Choose a password', rPass), rBtn]);
+      codeBoxes[0], codeBoxes[1], codeBoxes[2], codeBoxes[3], codeBoxes[4], rMode, field('Your email', rEmail), field('Choose a password', rPass), rBtn]);
     var toIn = h('button', { type: 'button', 'class': 'lgalt', hidden: 'hidden', text: 'I already have a password' });
 
     /* teacher: sign in */
@@ -126,39 +132,42 @@
     var host = document.querySelector('#loginForm');
     card.insertBefore(root, host || null);
 
-    var namesAll = null;
-    function loadNames() {
-      if (namesAll) return Promise.resolve();
-      say('Loading class list...', true);
-      return fetch(API + '/names').then(function (r) { return r.json(); }).then(function (list) {
-        namesAll = Array.isArray(list) ? list : [];
-        var seen = {}, classes = [];
-        namesAll.forEach(function (n) { if (!seen[n.cls]) { seen[n.cls] = 1; classes.push(n.cls); } });
-        rClass.innerHTML = '';
-        rClass.appendChild(h('option', { value: '', text: classes.length ? 'Choose your class' : 'No class list yet' }));
-        classes.forEach(function (c) { rClass.appendChild(h('option', { value: c, text: c })); });
-        rClass.appendChild(h('option', { value: '__email', text: 'My teacher already added my email' }));
-        fillNames(); say('');
-      }, function () { say('Could not load the class list. Check your internet.'); });
+    function normCode(v) { return String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+    function resetNames(txt) {
+      rName.innerHTML = ''; rName.appendChild(h('option', { value: '', text: txt })); rName.disabled = true;
     }
-    function fillNames() {
-      rName.innerHTML = '';
-      var c = rClass.value;
-      if (c === '__email') { rName.appendChild(h('option', { value: '', text: '(not needed)' })); rName.removeAttribute('required'); rName.disabled = true; return; }
-      rName.setAttribute('required', 'required'); rName.disabled = !c; // "Choose a class first" until a class is chosen
-      rName.appendChild(h('option', { value: '', text: c ? 'Choose your name' : 'Choose a class first' }));
-      (namesAll || []).filter(function (n) { return n.cls === c; }).forEach(function (n) {
-        rName.appendChild(h('option', { value: n.id, text: n.name }));
-      });
+    function findClass() {
+      var code = normCode(rCode.value); rCode.value = code; rTitle.textContent = '';
+      if (code.length < 6) { say('Type the class code from your teacher.'); return Promise.resolve(); }
+      rFind.disabled = true; resetNames('Finding your class...'); say('');
+      return fetch(API + '/names?code=' + encodeURIComponent(code)).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (d) { d._ok = r.ok; return d; });
+      }).then(function (d) {
+        if (!d._ok) { resetNames('Find your class first'); say(d.error || 'This class code is not valid.'); return; }
+        var list = Array.isArray(d.names) ? d.names : [];
+        rTitle.textContent = 'Class: ' + (d.title || '');
+        if (!list.length) { resetNames('No names left'); say('Everyone in ' + (d.title || 'this class') + ' already has an account. Sign in, or ask your teacher.'); return; }
+        resetNames('Choose your name'); rName.disabled = false;
+        list.forEach(function (n) { rName.appendChild(h('option', { value: n.id, text: n.name })); });
+        say('');
+      }, function () { resetNames('Find your class first'); say('Could not load the class list. Check your internet.'); })
+        .then(function () { rFind.disabled = false; });
     }
-    rClass.addEventListener('change', fillNames);
+    rFind.onclick = function () { findClass(); };
+    rCode.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.keyCode === 13) { ev.preventDefault(); findClass(); } });
+    function setByEmail(on) {
+      byEmail = on; codeBoxes.forEach(function (x) { x.hidden = on; });
+      if (on) { rCode.removeAttribute('required'); rName.removeAttribute('required'); } else { rCode.setAttribute('required', 'required'); rName.setAttribute('required', 'required'); }
+      rMode.textContent = on ? 'I have a class code' : 'My teacher already added my email';
+      say('');
+    }
+    rMode.onclick = function () { setByEmail(!byEmail); };
 
     function show(which) {
       formIn.hidden = which !== 'student'; toReg.hidden = which !== 'student'; toTeach.hidden = which !== 'student';
       formReg.hidden = which !== 'reg'; toIn.hidden = which !== 'reg';
       formT.hidden = which !== 'teacher'; toStu.hidden = which !== 'teacher';
       say('');
-      if (which === 'reg') loadNames();
     }
     toTeach.onclick = function () { show('teacher'); };
     toStu.onclick = function () { show('student'); };
@@ -173,12 +182,9 @@
       try { sessionStorage.setItem('md-join', jcode); } catch (e) {}
       fetch(API + '/join?code=' + encodeURIComponent(jcode)).then(function (r) { return r.json().then(function (d) { d._ok = r.ok; return d; }); }).then(function (d) {
         if (!d._ok) { say(d.error || 'This join link is not valid.'); try { sessionStorage.removeItem('md-join'); } catch (e) {} return; }
-        show('reg');
-        loadNames().then(function () {
-          var has = (namesAll || []).some(function (n) { return n.cls === d.cls; });
-          if (!has) { show('student'); say('Everyone in ' + d.title + ' already has an account. Sign in, or ask your teacher.'); return; }
-          rClass.value = d.cls; fillNames();
-          say('Joining ' + d.title + ': choose your name, then create your password. Already have an account? Press "I already have a password".', true);
+        show('reg'); setByEmail(false); rCode.value = jcode;
+        findClass().then(function () {
+          if (!rName.disabled) say('Joining ' + d.title + ': choose your name, then create your password. Already have an account? Press "I already have a password".', true);
         });
       }, function () { say('Could not check the join link. Check your internet.'); });
     }
@@ -203,7 +209,7 @@
     formReg.onsubmit = function (ev) {
       ev.preventDefault();
       run(rBtn, function () {
-        return post('register', { nameId: rClass.value === '__email' ? '' : rName.value, email: rEmail.value, password: rPass.value }).then(enter);
+        return post('register', { nameId: byEmail ? '' : rName.value, email: rEmail.value, password: rPass.value }).then(enter);
       });
     };
     formT.onsubmit = function (ev) {
@@ -241,7 +247,8 @@
   /* ---------- session ---------- */
   // Paused or moved (email changed by the admin): sign out and show why on the sign-in page.
   function checkStatus(fb, em) {
-    fetch(API + '/status?em=' + encodeURIComponent(em)).then(function (r) { return r.json(); }).then(function (d) {
+    var cu = fb.auth().currentUser; if (!cu) return;
+    cu.getIdToken().then(function (tok) { return fetch(API + '/status', { headers: { Authorization: 'Bearer ' + tok } }); }).then(function (r) { return r.json(); }).then(function (d) {
       var why = d && d.moved ? 'moved' : d && d.off ? 'off' : d && d.kicked ? 'kicked' : '';
       if (!why) return;
       try { sessionStorage.setItem('md-ended', why); sessionStorage.removeItem('md-akey'); sessionStorage.removeItem('md-skey'); localStorage.removeItem('md-email'); } catch (e) {}

@@ -53,22 +53,24 @@ const flush = async () => { for (let i = 0; i < 20; i++) await new Promise((r) =
     assert.deepStrictEqual(B.shown(), ['form:Email|Password', 'P', 'lglink:Sign in as student']);
     B.btn('Sign in as student').onclick(); assert.strictEqual(B.shown()[0], 'form:Email|Password'); assert.ok(B.shown().includes('lglink:Teacher sign in'));
   });
-  await t('state 2 (first time): Class, Your name, Your email, Choose a password, Create my password, I already have a password', () => {
+  await t('state 2 (first time): Class code, Your name, Your email, Choose a password, Create my password, I already have a password', () => {
     const B = boot(); B.btn('First time here? Create your password').onclick();
-    assert.deepStrictEqual(B.shown(), ['form:Class|Your name|Your email|Choose a password', 'P', 'lgalt:I already have a password']);
+    assert.deepStrictEqual(B.shown(), ['form:Class code|Your name|Your email|Choose a password', 'P', 'lgalt:I already have a password']);
     assert.strictEqual(B.byId('rPass').attrs.placeholder, 'At least 6 characters');
     B.btn('I already have a password').onclick(); assert.strictEqual(B.shown()[0], 'form:Email|Password');
   });
-  await t('name list: disabled "Choose a class first" until a class is chosen; changing class resets the name', async () => {
-    const list = [{ id: 'n1', cls: '7h30', name: 'An' }, { id: 'n2', cls: '7h30', name: 'Bình' }, { id: 'n3', cls: '17h', name: 'Chi' }];
-    const B = boot((url) => Promise.resolve({ ok: true, json: () => Promise.resolve(list) }));
-    B.btn('First time here? Create your password').onclick(); await flush();
-    const c = B.byId('rClass'), n = B.byId('rName');
-    assert.deepStrictEqual(c.children.map((o) => o.textContent), ['Choose your class', '7h30', '17h', 'My teacher already added my email']);
-    assert.strictEqual(n.disabled, true); assert.strictEqual(n.children[0].textContent, 'Choose a class first');
-    c.value = '7h30'; c.listeners.change[0](); assert.strictEqual(n.disabled, false); assert.deepStrictEqual(n.children.map((o) => o.textContent), ['Choose your name', 'An', 'Bình']);
-    n.value = 'n2'; c.value = '17h'; c.listeners.change[0](); assert.strictEqual(n.value, ''); assert.deepStrictEqual(n.children.map((o) => o.textContent), ['Choose your name', 'Chi']);
-    c.value = '__email'; c.listeners.change[0](); assert.strictEqual(n.disabled, true);
+  const NAMES = (url) => (url.indexOf('/api/names?code=') === 0 ? (url === '/api/names?code=AB2C3D4E' ? Promise.resolve({ ok: true, json: () => Promise.resolve({ cls: 'A', title: 'Class A', names: [{ id: 'n1', name: 'An' }, { id: 'n2', name: 'Bình' }] }) }) : Promise.resolve({ ok: false, json: () => Promise.resolve({ error: 'This class code is not valid.' }) })) : new Promise(() => {}));
+  await t('name list: disabled "Find your class first" until Find succeeds; code is normalised; title shown', async () => {
+    const B = boot(NAMES); B.btn('First time here? Create your password').onclick(); await flush();
+    const n = B.byId('rName'); assert.strictEqual(n.disabled, true); assert.strictEqual(n.children[0].textContent, 'Find your class first');
+    B.byId('rCode').value = 'ab2c-3d4e'; B.btn('Find my class').onclick(); await flush();
+    assert.strictEqual(B.calls[0].url, '/api/names?code=AB2C3D4E'); assert.strictEqual(n.disabled, false);
+    assert.deepStrictEqual(n.children.map((o) => o.textContent), ['Choose your name', 'An', 'Bình']); assert.strictEqual(B.byId('rCode').value, 'AB2C3D4E');
+  });
+  await t('Find with a server error shows the server message and keeps the name list off', async () => {
+    const B = boot(NAMES); B.btn('First time here? Create your password').onclick();
+    B.byId('rCode').value = 'ZZZZZZZZ'; B.btn('Find my class').onclick(); await flush();
+    assert.strictEqual(B.byId('authMsg').textContent, 'This class code is not valid.'); assert.strictEqual(B.byId('rName').disabled, true);
   });
   // ---- environment guard (staging never reaches production)
   const STGCFG = (fb, err) => ({ demo: false, env: 'staging', api: '/api', teachers: [], firebase: fb, envError: err || '' });
@@ -99,12 +101,17 @@ const flush = async () => { for (let i = 0; i < 20; i++) await new Promise((r) =
     const k = B.calls.filter((c) => c.url === '/api/login'); assert.strictEqual(k.length, 1); assert.deepStrictEqual(JSON.parse(k[0].opt.body), { email: 'a@b.c', password: 'secret1' });
     assert.strictEqual(B.byId('authMsg').textContent, 'Wrong email or password.');
   });
-  await t('first time posts /api/register with nameId (unchanged)', async () => {
-    const B = boot((url) => (url === '/api/names' ? Promise.resolve({ ok: true, json: () => Promise.resolve([{ id: 'n1', cls: 'A', name: 'An' }]) }) : new Promise(() => {})));
-    B.btn('First time here? Create your password').onclick(); await flush();
-    B.byId('rClass').value = 'A'; B.byId('rClass').listeners.change[0](); B.byId('rName').value = 'n1'; B.byId('rEmail').value = 'a@b.c'; B.byId('rPass').value = 'secret1';
+  await t('first time posts /api/register with nameId after Find; nameId "" on the teacher-added-email path', async () => {
+    let B = boot(NAMES); B.btn('First time here? Create your password').onclick();
+    B.byId('rCode').value = 'AB2C3D4E'; B.btn('Find my class').onclick(); await flush();
+    B.byId('rName').value = 'n1'; B.byId('rEmail').value = 'a@b.c'; B.byId('rPass').value = 'secret1';
     B.root.children.filter((c) => c.tagName === 'FORM')[1].onsubmit({ preventDefault() {} }); await flush();
-    const k = B.calls.filter((c) => c.url === '/api/register'); assert.strictEqual(k.length, 1); assert.deepStrictEqual(JSON.parse(k[0].opt.body), { nameId: 'n1', email: 'a@b.c', password: 'secret1' });
+    let k = B.calls.filter((c) => c.url === '/api/register'); assert.strictEqual(k.length, 1); assert.deepStrictEqual(JSON.parse(k[0].opt.body), { nameId: 'n1', email: 'a@b.c', password: 'secret1' });
+    B = boot(NAMES); B.btn('First time here? Create your password').onclick(); B.btn('My teacher already added my email').onclick();
+    assert.strictEqual(B.byId('rCode').attrs.required, undefined); assert.strictEqual(B.byId('rName').attrs.required, undefined);
+    B.byId('rEmail').value = 'a@b.c'; B.byId('rPass').value = 'secret1';
+    B.root.children.filter((c) => c.tagName === 'FORM')[1].onsubmit({ preventDefault() {} }); await flush();
+    k = B.calls.filter((c) => c.url === '/api/register'); assert.strictEqual(k.length, 1); assert.deepStrictEqual(JSON.parse(k[0].opt.body), { nameId: '', email: 'a@b.c', password: 'secret1' });
   });
   await t('no teacher self sign-up anywhere: no setup key field, no "Create your teacher password"; no subtitle; student first time still there', () => {
     const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'md-backend.js'), 'utf8'), html = require('fs').readFileSync(require('path').join(__dirname, '..', 'index.html'), 'utf8');

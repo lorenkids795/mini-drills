@@ -19,8 +19,8 @@
 
 | Method | Path | Mục đích |
 |---|---|---|
-| GET | `/api/names` | tên chưa có người nhận (form đăng ký) |
-| GET | `/api/status?em=` | `{ok}` / `{off}` / `{moved}` / `{kicked}` |
+| GET | `/api/names?code=` | cần mã lớp 8 ký tự (join code, chung giới hạn `jn:<ip>` 60/giờ) → `{cls,title,names:[{id,name}]}` tên chưa có người nhận của lớp đó; thiếu/sai mã → 400/404/410 (MD-6) |
+| GET | `/api/status` | cần `Authorization: Bearer <ID token>`, chỉ trả trạng thái của chính email trong token (`verifyIdToken`, bỏ qua `?em=`); không token → `{ok}`. `{ok}` / `{off}` / `{moved}` / `{kicked}` (MD-6) |
 | GET | `/api/join?code=` | (11/2026) mã tham gia lớp 8 ký tự → `{cls, title}` (`joinLookup`, đọc `classes` có `code` bằng `fsQueryDocs`; sai dạng 400, không có 404, lớp Archived 410, 60 lần/IP/giờ KV `jn:<ip>`). **Chỉ đọc**, không ghi thành viên |
 | POST | `/api/whoami` | (11/2026) `Authorization: Bearer <ID token>` → `{role, adm}` = vai trò server cho email này **lúc này** (`roleOf`; không có → `role:''`, `code:'norole'`). `md-backend.js` so với claims của token trước khi mở app (mục 84) |
 | POST | `/api/login`, `/api/register` | đăng nhập, đăng ký (admin nhận thêm `adminKey`) |
@@ -116,4 +116,6 @@ Prompt AI (`AI_PROMPT`) và schema (`AI_SCHEMA`) nằm ở server, không ở cl
 
 **KV thêm**: `jn:` (thử mã tham gia/IP), `assist`, `iup:`/`iue:` (upload ảnh), `ail*:`/`ailk:`/`ailv:` (AI bài học/Reading), `spin:` (idempotency), `env:marker`, `aidq:<email>:<ngày>` (AI Dictation 30/ngày), `dlpe:`, `dlreap:last`.
 
-**Rủi ro đã biết (không đổi nếu chưa duyệt)**: `/api/names` không cần đăng nhập (lộ tên chưa đăng ký); `/api/status?em=` cho biết email bị khóa; `/api/login` sai 10 lần khóa 15 phút → ai biết email có thể khóa tạm người khác; `/api/env` công khai project/branch/sha (không có bí mật).
+**Khóa đăng nhập (MD-5, 12/2026)**: `checkPassword(env,email,pw,ip)` dùng 3 bộ đếm KV: `rl:<email>:<ip>` (10 lần/15 phút), `rlip:<ip>` (50 lần/giờ, mọi email), `rlg:<email>` (100 lần/giờ, mọi mạng). Đúng mật khẩu chỉ xóa `rl:<email>:<ip>`. `clearLocks(env,email)` (admin reset/mở khóa/kick) xóa `rlg:`, `rl:<email>` cũ và mọi `rl:<email>:*` (dùng `MD_KV.list`).
+
+**Rủi ro đã biết (không đổi nếu chưa duyệt)**: người cùng mạng (cùng Wi-Fi) vẫn khóa tạm được nhau; `/api/register` với `nameId` không kiểm mã lớp (phải biết id); `/api/env` công khai project/branch/sha (không có bí mật).
