@@ -45,8 +45,6 @@
 | D6 | Bản ghi âm gửi lỗi chỉ giữ trong bộ nhớ tab | Đóng tab là mất. Cần lưu tạm bền hơn hoặc báo rõ | M |
 | D7 | Bài Dictation cũ có `dlSubs` nhưng thiếu `attempts` | Có thể còn sót từ trước mục 122 (giáo viên không thấy bài). Cần op admin xem trước rồi tạo bù từ `dlSubs.record` | M |
 | D8 | Font-size và style inline viết cứng | Gom về token `--fs-*` (CLAUDE.md mục 5) | S |
-| D10 | Mất mạng ngay từ đầu: khung Loading đứng mãi | Hiện nút Reload sau 10–15 giây khi `LIVE` vẫn chờ | S |
-| D11 | Nhãn trạng thái có thể ghi "saved" khi dữ liệu bài làm đến từ cache | `setStatus('saved')` gọi cả khi snapshot từ cache; cần phân biệt với server | S |
 | D9 | Kiểm trình duyệt thật và khoảng trống test | Xem mục mới trong TESTING.md. Chưa có test cho `rateCard`, `errRate`, `markDaily`, `rollStreak`, Daily | M |
 | D10 | Loading đứng mãi khi mất mạng ngay lúc mở trang | SDK không báo lỗi; nên hiện nút Reload sau 10–15 giây | S |
 | D11 | Nhãn trạng thái có thể ghi "saved" khi bài làm đọc từ cache | Callback `attempts` ở Boot gọi `setStatus('saved')` | S |
