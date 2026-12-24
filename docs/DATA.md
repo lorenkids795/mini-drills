@@ -47,6 +47,7 @@
 | POST | `/api/spin` | `{useXP, rid}` + `Authorization: Bearer <ID token>` (học sinh): **server quay Lucky Wheel** (`spinWheel`): đọc `profiles/{slug(email)}`, trừ 1 spin hoặc 300 XP, chọn tier theo pity (`spinRates`), quà theo weight (`pickPrize`), cấp quà (inv / freezes / XP, mã voucher lấy từ `codes` có precondition), cập nhật `pity`/`spinTs`/`spinUsed` — một lần ghi có precondition `updateTime` (thử lại 3 lần), ghi `wins` khi tier ≥ 3. `rid` = idempotency (KV `spin:<email>:<rid>`, 10 phút) → `{ok, prize_id, tier, item, spins, xp, freezes, inv, pity, spinTs, spinUsed}` |
 | POST | `/api/pass` | (11/2026) `{asgId, itemId}` + `Authorization: Bearer <ID token>` (học sinh): đổi vật phẩm Lucky Wheel **1-day Extension** thành late pass (`passItem`): vật phẩm phải có trong `extitems/{itemId}` (server ghi lúc quay trúng) của chính học sinh và chưa dùng; bài giao cùng lớp, đã gửi, hạn + 1 ngày còn ở tương lai; một pass mỗi bài giao. Đánh dấu dùng có precondition `updateTime`, rồi `fsCreate` pass (lỗi thì trả lại vật phẩm). Gửi lại cùng vật phẩm + bài giao = trả pass cũ. Mã lỗi `noitem` `used` `haspass` `noasg` `early` `late` `busy` |
 | POST | `/api/staff/unlock` | `{email, password}` (giáo viên/admin) → `staffKey` mới |
+| POST | `/api/ai/lookup` | (12/2026) `{word}` + `Authorization: Bearer <ID token>` (đã đăng nhập): tra từ bằng Gemini (`aiLookup`; từ lọc bằng regex) → `{ok, entry:{ipa,pos,en,vi,ex,syn,ant}, left}`; lỗi 400/401/429/502. 30 lượt/email/ngày, KV `ailu:<email>:<ngày theo giờ server>`; mỗi lần gọi Gemini tính lượt kể cả lỗi. Cache dùng chung KV `ailuw:<word>` 30 ngày, đọc cache không tính lượt |
 | POST | `/api/ai/practice` | `{errorId, tzo}` + `Authorization: Bearer <ID token>` (chỉ chủ lỗi hoặc giáo viên): đọc `errors/{id}`; có `practice` rồi thì trả luôn; chưa có thì Gemini tạo (`PRACTICE_PROMPT`), lọc bằng `cleanPractice`, lưu vào doc. KV `aipq:<email>:<ngày>`, 50/ngày |
 | POST | `/api/ai/correct` | `{attemptId, task, exTitle, tzo}` + header `Authorization: Bearer <Firebase ID token>` (`idUser`; chỉ chủ bài hoặc giáo viên, sai thì 404, thiếu/hết hạn thì 401 `auth`); server đọc `attempts/{id}` (phải là `kind:'submission'`, có `text` 8–6000 ký tự, `ts` < 2 giờ). Gọi Gemini (`responseSchema`, timeout 25 s), lọc lỗi tìm thấy nguyên văn trong bài, ghi `attempts.ai` + `attempts.fixes` (dạng cũ) + collection `errors`. Trả `{ai, added}`. Đã chấm rồi thì trả kết quả cũ, không tốn lượt |
 
@@ -99,7 +100,7 @@ Prompt AI (`AI_PROMPT`) và schema (`AI_SCHEMA`) nằm ở server, không ở cl
 - AI chỉ chấm được trong 2 giờ sau khi nộp, mỗi bài 1 lần. AI không cho band (đã bỏ `summary`/`improved_essay` ở GĐ 5).
 - `/api/ai/correct` và `/api/ai/practice` kiểm tra Firebase ID token từ 10/2026 (mục 7.37). Gamification (XP, spin, voucher, điểm tự chấm) vẫn tin trình duyệt, xem mục 7.37 "Còn lại".
 - Từ 10/2026 `admin/kick` (học sinh) **xóa** mọi dữ liệu học tập, không khôi phục được; đổi email (`migrateEmail`, chưa làm) phải chuyển cả `errors`.
-- Chưa gửi email nhắc lúc 20:00 (mới có checkbox và phần Preview trong Inventory).
+- Chưa gửi email nhắc lúc 20:00: ô này đã bỏ khỏi Inventory (CHANGELOG 120); trường `notify` trong profile vẫn giữ. Gửi thật xem BACKLOG B4.
 - Collection `roster` đọc được bởi mọi người đã đăng nhập. Ai biết tên và lớp có thể nhận tên của học sinh khác trước.
 - Học sinh hiện không có nút mở file Materials (do mục 7.6).
 - Reading: tô màu lưu trên **từng máy** (localStorage), không theo tài khoản giữa các máy (cần collection mới + rules, chưa được duyệt). Bài Reading hỏng đã lưu chỉ sửa tay qua Admin › Reading check / Create › Review.
@@ -114,7 +115,7 @@ Prompt AI (`AI_PROMPT`) và schema (`AI_SCHEMA`) nằm ở server, không ở cl
 
 **Biến môi trường Cloudflare** — Secret: `FIREBASE_PRIVATE_KEY`, `FIREBASE_CLIENT_EMAIL`, `GEMINI_KEY`, `GEMINI_PROXY_SECRET`, `ADMIN_PASSWORD`. Text: `FIREBASE_PROJECT_ID`, `TEACHERS`, `ADMIN_EMAIL`, `GEMINI_MODELS`/`GEMINI_MODEL`, `GEMINI_PROXY_URL`, `AI_DAILY_LIMIT`, `MD_ENV`, `STAGING_AI`, `STAGING_R2`, `DL_RAW_RETENTION`; staging build: `STAGING_FIREBASE_API_KEY`, `STAGING_FIREBASE_APP_ID`. Binding: `MD_KV` (KV), `MD_AUDIO` (R2). Không còn dùng: `ADMIN_SETUP_KEY`.
 
-**KV thêm**: `jn:` (thử mã tham gia/IP), `assist`, `iup:`/`iue:` (upload ảnh), `ail*:`/`ailk:`/`ailv:` (AI bài học/Reading), `spin:` (idempotency), `env:marker`, `aidq:<email>:<ngày>` (AI Dictation 30/ngày), `dlpe:`, `dlreap:last`.
+**KV thêm**: `jn:` (thử mã tham gia/IP), `assist`, `iup:`/`iue:` (upload ảnh), `ail*:`/`ailk:`/`ailv:` (AI bài học/Reading), `spin:` (idempotency), `env:marker`, `aidq:<email>:<ngày>` (AI Dictation 30/ngày), `dlpe:`, `dlreap:last`, `ailu:<email>:<ngày>` (tra từ AI 30/ngày), `ailuw:<word>` (cache tra từ 30 ngày).
 
 **Khóa đăng nhập (MD-5, 12/2026)**: `checkPassword(env,email,pw,ip)` dùng 3 bộ đếm KV: `rl:<email>:<ip>` (10 lần/15 phút), `rlip:<ip>` (50 lần/giờ, mọi email), `rlg:<email>` (100 lần/giờ, mọi mạng). Đúng mật khẩu chỉ xóa `rl:<email>:<ip>`. `clearLocks(env,email)` (admin reset/mở khóa/kick) xóa `rlg:`, `rl:<email>` cũ và mọi `rl:<email>:*` (dùng `MD_KV.list`).
 

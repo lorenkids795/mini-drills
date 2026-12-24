@@ -769,3 +769,13 @@ Deploy `index.html` **và** `functions/` (Diagnostics: "app 2026-11-06b · serve
 - [ ] Đang sửa đúng bài vừa xóa: form về trạng thái bài mới; bài khác: chỉ đóng popup.
 - [ ] Giáo viên (không phải admin) gọi /api/admin/dictation bị từ chối.
 - [ ] Admin chưa mở khóa tab Admin (hoặc quá 12h): bấm Delete hiện hộp "Enter your admin password"; sai mật khẩu báo lỗi ngay trong hộp; đúng thì tự chạy tiếp; Cancel thì nút Delete mở lại, console không còn 401 lặp.
+
+## Tra từ bằng AI, bỏ ô nhắc 20:00 (A1-A3, 12/2026)
+- [ ] Site thật, học sinh: nhấp đúp (điện thoại: nhấn giữ) một từ lạ trong bài Reading; popup ghi "This word is not in the dictionary yet."; bấm "Look it up with AI" ra nghĩa EN/VI, ví dụ.
+- [ ] "Save to Flashcard" lưu được; thẻ hiện đúng trong Flashcards sau khi tải lại trang.
+- [ ] Đóng popup rồi tra lại đúng từ đó (hoặc tài khoản khác tra): có kết quả nhanh, không tính thêm lượt.
+- [ ] Đóng popup / chọn từ khác khi đang "Looking it up…": kết quả cũ không nhảy vào popup mới.
+- [ ] Quá 30 lần hỏi AI trong ngày (kể cả lần lỗi; từ đã có sẵn không tính): báo "You have used today's AI look-ups. Try again tomorrow."; mất mạng: "AI look-up failed. Try again." và nút bấm lại được.
+- [ ] Demo: bấm nút chỉ báo "AI look-up works when you are signed in on the live site."
+- [ ] 390px và ≥ 1280px, sáng/tối: popup không tràn, chữ lỗi đọc rõ.
+- [ ] Inventory không còn ô "Daily reminder at 20:00"; Prizes (GV) không còn mục "20:00 reminders"; không hở/lệch khối; Admin › Users hiện app 2026-12-24a, server 2026-12-24b.

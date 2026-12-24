@@ -1100,7 +1100,6 @@ h4.tk.sect{font-size:1.3rem;font-weight:800;text-transform:none;letter-spacing:-
 .marq span{display:inline-block;padding:.45rem 0;padding-left:100%;animation:mq 10s linear 1 forwards}
 @keyframes mq{to{transform:translateX(-100%)}}
 @media (prefers-reduced-motion:reduce){.marq span{animation:none;padding-left:12px}}
-.notif{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-md);padding:12px 14px;margin-top:8px}
 .lsbar{display:flex;gap:6px;overflow-x:auto;margin:6px 0 14px;scrollbar-width:none}.lsbar::-webkit-scrollbar{display:none}
 .lsstep{flex:none;border:1px solid var(--line);border-radius:var(--r-pill);padding:.25rem .75rem;font-size:var(--fs-sm);color:var(--muted)}
 .lsstep.cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}.lsstep.dn{background:var(--line);color:var(--muted)}
@@ -1490,7 +1489,6 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .msheet button small{display:block;color:var(--muted);font-weight:400;font-size:var(--fs-sm)}
 .rmsheet button{display:block}
 .drout{margin:0 0 6px;padding:8px 10px;background:var(--bg);border-radius:var(--r-sm);font-size:var(--fs-body);overflow-wrap:anywhere}
-.notif .pv{background:var(--bg);border-radius:var(--r-sm);padding:.5rem .7rem;margin-top:8px;font-size:var(--fs-sm)}
 .dstat .flame{font-size:3.2rem;line-height:1}
 .dstat b{font-size:3.2rem;line-height:1}
 /* ---- Recent results by skill ---- */
@@ -6231,11 +6229,10 @@ function rateCard(c,ok){
 
 /* popup */
 var VP=null;
-var VOCP='Return only a JSON object {"ipa":"/.../","pos":"noun|verb|adjective|adverb","en":"short English definition","vi":"Vietnamese meaning","ex":"one example sentence containing the word","syn":["up to 3 synonyms"],"ant":["up to 2 antonyms"]} for the English word: ';
 function popHTML(){
   var e=VP.entry,h='<div class="vpop" id="vpop" role="dialog" aria-label="Vocabulary"><button class="vx" data-act="vp-close" type="button" aria-label="Close">×</button>';
   if(!e){
-    h+='<h3>'+esc(VP.word)+'</h3><p class="muted">This word is not in the demo dictionary.</p>'+(VP.busy?'<p class="saved">Looking it up…</p>':'<div class="actions" style="margin-top:10px"><button class="btn pri sm" data-act="vp-ai" type="button">Look it up with AI</button></div>')+(VP.err?'<p class="err">'+esc(VP.err)+'</p>':'');
+    h+='<h3>'+esc(VP.word)+'</h3><p class="muted">This word is not in the dictionary yet.</p>'+(VP.busy?'<p class="saved">Looking it up…</p>':'<div class="actions" style="margin-top:10px"><button class="btn pri sm" data-act="vp-ai" type="button">Look it up with AI</button></div>')+(VP.err?'<p class="err" role="alert">'+esc(VP.err)+'</p>':'');
     return h+'</div>';
   }
   var saved=U&&U.role==='student'&&cardList(U.email).some(function(c){return c.word===e.w});
@@ -6252,16 +6249,20 @@ function openVocab(raw){
   VP={word:w,entry:lookupWord(w),busy:false,err:''};showPop();
 }
 function aiLookup(){
-  var c=window.claude;if(!VP||!c||!c.use){if(VP){VP.err='AI lookup is not available here.';showPop()}return}
-  VP.busy=true;VP.err='';showPop();var w=VP.word;
-  Promise.resolve(c.use('sample')).then(function(s){
-    if(!s)throw {code:'none'};
-    return s.json(VOCP+w);
-  }).then(function(o){
-    if(!VP||VP.word!==w)return;
-    if(!o||!o.en)throw {code:'bad'};
-    VP.entry={w:w,ipa:o.ipa||'',pos:o.pos||'',en:o.en,vi:o.vi||'',ex:o.ex||'',syn:(o.syn||[]).slice(0,3),ant:(o.ant||[]).slice(0,2)};VP.busy=false;showPop();
-  }).catch(function(e){if(!VP)return;VP.busy=false;VP.err=(e&&e.code==='not_granted')?'Permission was not granted.':'Could not look this word up right now.';showPop()});
+  if(!VP||VP.busy)return;
+  var v=VP,off='AI look-up works when you are signed in on the live site.',fail='AI look-up failed. Try again.';
+  if(DEMO){v.err=off;showPop();return}
+  v.busy=true;v.err='';showPop();
+  /* VP!==v: the popup was closed or another word opened while waiting */
+  var done=function(err){if(VP!==v)return;v.busy=false;v.err=err;showPop()};
+  authHdr().then(function(ah){
+    if(!ah.Authorization){done(off);return}
+    return adPost('ai/lookup',{word:v.word},'',ah).then(function(d){
+      var o=d.entry;
+      if(!d._ok||!o||!o.en){done(d.error||fail);return}
+      v.entry={w:v.word,ipa:o.ipa||'',pos:o.pos||'',en:o.en,vi:o.vi||'',ex:o.ex||'',syn:[].concat(o.syn||[]).slice(0,3),ant:[].concat(o.ant||[]).slice(0,2)};done('');
+    });
+  }).catch(function(){done(fail)});
 }
 function wordAtPoint(x,y){
   var r=null;
@@ -6994,7 +6995,7 @@ function renderRanks(){
   var L=A.slice(3).map(function(x,j){return row(x,j+3)}).join('');
   el.innerHTML=h+(L?'<ol class="lblist" start="4">'+L+'</ol>':'')+'</div></div>';
 }
-/* ---------- Prizes: tiers, wheel, inventory, marquee, reminders, teacher setup ---------- */
+/* ---------- Prizes: tiers, wheel, inventory, marquee, teacher setup ---------- */
 var PZ={freeze:{i:'🧊',n:'Streak Freeze',d:'Protects your streak once. Used automatically.'},hint:{i:'💡',n:'Free Hint Pass',d:'Opens a Writing hint without the mini-quiz. Applies automatically once hints are switched on.'},ext:{i:'⏳',n:'1-day Extension',d:'Adds 24 hours to one weekly homework.'},title:{i:'🏷️',n:'Leaderboard title',d:'Shown next to your name.'},ctitle:{i:'✏️',n:'Custom title',d:'Write your own title for the leaderboard.'},peek:{i:'👀',n:'Answer Peek',d:'Shows the correct answers right after one failed submit.'},mat:{i:'📚',n:'Study material',d:'Exclusive file from your teacher.'},pen:{i:'🖍️',n:'Highlighter pen',d:'A small gift from your teacher.'},vip:{i:'⭐',n:'VIP Essay Correction',d:'Detailed correction, down to the comma, for one Writing task.'},tea:{i:'🧋',n:'Bubble tea or coffee voucher',d:'Worth up to 40k VND.'},mock20:{i:'🎤',n:'Mock Speaking 1-on-1 · 20% off',d:'15-minute session discount code.'},mock25:{i:'🎤',n:'Mock Speaking 1-on-1 · 25% off',d:'15-minute session discount code.'},xp:{i:'✨',n:'Bonus XP',d:'+100 XP'},custom:{i:'🎁',n:'Prize',d:'A prize from your teacher.'}};
 var WINVN={pen:'bút highlight',vip:'thẻ VIP Essay Correction',tea:'voucher trà sữa / cà phê',mock20:'mã giảm 20% Mock Speaking 1-on-1',mock25:'mã giảm 25% Mock Speaking 1-on-1'};
 var TITLES=['Grammar Nazi','Vocab Hunter','Night Owl'],TIERNAME={1:'Common',2:'Materials',3:'Teacher perk',4:'Real-life'},TCOL={1:'#64748b',2:'#12896f',3:'#7c3aed',4:'#d97706'};
@@ -7194,7 +7195,7 @@ function renderBag(){
     return '<div class="item'+(it.used?' used':'')+'"><span class="ii">'+iconOf(it.kind)+'</span><span><b><span class="tb t'+it.tier+'">'+TIERNAME[it.tier]+'</span>'+esc(prizeName(it))+'</b><small>'+esc(it.kind==='mat'?d.d:(d?d.d:''))+'</small>'+(invCode(it)?'<small class="mono">Code: <b>'+esc(invCode(it))+'</b></small>':((it.tier===4)?'<small>Your teacher will send the code.</small>':''))+'</span><div class="ia">'+act+'</div></div>';
   }).join('')+'</div>':'<p class="saved">Nothing here yet. Win prizes on the Lucky Wheel.</p>';
   if(p.peek)h+='<p class="dsum">👀 Answer Peek is ready for your next failed submit ('+p.peek+').</p>';
-  h+='<div class="notif"><label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer"><input type="checkbox" data-act="notif-toggle"'+(p.notify?' checked':'')+' style="margin-top:.3rem"><span><b>Daily reminder at 20:00</b><br><span class="saved">An email to '+esc(U.email)+' only if you have not practised yet. Off unless you turn it on.</span></span></label><div class="pv"><b>Preview</b> 🔥 CHUỖI CHUỖI CHUỖI CHUỖI CHUỖI 🔥</div></div></div>';
+  h+='</div>';
   el.innerHTML=h;
 }
 function extPick(){
@@ -7242,7 +7243,7 @@ function imgFrom(kind,file){
 function saveMat(list){localMat=list;if(dbh)dbh.doc('config/materials').set({list:list}).then(function(){},function(){});renderPrize()}
 function renderPrize(){
   var el=$('#v-prize');if(!U||U.role!=='teacher'){el.innerHTML='';return}
-  var P=prizeList(),C=allCodes(),R=redDocs.concat(localRed).sort(function(a,b){return b.ts-a.ts}),opt=students().filter(function(s){return profFor(s.email).notify});
+  var P=prizeList(),C=allCodes(),R=redDocs.concat(localRed).sort(function(a,b){return b.ts-a.ts});
   var h='<div class="pad"><div class="sechead"><h2>Prizes</h2><span class="meta">Each prize is one slice of the wheel</span></div>';
   var OD=prizeOdds(P),fmtP=function(v){return (Math.round(v*100)/100).toFixed(2).replace(/\.?0+$/,'')+'%'};
   h+='<div class="sec"><h3>Prize list</h3><p class="sub">The server picks the tier (Common 50%, Materials 30%, Teacher perk 15%, Real-life 5%, raised by pity), then a prize by weight. Chances below = a student with no pity yet.'+(P.length>WSLOTS?' Only the first '+WSLOTS+' prizes fit on the wheel; the others can still be won.':'')+'</p>'+
@@ -7255,7 +7256,7 @@ function renderPrize(){
   h+='<div class="sec"><h3>Item pictures</h3><p class="sub">Upload your own artwork for each prize. Without one, an emoji is shown.</p><div class="inv">'+Object.keys(PZ).map(function(k){return '<div class="item">'+imgPickHTML(k,iconOf(k),'Change the picture of '+PZ[k].n)+'<span><b>'+esc(PZ[k].n)+'</b></span></div>'}).join('')+'</div></div>';
   h+='<div class="sec"><h3>Rank frames</h3><div class="inv">'+LV.map(function(r,i){return '<div class="item">'+imgPickHTML('frame'+i,avatarRaw(i,'',r[0],34),'Upload the '+r[0]+' frame','fr')+'<span><b>'+r[0]+'</b><small>from '+r[1]+' XP</small></span></div>'}).join('')+'</div>'+rfPreviewHTML()+'</div>';
   h+='<div class="sec"><h3>Claims from students</h3>'+(R.length?'<div class="scroll"><table><thead><tr><th>Student</th><th>Prize</th><th>Details</th><th></th></tr></thead><tbody>'+R.map(function(r,i){return '<tr><td>'+esc(r.name)+'<small>'+esc(r.cls)+'</small></td><td>'+esc(r.label)+'</td><td class="mono" style="font-size:var(--fs-sm)">'+esc(r.code||r.note||'—')+'</td><td>'+(r.done?'<span class="pill ok">Delivered</span>':'<button class="btn sm" data-act="pr-done" data-i="'+i+'" type="button">Mark delivered</button>')+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="saved">No claims yet.</p>')+'</div>';
-  h+='<div class="sec"><h3>20:00 reminders</h3><p class="sub">Only students who turned it on in their Inventory get the email. Sending runs on the live site, not in this demo.</p><p>'+opt.length+' student'+(opt.length===1?'':'s')+' opted in'+(opt.length?': '+opt.map(function(s){return esc(nameOf(s.email))}).join(', '):'')+'.</p></div></div>';
+  h+='</div>';
   el.innerHTML=h;
 }
 
@@ -7397,7 +7398,7 @@ function xSave(){
     if(!rl(customDocs))rl(localCustom);XED=null;rebuildCustom();toast('Exercise updated.');renderLib()};
   if(dbh&&E.docId)dbh.doc('exercises/'+E.docId).set(upd).then(done,done);else done();
 }
-var APP_VERSION='2026-12-23f'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-24a'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;
@@ -7463,7 +7464,6 @@ function extAct(a,t){
   if(a==='bag-extgo'){giveExtPass(t.dataset.asg);return true}
   if(a==='bag-vip'){BAG.vip=t.dataset.id;renderBag();return true}
   if(a==='bag-vipgo'){var it4=itemById(t.dataset.id),sel=$('#vipSel');if(it4)claimItem(it4,'Writing: '+(sel&&sel.selectedOptions[0]?sel.selectedOptions[0].textContent:''));BAG.vip=null;return true}
-  if(a==='notif-toggle'){var p5=myProf();p5.notify=!!t.checked;putProf(p5);toast(p5.notify?'Reminder on. See you at 20:00.':'Reminder off.');return true}
   if(a==='st-avfile'){var af=$('#avFile');if(af)af.click();return true}
   if(a==='st-avclr'){var pq=myProf();pq.avatar='';putProf(pq);showTab('set');return true}
   if(a==='st-save'){saveSettings();return true}
