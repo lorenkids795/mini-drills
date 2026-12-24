@@ -33,7 +33,7 @@ function boot(DB, kv, pageSize) {
       list: async (o) => { const all = Object.keys(KV).filter((k) => k.indexOf(o.prefix) === 0).sort().filter((k) => !o.cursor || k > o.cursor), ps = pageSize || 1000, page = all.slice(0, ps);
         return { keys: page.map((name) => ({ name })), list_complete: all.length <= ps, cursor: page.length ? page[page.length - 1] : undefined }; } } };
   const ctx = vm.createContext({ fetch, console: { log() {}, error() {} }, Response: class { constructor(b, o) { this.body = b; this.status = (o && o.status) || 200; } }, URL, TextEncoder, TextDecoder, crypto: globalThis.crypto, atob, btoa, setTimeout, Date, Math, JSON });
-  vm.runInContext(SRC + '\n;this.T={checkPassword,clearLocks,savePassword,onRequest,setWho:function(w){verifyIdToken=async function(){return w}}};accessToken=async()=>"tok";', ctx, { filename: 'server.js' });
+  vm.runInContext(SRC + '\n;this.T={idUser,checkPassword,clearLocks,savePassword,onRequest,setWho:function(w){verifyIdToken=async function(){return w}},setKeys:function(k){FB_KEYS=k;FB_KEYS_AT=Date.now()}};accessToken=async()=>"tok";', ctx, { filename: 'server.js' });
   return { T: ctx.T, env, DB, KV, puts, parse: (r) => JSON.parse(r.body) };
 }
 const req = (url, headers) => ({ url: 'https://x.test' + url, method: 'GET', headers: { get: (k) => (headers && headers[k]) || null } });
@@ -130,6 +130,27 @@ const wrong = async (B, em, ip, n) => { for (let i = 0; i < n; i++) await B.T.ch
     assert.strictEqual(B.KV['jn:x'], '2'); assert.strictEqual(B.KV['jn:9.9.9.9'], '1');
     B.KV['jn:x'] = '60'; assert.strictEqual((await call(B, '/api/names?code=ABCD2345')).status, 429);
     assert.strictEqual((await call(B, '/api/names?code=bad')).status, 400);
+  });
+  // ---- idUser for real: a signed token goes through verifyIdToken + idUser + the route (the other tests replace one of them)
+  await t('a real signed ID token: whoami answers with the role, idUser returns { em, role, uid }; paused, expired and forged tokens get 401', async () => {
+    const S = globalThis.crypto.subtle, alg = { name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' };
+    const kp = await S.generateKey(alg, true, ['sign', 'verify']), jwk = Object.assign(await S.exportKey('jwk', kp.publicKey), { kid: 'k1' });
+    const b64 = (x) => Buffer.from(x).toString('base64url'), now = Math.floor(Date.now() / 1000);
+    const token = async (claims) => {
+      const h = b64(JSON.stringify({ alg: 'RS256', kid: 'k1' })) + '.' + b64(JSON.stringify(Object.assign({ aud: 'p1', iss: 'https://securetoken.google.com/p1', sub: 'uid-1', iat: now - 5, exp: now + 3600 }, claims)));
+      return h + '.' + b64(new Uint8Array(await S.sign('RSASSA-PKCS1-v1_5', kp.privateKey, Buffer.from(h))));
+    };
+    const post = (tok) => ({ url: 'https://x.test/api/whoami', method: 'POST', json: async () => ({}), text: async () => '{}', headers: { get: (k) => ({ authorization: 'Bearer ' + tok, 'content-type': 'application/json' }[k.toLowerCase()] || null) } });
+    const B = boot({ roster: { [E]: { email: E, name: 'Stu', cls: '17h' } } }, { 'off:p@x.com': '1' }); B.T.setKeys([jwk]);
+    const who = async (tok) => { const r = await B.T.onRequest({ request: post(tok), env: B.env }); return { status: r.status, body: JSON.parse(r.body) }; };
+    const good = await token({ em: E, role: 'student' });
+    assert.deepStrictEqual(JSON.parse(JSON.stringify(await B.T.idUser(B.env, post(good)))), { em: E, role: 'student', uid: 'uid-1' });
+    assert.deepStrictEqual(await who(good), { status: 200, body: { role: 'student', adm: false } });
+    assert.deepStrictEqual((await who(await token({ em: 'admin@x.com', role: 'teacher' }))).body, { role: 'teacher', adm: true });
+    assert.strictEqual((await who(await token({ em: 'p@x.com', role: 'student' }))).status, 401, 'paused');
+    assert.strictEqual((await who(await token({ em: E, exp: now - 100 }))).status, 401, 'expired');
+    const p = good.split('.'); p[1] = b64(JSON.stringify({ aud: 'p1', iss: 'https://securetoken.google.com/p1', sub: 'x', iat: now, exp: now + 3600, em: 'admin@x.com' }));
+    assert.strictEqual((await who(p.join('.'))).status, 401, 'forged');
   });
   await t('API_VERSION bumped', () => { { const m = /const API_VERSION = '(\d{4}-\d{2}-\d{2}[a-z]?)'/.exec(SRC); assert.ok(m && m[1] >= '2026-12-23a', 'API_VERSION at least 2026-12-23a'); }; });
 
