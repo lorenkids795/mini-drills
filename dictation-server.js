@@ -15,7 +15,7 @@
 // (11/2026, owner) Students no longer do the 4 levels: they write the WHOLE script; compareScript() marks it word by word on the server,
 // the AI (when available) only explains the mistakes found and picks new vocabulary; mistakes go to the Error Notebook.
 //   dlVersions also hold {script, kind:'script'} (new lessons); older JSON lessons are read as the text of their sentences (scriptOf).
-// D = helpers from [[path]].js: {fsGet, fsPut, fsCreate, fsUpdate, fsDelete, fsList, fsQueryDocs, idUser, staffEmail, rosterRow, normEmail, slug, json, fail, adminEmail}
+// D = helpers from [[path]].js: {fsGet, fsPut, fsCreate, fsCommitNew, fsUpdate, fsDelete, fsList, fsQueryDocs, idUser, staffEmail, rosterRow, normEmail, slug, json, fail, adminEmail}
 import { validateDictationJson, validateDictationDocument, sha256Utf8 } from './dictation/validator/index.js';
 import SCHEMA from './dictation/validator/schema.js';
 import { compareScript, MAX_SCRIPT_CHARS, MAX_TEXT_CHARS } from './dictation/script.js';
@@ -50,6 +50,8 @@ function keyText(rv) {
 async function loadVersion(D, env, lid, n) { const v = await D.fsGet(env, 'dlVersions', vid(lid, n)); return v ? v.data : null; }
 function docOf(ver) { const doc = JSON.parse(ver.json); return { doc, validation: validateDictationDocument(doc, { schema: SCHEMA }) }; }
 async function audit(D, env, lid, op, by, extra) { const ts = Date.now(); await D.fsPut(env, 'audit', 'dl_' + lid + '_' + ts + '_' + Math.random().toString(36).slice(2, 7), Object.assign({ kind: 'dictation', lid, op, by, ts }, extra || {})).catch(() => {}); }
+
+const notSaved = (D) => D.json({ error: 'Could not save. Try again.', code: 'save' }, 503);
 
 /* ---------- staff: save a new version, list, get (POST /api/dictation/staff {op}) ---------- */
 export async function dlStaff(D, env, request, body) {
@@ -113,7 +115,8 @@ export async function dlAdmin(D, env, body) {
     if (body.dry) return D.json({ ok: true, liveHw, published: L.data.published || 0 });
     if (!L.data.deleted) {
       if (L.data.exId) await D.fsDelete(env, 'exercises', L.data.exId);
-      await D.fsUpdate(env, 'dlLessons', lid, { deleted: true, deletedTs: now, deletedBy: by, published: 0, ts: now }); await audit(D, env, lid, 'delete', by, { liveHw });
+      if (!(await D.fsUpdate(env, 'dlLessons', lid, { deleted: true, deletedTs: now, deletedBy: by, published: 0, ts: now }))) return notSaved(D);
+      await audit(D, env, lid, 'delete', by, { liveHw });
     }
     return D.json({ ok: true, liveHw });
   }
@@ -122,8 +125,9 @@ export async function dlAdmin(D, env, body) {
     const n = Number(body.n); if (n !== Number(L.data.cur)) return D.fail('Only the newest version can be approved. Reload the lesson.', 409);
     const mode = body.mode === 'homework' ? 'homework' : 'practice'; const v = await loadVersion(D, env, lid, n); if (!v) return D.fail('Not found.', 404);
     if (mode === 'homework' && !v.audited) return D.json({ error: 'This script was not checked against the audio, so it can only be approved for practice. Tick “I checked the script against the audio” and save again.', code: 'not_audited' }, 409);
-    await D.fsUpdate(env, 'dlVersions', vid(lid, n), { approvedMode: mode, approvedBy: by, approvedTs: now });
-    await D.fsUpdate(env, 'dlLessons', lid, { approved: n, approvedMode: mode, ts: now }); await audit(D, env, lid, 'approve', by, { n, mode });
+    if (!(await D.fsUpdate(env, 'dlVersions', vid(lid, n), { approvedMode: mode, approvedBy: by, approvedTs: now }))) return notSaved(D);
+    if (!(await D.fsUpdate(env, 'dlLessons', lid, { approved: n, approvedMode: mode, ts: now }))) return notSaved(D);
+    await audit(D, env, lid, 'approve', by, { n, mode });
     return D.json({ ok: true, approved: n, mode });
   }
   if (body.op === 'publish') {
@@ -134,12 +138,14 @@ export async function dlAdmin(D, env, body) {
     if (xtra && !cat) return D.fail('Choose a category.');
     const v = await loadVersion(D, env, lid, n); const exId = 'dl-' + lid;
     await D.fsPut(env, 'exercises', exId, { title: v.title, skill: 'listening', kind: 'dictation', dlId: lid, dlVer: n, dlMode: L.data.approvedMode || 'practice', dlLabel: v.audited ? 'teacher_audited' : 'unverified_transcript', audio: v.audio || '', bookId, testId, part, ...(xtra ? { cat } : {}), hint: '', ts: now });
-    await D.fsUpdate(env, 'dlLessons', lid, { published: n, exId, ts: now }); await audit(D, env, lid, 'publish', by, { n, bookId, testId, part });
+    if (!(await D.fsUpdate(env, 'dlLessons', lid, { published: n, exId, ts: now }))) return notSaved(D);
+    await audit(D, env, lid, 'publish', by, { n, bookId, testId, part });
     return D.json({ ok: true, exId, published: n });
   }
   if (body.op === 'unpublish') {
     if (L.data.exId) await D.fsDelete(env, 'exercises', L.data.exId);
-    await D.fsUpdate(env, 'dlLessons', lid, { published: 0, ts: now }); await audit(D, env, lid, 'unpublish', by, {});
+    if (!(await D.fsUpdate(env, 'dlLessons', lid, { published: 0, ts: now }))) return notSaved(D);
+    await audit(D, env, lid, 'unpublish', by, {});
     return D.json({ ok: true });
   }
   return D.fail('Unknown action.');
@@ -198,7 +204,7 @@ async function toNotebook(D, env, att, attemptId, ai, exTitle, tzo) {
 }
 
 // ONE submission per student (owner 11/2026: no redo): homework = one per assignment (key <slug>_<asg>_<ex>), practice = one per exercise
-// (key <slug>_p_<ex>). The mark is stored first (dlSubs + attempts, so teachers see it in Dashboard / Marking / Submitted answers),
+// (key <slug>_p_<ex>). The mark is stored first (dlSubs + attempts in one atomic commit: teachers see it in Dashboard / Marking / Submitted answers),
 // then the AI explanations, the 90-day text (dlRaw: the student sees the whole result again when they come back) and the Error Notebook.
 async function already(D, env, key, script, status, rec) {
   let full = null; const raw = rawOn(env) ? await D.fsGet(env, 'dlRaw', key) : null;
@@ -208,13 +214,21 @@ async function already(D, env, key, script, status, rec) {
 async function finalize(D, env, C, text, tzo) {
   const cmp = compareScript(C.script, String(text ?? '').slice(0, MAX_TEXT_CHARS));
   const rec = { mode: 'script', pct: cmp.pct, passed: cmp.passed, num: cmp.num, den: cmp.den, words: cmp.words, empty: cmp.empty };
-  if (!(await D.fsCreate(env, 'dlSubs', C.key, { email: C.who.em, asg: C.asg, ex: C.exId, ver: C.n, mode: 'script', record: JSON.stringify(rec), ts: C.now, ...(C.asg ? {} : { practice: true }) }))) {
-    const again = await D.fsGet(env, 'dlSubs', C.key); return already(D, env, C.key, C.script, 'duplicate', again ? JSON.parse(again.data.record || '{}') : rec);
-  }
   const big = cmp.den > 1000; const score = big ? Math.floor((cmp.num * 1000) / cmp.den) : cmp.num, total = big ? 1000 : cmp.den;
   const name = String((C.r && C.r.data.name) || ''), cls = String((C.r && C.r.data.cls) || '');
-  await D.fsPut(env, 'attempts', C.key, { email: C.who.em, student: name, cls, ex: 'c_' + C.exId, kind: 'dictation', ...(C.asg ? { asg: C.asg } : {}), sts: C.now, ts: C.now,
-    score, total, answered: cmp.empty ? 0 : 1, required: 1, items: [{ i: 0, ok: cmp.pct === 100 }], dl: { ver: C.cv, mode: 'script', pct: cmp.pct, passed: cmp.passed, completed: !cmp.empty, official: true, practice: !C.asg } });
+  const sub = { email: C.who.em, asg: C.asg, ex: C.exId, ver: C.n, mode: 'script', record: JSON.stringify(rec), ts: C.now, ...(C.asg ? {} : { practice: true }) };
+  const att = { email: C.who.em, student: name, cls, ex: 'c_' + C.exId, kind: 'dictation', ...(C.asg ? { asg: C.asg } : {}), sts: C.now, ts: C.now,
+    score, total, answered: cmp.empty ? 0 : 1, required: 1, items: [{ i: 0, ok: cmp.pct === 100 }], dl: { ver: C.cv, mode: 'script', pct: cmp.pct, passed: cmp.passed, completed: !cmp.empty, official: true, practice: !C.asg } };
+  // both documents or neither: a failed write must never read as "submitted" (the app would drop the student's draft)
+  let saved, again = null;
+  try {
+    saved = await D.fsCommitNew(env, { col: 'dlSubs', id: C.key, obj: sub }, [{ col: 'attempts', id: C.key, obj: att }]);
+    if (!saved) again = await D.fsGet(env, 'dlSubs', C.key);
+  } catch (e) { saved = false; }
+  if (!saved) {
+    if (!again) return D.json({ error: 'Your work could not be saved.', code: 'save' }, 503);
+    return already(D, env, C.key, C.script, 'duplicate', JSON.parse(again.data.record || '{}'));
+  }
   const ai = await explain(D, env, C.who, C.script, cmp, tzo); // after the mark is stored: a slow or failed AI never loses the submission
   // P-05: the final text only (no drafts), 90 days from this server-accepted submission; fsCreate = a retry never resets the clock
   if (rawOn(env)) await D.fsCreate(env, 'dlRaw', C.key, { email: C.who.em, cls, asg: C.asg, ex: C.exId, ver: C.cv, text: cmp.text, answers: { script: cmp.text },

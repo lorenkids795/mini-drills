@@ -19,6 +19,7 @@ const t = (name, fn) => T.push([name, fn]);
       fsGet: async (env, c, id) => (col(c)[id] ? { data: JSON.parse(JSON.stringify(col(c)[id].data)), updateTime: col(c)[id].ut } : null),
       fsPut: async (env, c, id, o) => { col(c)[id] = { data: JSON.parse(JSON.stringify(o)), ut: 'u' + ++tick }; },
       fsCreate: async (env, c, id, o) => { if (col(c)[id]) return false; col(c)[id] = { data: JSON.parse(JSON.stringify(o)), ut: 'u' + ++tick }; return true; },
+      fsCommitNew: async (env, first, rest) => { if (col(first.col)[first.id]) return false; for (const d of [first, ...rest]) col(d.col)[d.id] = { data: JSON.parse(JSON.stringify(d.obj)), ut: 'u' + ++tick }; return true; },
       fsUpdate: async (env, c, id, o, ut) => { const d = col(c)[id]; if (ut && (!d || d.ut !== ut)) return false; col(c)[id] = { data: Object.assign(d ? d.data : {}, JSON.parse(JSON.stringify(o))), ut: 'u' + ++tick }; return true; },
       fsDelete: async (env, c, id) => { delete col(c)[id]; },
       fsList: async (env, c) => Object.entries(col(c)).map(([id, d]) => Object.assign({ id }, d.data)),
@@ -145,6 +146,37 @@ const t = (name, fn) => T.push([name, fn]);
     await S.dlStaff(P.D, P.env, staff, { op: 'save', lid: P.lid, script: 'ANNA: A completely new script for version two of the lesson.', checked: true }); await S.dlAdmin(P.D, P.env, { op: 'approve', lid: P.lid, n: 2, mode: 'homework' }); await S.dlAdmin(P.D, P.env, { op: 'publish', lid: P.lid, bookId: 'cam21', testId: 't4', part: 2 });
     const sub = await hw(P, stu('a@x.test'), 'submit', { text: "Hello I would like to join the photography club great we meet on thursday evenings at seven o'clock" }); assert.strictEqual(sub.data.result.pct, 100, 'marked on the pinned version 1');
     const Q = await setup({ mode: 'practice' }); assert.strictEqual((await hw(Q, stu('a@x.test'), 'payload')).data.code, 'not_homework');
+  });
+  t('submit while Firestore fails: 503, never "submitted", nothing saved; the retry saves both documents', async () => {
+    for (const mode of ['homework', 'practice']) {
+      const X = await setup({ mode }); const commit = X.D.fsCommitNew; X.D.fsCommitNew = async () => { throw new Error('firestore commit 503'); };
+      const go = () => (mode === 'homework' ? hw(X, stu('a@x.test'), 'submit', { text: 'hello' }) : S.dlCheck(X.D, X.env, stu('a@x.test'), { exId: X.exId, text: 'hello' }));
+      const bad = await go(); assert.strictEqual(bad.status, 503); assert.ok(bad.data.error && !bad.data.submitted && !bad.data.result); assert.deepStrictEqual([Object.keys(X.db.dlSubs || {}), Object.keys(X.db.attempts || {})], [[], []]);
+      X.D.fsCommitNew = commit; const ok = await go(); assert.strictEqual(ok.data.status, 'accepted'); assert.strictEqual(Object.keys(X.db.dlSubs).length, 1); assert.deepStrictEqual(Object.keys(X.db.attempts), Object.keys(X.db.dlSubs));
+    }
+  });
+  t('commit says it already exists: duplicate with the stored mark; 503 if that submission cannot be read', async () => {
+    const X = await setup(); X.D.fsCommitNew = async () => false;
+    const none = await hw(X, stu('a@x.test'), 'submit', { text: 'hello' }); assert.strictEqual(none.status, 503); assert.ok(!none.data.submitted);
+    const get = X.D.fsGet; let n = 0; // the other request wins between the first read and the commit
+    X.D.fsGet = async (env, c, id) => (c !== 'dlSubs' ? get(env, c, id) : n++ ? { data: { record: JSON.stringify({ pct: 55 }) } } : null);
+    const dup = await hw(X, stu('a@x.test'), 'submit', { text: 'hello' }); assert.strictEqual(dup.data.status, 'duplicate'); assert.strictEqual(dup.data.summary.pct, 55);
+    n = 0; X.D.fsGet = async (env, c, id) => { if (c !== 'dlSubs') return get(env, c, id); if (n++) throw new Error('firestore get 500'); return null; };
+    assert.strictEqual((await hw(X, stu('a@x.test'), 'submit', { text: 'hello' })).status, 503);
+  });
+  t('approve / publish: a refused update is 503, not ok', async () => {
+    const X = await setup(); const up = X.D.fsUpdate;
+    for (const bad of ['dlVersions', 'dlLessons']) { X.D.fsUpdate = async (env, c, ...a) => (c === bad ? false : up(env, c, ...a)); const r = await S.dlAdmin(X.D, X.env, { op: 'approve', lid: X.lid, n: 1, mode: 'homework' }); assert.strictEqual(r.status, 503, bad); assert.ok(!r.data.ok); }
+    X.D.fsUpdate = async () => false; const p = await S.dlAdmin(X.D, X.env, { op: 'publish', lid: X.lid, bookId: 'cam21', testId: 't4' }); assert.strictEqual(p.status, 503); assert.ok(!p.data.ok);
+  });
+  t('delete / unpublish: a refused update is 503, not ok; calling again finishes although the exercise is already gone', async () => {
+    for (const op of ['unpublish', 'delete']) {
+      const X = await setup(); const up = X.D.fsUpdate; X.D.fsUpdate = async () => false;
+      const bad = await S.dlAdmin(X.D, X.env, { op, lid: X.lid }); assert.strictEqual(bad.status, 503, op); assert.ok(!bad.data.ok && !X.db.exercises[X.exId]);
+      assert.ok(!Object.values(X.db.audit).some((a) => a.data.op === op), 'no audit for a failed ' + op);
+      X.D.fsUpdate = up; const ok = await S.dlAdmin(X.D, X.env, { op, lid: X.lid }); assert.strictEqual(ok.status, 200, op); assert.strictEqual(X.db.dlLessons[X.lid].data.published, 0);
+      if (op === 'delete') assert.strictEqual(X.db.dlLessons[X.lid].data.deleted, true);
+    }
   });
   t('older JSON lessons are read as their sentences (scriptOf)', () => {
     const v = { json: BASE, deselected: [] }; const sc = S.scriptOf(v); assert.ok(sc.length > 200 && /Harbour Museum/.test(sc));

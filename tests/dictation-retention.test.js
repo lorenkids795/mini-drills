@@ -18,6 +18,7 @@ const DAY = 864e5;
       fsGet: async (env, c, id) => (col(c)[id] ? { data: JSON.parse(JSON.stringify(col(c)[id].data)), updateTime: col(c)[id].ut } : null),
       fsPut: async (env, c, id, o) => { col(c)[id] = { data: JSON.parse(JSON.stringify(o)), ut: 'u' + ++tick }; },
       fsCreate: async (env, c, id, o) => { if (col(c)[id]) return false; col(c)[id] = { data: JSON.parse(JSON.stringify(o)), ut: 'u' + ++tick }; return true; },
+      fsCommitNew: async (env, first, rest) => { if (col(first.col)[first.id]) return false; for (const d of [first, ...rest]) col(d.col)[d.id] = { data: JSON.parse(JSON.stringify(d.obj)), ut: 'u' + ++tick }; return true; },
       fsUpdate: async (env, c, id, o, ut) => { const d = col(c)[id]; if (ut && (!d || d.ut !== ut)) return false; col(c)[id] = { data: Object.assign(d ? d.data : {}, JSON.parse(JSON.stringify(o))), ut: 'u' + ++tick }; return true; },
       fsDelete: async (env, c, id) => { delete col(c)[id]; },
       fsList: async (env, c) => Object.entries(col(c)).map(([id, d]) => Object.assign({ id }, d.data)),

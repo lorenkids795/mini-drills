@@ -56,7 +56,7 @@ const fail = (msg, status) => json({ error: msg }, status || 400);
 let FB_KEYS = null, FB_KEYS_AT = 0;
 async function firebaseKeys() {
   if (FB_KEYS && Date.now() - FB_KEYS_AT < 3600000) return FB_KEYS;
-  const r = await fetch('https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com');
+  const r = await fetch('https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com', { signal: netSignal() });
   if (!r.ok) throw new Error('firebase keys ' + r.status);
   const d = await r.json();
   FB_KEYS = Array.isArray(d.keys) ? d.keys : [];
@@ -141,6 +141,9 @@ async function hashPassword(pw, saltB64) {
   return { salt: b64url(salt), hash: b64url(bits) };
 }
 
+// every outgoing call to Google gives up after 30 s; the router turns the error into a JSON 5xx
+const netSignal = () => (typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(30000) : undefined);
+
 /* ---------- rate limit (KV, best effort) ---------- */
 async function bump(env, key, ttl) {
   const cur = parseInt((await env.MD_KV.get(key)) || '0', 10) + 1;
@@ -181,6 +184,7 @@ async function accessToken(env) {
   });
   const r = await fetch('https://oauth2.googleapis.com/token', {
     method: 'POST',
+    signal: netSignal(),
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: 'grant_type=' + encodeURIComponent('urn:ietf:params:oauth:grant-type:jwt-bearer') + '&assertion=' + jwt,
   });
@@ -253,6 +257,7 @@ async function fs(env, method, path, body) {
     method,
     headers: { Authorization: 'Bearer ' + (await accessToken(env)), 'Content-Type': 'application/json' },
     body: body ? JSON.stringify(body) : undefined,
+    signal: netSignal(),
   });
   return r;
 }
@@ -298,6 +303,18 @@ async function fsDelete(env, col, id) {
 async function fsCreate(env, col, id, obj) {
   const r = await fs(env, 'PATCH', '/' + col + '/' + encodeURIComponent(id) + '?currentDocument.exists=false', { fields: toFields(obj) });
   return r.ok;
+}
+// ONE atomic commit: `first` is created only if it does not exist yet, `rest` are written (create or replace) with it.
+// true = all saved; false = `first` already exists (nothing written); any other failure throws (nothing written).
+async function fsCommitNew(env, first, rest) {
+  const root = 'projects/' + env.FIREBASE_PROJECT_ID + '/databases/(default)/documents/';
+  const write = (d) => ({ update: { name: root + d.col + '/' + d.id, fields: toFields(d.obj) } });
+  const writes = [Object.assign(write(first), { currentDocument: { exists: false } })].concat(rest.map(write));
+  const r = await fs(env, 'POST', ':commit', { writes });
+  if (r.ok) return true;
+  // 409 is also ABORTED (contention), so the status name decides
+  if (/ALREADY_EXISTS|FAILED_PRECONDITION/.test(await r.text().catch(() => ''))) return false;
+  throw new Error('firestore commit ' + r.status);
 }
 
 /* ---------- Google Sheet class list (CSV link, no Google API) ---------- */
@@ -391,7 +408,7 @@ async function parseSheet(text) {
 }
 async function fetchSheet(csv) {
   let r;
-  try { r = await fetch(csv, { redirect: 'follow' }); } catch (e) { throw new Error('Could not reach Google. Try again in a minute.'); }
+  try { r = await fetch(csv, { redirect: 'follow', signal: netSignal() }); } catch (e) { throw new Error('Could not reach Google. Try again in a minute.'); }
   if (r.status === 404) throw new Error('This Sheet was not found. Check the link.');
   // a private Sheet answers with Google's sign-in page (HTML), not CSV
   if (!r.ok || /text\/html/.test(r.headers.get('Content-Type') || '')) {
@@ -575,7 +592,7 @@ async function audioServe(env, request, id) {
   const a = await audioGet(env, id);
   if (!a) return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store' } });
   const total = a.buf.byteLength, head = request.method === 'HEAD';
-  const base = { 'Content-Type': a.meta.type || 'audio/webm', 'Accept-Ranges': 'bytes', 'Cache-Control': 'private, max-age=31536000, immutable' };
+  const base = { 'Content-Type': a.meta.type || 'audio/webm', 'Accept-Ranges': 'bytes', 'Cache-Control': 'private, max-age=31536000, immutable', 'X-Content-Type-Options': 'nosniff' };
   const m = /^bytes=(\d*)-(\d*)$/.exec(String(request.headers.get('Range') || '').trim());
   if (m && (m[1] !== '' || m[2] !== '')) {
     let s, e;
@@ -1163,7 +1180,7 @@ async function rosterRow(env, email) {
 }
 
 // Shown in Admin → Users, so the admin can see that the latest functions/ folder is deployed. Change it with each server update.
-const API_VERSION = '2026-12-24b';
+const API_VERSION = '2026-12-24c';
 
 async function adminKick(env, body) {
   const email = normEmail(body.email);
@@ -2452,6 +2469,8 @@ async function aiCorrect(env, request, body) {
   const limit = Math.max(1, parseInt(env.AI_DAILY_LIMIT || '10', 10) || 10);
   const qKey = 'aiq:' + em + ':' + day;
   if ((await count(env, qKey)) >= limit) return fail("You have used today's AI checks. Try again tomorrow.", 429);
+  // a failed check costs the student nothing, so tries are counted separately (server day): failures cannot repeat without end
+  if ((await bump(env, 'aiqt:' + em + ':' + dayOf().day, 172800)) > limit * 3) return fail("You have used today's AI checks. Try again tomorrow.", 429);
   await env.MD_KV.put('ai:' + id, 'pending:' + Date.now(), { expirationTtl: 172800 });
   let ai;
   try {
@@ -2496,6 +2515,8 @@ async function aiPractice(env, request, body) {
   if (!emailOk(em)) return fail('This mistake was not found.', 404);
   const qKey = 'aipq:' + em + ':' + dayOf(body.tzo).day;
   if ((await count(env, qKey)) >= 50) return fail("You have used today's AI exercises. Try again tomorrow.", 429);
+  // same as aiCorrect: tries (server day) are capped at 3 x the daily limit, only successes use the limit
+  if ((await bump(env, 'aipqt:' + em + ':' + dayOf().day, 172800)) > 150) return fail("You have used today's AI exercises. Try again tomorrow.", 429);
   const c = { original_text: String(e.original || ''), corrected_text: String(e.corrected || ''), type: String(e.type || 'Grammar') };
   let practice;
   try {
@@ -2826,18 +2847,18 @@ async function adminStagingQa(env, op) {
 async function stagingRules(env) {
   const now = Math.floor(Date.now() / 1000);
   const jwt = await signJwt(env, { iss: env.FIREBASE_CLIENT_EMAIL, scope: 'https://www.googleapis.com/auth/firebase.readonly', aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 600 });
-  const tr = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+  const tr = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', signal: netSignal(), headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: 'grant_type=' + encodeURIComponent('urn:ietf:params:oauth:grant-type:jwt-bearer') + '&assertion=' + jwt });
   if (!tr.ok) return json({ ok: false, step: 'token', status: tr.status }, 502);
   const tok = (await tr.json()).access_token, H = { Authorization: 'Bearer ' + tok };
   const base = 'https://firebaserules.googleapis.com/v1/projects/' + encodeURIComponent(env.FIREBASE_PROJECT_ID);
-  const lr = await fetch(base + '/releases', { headers: H });
+  const lr = await fetch(base + '/releases', { headers: H, signal: netSignal() });
   if (!lr.ok) return json({ ok: false, step: 'releases', status: lr.status, error: (await lr.text()).slice(0, 300) }, 502);
   const rel = ((await lr.json()).releases || []).map((r) => ({ name: String(r.name || '').split('/releases/')[1] || r.name, ruleset: String(r.rulesetName || '').split('/').pop(), updateTime: r.updateTime }));
   const out = { ok: true, project: env.FIREBASE_PROJECT_ID, releases: rel, firestore: null };
   const fsr = rel.filter((r) => r.name === 'cloud.firestore')[0];
   if (fsr) {
-    const rr = await fetch(base + '/rulesets/' + encodeURIComponent(fsr.ruleset), { headers: H });
+    const rr = await fetch(base + '/rulesets/' + encodeURIComponent(fsr.ruleset), { headers: H, signal: netSignal() });
     if (rr.ok) {
       const d = await rr.json(), src = ((d.source && d.source.files) || []).map((f) => f.content || '').join(String.fromCharCode(10));
       out.firestore = { release: fsr.updateTime, rulesetCreated: d.createTime, chars: src.length, sha256: (await sha256Hex(src)).slice(0, 16),
@@ -3000,7 +3021,7 @@ async function adminStaging(env, body) {
 
 // helpers handed to dictation-server.js (one place, so its tests can pass fakes)
 const teacherName = async (env, email) => { const st = await staffMap(env); return (st[email] && st[email].name) || ''; };
-const dlDeps = () => ({ fsGet, fsPut, fsCreate, fsUpdate, fsDelete, fsList, fsQueryDocs, fsQueryRange, idUser, staffEmail, rosterRow, normEmail, slug, json, fail, adminEmail, teacherName, askGemini, aiReady, saveErrors, dayOf });
+const dlDeps = () => ({ fsGet, fsPut, fsCreate, fsCommitNew, fsUpdate, fsDelete, fsList, fsQueryDocs, fsQueryRange, idUser, staffEmail, rosterRow, normEmail, slug, json, fail, adminEmail, teacherName, askGemini, aiReady, saveErrors, dayOf });
 export async function onRequest(ctx) {
   const { request } = ctx;
   let env = ctx.env;
