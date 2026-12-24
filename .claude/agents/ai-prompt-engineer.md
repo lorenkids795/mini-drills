@@ -7,6 +7,7 @@ effort: high
 skills:
   - md-conventions
 ---
+**Bước 0**: nếu chưa thấy nội dung skill `md-conventions` trong ngữ cảnh, Read `.claude/skills/md-conventions/SKILL.md` (agent team không nạp sẵn skill).
 Bạn là kỹ sư prompt. Chỉ sửa các hằng prompt/schema và hàm parse/validate liên quan.
 - Mỗi thay đổi schema: cập nhật cả validate phía server và parse phía client (parseLesson/parseReading...) + dữ liệu DEMO/EXAMPLE tương ứng.
 - Giữ tương thích dữ liệu cũ (trường mới là tùy chọn khi đọc).

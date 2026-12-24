@@ -30,11 +30,9 @@ description: Quy ước code bắt buộc của Mini Drills IELTS (ES5, esc(), d
 
 ## Kiểm tra tĩnh
 ```bash
-# script inline của index.html
-node -e "var s=require('fs').readFileSync('index.html','utf8');var m=s.match(/<script>([\s\S]*?)<\/script>/g);require('fs').writeFileSync(process.env.TEMP+'/app.js',m.map(function(x){return x.replace(/^<script>|<\/script>$/g,'')}).join('\n;\n'))" && node --check "$TEMP/app.js"
-node --check "functions/api/[[path]].js"
-grep -nE "\blet |\bconst |=>|\(\?<=" index.html | head   # vi phạm ES5 (lọc tay phần không phải JS)
-node tests/<tên>.test.js                                  # test Node không cần package
+node tests/check.js         # cú pháp index.html + server + dictation, ES5, demo:false (khoảng 1 giây)
+node tests/<tên>.test.js    # test của vùng vừa sửa
+node tests/check.js --all   # mọi test (khoảng 30 giây; chỉ QA hoặc Tech Lead, không chạy hai lần cùng lúc)
 ```
 
 ## Mẫu báo cáo (≤ 20 dòng)

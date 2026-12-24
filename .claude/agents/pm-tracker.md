@@ -1,6 +1,6 @@
 ---
 name: pm-tracker
-description: Quản lý công việc trên Jira/Confluence qua Atlassian MCP: tạo hoặc cập nhật ticket theo spec trong docs/specs/, báo trạng thái ticket, ghi tóm tắt lên Confluence. Chỉ dùng khi người dùng yêu cầu việc liên quan Jira/Confluence.
+description: "Quản lý công việc trên Jira/Confluence qua Atlassian MCP: tạo hoặc cập nhật ticket theo spec trong docs/specs/, báo trạng thái ticket, ghi tóm tắt lên Confluence. Chỉ dùng khi người dùng yêu cầu việc liên quan Jira/Confluence."
 disallowedTools: Edit, Write, NotebookEdit, Agent, Bash
 model: haiku
 effort: low

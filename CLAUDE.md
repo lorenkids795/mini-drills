@@ -1,7 +1,7 @@
 # CLAUDE.md — Mini Drills IELTS
 
 > **Luôn trả lời người dùng bằng tiếng Việt.** Tên hàm, biến, CSS, thông báo commit giữ tiếng Anh.
-> File này giữ ngắn (≤ 150 dòng). Chi tiết: `docs/CODEMAP.md` (bản đồ code, route), `docs/DATA.md` (API, KV, Firestore, schema, giới hạn), `docs/DESIGN.md` (màu, token, component, nguyên tắc UI/UX), `docs/CHANGELOG.md` (lịch sử — "mục N" trong code/tài liệu = mục N ở đây), `docs/specs/` (spec theo việc). Chỉ mở khi cần.
+> File này giữ ngắn (≤ 150 dòng). Chi tiết: `docs/CODEMAP.md` (bản đồ code, route), `docs/DATA.md` (API, KV, Firestore, schema, giới hạn), `docs/DESIGN.md` (màu, token, component, nguyên tắc UI/UX), `docs/CHANGELOG.md` (lịch sử — "mục N" trong code/tài liệu = mục N ở đây), `docs/BACKLOG.md` (việc còn lại), `docs/specs/` (spec theo việc). Chỉ mở khi cần.
 
 ## 1. Dự án
 SPA giao và làm **bài tập về nhà IELTS** (giao diện tiếng Anh). Vai trò: **Student** (bài về nhà theo tuần — hạn Chủ nhật 22:00, Library Cambridge 7–21 + Extra practice + Learning Materials, Daily practice, flashcard, Error Notebook, XP/rank/season, Leaderboard), **Teacher** (Classes/bài giao, Marking Writing/Speaking, Dashboard, Library), **Admin** (`adm`: thêm Create, Prizes, Admin), **Homework Assistant** (`assistant`: chỉ giao bài/theo dõi/báo cáo qua `/api/hwa/*`), **Tester** (học sinh có `roster.tester`). Site: Cloudflare Pages, push `main` = tự deploy.
@@ -33,7 +33,7 @@ firestore.rules     dán tay vào Firebase Console
 build.js, build-info.js, _headers (CSP), site.webmanifest, assets/
 tests/              test Node không cần package (*.test.js), app-harness.js (chạy script thật với DOM giả), rules.emu.js (emulator, ngoài bộ chính)
 docs/               tài liệu chi tiết (xem đầu file)
-.claude/agents, .claude/skills/md-conventions   "phòng ban" subagent (mục 7)
+.claude/agents, skills (md-conventions, team), hooks   "phòng ban" agent (mục 7, 7b)
 README.md (deploy), TESTING.md (checklist test tay), STAGING.md
 ai-worker.js        DEPRECATED, chưa xóa vì chưa được đồng ý
 ```
@@ -63,11 +63,11 @@ Thứ tự nạp script: `md-config` → `md-backend` → `md-chart` → `md-hw`
 Một tâm điểm + **một CTA chính** mỗi màn hình; dùng component/biến có sẵn; dễ đọc (line-height ≥ 1.6, focus/hover/disabled rõ); chữ ngắn, nút nói rõ hành động; luồng hiểu → làm → feedback → sửa, feedback cạnh câu trả lời; thử 390px và ≥ 1280px, sáng/tối, trạng thái trống/lỗi/loading; bớt thao tác, sticky không che ô nhập. Tổng kết gửi người dùng nêu: nguyên tắc đã áp dụng, đã kiểm gì (tự động / chưa xem trình duyệt), giới hạn.
 
 ## 6. Kiểm tra
-- Tĩnh: `node --check "functions/api/[[path]].js"`; tách `<script>` inline của index.html ra file tạm rồi `node --check` (lệnh trong skill `md-conventions`); grep vi phạm ES5.
-- Test: `node tests/<tên>.test.js` (không cần package). Chạy test của vùng vừa sửa.
+- Tĩnh: `node tests/check.js` (cú pháp, ES5, `demo:false`).
+- Test: `node tests/<tên>.test.js` cho vùng vừa sửa (không cần package); `node tests/check.js --all` = tất cả.
 - Chạy thử tay (người dùng tự làm): đặt `demo: true` (nhớ đổi lại), `python3 -m http.server 8765`; `/api/*` cần `npx wrangler pages dev .`. Checklist: TESTING.md.
 
-## 7. Phòng ban subagent và quy trình
+## 7. Các vai và quy trình
 Phiên chính = **Tech Lead** (Opus): nhận yêu cầu, hỏi khi mơ hồ, chia việc, duyệt, báo cáo. Không tự đọc file lớn / viết code dài khi giao được.
 
 | Agent | Model | Việc |
@@ -84,6 +84,11 @@ Phiên chính = **Tech Lead** (Opus): nhận yêu cầu, hỏi khi mơ hồ, chi
 **Luồng**: (1) Phân loại S (< 30 dòng, 1 file) / M (vài hàm, 1–2 file) / L (nhiều file, dữ liệu, đăng nhập/quyền, XP, AI schema). (2) `code-scout` định vị. (3) Thiết kế: S = task ngắn trong lời giao; M = spec ≤ 30 dòng trong lời giao; L = `architect`; có giao diện/ảnh/Figma → `ui-designer` trước. (4) **L: DỪNG, gửi người dùng tóm tắt spec ≤ 15 dòng để duyệt**; S/M làm tiếp. (5) Thi công: dev chạy song song chỉ khi sửa file khác nhau; **mỗi lúc chỉ MỘT agent sửa `index.html`**. (6) `qa-reviewer`; FAIL → giao lại đúng dev kèm lỗi, tối đa 2 vòng rồi báo người dùng. (7) `docs-writer`. (8) Báo cáo ≤ 20 dòng: đã làm gì → file/hàm → việc trên Cloudflare/Firebase → cách test (TESTING.md) → rủi ro.
 
 **Lời giao việc** phải tự đủ: mục tiêu người dùng, file/hàm/dòng (từ scout), hiện trạng + vấn đề cụ thể (ảnh → khối nào sai gì), ràng buộc, tiêu chí xong kiểm được, định dạng trả về; việc giao diện kèm đường dẫn spec UI + DESIGN.md mục Spacing. **Tiết kiệm token**: subagent chỉ trả tóm tắt; Haiku đọc/tài liệu, Sonnet code/QA/UI, Opus chỉ Tech Lead + architect; không đọc lại file đã được tóm tắt. Việc S có thể tự làm nhưng **vẫn qua `qa-reviewer`**. Subagent không gọi subagent (`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1`).
+
+### 7b. Agent team (`/team <việc>`, quy trình ở `.claude/skills/team`)
+- **Mặc định cho việc M/L** (chủ dự án chọn agent team, không phải subagent): mỗi thành viên là một phiên riêng, nhắn thẳng nhau, chung danh sách task. Bảng vai và luồng ở mục 7 vẫn dùng; chỉ đổi cách gọi. Việc S lẻ hoặc chỉ cần định vị code: subagent.
+- **Bạn là teammate** (được giao một vai): bạn không phải Tech Lead. Làm đúng vai và file mình sở hữu; cần đổi file người khác thì nhắn chủ file bằng `SendMessage`; xong thì cập nhật task và báo ≤ 20 dòng cho lead.
+- Tên teammate = tên vai. Hook `TaskCompleted` (`.claude/hooks/team-gate.js`) không cho dev đóng task khi `node tests/check.js` lỗi.
 
 ## 8. An toàn dữ liệu (mọi agent)
 - Không chạy server/wrangler/trình duyệt, không cài package, **không commit/push khi chưa được yêu cầu** (git: việc nhỏ đã duyệt → `main`; việc rủi ro → nhánh riêng).
