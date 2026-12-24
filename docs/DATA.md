@@ -122,3 +122,9 @@ Prompt AI (`AI_PROMPT`) và schema (`AI_SCHEMA`) nằm ở server, không ở cl
 **Rủi ro đã biết (không đổi nếu chưa duyệt)**: người cùng mạng (cùng Wi-Fi) vẫn khóa tạm được nhau; `/api/register` với `nameId` không kiểm mã lớp (phải biết id); `/api/env` công khai project/branch/sha (không có bí mật).
 
 **Dictation xóa mềm (12/2026)**: `dlLessons/<lid>.deleted=true` (+ `deletedTs`, `deletedBy`) = bài bị admin xóa; không xóa phiên bản hay bài làm học sinh. Khôi phục: xóa trường `deleted` (và Publish lại nếu cần).
+
+**KV mới (12/2026, mục 122)**: `aiqt:<email>:<ngày>` (đếm số lần THỬ chữa Writing, cộng trước khi gọi Gemini, ngày theo giờ server; TTL 172800 s; trần 3× giới hạn ngày; lượt thành công vẫn ở `aiq:`), `aipqt:<email>:<ngày>` (AI bài luyện, trần 150/ngày; TTL 172800 s).
+
+**Commit nguyên tử Dictation (12/2026)**: `fsCommitNew(env, first, rest)` tạo `first` chỉ khi chưa có, và ghi `rest` cùng lúc (một lượt Firestore REST). Bài nộp Dictation ghi `dlSubs` + `attempts` qua hàm này; lỗi ghi trả **503** và không lưu nửa vời (`dictation-server.test.js`).
+
+**Mã 503 (12/2026)**: `fail(…, 503)` dùng cho cấu hình sai (`code:'env'`), staging chưa an toàn, bảng lớp không đọc được, và ghi Firestore lỗi. Các lỗi khác vẫn 4xx/5xx như trước.

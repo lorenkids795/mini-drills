@@ -138,9 +138,8 @@ body.lg .shell{margin-top:0}
 .cst{font-size:.72rem;padding:1px 8px;border-radius:var(--r-pill);border:1px solid var(--line-strong);vertical-align:1px}.cst.pending{background:var(--hl-soft);color:var(--ink)}.cst.archived{background:var(--line);color:var(--muted)}.cst.active{background:var(--good-bg);color:var(--good)}
 .cgh{margin:22px 0 10px;font-size:var(--fs-md)}
 .cslv{margin-left:auto;margin-right:8px;min-height:34px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);font:inherit;font-size:var(--fs-sm);padding:2px 6px}
-.rmexh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 10px;padding:6px 10px;border-radius:var(--r-sm);background:var(--hl-soft);font-size:var(--fs-body)}
 .rmsegs{margin:0 0 4px;padding-left:1.1em}.rmsegs li{margin:2px 0}
-.rmlv{margin:0}.rmlv button{padding:.25rem .6rem;font-size:var(--fs-sm)}.rmlvp{font-size:var(--fs-xs)}
+.rmlv{margin:0}.rmlv button{padding:.25rem .6rem;font-size:var(--fs-sm)}
 .rdrv{border:1px solid var(--line-strong);border-radius:var(--r-md);padding:14px 16px;margin:0 0 16px;background:var(--surface);display:flex;flex-direction:column;gap:10px}
 .rdrvhd{display:flex;align-items:center;gap:10px;justify-content:space-between}.rdrvhd h3{margin:0;font-size:1.05rem}.rdrv h4{margin:0 0 6px;font-size:var(--fs-md)}
 .rdflow{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0;font-size:var(--fs-sm)}.rdflow li{padding:3px 10px;border-radius:var(--r-pill);border:1px solid var(--line);color:var(--muted)}
@@ -148,7 +147,6 @@ body.lg .shell{margin-top:0}
 .rdiss ul,.rdauto ul,.rddiff,.rddiag ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:var(--fs-body);line-height:1.5}.rdiss li .btn{margin-left:6px}
 .rdpartlab{font-weight:700;color:var(--accent)}.rdack{margin-top:6px;font-size:var(--fs-body)}.rdauto summary,.rddiag summary{cursor:pointer;font-size:var(--fs-body);color:var(--muted)}
 .rdprop{border-left:4px solid var(--accent);padding:6px 0 6px 12px}.rdfb textarea{width:100%;min-height:72px}.rdfbrow{flex-wrap:wrap;gap:8px}.rdfbrow select{min-width:190px}
-.rdappr{flex-wrap:wrap;align-items:center}.rdder{border-top:1px solid var(--line);padding-top:10px}.rdder .rdlv .btn{margin-left:6px}
 .rdlvs{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}.rdlv.ok b{color:var(--good)}.rdlv.err b{color:var(--bad)}.rdpts{color:var(--muted);font-size:var(--fs-sm)}.rdpt.ok{color:var(--good)}.rdpt.err{color:var(--bad);font-weight:700}.rdpt.busy{color:var(--ink);font-weight:700}.rdperr{display:block;font-size:var(--fs-sm);margin-top:2px}.cgarc{margin-top:22px}.cgarc>summary{cursor:pointer;font-weight:700;margin-bottom:10px}
 .csdanger{border-color:var(--bad)!important}
 .lgtheme{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:16px;z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer}
@@ -247,7 +245,7 @@ body.lg .shell{margin-top:0}
 @media (max-width:520px){.lpanel{padding:14px}.ltbar{width:60px}.lth{padding:12px;gap:10px}.lth .t{font-size:var(--fs-md)}.ltb{padding:0 10px 12px}.lsnb{gap:10px;padding:10px}.lico{width:32px;height:32px}.ltabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;overflow:visible}.ltab{padding:8px 2px;font-size:var(--fs-sm);overflow:hidden;text-overflow:ellipsis}.lsnb .n{font-size:var(--fs-sm)}.lsnb .d{font-size:.72rem}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lpv{min-width:36px;font-size:var(--fs-sm)}.lsn .act .ib{padding:6px}}.lpanel h3{font-size:1.05rem;margin-bottom:6px}
 .libtabs{margin:6px 0 18px}
 .lmwrap{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
-.lmwrap>*{max-width:100%}.lmsk,.lmshell,.lmempty{width:100%}
+.lmwrap>*{max-width:100%}.lmshell,.lmempty{width:100%}
 /* Learning Materials tree (skill › task group › unit): no cards; each skill sets --c */
 .lmtree{gap:0;align-items:stretch}
 .lmmod{--c:var(--lm-w);margin-bottom:6px}.lm-listening{--c:var(--lm-l)}.lm-reading{--c:var(--lm-r)}.lm-speaking{--c:var(--lm-s)}
@@ -271,7 +269,7 @@ body.lg .shell{margin-top:0}
 @media (prefers-reduced-motion:reduce){.lmchev{transition:none}}
 @media (max-width:640px){.lmtw{padding-left:14px}.lmtree .lmu{flex-wrap:wrap;row-gap:4px}}
 .lmempty{display:flex;flex-direction:column;gap:4px;padding:28px 16px;text-align:center;border:1px dashed var(--line-strong);border-radius:var(--r-md);color:var(--muted)}.lmempty b{color:var(--ink)}
-.lmshell{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:18px}.lmshell h3{margin:2px 0 10px}.lmpath{margin:0;color:var(--muted);font-size:var(--fs-sm)}
+.lmshell{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:18px}.lmshell h3{margin:2px 0 10px}
 /* Learning Materials lesson (.lu) */
 .lu .lubody{display:flex;flex-direction:column;gap:10px}
 .lusteps{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
@@ -279,7 +277,7 @@ body.lg .shell{margin-top:0}
 .lustep.on{background:var(--nav);color:var(--nav-ink);border-color:var(--nav)}
 .lustep:disabled{opacity:var(--dis-op);cursor:not-allowed}
 .luh{margin:14px 0 2px;font-size:var(--fs-md)}
-.lupair{display:flex;flex-direction:column;gap:2px}.lupair p{margin:0;line-height:1.6}.lupair .luvi{color:var(--muted);font-size:var(--fs-body)}
+.lupair{display:flex;flex-direction:column;gap:2px}.lupair p{margin:0;line-height:1.6}
 .luchart{max-width:640px;width:100%}
 .lumod,.lukf,.luctl{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:10px}
 .lukf{list-style:none;padding:0}.lukf li{display:flex;gap:8px;align-items:flex-start}.lukf .pill{flex:none;margin-top:2px}
@@ -323,7 +321,7 @@ body.lg .shell{margin-top:0}
 .luwhy p{font-size:var(--fs-body);color:var(--muted)}
 .luframe{margin:0;padding:10px 12px;border:1px dashed var(--line-strong);border-radius:var(--r-md);font-size:var(--fs-md);line-height:2.2;overflow-wrap:anywhere}
 .luslot{min-height:36px;margin:0 4px;padding:2px 6px;border:1px solid var(--fill-line);border-radius:var(--r-sm);background:var(--fill-bg);color:var(--ink);font:inherit;font-weight:600}
-.luhint{color:var(--warn)}.luopt2{opacity:.92}.luopt2>.pill{margin-bottom:4px}
+.luopt2{opacity:.92}.luopt2>.pill{margin-bottom:4px}
 .luovd{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .luovb{border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;display:flex;flex-direction:column;gap:6px}
 .luovb.ov{border-color:var(--good)}.luovb.dt{border-style:dashed}
@@ -378,7 +376,6 @@ body.lg .shell{margin-top:0}
 .u0mine{margin:2px 0 0;white-space:pre-wrap}
 .u0ba{width:100%;min-width:0;font-size:var(--fs-body);margin-top:8px}.u0ba th,.u0ba td{text-transform:none;letter-spacing:0;vertical-align:top;white-space:pre-wrap}.u0ba td.u0chg{background:var(--good-bg)}
 @media (max-width:640px){.u0cmpr{grid-template-columns:1fr}.u0eps{grid-template-columns:1fr}}
-.u0rev{display:flex;gap:8px;align-items:flex-start;font-weight:600;min-height:44px}.u0rev input{margin-top:4px}
 .u0draft{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
 @media (max-width:640px){.u0notes{grid-template-columns:1fr}.u0grow{grid-template-columns:1fr}}
 .covers{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:14px}
@@ -390,13 +387,13 @@ body.lg .shell{margin-top:0}
 .bk.e{background:var(--line);color:var(--muted);box-shadow:none}.bk.e::before{background:rgba(0,0,0,.07)}.bk.e .bkn{background:var(--surface)}
 .bk.sel{outline:3px solid var(--accent);outline-offset:3px}
 @media (max-width:520px){.covers{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.bk{padding:10px 8px 10px 16px;gap:6px}.bk b{font-size:1.9rem}.bk small{font-size:.5rem}.bk .bkn{font-size:.62rem;padding:2px 6px}}
-.lsub{margin:0 0 6px 16px;border-left:3px solid var(--accent);padding-left:8px}.lrow.open{background:var(--bg)}
+.lrow.open{background:var(--bg)}
 .xed .xf{border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 10px;margin:8px 0;background:var(--surface)}.xed .xf .xf{background:var(--bg)}
 .xed .xl{display:block;font-size:var(--fs-sm);font-weight:600;color:var(--muted);margin:6px 0 3px}.xed .xl small{font-weight:400}
 .xed input[type=text],.xed input[type=number],.xed textarea{width:100%;border:1px solid var(--line-2);border-radius:var(--r-sm);padding:.4rem .55rem;background:var(--surface);color:var(--ink);font:inherit;box-sizing:border-box}
 .xed textarea{resize:vertical;line-height:1.5}.xed .xi{display:flex;gap:6px;align-items:flex-start;margin:4px 0}
 .xed .xh{display:flex;justify-content:space-between;align-items:center}.xed .xi.ob{border-left:3px solid var(--accent);padding-left:6px}
-.lrowwrap{display:flex;align-items:center;border-bottom:1px solid var(--line)}.lrowwrap .lrow{border-bottom:0;flex:1;min-width:0}.ib{border:0;background:none;color:var(--muted);padding:10px;border-radius:var(--r-sm);font-weight:600;font-size:var(--fs-sm)}.ib:hover{color:var(--ink);background:var(--surface)}.ib.bad{color:var(--bad)}
+.ib{border:0;background:none;color:var(--muted);padding:10px;border-radius:var(--r-sm);font-weight:600;font-size:var(--fs-sm)}.ib:hover{color:var(--ink);background:var(--surface)}.ib.bad{color:var(--bad)}
 .lrow:hover{background:var(--surface)}
 .lrow b{font-weight:600}
 .lrow small{display:block;color:var(--muted);font-size:var(--fs-sm);font-weight:400}
@@ -525,24 +522,15 @@ td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:now
 .pct{display:flex;align-items:center;gap:8px}
 .bar{width:84px;height:8px;border-radius:var(--r-xs);background:var(--line);overflow:hidden;flex:none}
 .bar i{display:block;height:100%}
-.brow{display:grid;grid-template-columns:minmax(6.5rem,10rem) minmax(0,1fr) auto;gap:10px;align-items:center;padding-block:5px;font-size:var(--fs-body)}
-.brow .t{min-width:0;overflow-wrap:anywhere}
-.brow .trk{height:12px;background:var(--line);border-radius:var(--r-xs);overflow:hidden}
-.brow .trk i{display:block;height:100%;background:var(--bad)}
-.brow .trk.a i{background:var(--accent)}
-.brow .v{font-family:var(--mono);font-size:var(--fs-sm);text-align:right;white-space:nowrap}
 .axis{display:grid;grid-template-columns:minmax(6.5rem,10rem) minmax(0,1fr) auto;gap:10px;font-family:var(--mono);font-size:.7rem;color:var(--muted)}
 .axis div{display:flex;justify-content:space-between}
 .axis .ph{visibility:hidden}
-@media (max-width:520px){.brow,.axis{grid-template-columns:minmax(5rem,7rem) minmax(0,1fr) auto}}
+@media (max-width:520px){.axis{grid-template-columns:minmax(5rem,7rem) minmax(0,1fr) auto}}
 .miss{margin:-2px 0 6px;font-size:var(--fs-sm);color:var(--muted)}
 .detail{margin-top:14px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);padding:16px}
 .detail h4{font-size:var(--fs-md);margin-bottom:10px}
 .detail ul{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:.87rem}
 .detail li{display:flex;justify-content:space-between;gap:10px}
-.hq{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
-.hq li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;font-size:var(--fs-body)}
-.hq small{color:var(--muted);display:block}
 .empty{padding:18px;color:var(--muted);font-size:var(--fs-body)}
 
 .form-row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;padding-block:18px}
@@ -550,10 +538,6 @@ td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:now
 .pad h3{font-size:1.05rem;margin-bottom:6px}
 .pad p.h{margin:0 0 12px;color:var(--muted);font-size:var(--fs-body)}
 .csv{width:100%;min-height:130px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:.7rem;font-family:var(--mono);font-size:var(--fs-sm);line-height:1.5;resize:vertical}
-.exlist{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);padding:6px 14px;margin-top:6px}
-.exlist h4{font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:12px 0 4px}
-.exlist label{display:flex;gap:10px;align-items:center;padding:.3rem 0;font-size:var(--fs-body);cursor:pointer}
-.exlist input{accent-color:var(--accent)}
 #v-create{display:flex;flex-direction:column;gap:var(--sp-5);max-width:960px;margin-inline:auto;width:100%}#v-create .cpslot{margin-top:0}
 .create{display:block;padding-top:0}#cpEditor{display:flex;flex-direction:column;gap:var(--sp-5)}#cpEditor>.step{margin:0}
 .cpPv{z-index:50;padding:var(--sp-4)}.cpPv[hidden]{display:none}.cpPvBox{width:min(1100px,94vw);max-height:min(88vh,900px);padding:0;display:flex;flex-direction:column;overflow:hidden}
@@ -569,7 +553,6 @@ body.cppvlock{overflow:hidden}
 .cptests{display:flex;gap:8px;flex-wrap:wrap}
 .cptp{min-height:44px;padding:10px 16px;font:inherit;font-size:14px;font-weight:500;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);color:var(--ink);cursor:pointer}
 .cptp.on,.cpsb.on{border-color:var(--accent);background:var(--hl-soft);color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent);font-weight:600}
-.cplab{display:block;font-size:.72rem;font-weight:600;letter-spacing:.06em;color:var(--muted);margin:14px 0 6px}
 .cpsl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
 .cpsb{border:1.5px solid var(--line);border-radius:var(--r-md);padding:12px;background:var(--surface);color:var(--ink);text-align:left;font:inherit;cursor:pointer;min-width:0}
 .cpsb.on{border-width:2px}
@@ -597,8 +580,7 @@ body.cppvlock{overflow:hidden}
 .rmsetg{display:flex;flex-direction:column;gap:8px;padding:12px 0}.rmsetg+.rmsetg{border-top:1px solid var(--line)}
 .rmsetg h4{margin:0;font-size:var(--fs-xs);font-weight:700;color:var(--muted);display:flex;justify-content:space-between;align-items:baseline}.rmfsn{font-weight:700;color:var(--ink)}
 .rmsetg .seg{display:grid;grid-template-columns:repeat(3,1fr)}.rmsetg .seg button{min-width:0}
-.rmfsl{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
-.rmfsm .rmfsl button{text-align:center;padding:0;min-height:44px;border:1px solid var(--line-2);border-radius:var(--r-md);display:flex;align-items:center;justify-content:center}.rmsetp .lsdemo{margin:0}
+.rmsetp .lsdemo{margin:0}
 .rmpsgt{margin:0 0 6px}
 @media (max-width:640px){.rmhd2 .rmtools{width:100%;justify-content:flex-start}.rmstepsel{flex:1 1 auto}}
 .cpok{margin-top:8px}
@@ -633,11 +615,8 @@ button.lsstep{background:none;font:inherit;font-size:var(--fs-sm);cursor:pointer
 .okmsg{margin:10px 0 0;color:var(--good);font-size:var(--fs-body);font-weight:600}
 .passes{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px;font-size:var(--fs-body)}
 .passes .prow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.pchip{border:1px solid var(--line);border-radius:var(--r-pill);padding:.15rem .7rem;font-size:var(--fs-sm);white-space:nowrap}
-.pchip.used{opacity:.55;text-decoration:line-through}
 .pconf{background:var(--hl-soft);border-radius:var(--r-sm);padding:.7rem .9rem;display:flex;flex-direction:column;gap:8px}
 .tn{margin-left:20px}
-.exlist>.tn{margin-left:0}
 .tl{display:flex;gap:8px;align-items:center;padding:.22rem 0;cursor:pointer;font-size:var(--fs-body)}
 .tl input{accent-color:var(--accent)}
 .rub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;margin-bottom:12px;font-size:var(--fs-body)}
@@ -683,7 +662,6 @@ button.lsstep{background:none;font:inherit;font-size:var(--fs-sm);cursor:pointer
 .afh{margin:0;font-size:var(--fs-lg)}.afsec{display:flex;flex-direction:column;gap:10px}.afsec h4{margin:0;font-size:var(--fs-md);font-weight:700;color:var(--ink)}
 .afgrid{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:12px}.afgrid .field{margin:0;min-width:0}.afgrid input,.afgrid textarea{width:100%}
 .afext{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.afext .afnm:last-child{grid-column:1/-1}.afhelp{margin:0;font-size:var(--fs-body)}
-.aftype{align-self:flex-start}
 .afc{border-top:1px solid var(--line);padding-top:16px}.afch{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}.afch .btn{margin-left:auto}.afcn{font-size:var(--fs-sm)}
 .pksum{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.pksum .chips:empty{display:none}.pkclr{font-size:var(--fs-sm);min-height:36px}
 .pkbulk{display:flex;flex-wrap:wrap;gap:6px;align-self:end}.pkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 16px}
@@ -722,16 +700,12 @@ button.lsstep{background:none;font:inherit;font-size:var(--fs-sm);cursor:pointer
 .stk:focus{border-color:var(--accent)}
 .stkbtn{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .stk-s{width:44px;height:44px;object-fit:contain;border-radius:var(--r-sm)}
-.rtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:8px}
 .rt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:12px}
 .rt .sq{width:34px;height:34px;border-radius:var(--r-sm);background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:var(--fs-sm)}
-.rtm b{display:block;font-size:var(--fs-body);line-height:1.3}
-.rtm small{color:var(--muted);font-size:var(--fs-xs)}
 .ring{--p:0;--c:var(--accent);width:52px;height:52px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;position:relative}
 .ring::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--surface)}
 .ring span{position:relative;font-family:var(--mono);font-size:.72rem;font-weight:500}
 .ring.pend{background:var(--line)}
-.rrow{grid-column:1/-1;display:flex;gap:10px;align-items:center}
 .rfb{margin:0;font-size:var(--fs-sm);color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media (max-width:640px){.alist{grid-template-columns:1fr auto}.lock,.brand b{font-size:1.7rem}}
 .lock{font-size:1.45rem;font-weight:600;letter-spacing:0;border-left:4px solid var(--accent);padding-left:12px;margin:6px 0 16px}
@@ -739,8 +713,6 @@ button.lsstep{background:none;font:inherit;font-size:var(--fs-sm);cursor:pointer
 .mtile .mst{min-height:44px}
 .mtile .mst .stk-s{position:absolute;right:10px;bottom:10px;width:48px;height:48px}
 .rt{position:relative}
-.rrow .stk-s{order:2;margin-left:auto}
-.rrow .rfb{flex:1}
 .dts{display:block;color:var(--muted);font-size:var(--fs-xs);font-weight:400}
 .mhead{font-size:var(--fs-body);color:var(--ink);font-weight:700;margin:18px 0 8px;display:flex;align-items:center;gap:10px}
 .mhead::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -758,8 +730,6 @@ button.lsstep{background:none;font:inherit;font-size:var(--fs-sm);cursor:pointer
 .hmx{min-width:0}
 .hmx th{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hmx td.c,.hmx th.c{text-align:center}
-.segbar{display:flex;height:10px;border-radius:var(--r-xs);overflow:hidden;background:var(--line)}
-.segbar i{display:block;height:100%}
 .hwcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:16px;margin-bottom:16px}
 .hwcard .sechead{margin-bottom:10px}
 .ch{width:100%;height:auto;display:block}
@@ -776,16 +746,12 @@ h4.tk{font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.06em;color
 body.locked #who,body.locked .crumbs{visibility:hidden}
 .hwcard .tsub{color:var(--muted);font-size:var(--fs-sm)}
 .prow{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.brow{grid-template-columns:minmax(6.5rem,10rem) minmax(0,1fr) 3.4rem !important}
 .axis{grid-template-columns:minmax(6.5rem,10rem) minmax(0,1fr) 3.4rem !important}
 .rt .sq,.rs .sq{color:#fff}
 .rt .sq.sk-listening,.rs .sq.sk-listening{background:#2563eb}
 .rt .sq.sk-reading,.rs .sq.sk-reading{background:#0f9d6e}
 .rt .sq.sk-writing,.rs .sq.sk-writing{background:#7c4dcc}
 .rt .sq.sk-speaking,.rs .sq.sk-speaking{background:#c2651a}
-.pager{display:flex;gap:6px;justify-content:center;margin-top:14px;flex-wrap:wrap}
-.pager button{min-width:34px;height:34px;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-sm);font-weight:600}
-.pager button.cur{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .ch .cb{fill:var(--accent)}
 .hmx th small{display:block;font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted)}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:14px}
@@ -880,23 +846,18 @@ h4.tk.sect{font-size:1.3rem;font-weight:800;text-transform:none;letter-spacing:-
 .ens.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .enbar{margin:0 0 14px;flex-wrap:wrap}
 .enbar select{border:1px solid var(--line-2);border-radius:var(--r-sm);padding:.45rem .6rem;background:var(--surface);color:var(--ink);font:inherit;font-size:var(--fs-body);max-width:100%}
-.enlist{display:flex;flex-direction:column;gap:12px}
 .errc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;min-width:0}
-.errtop{display:flex;justify-content:space-between;align-items:center;gap:6px 10px;flex-wrap:wrap}
 .errcat{color:var(--accent);font-weight:700;font-size:var(--fs-body);margin:0}
 .enb{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.2rem .5rem;border-radius:var(--r-xs);background:var(--line);color:var(--ink);white-space:nowrap}
 .enb.due{background:var(--bad-bg);color:var(--bad)}.enb.mast{background:var(--good-bg);color:var(--good)}
 .errfix{margin:8px 0 4px;font-size:var(--fs-md);line-height:1.5;overflow-wrap:anywhere}
 .errfix ins{background:none;padding:0}.errfix .arr{color:var(--muted);margin:0 .4em}
 .errwhy{margin:2px 0;color:var(--muted);font-size:var(--fs-body)}
-.errmeta{margin:6px 0 0;font-size:var(--fs-xs);color:var(--muted)}
 .enact{margin:8px 0 0}
 .enp{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
 .enctx{margin:0 0 8px;line-height:1.6}
 .enhl{background:var(--hl-soft);color:inherit;padding:0 .15em;border-radius:var(--r-xs)}
-.enrow{display:flex;gap:8px;align-items:center}.enrow input{flex:1;min-width:0}
 .enres{font-weight:600;margin:6px 0}.enres.ok{color:var(--good)}.enres.no{color:var(--bad)}
-.fcard.enrv{text-align:left}
 .essay{font-family:var(--font);font-size:var(--fs-md);line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;max-width:72ch;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;margin:8px 0 12px}
 .mkpass.essay{white-space:normal;border-left-width:1px;padding:14px 16px}
 @media (max-width:640px){.essay{max-width:100%}h4.tk.sect{font-size:var(--fs-lg);margin-top:24px}.fxl .fxc .aicat{font-size:var(--fs-md)}}
@@ -911,7 +872,6 @@ h4.tk.sect{font-size:1.3rem;font-weight:800;text-transform:none;letter-spacing:-
 .fxl li[data-fn]{cursor:pointer}
 .fx-hot{outline:2px solid var(--accent);outline-offset:1px;border-radius:var(--r-xs)}
 .wmarked{max-width:100%;min-height:120px;margin-top:4px}
-.banner.subdone{background:var(--good-bg);color:var(--good)}
 .alstep{border:1.5px solid var(--accent);border-radius:var(--r-md);padding:16px;background:var(--surface)}.alstep h3{margin-top:0}
 .alstep textarea{min-height:180px}
 .alstep .field{margin-bottom:8px}.alstep .field input{width:100%}
@@ -972,7 +932,7 @@ h4.tk.sect{font-size:1.3rem;font-weight:800;text-transform:none;letter-spacing:-
 @media (prefers-reduced-motion:reduce){.enin.shake{animation:none}}
 @media (max-width:640px){.engbr{display:block;flex-basis:100%;height:0}.engh .btn{margin-left:18px}}
 .enprog{height:6px;background:var(--line);border-radius:var(--r-xs);overflow:hidden;margin:6px 0 12px}.enprog i{display:block;height:100%;background:var(--accent)}
-@media (max-width:640px){.errtop{flex-direction:column;align-items:flex-start}.ens{padding:10px}.ens b{font-size:1.35rem}.ens span{font-size:.64rem}}
+@media (max-width:640px){.ens{padding:10px}.ens b{font-size:1.35rem}.ens span{font-size:.64rem}}
 .cdots{display:inline-flex;gap:3px;vertical-align:middle}
 .cdots i{width:8px;height:8px;border-radius:50%;background:var(--line);display:inline-block}
 .cdots i.on{background:var(--good)}
@@ -987,7 +947,6 @@ h4.tk.sect{font-size:1.3rem;font-weight:800;text-transform:none;letter-spacing:-
 .dlv{flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:4px}
 .dlv b{font-size:var(--fs-body)}
 .dlv small{color:var(--muted);font-size:var(--fs-xs)}
-.dbtns{display:flex;gap:8px;flex-wrap:wrap}
 .daily h2{font-size:var(--fs-lg);margin-bottom:10px}
 .daily h2 small{color:var(--muted);font-weight:400;font-size:var(--fs-sm);margin-left:6px}
 /* Daily practice = one full-width card per task (.dlist). .dtask = to do (light grey card, clear border);
@@ -1007,7 +966,6 @@ h4.tk.sect{font-size:1.3rem;font-weight:800;text-transform:none;letter-spacing:-
 .dtask.dn .dtx small,.dtask.dn .dgo{color:var(--good)}
 .opt.dim{opacity:.6}
 .dsum{background:var(--hl-soft);border-radius:var(--r-sm);padding:.6rem .9rem;margin-top:12px;font-size:var(--fs-body)}
-.dtimer{position:sticky;top:6px;z-index:3;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:6px 12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .dword{font-family:var(--mono);font-size:var(--fs-md);padding:.1rem .3rem;border-radius:var(--r-xs)}
 .dw-ok{background:var(--good-bg);color:var(--good)}
 .dw-bad{background:var(--bad-bg);color:var(--bad);text-decoration:line-through}
@@ -1074,7 +1032,6 @@ h4.tk.sect{font-size:1.3rem;font-weight:800;text-transform:none;letter-spacing:-
 .wheelbox{display:flex;flex-direction:column;align-items:center;gap:12px;padding:10px 0}
 .wwrap{position:relative;width:min(440px,92vw);aspect-ratio:1}
 .wwrap svg{width:100%;height:100%;display:block}
-.wptr{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:26px solid var(--bad);z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
 .wres{background:var(--hl-soft);border-radius:var(--r-md);padding:12px 16px;text-align:center;max-width:420px}
 .wres.t3,.wres.t4{background:var(--hl);color:#14213d}
 .inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:8px}
@@ -1169,9 +1126,6 @@ h4.tk.sect{font-size:1.3rem;font-weight:800;text-transform:none;letter-spacing:-
   .ls>.actions .btn,.rm>.actions .btn{flex:1 1 100%;width:100%;text-align:center}
 }
 .abar.noseek [data-act="aback"],.abar.noseek [data-act="afwd"],.abar.noseek #aRange{display:none}
-.lsimg{display:block;max-width:100%;max-height:170px;border-radius:var(--r-md);margin:8px 0;object-fit:cover}
-.lsimged{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.lsimged input{flex:1 1 200px;min-width:0;border:1px solid var(--line-2);border-radius:var(--r-sm);padding:.35rem .5rem;background:var(--surface);color:var(--ink)}.lsimged .lsimg{flex-basis:100%}.lsimged.nw{flex-wrap:nowrap}.lsimged.nw .btn{flex:none}.lsic{margin:10px 0 0}.lsic .lsimg{margin-top:6px}
-.lsprev{padding-left:1.2rem;line-height:1.7}
 /* ---- Reading lesson (4 stages, kind reading-ms): same cards as the Listening lesson (.lsc) ---- */
 .rm .lsh{margin:20px 0 4px}.rm .lsh+.muted{margin:0 0 8px}
 .rmlbl{font-size:var(--fs-sm);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
@@ -1517,7 +1471,6 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .rs-last button.t{background:none;border:0;padding:0;color:inherit;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .rs-last button.t:hover{text-decoration-color:var(--accent)}
 .rs-last .muted{font-size:var(--fs-xs)}
-.rs-last .fbo{font-size:var(--fs-sm)}
 .rs-empty{flex:1 1 auto}
 .rs-bars+.rs-last{margin-top:0}
 @media (max-width:640px){.rs-grid{gap:8px}.rs{aspect-ratio:1/1;min-height:170px;padding:12px;gap:8px;border-radius:var(--r-md)}.rs-top{gap:1px 8px}.rs-top .sq{width:24px;height:24px;font-size:.72rem;border-radius:var(--r-sm)}.rs-top>b{font-size:var(--fs-body)}.rs-avg b{font-size:var(--fs-lg)}.rs-avg small{font-size:.62rem}.rs-bars{min-height:40px;height:56px;flex-basis:56px;gap:3px}.rs-empty{min-height:60px;font-size:.72rem;padding:8px}.rs-last{font-size:var(--fs-xs)}.rs-sd{gap:6px}.rs-last .muted{font-size:.68rem}}
@@ -1548,7 +1501,6 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .rkc.me{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
 .rkc small{color:var(--muted);font-size:var(--fs-xs)}
 .lad .past{background:var(--line);color:var(--muted);border-color:var(--line)}
-.rk.gap{justify-content:center;color:var(--muted);display:block;text-align:center;padding:.2rem}
 .crumbs:empty{display:none}
 @media (max-width:640px){
   .brand b{font-size:1.5rem}
@@ -1581,13 +1533,12 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .mleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:var(--fs-sm);color:var(--muted);margin:2px 0 4px}
 .mleg i{font-style:normal;padding:1px 6px;border-radius:var(--r-xs);color:var(--ink)}
 .msbg{position:fixed;inset:0;background:rgba(10,15,30,.45);z-index:70}
-.msheet{position:fixed;left:0;right:0;bottom:0;z-index:71;background:var(--elev);border-top:1px solid var(--line-strong);box-shadow:var(--elev-shadow);border-radius:var(--r-md) 14px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;max-width:640px;margin:0 auto}
+.msheet{position:fixed;left:0;right:0;bottom:0;z-index:71;background:var(--elev);border-top:1px solid var(--line-strong);box-shadow:var(--elev-shadow);border-radius:var(--r-lg) var(--r-lg) 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;max-width:640px;margin:0 auto}
 .msheet h3{font-size:var(--fs-md);color:var(--muted);font-weight:500}.msheet h3 b{color:var(--ink);font-size:var(--fs-lg)}
 .msheet button{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-sm);padding:.75rem .9rem;text-align:left;font-weight:600;display:flex;gap:10px;align-items:center;min-height:48px}
 .msheet button i{flex:none;width:16px;height:16px;padding:0}
 .msheet .cl{justify-content:center;color:var(--muted);font-weight:500}
 .fbbox{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(640px,calc(100% - 24px));max-height:86vh;overflow:auto;z-index:71;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:18px}
-.fbo{display:inline-block;font-size:var(--fs-sm);margin-left:6px}
 /* ---- Dark mode: blocks inside a card are one step lighter (--surface-2), so the layers are easy to tell apart.
    Fill-in boxes (.gap, .msel, .rmblank: --fill-bg / --fill-line) use --surface-2 + an --accent line, never the yellow. ---- */
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rec,:root:not([data-theme="light"]) .abar,:root:not([data-theme="light"]) .cue,:root:not([data-theme="light"]) .lsseg,:root:not([data-theme="light"]) .lsc,:root:not([data-theme="light"]) .essay,:root:not([data-theme="light"]) .ltc,:root:not([data-theme="light"]) .enin{background:var(--surface-2)}}
@@ -1658,7 +1609,7 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .admsheet .asnm{padding:0 14px 12px;font-size:var(--fs-sm);color:var(--muted);line-height:1.7}.admsheet .asnm p{margin:0 0 6px}.admsheet .asnm b{color:var(--ink)}
 .admsheet .ashdet{margin-top:14px}
 @media (max-width:720px){.admsheet .assplit,.admsheet .asgc{grid-template-columns:minmax(0,1fr)}}
-.adm-tadd{margin:0 0 14px}.adm-tadd>summary{cursor:pointer;font-weight:600;padding:6px 0}.adm-tadd .adm-add{margin-top:8px}
+.adm-tadd{margin:0 0 14px}.adm-tadd>summary{cursor:pointer;font-weight:600;padding:6px 0}
 .rfctl{min-width:0}.rfctl .seg{flex-wrap:wrap;margin:0}.rfctl .seg button{min-height:40px}
 @media (max-width:640px){.rfprev{grid-template-columns:minmax(0,1fr)}.rfav{justify-content:center}}
 /* Student Settings: 4 boxes in a 2-column grid (1 column on phones), same label style, all 44px high */
@@ -1702,8 +1653,6 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .adm-cl{border-bottom:1px solid var(--line);padding:.5rem 0}
 .adm-cl summary{cursor:pointer}
 .adm-cl p{margin:6px 0 0;font-size:var(--fs-body);color:var(--muted)}
-.adm-add{display:flex;flex-wrap:wrap;gap:12px;align-items:end;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:14px;margin-bottom:18px}
-.adm-add .ck{display:flex;gap:6px;align-items:center;font-size:var(--fs-body);padding-bottom:.55rem}
 .adt td{vertical-align:middle}
 .adt .acts{display:flex;flex-wrap:wrap;gap:6px}
 /* Admin › Users / Teachers: toolbar, balanced table, ⋯ menu, form card (namespaced .adt / .adtool / .adform / .admenu) */
@@ -1755,6 +1704,90 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .mainc p{line-height:1.6}
 /* phones: while typing in a lesson, the sticky action bar stops floating so it never covers the box or the keyboard */
 @media (max-width:640px){.ls:has(input[type=text]:focus,input:not([type]):focus,textarea:focus)>.actions,.rm:has(input[type=text]:focus,input:not([type]):focus,textarea:focus)>.actions{position:static;box-shadow:none}}
+/* ---------- UI polish (spec docs/specs/2026-12-24-ui-polish.md) ---------- */
+:root{--t-fast:.12s;--t-med:.18s;--t-slow:.24s;--ease:cubic-bezier(.2,.7,.2,1);
+  --sh-1:0 1px 3px rgba(20,33,61,.07);--sh-2:0 8px 22px rgba(20,33,61,.12);--edge:inset 0 0 0 0 transparent;
+  --ring:rgba(35,71,214,.18);--brand-a:#2347d6;--brand-b:#7a4fd8;--nav-mark:#ffe45c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sh-1:0 1px 3px rgba(0,0,0,.4);--sh-2:0 10px 26px rgba(0,0,0,.5);--edge:inset 0 1px 0 rgba(255,255,255,.05);--ring:rgba(143,168,255,.28);--brand-a:#8fa8ff;--brand-b:#b79cff;--nav-mark:#2347d6}}
+:root[data-theme="dark"]{--sh-1:0 1px 3px rgba(0,0,0,.4);--sh-2:0 10px 26px rgba(0,0,0,.5);--edge:inset 0 1px 0 rgba(255,255,255,.05);--ring:rgba(143,168,255,.28);--brand-a:#8fa8ff;--brand-b:#b79cff;--nav-mark:#2347d6}
+/* header + sidebar */
+.top{position:relative}
+.top::after{content:"";position:absolute;left:0;bottom:-1px;width:120px;height:2px;border-radius:var(--r-pill);background:linear-gradient(90deg,var(--brand-a),var(--brand-b),transparent)}
+body.nav-on .side .tabs button{position:relative}
+body.nav-on .side .tabs button[aria-selected="true"]{box-shadow:var(--sh-1)}
+body.nav-on .side .tabs button[aria-selected="true"]::before{content:"";position:absolute;left:4px;top:25%;bottom:25%;width:3px;border-radius:var(--r-pill);background:var(--nav-mark)}
+/* resting cards */
+.hw,.lucard,.hwcard,.dcard,.rs,.strip,.ens,.tile,.alist,.ltc{box-shadow:var(--sh-1),var(--edge)}
+.tile.e{box-shadow:none}
+.lucard.cur,.tile.sel,.ens.on{box-shadow:0 0 0 1px var(--accent),var(--sh-1)}
+.lrow:hover{background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
+/* buttons */
+.btn.pri{background-image:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0));box-shadow:0 1px 2px rgba(10,15,30,.2),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn.pri:not(:disabled):hover{box-shadow:var(--sh-2),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn:disabled{box-shadow:none;background-image:none}
+.linkish:not(:disabled):hover{text-decoration:underline;text-underline-offset:3px}
+/* tabs, segmented */
+.subtabs button:hover{color:var(--ink)}
+.seg button:not([aria-pressed="true"]):hover{background:color-mix(in srgb,var(--ink) 6%,var(--surface));color:var(--ink)}
+/* inputs (form fields only, not the blanks inside a lesson) */
+.field input:not(:disabled):not(:focus):hover,.field select:not(:disabled):not(:focus):hover{border-color:var(--muted)}
+.field input:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--ring)}
+/* progress */
+.prog i{background-image:linear-gradient(90deg,transparent,rgba(255,255,255,.28))}
+/* overlays */
+.mbox,.toast{box-shadow:var(--elev-shadow)}
+/* empty + loading */
+p.empty{text-align:center}
+p.empty::before{content:"";display:block;width:36px;height:36px;margin:0 auto var(--sp-2);border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--hl),var(--hl-soft) 70%)}
+.ux-load::before{content:"";display:inline-block;width:14px;height:14px;margin-right:var(--sp-2);vertical-align:-2px;border-radius:50%;border:2px solid var(--line-strong);border-top-color:var(--accent)}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes uxRise{from{opacity:0;transform:translateY(8px)}}
+  @keyframes uxFade{from{opacity:0}}
+  @keyframes uxSheet{from{transform:translateY(100%)}}
+  @keyframes uxToast{from{opacity:0;transform:translate(-50%,-8px)}}
+  @keyframes uxGrow{from{transform:scaleX(0)}}
+  @keyframes uxGrowY{from{transform:scaleY(0)}}
+  @keyframes uxSpin{to{transform:rotate(360deg)}}
+  .btn,.iconbtn,.side .tabs button,.subtabs button,.seg button,.field input,.field select,.lrow,.opt{transition:background-color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),color var(--t-fast) var(--ease),box-shadow var(--t-med) var(--ease),transform var(--t-fast) var(--ease),opacity var(--t-fast) var(--ease)}
+  .btn:not(:disabled):active,.iconbtn:not(:disabled):active{transform:translateY(1px)}
+  .tile,.ens,.alist{transition:transform var(--t-med) var(--ease),box-shadow var(--t-med) var(--ease),border-color var(--t-med) var(--ease)}
+  .ltc{transition:border-color var(--t-med) var(--ease),box-shadow var(--t-med) var(--ease)}
+  .bk{transition:transform var(--t-med) var(--ease),box-shadow var(--t-med) var(--ease)}
+  /* screen entrance: only while showTab holds .ux-in */
+  .ux-in{animation:uxRise var(--t-slow) var(--ease) backwards}
+  .ux-in .hw,.ux-in .rs,.ux-in .tiles>.tile{animation:uxRise var(--t-med) var(--ease) backwards}
+  .ux-in .hw:nth-child(3),.ux-in .rs:nth-child(2),.ux-in .tile:nth-child(2){animation-delay:40ms}
+  .ux-in .hw:nth-child(4),.ux-in .rs:nth-child(3),.ux-in .tile:nth-child(3){animation-delay:80ms}
+  .ux-in .hw:nth-child(n+5),.ux-in .rs:nth-child(n+4),.ux-in .tile:nth-child(n+4){animation-delay:120ms}
+  .ux-in .prog i,.ux-in .bar i{transform-origin:left;animation:uxGrow .28s var(--ease) 60ms backwards}
+  .ux-in .rs-bars .rb{transform-origin:bottom;animation:uxGrowY .28s var(--ease) 60ms backwards}
+  /* overlays drawn once (not redrawn by live data) */
+  #uiDlg .modal,.msbg{animation:uxFade var(--t-med) ease backwards}
+  #uiDlg .mbox,.fxpop{animation:uxRise var(--t-med) var(--ease) backwards}
+  .fbbox{animation:uxFade var(--t-med) ease backwards}
+  .msheet{animation:uxSheet var(--t-slow) var(--ease) backwards}
+  .toast{animation:uxToast var(--t-med) var(--ease) backwards}
+  .result{animation:uxFade var(--t-slow) ease backwards}
+  .ux-load::before{animation:uxSpin .8s linear infinite}
+}
+@media (hover:hover){
+  .tile:not(.sel):not(.e):not(.empty):hover,.ens:not(.on):hover,.alist:hover{box-shadow:var(--sh-2),var(--edge);border-color:var(--line-strong)}
+  .bk:not(.e):hover{box-shadow:var(--sh-2)}
+  .ltc:hover{box-shadow:var(--sh-2),var(--edge)}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.tile:not(.e):not(.empty):hover,.ens:hover,.alist:hover{transform:translateY(-2px)}}
+/* ---------- fixes 2026-12-24: offline bar, Offline label, waiting screen, iOS zoom, touch targets ---------- */
+.netbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2);margin:var(--sp-5) 0 0}
+.netbar.bad{background:var(--bad-bg);color:var(--bad)}
+.netbar .btn{color:var(--ink)}
+.status[data-off="1"]::after{content:"Not synced";margin-left:var(--sp-2);font-size:var(--fs-xs);font-weight:600;color:var(--ink)}
+#waitReload{display:none}
+#v-login[data-wait="slow"] .login::before{content:'Still signing in\2026'}
+#v-login[data-wait="slow"] .login>#waitReload{display:inline-flex;margin-top:var(--sp-5)}
+.ux-skel i{display:block;height:12px;margin-top:var(--sp-3);border-radius:var(--r-pill);background:var(--line)}.ux-skel i:last-child{width:60%}
+@media (prefers-reduced-motion:no-preference){.ux-skel i{animation:uxPulse 1.2s ease-in-out infinite alternate}@keyframes uxPulse{from{opacity:.45}}}
+@media (max-width:640px){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:max(16px,1em)!important}.gap{max-width:100%}}
+@media (pointer:coarse){.abtn,.vx,.spk,.sbbtn,.sbx,.rmhlc,.wccd .x{min-width:44px;min-height:44px}.vpop h3{padding-right:44px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 
@@ -1770,6 +1803,7 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
       <button class="iconbtn" id="logoutBtn" data-act="logout" type="button" aria-label="Sign out"><span class="lt">Sign out</span><span class="ic">⎋</span></button>
     </div>
   </header>
+  <div id="netBar" hidden></div>
 
   <div class="shell">
   <aside class="side" id="sideNav" aria-label="Menu">
@@ -1789,6 +1823,7 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
     <div class="lgform">
     <div class="login">
       <h1>Sign in</h1>
+      <button class="btn" type="button" id="waitReload" data-act="ux-reload">Reload</button>
       <form id="loginForm">
         <label class="field" for="lgEmail">Email<input id="lgEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
         <button class="btn pri" type="submit">Continue</button>
@@ -1869,7 +1904,7 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 </div>
 
 <script src="md-config.js?v=2026-11-04b"></script>
-<script src="md-backend.js?v=2026-12-23a"></script>
+<script src="md-backend.js?v=2026-12-24a"></script>
 <script src="md-chart.js?v=2026-11-04b"></script><script src="md-hw.js?v=2026-11-12a"></script>
 <script src="lm-content.js?v=2026-11-04b"></script>
 <script src="lm-engine.js?v=2026-11-04b"></script>
@@ -1903,9 +1938,6 @@ function weekStartDate(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate(
 function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
 function fromISO(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
 function dueOf(wk){var d=fromISO(wk);d.setDate(d.getDate()+6);d.setHours(22,0,0,0);return d}
-function weekLabel(wk){var a=fromISO(wk),b=fromISO(wk);b.setDate(b.getDate()+6);return a.getDate()+(a.getMonth()!==b.getMonth()?' '+MONTHS[a.getMonth()]:'')+'–'+b.getDate()+' '+MONTHS[b.getMonth()]}
-function dueLabel(wk){var d=dueOf(wk);return DAYS[d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()]+', '+pad(d.getHours())+':'+pad(d.getMinutes())}
-function leftLabel(wk){var ms=dueOf(wk)-Date.now();if(ms<=0)return 'past due';var h=Math.floor(ms/36e5),d=Math.floor(h/24);return d>0?d+' day'+(d>1?'s':'')+' left':h+' hour'+(h===1?'':'s')+' left'}
 var thisWk=function(){return iso(weekStartDate(new Date()))};
 var shiftWk=function(wk,n){var d=fromISO(wk);d.setDate(d.getDate()+7*n);return iso(d)};
 var addDays=function(d,n){var x=new Date(d.getTime());x.setDate(x.getDate()+n);return x};
@@ -1979,7 +2011,7 @@ EXS.s1={id:'s1',skill:'speaking',title:'Parts 1 and 2: free time',kind:'speaking
  cue:{title:'Describe a hobby you would like to start.',points:['what the hobby is','why you are interested in it','what you would need to get started','and explain how you think it would help you.']}};
 
 EXS.ra1={id:'ra1',skill:'speaking',title:'Read aloud: The Honey Bee Decline',kind:'readaloud',hint:'Read the passage aloud once, clearly and at a natural pace.',focus:'Word stress in long words (pollination, agricultural) and linking between words.',qs:[],text:'Honey bees play a vital role in global agriculture. By carrying pollen from one flower to another, they help produce a third of the food we eat, from apples and almonds to coffee.\n\nHowever, bee populations have fallen sharply in recent decades. Scientists point to several causes, including habitat loss, pesticide use and the spread of parasites, although no single factor explains the whole decline.\n\nProtecting bees therefore requires a combined effort. Farmers can plant wildflower strips, governments can restrict harmful chemicals, and ordinary people can grow bee-friendly gardens.'};
-var customEx=[],customMap={},localCustom=[],customDocs=[],EDIT=null,DELC=null,LIBX={},XED=null;
+var customEx=[],customMap={},localCustom=[],customDocs=[],DELC=null,LIBX={},XED=null;
 // the title of an exercise; one that no longer exists shows a readable fallback, never its internal id (c_…)
 function exName(id){var e=exOf(id);return e?e.title:'Removed exercise'}
 /* PV = the Create preview (null when closed): the draft lesson drawn by the student's own renderer. While PV is set NOTHING is saved, whoever is signed in (see pvStart / the PV guards). */
@@ -2089,7 +2121,7 @@ function classCfg(c){
 function covPos(p){p=p&&typeof p==='object'?p:{};var n=function(v,lo,hi,d){v=+v;return isFinite(v)?Math.min(hi,Math.max(lo,v)):d};return {x:n(p.x,0,100,50),y:n(p.y,0,100,50),z:n(p.z,1,3,1)}}
 // the one cover renderer: the class card AND the editor preview use it, so they always look the same
 function coverImgHTML(cv,pos,id){var q=covPos(pos),x=Math.round(q.x*10)/10,y=Math.round(q.y*10)/10,z=Math.round(q.z*100)/100;
-  return '<img class="cimg"'+(id?' id="'+id+'"':'')+' alt="" draggable="false" src="'+esc(cv)+'" style="object-position:'+x+'% '+y+'%;transform:scale('+z+');transform-origin:'+x+'% '+y+'%">'}
+  return '<img loading="lazy" class="cimg"'+(id?' id="'+id+'"':'')+' alt="" draggable="false" src="'+esc(cv)+'" style="object-position:'+x+'% '+y+'%;transform:scale('+z+');transform-origin:'+x+'% '+y+'%">'}
 // Class status: 'archived' = set by the admin; otherwise 'active' as soon as the class has a (non-tester) student,
 // or when the admin set it to active; 'pending' = only in the Google Sheet, nobody registered yet.
 function clsCount(c){return allRoster().filter(function(r){return r.role==='student'&&r.cls===c&&r.tester!==true}).length}
@@ -2116,7 +2148,6 @@ function acctMap(){var rm={},staff={},m={};Object.keys(removedAll()).forEach(fun
   return m}
 function acctOfA(a,M){var x=(M||acctMap())[nEm(a&&a.email)];if(a&&a.seeded===true)return Object.assign({cls:'',course:'',name:''},x||{},{k:'tester'});return x||{k:'unknown',cls:'',course:'',name:''}}
 function liveEmails(){var M=acctMap(),m={};Object.keys(M).forEach(function(e){if(M[e].k==='student'||M[e].k==='tester')m[e]=1});return m}
-function liveAtt(a,L){return !!(a&&(L||liveEmails())[nEm(a.email)])}
 var students=function(){var rm=removedAll();return allRoster().filter(function(r){return r.role==='student'&&!rm[r.email]&&(r.tester!==true||(U&&U.email===r.email))})};
 // A teacher's classes = classes whose students have the teacher's name in the Sheet column "Giáo viên" (roster.teacher).
 // Names are compared without accents, case or a title in front (Cô, Thầy, Ms, Mr…): "Cô Nhi" = "Nhi".
@@ -2140,11 +2171,27 @@ var AS={cls:null,wk:null,sel:{}},MK={sel:null,cls:'all',open:false,sticker:''};
 var WL={on:false,n:0,t:0},HWSEL={};
 var realAttempts=function(){return attemptDocs.concat(localAttempts)};
 var isDemoStudent=function(e){return STU.some(function(s){return s[1]+'@demo.vn'===e})};
+/* live data state per collection: 1 = first snapshot received, -1 = the listener failed. DBON = listeners were started (demo / no database:
+   nothing to wait for). liveHTML(keys, empty) = the honest text in place of an "empty" message. */
+var LIVE={},DBON=false,NETOFF=false;
+function liveState(ks){var i,w=false;for(i=0;i<ks.length;i++){if(LIVE[ks[i]]===-1)return 'err';if(!LIVE[ks[i]])w=true}return w&&DBON?'load':'ok'}
+function liveHTML(ks,empty){var s=liveState(ks);return s==='ok'?empty:s==='load'?'<div class="ux-skel" role="status"><p class="ux-load muted">Loading…</p><i></i><i></i></div>':'<div role="alert"><p class="muted">Could not load your data. Check your internet.</p><button class="btn sm" type="button" data-act="ux-reload">Try again</button></div>'}
+/* Listeners ask for metadata changes so that an EMPTY answer from the cache (offline) is not taken for "there is nothing": the server's
+   confirmation of the same empty result only arrives as a metadata-only change. Once received, such changes are ignored (no redraw). */
+var SNAPOPT={includeMetadataChanges:true};
+function snap(key,next){return function(s){
+  var had=LIVE[key]===1;
+  if(had&&s.docChanges&&!s.docChanges().length)return;
+  if(!had&&!(s.metadata&&s.metadata.fromCache&&!s.docs.length))LIVE[key]=1;
+  next(s)}}
+function netDraw(){var el=$('#netBar');if(!el)return;var bad=Object.keys(LIVE).some(function(k){return LIVE[k]===-1}),btn='<button type="button" class="btn sm" data-act="ux-reload">Reload</button>';el.hidden=!(NETOFF||bad);
+  el.innerHTML=NETOFF?'<div class="banner netbar bad" role="alert"><span><b>Offline.</b> New work stays in this window only and is not saved. Check your internet, then reload.</span>'+btn+'</div>':bad?'<div class="banner netbar" role="alert"><span>Some information could not be loaded.</span>'+btn+'</div>':''}
 function setStatus(s){
-  var el=$('#status');s=(s==='saved'||s==='local')?s:'wait';el.setAttribute('data-s',s);
+  var el=$('#status'),prev=el.getAttribute('data-s');s=(s==='saved'||s==='local')?s:'wait';el.setAttribute('data-s',s);
   var sp=$('span',el);if(sp)sp.textContent='';
   el.title={saved:'Connected. Results save automatically.',local:'No data store. Results are kept for this session only.',wait:'Connecting…'}[s];
-  el.setAttribute('role','img');el.setAttribute('aria-label',el.title);
+  el.setAttribute('role','img');el.setAttribute('aria-label',el.title);el.setAttribute('data-off',s==='local'&&!DEMO?'1':'');
+  if(prev==='saved'&&s==='local'&&!DEMO)toast('Connection lost. Changes are kept on this device only.');
 }
 
 /* ---------- Sample data ---------- */
@@ -2172,7 +2219,6 @@ function doneMap(email,since,until){var m={};attemptsOf(email).forEach(function(
 function prog(ids,dm){var d=ids.filter(function(i){return dm[i]}).length;return {d:d,t:ids.length,p:ids.length?Math.round(d/ids.length*100):0}}
 function allIdsBook(b){var o=[];testsOf(b).forEach(function(t){SKILLS.forEach(function(s){o=o.concat(exIds(b,t,s))})});return o}
 function allIdsTest(b,t){var o=[];SKILLS.forEach(function(s){o=o.concat(exIds(b,t,s))});return o}
-function progHTML(pr){return '<div class="pc"><div class="prog'+(pr.p===100?' done':'')+'"><i style="width:'+pr.p+'%"></i></div><span>'+(pr.t?pr.p+'% completed':'No exercises yet')+'</span></div>'}
 function scoreColor(p){return p<50?'var(--bad)':(p<70?'var(--more)':'var(--good)')}
 // the words for a part that is not complete (shared rules md-hw.js): blank answers, an older attempt, or nothing yet
 function partLabel(q,bad){q=q||{};if(q.st==='incomplete')return 'Incomplete · '+q.answered+'/'+q.required+' answered';if(q.st==='unverified')return 'Legacy · Unverified';return bad?'Missed':'Waiting'}
@@ -2199,6 +2245,7 @@ function plural(n,w){return n+' '+w+(n===1?'':'s')}
 function asgSummary(a){var n=normAsg(a),k=n.ex.filter(exOf).length,x=n.ext.length,p=[];if(k)p.push(plural(k,'exercise'));if(x)p.push(plural(x,'external task'));return p.join(' · ')||'No content'}
 function safeLink(u){u=String(u||'').trim();return /^https?:\/\/[^\s<>"']+$/i.test(u)?u:''}
 // the student's proof for an external assignment = the hwdone record with a screenshot (one source of truth for "submitted")
+function upsertHwdone(did,rec){localHwdone=localHwdone.filter(function(x){return x.id!==did});localHwdone.push(Object.assign({id:did},rec))}
 function hwRec(email,id){var r=hwdoneDocs.concat(localHwdone).filter(function(d){return d.email===email&&d.asgId===id});return r.sort(function(a,b){return (b.updatedAt||b.ts||0)-(a.updatedAt||a.ts||0)})[0]||null}
 // screenshots of one hwdone record, by external task id (old records: "shot" = task x1)
 function hwShots(r){var o={};if(r&&r.shot&&r.shot.url)o.x1=r.shot;if(r&&r.shots&&typeof r.shots==='object')Object.keys(r.shots).forEach(function(k){var x=r.shots[k];if(x&&x.url)o[k]=x});return o}
@@ -2267,6 +2314,7 @@ function homeworkHTML(){
     .filter(function(x){if(!x.n)return false;if(!x.over)return true;return !x.fin&&((x.ids.length&&x.pr.d<x.pr.t)||!x.extFin)})
     .sort(function(a,b){return ((a.over?1:0)-(b.over?1:0))||(a.due-b.due)});
   var h='<h1 class="lock">Let\'s lock in</h1>';
+  var HWK=['roster','exercises','asg','hwdone','passes','att'];if(liveState(HWK)!=='ok'){HWTODO=0;return h+'<div class="hw">'+liveHTML(HWK,'')+'</div>'}
   HWTODO=items.filter(function(x){return !x.turned}).length;
   if(!items.length)return h+'<div class="hw"><p class="empty">You are all caught up. Nothing is due.</p></div>';
   items.forEach(function(x){h+=hwCardHTML(x)});
@@ -2294,7 +2342,7 @@ function extHwHTML(x,t,i){var a=x.a,k=a.id+'|'+t.x.id,up=HWUP[k]||{},r=t.s,img=r
   h+='<div class="hwxd" id="'+esc(pid)+'">'+(t.x.note?'<p class="hwnote">'+esc(t.x.note)+'</p>':'')+
     '<div class="hwxrow">'+(t.x.link?'<a class="btn" href="'+esc(t.x.link)+'" target="_blank" rel="noopener noreferrer">Open link ↗</a>':'<span class="err">The link is missing. Ask your teacher.</span>')+
     '<span class="pill'+(r?' ok':'')+'" role="status">'+(r?(t.st==='unverified'?'After deadline · not counted':t.late?'Submitted late':'Submitted')+' · '+esc(fmtDue(new Date(r.ts))):'Not submitted')+'</span></div>';
-  if(r&&img)h+='<a class="hwthumb" href="'+esc(img)+'" target="_blank" rel="noopener"><img src="'+esc(img)+'" alt="Your screenshot for '+esc(nm)+'"></a>';
+  if(r&&img)h+='<a class="hwthumb" href="'+esc(img)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+esc(img)+'" alt="Your screenshot for '+esc(nm)+'"></a>';
   if(x.over){h+='<p class="muted hwhelp" role="status">'+(t.st==='unverified'?'This screenshot came after the deadline, so it does not count. ':'')+'The deadline has passed. '+(passFor(U.email,a.id)?'Your late pass has ended too.':'Only a late pass can reopen it.')+'</p>';return h+'</div>'}
   h+='<div class="hwact"><button class="btn'+(r?'':' pri')+'" type="button" data-act="hw-shot" data-asg="'+esc(a.id)+'" data-x="'+esc(t.x.id)+'"'+(up.busy?' disabled':'')+'>'+(up.busy?'Uploading… '+(up.pct||0)+'%':r?'Replace screenshot':'Upload screenshot')+'</button>'+
     '<input type="file" accept="image/*" hidden id="hwShot_'+esc(a.id)+'_'+esc(t.x.id)+'" data-hwshot="'+esc(a.id)+'" data-x="'+esc(t.x.id)+'" aria-label="Screenshot for '+esc(nm)+'"></div>'+
@@ -2315,16 +2363,18 @@ document.addEventListener('change',function(e){var f=e.target,aid=f&&f.getAttrib
   if(file.size>15*1024*1024){HWUP[key]={err:'This picture is too big. Take a smaller screenshot.'};return renderLib()}
   var ha=allAsgs().filter(function(x){return x.id===aid})[0];if(ha&&Date.now()>effDue(ha,U.email).getTime()){HWUP[key]={err:'The deadline has passed. Only a late pass can reopen this homework.'};return renderLib()}
   HWUP[key]={busy:true,pct:0};renderLib();
+  var em=U.email;
   hwShrink(file).then(function(b){if(b.size>5*1024*1024)throw new Error('The picture is too big (5 MB at most).');return hwShotUpload(b,function(p){HWUP[key].pct=p;var bt=document.querySelector('[data-act="hw-shot"][data-asg="'+aid+'"][data-x="'+xid+'"]');if(bt)bt.textContent='Uploading… '+p+'%'})})
-    .then(function(d){var now=Date.now(),old=hwRec(U.email,aid),did=slug(U.email)+'_'+aid,asg=allAsgs().filter(function(x){return x.id===aid})[0],was=asg?asgState(asg,U.email).turned:false;
+    .then(function(d){if(!sameUser(em)){HWUP[key]={};return}var now=Date.now(),old=hwRec(U.email,aid),did=slug(U.email)+'_'+aid,asg=allAsgs().filter(function(x){return x.id===aid})[0],was=asg?asgState(asg,U.email).turned:false;
       var shots=hwShots(old);shots[xid]={id:d.id,url:d.url,ts:now};
       var rec={email:U.email,asgId:aid,ts:old&&old.ts||now,status:'submitted',shots:shots,updatedAt:now};
       if(shots.x1)rec.shot=shots.x1; // older app versions read "shot"
       if(old&&(old.done===true||(!old.shot&&!old.shots)))rec.done=true; // the Library part stays turned in
-      var fin=function(){HWUP[key]={};var now2=asg?asgState(asg,U.email).turned:true;if(!was&&now2)onHwDone(aid);renderLib();toast(now2?'Screenshot uploaded. Your homework is submitted.':'Screenshot uploaded. Finish the other parts to complete this homework.')};
-      var loc=function(){localHwdone=localHwdone.filter(function(x){return x.id!==did});localHwdone.push(Object.assign({id:did},rec));fin()};
-      if(dbh)dbh.doc('hwdone/'+did).set(rec).then(function(){localHwdone=localHwdone.filter(function(x){return x.id!==did});localHwdone.push(Object.assign({id:did},rec));fin()},loc);else loc()})
-    .catch(function(er){HWUP[key]={err:(er&&er.message)||'Upload failed. Try again.'};renderLib()})});
+      var fin=function(){HWUP[key]={};if(!sameUser(em))return;var now2=asg?asgState(asg,U.email).turned:true;if(!was&&now2)onHwDone(aid);renderLib();toast(now2?'Screenshot uploaded. Your homework is submitted.':'Screenshot uploaded. Finish the other parts to complete this homework.')};
+      var loc=function(){upsertHwdone(did,rec);fin()};
+      var bad=function(){if(!sameUser(em)){HWUP[key]={};return}HWUP[key]={err:'Your picture was uploaded but the homework could not be saved. Upload it again.'};renderLib()};
+      if(dbh)dbh.doc('hwdone/'+did).set(rec).then(loc,bad);else if(DBON)bad();else loc()})
+    .catch(function(er){if(!sameUser(em)){HWUP[key]={};return}HWUP[key]={err:(er&&er.message)||'Upload failed. Try again.'};renderLib()})});
 var PASS={day:{label:'1-day pass',days:1},week:{label:'1-week pass',days:7}};
 function passesOf(email){return passDocs.concat(localPass,samplePass).filter(function(p){return p.email===email})}
 function passFor(email,asgId){return passesOf(email).filter(function(p){return p.asgId===asgId})[0]||null}
@@ -2369,6 +2419,7 @@ function usePass(){
     if(passesOf(U.email).some(function(p){return p.kind===c.kind&&p.month===mk&&p.asgId!==c.asg}))return no('You have already used your '+PASS[c.kind].label+' this month.');
     no(er&&er.code==='permission-denied'?'This late pass could not be used: you may have used it this month already, or the new deadline has passed. Reload and check.':'No connection. Check your internet and try again.')});
 }
+var IMBUSY={};
 function imDone(id){
   if(PV)return; // Create preview: nothing is saved
   var a=allAsgs().filter(function(x){return x.id===id})[0];if(!a)return;
@@ -2377,14 +2428,15 @@ function imDone(id){
   DONEMSG[id]='';
   var old=hwRec(U.email,id),now=Date.now(),did=slug(U.email)+'_'+id,sh=hwShots(old),rec={email:U.email,asgId:id,ts:old&&old.ts||now,done:true,updatedAt:now};
   if(Object.keys(sh).length){rec.shots=sh;rec.status='submitted';if(sh.x1)rec.shot=sh.x1} // keep the screenshots of the external tasks
-  if(S.extFin)onHwDone(id); // the whole assignment is complete only with every external task submitted too
-  var put=function(){localHwdone=localHwdone.filter(function(x){return x.id!==did});localHwdone.push(Object.assign({id:did},rec));renderLib()};
-  if(dbh)dbh.doc('hwdone/'+did).set(rec).then(put,put);else put();
+  // XP and the tick only after the record is saved
+  var em=U.email,bk=em+'|'+id; /* a late answer never touches the account that signed in afterwards */
+  var put=function(){IMBUSY[bk]=false;if(!sameUser(em))return;upsertHwdone(did,rec);DONEMSG[id]='';if(S.extFin)onHwDone(id);renderLib()}; // the whole assignment is complete only with every external task submitted too
+  var bad=function(){IMBUSY[bk]=false;if(!sameUser(em))return;DONEMSG[id]='Could not save. Check your internet and press "I\'m done" again.';renderLib()};
+  if(IMBUSY[bk])return;
+  if(dbh){IMBUSY[bk]=true;dbh.doc('hwdone/'+did).set(rec).then(put,bad)}else if(DBON)bad();else put();
 }
 
 var SKL={listening:'L',reading:'R',writing:'W',speaking:'S'};
-function ringHTML(p,txt,color){return '<div class="ring" style="--p:'+p+';--c:'+color+'"><span>'+txt+'</span></div>'}
-var RP=0;
 /* ---------- Recent results by skill (4 cells: L, R, W, S) ----------
    Pass rule: Listening/Reading >= RS_PASS_PCT % correct; Writing/Speaking band >= RS_PASS_BAND (scaled to /9).
    Ungraded Writing/Speaking submissions count as exercises but are neither passed nor averaged. */
@@ -2432,7 +2484,7 @@ function rsCell(sk,list){
   h+='<div class="rs-last"><span class="lbl2">Latest</span><div class="row2">'+
     (lc?'<button class="t" type="button" data-act="nav" data-book="'+lc.book+'" data-test="'+lc.test+'" data-skill="'+lc.skill+'" data-ex="'+esc(a.ex)+'">'+ttl+'</button>':'<span class="t">'+ttl+'</span>')+
     '<span class="rs-sd"><span class="mono"'+(x.pend?' style="color:var(--muted)"':'')+'>'+esc(x.txt)+'</span><span class="muted rs-dt">'+fmtDM(a.ts)+'</span></span>'+
-    (g&&safeImg(g.sticker)?'<img class="stk-s" src="'+esc(safeImg(g.sticker))+'" alt="Sticker">':'')+
+    (g&&safeImg(g.sticker)?'<img loading="lazy" class="stk-s" src="'+esc(safeImg(g.sticker))+'" alt="Sticker">':'')+
     '</div>'+
     (g&&g.feedback?'<p class="rfb" style="margin:2px 0 0">'+esc(g.feedback)+'</p>':'')+'</div>';
   return h+'</article>';
@@ -2565,7 +2617,6 @@ function luU(u,id){var c=luC(u,id);if(!c)return id;return (luL()==='vi'?c.vi:c.e
 // an IELTS sentence: always English; its "why" (or, for older items, the Vietnamese note) in the chosen language
 function luModel(x,extra){var w=x.why?luPair(luTxt(x,x.why.en),luTxt(x,x.why.vi),'luwhy'):(luL()==='vi'&&x.vi?luPair(null,luTxt(x,x.vi),'luwhy'):'');
   return '<p class="lusent" lang="en">'+esc(luTxt(x,x.en))+'</p>'+(extra||'')+w}
-function luChart(u,k){var fx=u.charts[k];return fx?'<div class="luchart">'+chartHTML(fx.chart)+'</div>':''}
 // ---- local drafts ----
 function luKey(u,act){return 'md-lm:'+u.lesson+':v'+u.version+':'+act}
 function luStoreOk(){try{var k='md-lm-probe';localStorage.setItem(k,'1');localStorage.removeItem(k);return true}catch(e){return false}}
@@ -3119,7 +3170,6 @@ function u0Guided(u){
 function u0Fields(u,src,pre){src=src||{};pre=pre||'i';return U0_I.map(function(k){var hint=k==='high'?'u0.i.highHint':(k==='leave'?'u0.i.leaveHint':'u0.ck.'+k+'.d');
   return '<div class="u0fld"><label class="lbl" for="u0_'+pre+'_'+k+'">'+esc(luU(u,'u0.ck.'+k))+'</label><span class="lunote">'+esc(luU(u,hint))+'</span><textarea class="wbox u0box" id="u0_'+pre+'_'+k+'" data-u0="'+pre+'_'+k+'" rows="'+(k==='measure'||k==='time'?1:2)+'" lang="en" spellcheck="true">'+esc(src[k]||'')+'</textarea></div>'}).join('')}
 function u0IndBad(src){src=src||U0S.ind||{};for(var i=0;i<U0_I.length;i++){var k=U0_I[i],c=u0Pre(src[k],k==='measure'||k==='time'||k==='leave'?'short':'note','B');if(c)return [k,c]}return null}
-function u0IndDone(){return !u0IndBad()}
 function u0Independent(u){
   return u0Layout(u,'B',luCopy(u,'u0.i.task')+'<p class="lustate"><span class="pill">'+esc(luU(u,'u0.i.status'))+'</span></p>'+u0Fields(u,U0S.ind,'i')+
     '<details class="lufaq"><summary>'+esc(luU(u,'u0.i.hint'))+'</summary>'+luCopy(u,'u0.i.hintText')+'</details>'+
@@ -3607,7 +3657,7 @@ function renderDictation(ex,head,ban,C){
   var stu=U.role==='student',sub=stu?dlSubOf(ex):null,hw=!!(stu&&ex.dl.homework&&(C.ctx||sub)),asg=hw?(C.ctx?C.ctx.id:sub.asg):'';
   if(stu&&ex.dl.homework&&!hw){$('#libBody').innerHTML='<div class="pane single">'+head+ban+'<p class="muted">This dictation is homework. Open it from your homework list; you can practise it again after you submit.</p></div>';return}
   var W=DLW={ex:ex,mode:hw?'hw':(stu?'pr':'pv'),asg:asg,info:null,res:null,sum:null,script:'',busy:false,msg:''};
-  $('#libBody').innerHTML='<div class="pane single dlw">'+head+ban+'<div id="dlAud" class="dlaud"></div><div id="dlMain"><p class="muted">Loading…</p></div><div id="dlRaw"></div></div>';
+  $('#libBody').innerHTML='<div class="pane single dlw">'+head+ban+'<div id="dlAud" class="dlaud"></div><div id="dlMain"><p class="muted ux-load" role="status">Loading…</p></div><div id="dlRaw"></div></div>';
   if(DEMO){$('#dlMain').innerHTML='<p class="muted">Dictation needs the live site (it is marked on the server).</p>';return}
   var exId=ex.id.slice(2);
   (W.mode==='hw'?dlUserApi('dictation/payload',{exId:exId,asgId:asg}):dlUserApi('dictation/practice',{exId:exId})).then(function(d){if(DLW!==W)return;
@@ -3662,7 +3712,7 @@ function dlSubmit(t){var W=DLW,ta=$('#dlText');if(!W.ex||W.busy||!ta)return;var 
 /* P-05 (owner: 90 days): the class teacher sees each student's final submitted answers; the server checks the class on every request,
    hides expired details (score kept) and deletes them. Everything from the server goes through esc(). */
 function dlRawLoad(exId){
-  var b=$('#dlRaw');if(!b)return;b.innerHTML='<h3>Submitted answers</h3><p class="muted">Loading…</p>';
+  var b=$('#dlRaw');if(!b)return;b.innerHTML='<h3>Submitted answers</h3><p class="muted ux-load" role="status">Loading…</p>';
   staffApi('dictation/raw',{op:'list',exId:exId}).then(function(d){var el=$('#dlRaw');if(!el)return;el.innerHTML='<h3>Submitted answers</h3>'+(d&&d.ok?dlRawHTML(d):'<p class="err">'+esc((d&&d.error)||'Could not load the answers.')+'</p>')},function(e){var el=$('#dlRaw');if(el)el.innerHTML='<h3>Submitted answers</h3><p class="err">'+esc(e.message||e)+'</p>'});
 }
 function dlRawHTML(d){
@@ -3680,13 +3730,13 @@ function dlSlot(){if(!CP.slot)return null;if(CP.book===XTRA)return CP.test?{book
 function renderDlBox(){
   var b=$('#dlBox');if(!b)return;b.hidden=!(CP.skill==='listening'&&U&&U.adm&&CP.ltype==='dl');if(b.hidden||DLB)return;DLB=true;
   if(DEMO){b.innerHTML='<h3>Dictation lesson</h3><p class="muted">Dictation Lab needs the live site.</p>';return}
-  b.innerHTML='<h3>Dictation lesson</h3><p class="muted">Loading…</p>';
+  b.innerHTML='<h3>Dictation lesson</h3><p class="muted ux-load" role="status">Loading…</p>';
   dlLoad(function(){var el=$('#dlBox');if(el)window.MD_DL.mountAuthor(el,{staffApi:staffApi,adminApi:adminApi,uploadAudio:function(f){return audioUpload(f,'lesson')},getSlot:dlSlot,ask:dlAsk,toast:toast,renderResult:function(el,r){el.innerHTML=dlResultHTML(r,null,r.script,'pva')}})});
 }
 function libHost(){return PV?document.getElementById('pvHost'):$('#libBody')} // where an exercise is drawn: the Library page, or the Create preview popup
 function pvTop(){var b=PV&&document.querySelector('.cpPvBody');if(b)b.scrollTop=0;else window.scrollTo&&window.scrollTo(0,0)}
 function renderPlayer(){
-  var ex=exOf(NAV.ex);done=false;
+  var ex=exOf(NAV.ex);done=false;SUBSCR++;
   if(REC_EX!==NAV.ex){recClearAll();REC_EX=NAV.ex} // recorders belong to one exercise
   var C=PV?{open:[],ctx:null,lock:null}:exCtx(NAV.ex,NAV.asg),lk=C.lock;PCTX=C.ctx?C.ctx.id:'';if(WNEW!==NAV.ex)WNEW=null;if(WVER&&WVER.ex!==NAV.ex)WVER=null;
   if(lk&&!((ex.kind==='writing'||ex.kind==='speaking'||ex.kind==='readaloud')&&mySub(ex.id))){
@@ -3703,7 +3753,7 @@ function renderPlayer(){
   if(ex.kind==='dictation')return renderDictation(ex,head,ban,C);
   if(ex.skill==='listening'){
     var tr=(ex.material.lines||[]).map(function(l){return '<div>'+(l[0]?'<b>'+esc(l[0])+'</b>':'')+esc(l[1])+'</div>'}).join('');
-    libHost().innerHTML='<div class="pane single">'+head+ban+audioBar()+'<details class="tdet"><summary>Show transcript to try the demo</summary><div class="tr">'+tr+'</div></details>'+demoBarHTML('qs')+qHTML(ex)+tail+'</div>';
+    libHost().innerHTML='<div class="pane single">'+head+ban+audioBar()+(demoOk()||!ex.audio?'<details class="tdet"><summary>'+(ex.audio?'Show transcript to try the demo':'No recording yet: show the transcript')+'</summary><div class="tr">'+tr+'</div></details>':'')+demoBarHTML('qs')+qHTML(ex)+tail+'</div>';
     initAudio();return;
   }
   libHost().innerHTML='<div class="ptabs" role="tablist"><button role="tab" data-act="pane" data-pane="m" aria-selected="'+(PANE==='m')+'">Passage</button><button role="tab" data-act="pane" data-pane="q" aria-selected="'+(PANE==='q')+'">Questions</button></div>'+
@@ -4096,7 +4146,8 @@ function leaveEvt(){
 // mySubs: every version the student submitted, newest first (Version 1 = the oldest)
 function mySubs(exId){
   if(!U||U.role!=='student')return [];
-  return attemptsOf(U.email).filter(function(a){return a.ex===exId&&a.kind==='submission'}).sort(function(a,b){return (b.ts||0)-(a.ts||0)});
+  var p=PENDSUB&&PENDSUB[subKey(exId)]; /* a write still waiting for the server is already in the live snapshot: not "submitted" yet */
+  return attemptsOf(U.email).filter(function(a){return a.ex===exId&&a.kind==='submission'&&!(p&&p.busy&&a.id===p.id)}).sort(function(a,b){return (b.ts||0)-(a.ts||0)});
 }
 function mySub(exId){return mySubs(exId)[0]||null}
 var WNEW=null; // exercise id after "Write a new version" (reset when another exercise opens)
@@ -4150,13 +4201,61 @@ function updWords(){
   var t=$('#wText');if(!t)return;var n=wordCount(t.value),ex=exOf(NAV.ex),c=$('#wCount');
   c.innerHTML='<span class="mono">'+n+'</span> words'+(n<ex.minWords?' <span class="low">· minimum '+ex.minWords+'</span>':'');
 }
+/* Writing / Speaking submissions: "Submitted" is said only after the database accepted the document. The id is made once per
+   submission and used again by "Try again", so one answer never becomes two documents. PENDSUB['email|ex'] = {id, busy, rec} */
+var PENDSUB={},SUBSCR=0; // SUBSCR = which drawing of a lesson is on screen (renderPlayer)
+function subKey(exId){return U.email+'|'+exId}
+function sendSub(key,rec,cb){ // cb = {ok(how), slow(), fail()}
+  var p=PENDSUB[key]||(PENDSUB[key]={id:''});p.busy=true;p.rec=rec;
+  var fail=function(){p.busy=false;cb.fail()};
+  if(!dbh){if(DBON)return fail(); /* the connection was lost: nothing is saved */
+    delete PENDSUB[key];saveAttempt(rec).then(cb.ok);return}
+  if(!p.id)p.id=slug(U.email)+'_sub_'+Date.now()+'_'+Math.floor(Math.random()*1e6);
+  if(U.role==='student'&&rec.email===U.email)rec.asg=PCTX||'';
+  var FV=window.firebase&&firebase.firestore&&firebase.firestore.FieldValue,out=FV&&U.role==='student'?Object.assign({},rec,{sts:FV.serverTimestamp()}):rec;
+  var timer=setTimeout(function(){if(p.busy)cb.slow()},10000),w;
+  var done=function(){clearTimeout(timer);delete PENDSUB[key];lastRef={id:p.id};setStatus('saved');cb.ok('db')};
+  var lost=function(){clearTimeout(timer);fail()};
+  /* a refused write may be a re-send of one that already arrived (students cannot update it): ask the server before saying it failed */
+  var refused=function(){var ref=dbh&&dbh.collection('attempts').doc(p.id);if(!ref||!ref.get)return lost();
+    ref.get({source:'server'}).then(function(d){if(!d||!d.exists)return lost();
+      if(sameSub(d.data?d.data():null,rec))return done();
+      p.id='';lost() /* the server holds an earlier text: the next try is a new document */},lost)};
+  try{w=dbh.collection('attempts').doc(p.id).set(out)}catch(e){w=Promise.reject(e)}
+  w.then(done,refused);
+}
+function sameSub(d,rec){var ids=function(x){return (x.audio||[]).map(function(y){return y.id}).join()};
+  return !d||(d.text===rec.text&&d.link===rec.link&&ids(d)===ids(rec))}
+function subMsg(html){var r=$('#result');if(r)r.innerHTML='<div class="result">'+html+'</div>'}
+function subFailHTML(what,act,exId){return '<p class="err" role="alert">Could not send your '+what+'. Check your internet and try again.</p><div class="actions"><button class="btn" type="button" data-act="'+act+'"'+(exId?' data-ex="'+esc(exId)+'"':'')+'>Try again</button></div>'}
+// the account that pressed Submit is still the one signed in (never touch another account's XP or draft)
+function sameUser(em){return !!U&&U.email===em}
+// the answer arrived on a newer drawing of the same lesson (left and opened again): draw it again so it shows the submission
+function subRedraw(ex){if(TAB==='library'&&NAV.ex===ex.id&&!RECV)renderPlayer()}
 function submitWriting(){
   if(done)return;var ex=exOf(NAV.ex),t=$('#wText').value;
   if(!wordCount(t)){$('#saveMsg').textContent='Write something before you submit.';return}
-  done=true;WL.on=false;setLock(false);WNEW=null;WVER=null;if(!PV&&U.role==='student'){lsSet('md-wl-'+U.email+'-'+ex.id,'0');lsSet('md-draft-'+U.email+'-'+ex.id,'')}$('#wText').readOnly=true;$('#submit').disabled=true;
-  $('#result').innerHTML='<div class="result"><p style="margin:0"><b>Submitted.</b> Your teacher will review it.</p><div id="fixes"></div>'+nextBtns(!PV&&U.role==='student')+'</div>';
-  if(PV||!U||U.role==='teacher')return; // Create preview: no save, no AI check
-  saveAttempt({email:U.email,student:U.name,course:U.course,cls:U.cls,ex:ex.id,score:0,total:0,items:[],kind:'submission',text:t,words:wordCount(t),ts:Date.now()}).then(function(h){var m=$('#saveMsg');if(m)m.textContent=h==='db'?'Saved.':'Kept for this session only.';autoFix(t,ex,h)});onAttemptSaved(ex,0,0,false);
+  var real=!PV&&U&&U.role!=='teacher',key=real?subKey(ex.id):'',dkey='md-draft-'+(U&&U.email)+'-'+ex.id;
+  if(real&&PENDSUB[key]&&PENDSUB[key].busy){$('#saveMsg').textContent='Your last submission is still sending. Keep this tab open.';return}
+  done=true;WL.on=false;setLock(false);WNEW=null;WVER=null;$('#wText').readOnly=true;$('#submit').disabled=true;
+  var doneHTML=function(){return '<p style="margin:0" role="status"><b>Submitted.</b> Your teacher will review it.</p><div id="fixes"></div>'+nextBtns(!PV&&U.role==='student')};
+  if(!real){subMsg(doneHTML());return} // Create preview / teacher: no save, no AI check
+  var scr=SUBSCR,here=function(){return scr===SUBSCR&&NAV.ex===ex.id};
+  $('#saveMsg').textContent='';subMsg('<p style="margin:0" role="status">Sending…</p>');
+  var em=U.email,stu=U.role==='student';
+  sendSub(key,{email:U.email,student:U.name,course:U.course,cls:U.cls,ex:ex.id,score:0,total:0,items:[],kind:'submission',text:t,words:wordCount(t),ts:Date.now()},{
+    ok:function(how){
+      if(stu){lsSet('md-wl-'+em+'-'+ex.id,'0');if(lsGet(dkey)===t||lsGet(dkey)==null)lsSet(dkey,'')}
+      if(!sameUser(em))return;
+      if(here()){subMsg(doneHTML());var m=$('#saveMsg');if(m)m.textContent=how==='db'?'Saved.':'Kept for this session only.';autoFix(t,ex,how)}else{toast('Your writing was submitted.');subRedraw(ex)}
+      onAttemptSaved(ex,0,0,false)},
+    slow:function(){if(sameUser(em)&&here())subMsg('<p style="margin:0" role="status"><b>Not sent yet.</b> Keep this tab open; your text is saved on this device.</p>')},
+    fail:function(){
+      if(!sameUser(em))return;
+      if(!lsGet(dkey))lsSet(dkey,t); /* never over a newer draft */
+      if(!here())return toast('Could not send your writing. It is still saved on this device.');
+      done=false;var ta=$('#wText');if(ta)ta.readOnly=false;var b=$('#submit');if(b)b.disabled=false; /* the leave-the-page rule stays off: it must not wipe the unsent text */
+      subMsg(subFailHTML('writing','sub-w'))}});
 }
 // Recorder parts: Part 1 / Part 2 (/ Part 3) = 3 / 3 / 4 minutes; read aloud 2 minutes; any other shape: 1 recording, 5 minutes
 function spParts(ex){
@@ -4179,11 +4278,13 @@ function spSync(){
   var hint=$('#spHint');if(hint)hint.textContent=ok?'':'Record your answer, then press "Use this recording" to save it.';
 }
 function renderSpeaking(ex,head,ban){
-  var subs=mySubs(ex.id),sub=subs[0]||null,lk=sub&&lockInfo(ex.id);
+  var subs=mySubs(ex.id),sub=subs[0]||null,lk=sub&&lockInfo(ex.id),un=U&&U.role==='student'&&PENDSUB[subKey(ex.id)];
+  var lost=un&&!un.busy&&un.rec?'<p class="banner" role="alert">Your last recording was not sent. <button class="linkish" data-act="sp-resend" data-ex="'+esc(ex.id)+'" type="button">Send it again</button></p>':'';
   if(sub&&(WNEW!==ex.id||lk)){
     var pick=WVER&&WVER.ex===ex.id&&subs.filter(function(x){return x.id===WVER.id})[0];
-    return renderSubmittedSpeaking(ex,head,ban,pick||sub,lk,subs);
+    return renderSubmittedSpeaking(ex,head,ban+lost+(lost?'<div id="result"></div>':''),pick||sub,lk,subs);
   }
+  ban+=lost;
   if(sub)ban+='<p class="banner">New version: your earlier submission is kept. <button class="linkish" data-act="w-view" type="button">Back to my submission</button></p>';
   var P=spParts(ex),can=recSupported();
   var rec=function(i){return can?recorderHTML(spRid(ex,i),{max:P[i].max,kind:'speaking',label:'Your answer · '+P[i].part+' (max '+fmtT(P[i].max)+')',onChange:spSync}):''};
@@ -4225,19 +4326,38 @@ function submitSpeaking(gate){ // gate = the Submit button (the question is aske
   if(!au.length&&!link){er.textContent='Record your answer and press "Use this recording", or paste a Vocaroo link.';return}
   if(RECV){er.textContent='Stop the recording first.';return}
   if(Object.keys(REC).some(function(k){var st=REC[k].st;return st==='done'||st==='err'||st==='up'})&&(gate?uiGate(gate,{title:'Submit without the unsaved recording?',text:'A recording is not saved yet (press "Use this recording" to keep it).',ok:'Submit without it',cancel:'Go back'}):!confirm('A recording is not saved yet (press "Use this recording"). Submit without it?')))return;
-  er.textContent='';done=true;clearTimer();$('#submit').disabled=true;if(li)li.readOnly=true;WNEW=null;WVER=null;
-  $('#result').innerHTML='<div class="result"><p style="margin:0"><b>Submitted.</b> Your teacher will listen and give feedback.</p>'+nextBtns(!PV&&U.role==='student')+'</div>';
-  if(PV||!U||U.role==='teacher')return;
+  er.textContent='';
+  var real=!PV&&U&&U.role!=='teacher',key=real?subKey(ex.id):'';
+  if(real&&PENDSUB[key]&&PENDSUB[key].busy){er.textContent='Your last submission is still sending. Keep this tab open.';return}
+  done=true;clearTimer();$('#submit').disabled=true;if(li)li.readOnly=true;WNEW=null;WVER=null;
+  var doneHTML=function(){return '<p style="margin:0" role="status"><b>Submitted.</b> Your teacher will listen and give feedback.</p>'+nextBtns(!PV&&U.role==='student')};
+  if(!real){subMsg(doneHTML());return}
   var rec={email:U.email,student:U.name,course:U.course,cls:U.cls,ex:ex.id,score:0,total:0,items:[],kind:'submission',notes:($('#spNotes')&&$('#spNotes').value)||'',ts:Date.now()};
   if(link)rec.link=link;if(au.length)rec.audio=au;
-  saveAttempt(rec).then(function(h){var m=$('#saveMsg');if(m)m.textContent=h==='db'?'Saved.':'Kept for this session only.';
-    // the recordings now belong to the submission: the next version starts with empty recorders
-    spParts(ex).forEach(function(p,i){var R=REC[spRid(ex,i)];if(R&&R.st==='saved')recReset(spRid(ex,i))});
-  });onAttemptSaved(ex,0,0,false);
+  subMsg('<p style="margin:0" role="status">Sending…</p>');
+  sendSpeaking(ex,key,rec);
+}
+// also used by "Send your last recordings" after a failed send (the recorders are empty again, the record is in PENDSUB)
+function sendSpeaking(ex,key,rec,resend){
+  var em=U.email,scr=SUBSCR,here=function(){return scr===SUBSCR&&NAV.ex===ex.id},sent=(rec.audio||[]).map(function(x){return x.id});
+  sendSub(key,rec,{
+    ok:function(how){
+      if(!sameUser(em))return;
+      if(resend){toast('Your recording was submitted.');subRedraw(ex)}
+      else if(here()){subMsg('<p style="margin:0" role="status"><b>Submitted.</b> Your teacher will listen and give feedback.</p>'+nextBtns(U.role==='student'));var m=$('#saveMsg');if(m)m.textContent=how==='db'?'Saved.':'Kept for this session only.';
+        // the recordings now belong to the submission: the next version starts with empty recorders
+        spParts(ex).forEach(function(p,i){var R=REC[spRid(ex,i)];if(R&&R.st==='saved'&&sent.indexOf(R.saved.id)>=0)recReset(spRid(ex,i))})}
+      else{toast('Your recording was submitted.');subRedraw(ex)}
+      onAttemptSaved(ex,0,0,false)},
+    slow:function(){if(sameUser(em)&&here())subMsg('<p style="margin:0" role="status"><b>Not sent yet.</b> Keep this tab open.</p>')},
+    fail:function(){
+      if(!sameUser(em))return;
+      if(!here())return toast('Could not send your recording. Open the task again to resend it.');
+      done=false;var b=$('#submit');if(b)b.disabled=false;var li=$('#spLink');if(li)li.readOnly=false;
+      subMsg(resend?subFailHTML('recording','sp-resend',ex.id):subFailHTML('recording','sub-s'))}});
 }
 
 /* ---------- Teacher dashboard (3 sub-tabs) ---------- */
-function pctColor(p){return p>=75?'var(--good)':(p>=60?'var(--warn)':'var(--bad)')}
 function tally(m,k,ok){var o=m[k]||(m[k]={n:0,w:0});o.n++;if(!ok)o.w++}
 function uniq(arr){var m={};return arr.filter(function(x){return x[0]&&!m[x[0]]&&(m[x[0]]=1)})}
 function selOpts(vals,cur,all){return '<option value="all">'+all+'</option>'+vals.map(function(v){return '<option value="'+esc(v[0])+'"'+(cur===v[0]?' selected':'')+'>'+esc(v[1])+'</option>'}).join('')}
@@ -4323,14 +4443,14 @@ function renderDash(){
     h+='<p class="muted" style="margin:0 0 14px;font-size:var(--fs-body)">'+MKI['1']+' finished everything &nbsp; '+MKI['0']+' missed &nbsp; '+MKI['-1']+' not due yet. Open an assignment in the Classes tab for the exercise-by-exercise view.</p>';
     h+=cl2.length?cl2.map(function(c){
       var as=allAsgs().filter(function(x){return x.cls===c[0]&&x.start<=Date.now()}).sort(function(x,y){return y.due-x.due}).slice(0,10);
-      if(!as.length)return '<div class="hwcard"><div class="sechead"><h3>'+esc(classTitle(c[0]))+'</h3></div><p class="saved">No assignments yet.</p></div>';
+      if(!as.length)return '<div class="hwcard"><div class="sechead"><h3>'+esc(classTitle(c[0]))+'</h3></div>'+liveHTML(['asg'],'<p class="saved">No assignments yet.</p>')+'</div>';
       var per=as.map(function(a){return hwRows(a,F.stu)});
       if(!per[0].rows.length)return '';
       return '<div class="hwcard"><div class="sechead"><h3>'+esc(classTitle(c[0]))+'</h3><span class="tsub">Latest '+as.length+' assignments, newest first</span></div><div class="scroll"><table class="hmx"><thead><tr><th>Student</th>'+as.map(function(a){return '<th class="c" title="'+esc(asgName(a))+'">'+esc(asgName(a))+'<small>Due '+fmtShort(a.due)+'</small></th>'}).join('')+'<th class="c">Done</th></tr></thead><tbody>'+per[0].rows.map(function(r0,i){
         var ok=0,tot=0,cells=per.map(function(pr){var r=pr.rows[i],st=r.all?1:(r.over?0:-1);if(st!==-1)tot++;if(st===1)ok++;return '<td class="c">'+MKI[st]+'</td>'}).join('');
         return '<tr><td>'+esc(r0.name)+'</td>'+cells+'<td class="c mono">'+ok+'/'+tot+'</td></tr>';
       }).join('')+'</tbody></table></div></div>';
-    }).join(''):'<p class="saved">No classes yet.</p>';
+    }).join(''):liveHTML(['cls','roster'],'<p class="saved">No classes yet.</p>');
   }else if(F.tab==='students'){
     var total=Object.keys(EXS).filter(function(k){return graded(EXS[k])}).length+customEx.filter(graded).length;
     if(!S.length)h+=dCard('Students','','<p class="saved">No results match these filters.</p>');
@@ -4407,7 +4527,8 @@ function openForm(cls,a){
   AS.sel={};AS.pk=null;
   if(a){a=normAsg(a);a.ex.forEach(function(i){AS.sel[i]=1});var du=new Date(a.due),X=a.ext.map(function(x){return {id:x.id,link:x.link,src:x.src,note:x.note}});
     AG.form={id:a.id,cls:a.cls,nm:a.name||'',sd:inDate(new Date(a.start)),dd:inDate(du),dt:pad(du.getHours())+':'+pad(du.getMinutes()),ext:X,pick:!a.ex.length&&!X.length,nid:X.reduce(function(m,x){return Math.max(m,+x.id.slice(1))},0)+1}}
-  else{var n=new Date();AG.form={id:null,cls:cls,nm:'',sd:inDate(n),dd:inDate(nextSunday(n)),dt:'22:00',ext:[],pick:true,nid:1}}
+  else{var n=new Date(),su=nextSunday(n);if(su.getTime()+22*36e5<=n.getTime())su.setDate(su.getDate()+7); /* Sunday after 22:00: next week */
+    AG.form={id:null,cls:cls,nm:'',sd:inDate(n),dd:inDate(su),dt:'22:00',ext:[],pick:true,nid:1}}
 }
 function asgStatus(a){var n=Date.now();return n<a.start?'Upcoming':(n>a.due?'Closed':'Active')}
 function formHTML(){
@@ -4430,7 +4551,7 @@ function formHTML(){
         '<label class="field" for="fXs'+i+'">Source (optional)<input type="text" id="fXs'+i+'" list="fSrcL" maxlength="40" value="'+esc(x.src||'')+'" placeholder="Google Form"></label>'+
         '<label class="field afnm" for="fXn'+i+'">Instructions for students (optional)<textarea id="fXn'+i+'" rows="2" maxlength="600" placeholder="e.g. Do all 20 questions, then take a screenshot of your score.">'+esc(x.note||'')+'</textarea></label></div></div>'}).join('')+
       '<datalist id="fSrcL"><option value="Google Form"><option value="Website"><option value="YouTube"><option value="PDF task"></datalist>':'')+'</div>';
-  return h+'<div class="affoot"><span class="saved" id="asgCount" role="status">'+esc(agCountText())+'</span><span class="err" id="asgMsg" style="margin:0" aria-live="polite"></span><span class="afbtns"><button class="btn" data-act="asg-cancel" type="button">Cancel</button><button class="btn pri" data-act="save-asg" type="button">Save assignment</button></span></div></section>';
+  return h+'<div class="affoot"><span class="saved" id="asgCount" role="status">'+esc(agCountText())+'</span><span class="err" id="asgMsg" style="margin:0" aria-live="polite"></span><span class="afbtns"><button class="btn" data-act="asg-cancel" type="button">Cancel</button><button class="btn pri" data-act="save-asg" type="button"'+(f.busy?' disabled':'')+'>Save assignment</button></span></div></section>';
 }
 function hwRows(a,only){
   a=normAsg(a);var ids=a.ex.filter(exOf),now=Date.now();
@@ -4449,7 +4570,7 @@ function extSubsHTML(a){a=normAsg(a);var d=hwRows(a);if(!d.rows.length)return '<
   return '<div class="scroll"><table class="hmx hwxt"><thead><tr><th scope="col">Student</th><th scope="col">Status</th><th scope="col">Submitted</th><th scope="col">Screenshot</th></tr></thead><tbody>'+
     d.rows.sort(function(x,y){return (x.fin?1:0)-(y.fin?1:0)||x.name.localeCompare(y.name)}).map(function(r){var u=r.shot&&(/^\/api\/image\/[A-Za-z0-9_-]{22}$/.test(r.shot.url)||/^blob:/.test(r.shot.url))?r.shot.url:'';
       return '<tr><td>'+esc(r.name)+'</td><td>'+(r.fin?'<span class="pill ok">'+(r.late?'Submitted late':'Submitted')+'</span>':'<span class="pill'+(r.over?' bad':'')+'">'+(r.over?'Missing':'Not submitted')+'</span>')+'</td><td class="mono">'+(r.shot?esc(fmtDue(new Date(r.shot.ts))):'—')+'</td>'+
-        '<td>'+(u?'<a class="hwthumb sm" href="'+esc(u)+'" target="_blank" rel="noopener" aria-label="Open the screenshot of '+esc(r.name)+'"><img src="'+esc(u)+'" alt=""></a>':'—')+'</td></tr>'}).join('')+'</tbody></table></div>'}
+        '<td>'+(u?'<a class="hwthumb sm" href="'+esc(u)+'" target="_blank" rel="noopener" aria-label="Open the screenshot of '+esc(r.name)+'"><img loading="lazy" src="'+esc(u)+'" alt=""></a>':'—')+'</td></tr>'}).join('')+'</tbody></table></div>'}
 // Submitted ("I'm done!") and Completion (n / m parts) of one row, in words with an icon, never by colour alone
 function hwSubCell(r){return r.sub?'<span class="hwst ok">'+MKI['1']+' Submitted</span>':'<span class="hwst">'+MKI['-1']+' Not submitted</span>'}
 function hwCompCell(r){var t=r.done+'/'+r.n;
@@ -4485,7 +4606,7 @@ function attCapHTML(){if(DEMO||!U||U.role!=='teacher'||!ATT.db||!ATT.more||!attO
   return '<p class="muted attcap" role="note">'+(ATT.busy?'Loading older work…':'Work before '+esc(fmtShort(ATT.lo))+' is not loaded yet (it is not lost).')+(ATT.err?' '+esc(ATT.err):'')+
     (ATT.busy?'':' <button type="button" class="btn sm" data-act="att-older">Load older work</button>')+'</p>'}
 function hwMatrixHTML(a,only){
-  a=normAsg(a);if(!attHas(a.start)){attNeed(a.start);return '<p class="banner" role="status">Loading the work for this assignment…</p>'}return hwMatrixBody(a,only)}
+  a=normAsg(a);if(!attHas(a.start)){attNeed(a.start);return '<p class="banner ux-load" role="status">Loading the work for this assignment…</p>'}return hwMatrixBody(a,only)}
 function hwMatrixBody(a,only){
   if(!a.ex.filter(exOf).length&&a.ext.length===1)return extSubsHTML(a);
   var d=hwRows(a,only);if(!d.rows.length)return '<p class="saved">No students in this class.</p>';
@@ -4607,16 +4728,16 @@ function renderAsg(){if(U&&U.role==='assistant')return renderHwa();
   if(!AG.cur){
     var act=cls.filter(function(c){return clsStatus(c)==='active'}),pen=cls.filter(function(c){return clsStatus(c)==='pending'}),arc=cls.filter(function(c){return clsStatus(c)==='archived'});
     h=myClsNote()+(cls.length?'<div class="sechead"><h3 style="font-size:var(--fs-lg)">Your classes</h3></div>'+
-      (act.length?'<div class="cgrid">'+act.map(function(c){return classCard(c)}).join('')+'</div>':'<p class="saved">No active class.</p>')+
+      (act.length?'<div class="cgrid">'+act.map(function(c){return classCard(c)}).join('')+'</div>':liveHTML(['cls'],'<p class="saved">No active class.</p>'))+
       (pen.length?'<h4 class="cgh">Pending</h4><div class="cgrid">'+pen.map(function(c){return classCard(c)}).join('')+'</div>':'')+
       (arc.length?'<details class="cgarc"><summary>Archived ('+arc.length+')</summary><div class="cgrid">'+arc.map(function(c){return classCard(c)}).join('')+'</div></details>':'')
-      :'<p class="saved">No classes yet.'+(U.adm?' Link the Google Sheet in Admin › Google Sheet, or import a list in Admin › Students.':'')+'</p>');
+      :liveHTML(['cls','roster'],'<p class="saved">No classes yet.'+(U.adm?' Link the Google Sheet in Admin › Google Sheet, or import a list in Admin › Students.':'')+'</p>'));
   }else if(AG.sub==='settings')h=settingsHTML(AG.cur);
   else{
     var c=AG.cur,list=allAsgs().filter(function(a){return a.cls===c}).sort(function(a,b){return b.due-a.due||b.start-a.start});
     h='<div class="sechead"><div><button class="linkish" data-act="cls-back" type="button">← All classes</button><h3 style="font-size:1.3rem;margin-top:4px">'+esc(classTitle(c))+'</h3></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="cls-set" data-cls="'+esc(c)+'" type="button">Class settings</button><button class="btn pri sm" data-act="asg-new" data-cls="'+esc(c)+'" type="button">Create assignment</button></div></div>';
     if(AG.form&&AG.form.cls===c)h+=formHTML();
-    if(!list.length)h+='<p class="saved">No assignments yet.</p>';
+    if(!list.length)h+=liveHTML(['asg'],'<p class="saved">No assignments yet.</p>');
     var cur=null;
     list.forEach(function(a){var mk=monthKey(a.due);if(mk!==cur){cur=mk;h+='<h4 class="mhead">'+monthLabel(mk)+'</h4>'}h+=asgRow(a)});
   }
@@ -4624,22 +4745,27 @@ function renderAsg(){if(U&&U.role==='assistant')return renderHwa();
   if(AG.cur&&AG.sub!=='settings'&&AG.form){AG.form.live=true;syncTree()}
 }
 function saveAsg(){
-  agCollect();var f=AG.form,sd=$('#fSd').value,dd=$('#fDd').value,dt=$('#fDt').value||'22:00',msg=$('#asgMsg'),ids=agSel();
+  agCollect();var f=AG.form;if(!f||f.busy)return;var sd=$('#fSd').value,dd=$('#fDd').value,dt=$('#fDt').value||'22:00',msg=$('#asgMsg'),ids=agSel();
   if(!sd||!dd){msg.textContent='Pick a send date and a deadline.';return}
   var sp=sd.split('-'),dp=dd.split('-'),tp=dt.split(':');
   var start=new Date(+sp[0],+sp[1]-1,+sp[2],0,0).getTime(),due=new Date(+dp[0],+dp[1]-1,+dp[2],+tp[0],+tp[1]).getTime();
   if(due<=start){msg.textContent='The deadline must be after the send date.';return}
+  if(!f.id&&due<Date.now()){msg.textContent='This deadline has already passed. Pick a later date or time.';return}
   var X=[],bad=-1;
   f.ext.forEach(function(x,i){var lk=safeLink(x.link);if(!lk&&bad<0)bad=i;X.push({id:x.id,link:lk,src:String(x.src||'').trim().slice(0,40),note:String(x.note||'').trim().slice(0,600)})});
   if(bad>=0){msg.textContent='External task '+(bad+1)+': paste the full link, starting with https:// (or remove the task).';var li=$('#fXl'+bad);if(li&&li.focus)li.focus();return}
   if(!ids.length&&!X.length){msg.textContent='Add at least one exercise from the Library or one external task.';return}
   var rec={cls:f.cls,name:($('#fNm').value||'').trim(),start:start,due:due,ex:ids,ext:X,type:X.length?(ids.length?'mixed':'external'):'mini',ts:Date.now()};
   if(X.length){rec.link=X[0].link;rec.src=X[0].src;rec.note=X[0].note} // the first task also at the top level, for older app versions
-  if(U&&U.role==='assistant'){msg.textContent='Saving…';hwaApi('hwa/asg',{op:'save',id:f.id||'',rec:rec}).then(function(){AG.form=null;toast('Assignment saved.');hwaLoad()},function(e){msg.textContent=e.message});return}
-  var id=f.id||slug(f.cls)+'_'+Date.now();
-  var fin=function(){AG.form=null;AG.open=id;renderAsg()};
+  // one id per form and one save at a time: a second press never makes a second assignment
+  var as=U&&U.role==='assistant',id=f.id||f.newId||(f.newId=slug(f.cls)+'_'+Date.now());
+  var busy=function(on,text){f.busy=on;if(AG.form!==f)return;var b=$('[data-act="save-asg"]'),m=$('#asgMsg');if(b)b.disabled=on;if(m)m.textContent=text};
+  var bad=function(e){busy(false,(as&&e&&e.message)||'Could not save. Check your internet and try again.');if(AG.form!==f)toast('The assignment was not saved.')};
+  if(as){busy(true,'Saving…');hwaApi('hwa/asg',{op:'save',id:id,rec:rec}).then(function(){f.busy=false;AG.form=null;toast('Assignment saved.');hwaLoad()},bad);return}
+  var fin=function(){f.busy=false;if(AG.form===f){AG.form=null;AG.open=id}if(!AG.form)renderAsg()};
   var loc=function(){localAsg=localAsg.filter(function(a){return a.id!==id});localAsg.push(Object.assign({id:id},rec));fin()};
-  if(dbh)dbh.doc('assignments/'+id).set(rec).then(fin,loc);else loc();
+  if(dbh){busy(true,'Saving…');setTimeout(function(){if(f.busy)busy(true,'Not saved yet. Keep this tab open.')},10000);dbh.doc('assignments/'+id).set(rec).then(fin,bad)}
+  else if(DBON)bad();else loc();
 }
 
 /* ---------- Marking (Writing and Speaking, rubric) ---------- */
@@ -4649,7 +4775,6 @@ var gMax=function(e){return e.kind==='readaloud'?10:9};
 var gStep=function(e){return e.kind==='readaloud'?.5:1};
 var fmtS=function(v){return (+v).toFixed(1).replace('.0','')};
 var roundFor=function(x,e){return e&&e.kind==='readaloud'?Math.round(x*2)/2:Math.floor(x*2)/2};
-var roundBand=function(x){return Math.floor(x*2)/2};
 function gradeOf(a){return a.grade||gradesLocal[a.id]||null}
 // staff see the submissions of real students and testers only (removed, staff and unknown owners never); students see their own
 function subsAll(){var M=U&&U.role==='teacher'?acctMap():null;return realAttempts().concat(sampleData).filter(function(a){if(a.kind!=='submission')return false;if(!M)return true;var k=acctOfA(a,M).k;return k==='student'||k==='tester'}).sort(function(a,b){return b.ts-a.ts})}
@@ -4691,15 +4816,15 @@ function closeMkSheet(){var a=$('#mkSbg'),b=$('#mkSheet');if(a)a.remove();if(b)b
 function mkSheet(word){
   closeMkSheet();var a=curSub(),e=a&&exOf(a.ex);if(!e)return;
   var L=mkLabels(e),cur=(MK.marks||{})[MK.pw],w=String(word).replace(/[^\w'’-]/g,'');
-  document.body.insertAdjacentHTML('beforeend','<div class="msbg" id="mkSbg" data-act="mk-close"></div><div class="msheet" id="mkSheet" role="dialog" aria-label="Mark word"><h3>Mark <b>“'+esc(w)+'”</b></h3>'+[1,2,3].map(function(t){return '<button type="button" data-act="mk-set" data-t="'+t+'"><i class="w m'+t+'"></i>'+esc(L[t-1])+(cur===t?' ✓':'')+'</button>'}).join('')+'<button type="button" class="cl" data-act="mk-set" data-t="0">'+(cur?'Remove mark':'No mistake')+'</button></div>');
+  document.body.insertAdjacentHTML('beforeend','<div class="msbg" id="mkSbg" data-act="mk-close"></div><div class="msheet" id="mkSheet" role="dialog" aria-modal="true" aria-label="Mark word"><h3>Mark <b>“'+esc(w)+'”</b></h3>'+[1,2,3].map(function(t){return '<button type="button" data-act="mk-set" data-t="'+t+'"><i class="w m'+t+'"></i>'+esc(L[t-1])+(cur===t?' ✓':'')+'</button>'}).join('')+'<button type="button" class="cl" data-act="mk-set" data-t="0">'+(cur?'Remove mark':'No mistake')+'</button></div>');
 }
 function closeFb(){var a=$('#fbBg'),b=$('#fbBox');if(a)a.remove();if(b)b.remove()}
 function showFb(id){
   closeFb();var a=attemptsOf(U.email).filter(function(x){return x.id===id})[0];if(!a)return;
   var g=gradeOf(a),e=exOf(a.ex),ai=aiOf(a)?a.ai:null;if((!g&&!ai)||!e)return;if(ai)AIX=ai;
   var ms=markSrc(a,e),has=g&&ms!=null&&g.marks&&Object.keys(g.marks).length;
-  document.body.insertAdjacentHTML('beforeend','<div class="msbg" id="fbBg" data-act="fb-close"></div><div class="fbbox" id="fbBox" role="dialog" aria-label="Teacher feedback"><div class="sechead"><div><h3 style="font-size:var(--fs-lg)">'+esc(e.title)+'</h3><span class="muted" style="font-size:var(--fs-sm)">'+(g?'Teacher feedback':'AI feedback')+' · '+fmtD(a.ts)+'</span></div><button class="iconbtn" data-act="fb-close" type="button">Close</button></div>'+(g?(g.overall!=null&&g.overall!==''?'<div class="score" style="margin-bottom:8px"><b>'+esc(g.mode==='stars'?(+g.overall).toFixed(1)+' /10':g.max?fmtS(g.overall)+' / '+g.max:fmtS(g.overall))+'</b><span class="muted">'+(g.mode==='stars'?'stars score':g.max?'score':'band')+'</span></div>':'')+
-      (g.mode?'<div class="svb fbsv">'+spSvHTML(g.mode,{t:(g.rubric||{}).ticks||{},o:(g.rubric||{}).override||{},ch:(g.stars||{}).chips||{},ss:(g.stars||{}).manual||{}},spGoals(a.ex))+'</div>':'')+(safeImg(g.sticker)?'<img class="stk-s" src="'+esc(safeImg(g.sticker))+'" alt="Sticker">':'')+((g.voice&&g.voice.url)||g.link?'<h4 class="tk">Voice feedback</h4>'+voiceFbHTML(g)+(g.link?vocEmbed(g.link):''):'')+(g.feedback?'<h4 class="tk">Note</h4><p style="margin:0">'+esc(g.feedback)+'</p>':'')+(has?'<h4 class="tk">Marked words</h4>'+legendHTML(e)+'<div class="mkpass ro'+(e.kind==='readaloud'?'':' essay')+'" style="margin-top:6px">'+wordsHTML(ms,g.marks,false)+'</div>':''):'')+(ai?aiHTML(ai,a.text||''):'')+'</div>');
+  document.body.insertAdjacentHTML('beforeend','<div class="msbg" id="fbBg" data-act="fb-close"></div><div class="fbbox" id="fbBox" role="dialog" aria-modal="true" aria-label="Teacher feedback"><div class="sechead"><div><h3 style="font-size:var(--fs-lg)">'+esc(e.title)+'</h3><span class="muted" style="font-size:var(--fs-sm)">'+(g?'Teacher feedback':'AI feedback')+' · '+fmtD(a.ts)+'</span></div><button class="iconbtn" data-act="fb-close" type="button">Close</button></div>'+(g?(g.overall!=null&&g.overall!==''?'<div class="score" style="margin-bottom:8px"><b>'+esc(g.mode==='stars'?(+g.overall).toFixed(1)+' /10':g.max?fmtS(g.overall)+' / '+g.max:fmtS(g.overall))+'</b><span class="muted">'+(g.mode==='stars'?'stars score':g.max?'score':'band')+'</span></div>':'')+
+      (g.mode?'<div class="svb fbsv">'+spSvHTML(g.mode,{t:(g.rubric||{}).ticks||{},o:(g.rubric||{}).override||{},ch:(g.stars||{}).chips||{},ss:(g.stars||{}).manual||{}},spGoals(a.ex))+'</div>':'')+(safeImg(g.sticker)?'<img loading="lazy" class="stk-s" src="'+esc(safeImg(g.sticker))+'" alt="Sticker">':'')+((g.voice&&g.voice.url)||g.link?'<h4 class="tk">Voice feedback</h4>'+voiceFbHTML(g)+(g.link?vocEmbed(g.link):''):'')+(g.feedback?'<h4 class="tk">Note</h4><p style="margin:0">'+esc(g.feedback)+'</p>':'')+(has?'<h4 class="tk">Marked words</h4>'+legendHTML(e)+'<div class="mkpass ro'+(e.kind==='readaloud'?'':' essay')+'" style="margin-top:6px">'+wordsHTML(ms,g.marks,false)+'</div>':''):'')+(ai?aiHTML(ai,a.text||''):'')+'</div>');
 }
 function mkAct(a,t){
   if(spAct(a,t))return true;
@@ -4969,15 +5094,15 @@ function renderMark(){
   var h=myClsNote()+'<div class="filters"><label class="field" for="mCls">Class<select id="mCls" data-m="cls">'+opts+'</select></label><span class="saved" style="padding-bottom:.6rem">'+L.length+' submitted · '+L.filter(function(a){return gradeOf(a)}).length+' marked</span></div>';
   h+=L.length?'<div class="mtiles">'+L.map(function(a){
     var e=exOf(a.ex),g=gradeOf(a);
-    return '<button class="mtile" data-act="msel" data-id="'+esc(a.id)+'" type="button"><span class="av">'+esc(initials(a.student))+'</span><span><b>'+esc(acctOfA(a,M).name||a.student)+'</b><small>'+esc(mkIsTester(a,TE)?'Tester':classTitle(mkCls(a,M)))+'</small></span><span class="mt">'+esc(exName(a.ex))+'<small>'+(e?SNAME[e.skill]:'')+' · '+fmtD(a.ts)+'</small></span><span class="mst">'+(g?'<span class="pill ok">'+gLabel(g)+'</span>'+(safeImg(g.sticker)?'<img class="stk-s" src="'+esc(safeImg(g.sticker))+'" alt="">':''):'<span class="pill pend" title="Waiting for the teacher to mark it">Submitted</span>')+'</span></button>';
-  }).join('')+'</div>':'<div class="scroll"><div class="empty">'+(MK.cls===MK_TST?'No tester submissions.':'No submissions yet.')+'</div></div>';
+    return '<button class="mtile" data-act="msel" data-id="'+esc(a.id)+'" type="button"><span class="av">'+esc(initials(a.student))+'</span><span><b>'+esc(acctOfA(a,M).name||a.student)+'</b><small>'+esc(mkIsTester(a,TE)?'Tester':classTitle(mkCls(a,M)))+'</small></span><span class="mt">'+esc(exName(a.ex))+'<small>'+(e?SNAME[e.skill]:'')+' · '+fmtD(a.ts)+'</small></span><span class="mst">'+(g?'<span class="pill ok">'+gLabel(g)+'</span>'+(safeImg(g.sticker)?'<img loading="lazy" class="stk-s" src="'+esc(safeImg(g.sticker))+'" alt="">':''):'<span class="pill pend" title="Waiting for the teacher to mark it">Submitted</span>')+'</span></button>';
+  }).join('')+'</div>':'<div class="scroll">'+liveHTML(['roster','att','subs'],'<div class="empty">'+(MK.cls===MK_TST?'No tester submissions.':'No submissions yet.')+'</div>')+'</div>';
   var a=MK.open?L.filter(function(x){return x.id===MK.sel})[0]:null;
   if(MK.open&&!a&&!subsAll().some(function(x){return x.id===MK.sel})){MK.open=false;MK.sel=null;toast('That submission is no longer available: the student was removed.')}
   if(a)h+=modalHTML(a);
   $('#v-mark').innerHTML=h+attCapHTML();
   if(a)setStk();
 }
-function setStk(){var b=$('#stkBox');if(b)b.innerHTML=safeImg(MK.sticker)?'<img src="'+esc(safeImg(MK.sticker))+'" alt="Sticker">':'<span>Click, then paste an image (Ctrl+V)</span>'}
+function setStk(){var b=$('#stkBox');if(b)b.innerHTML=safeImg(MK.sticker)?'<img loading="lazy" src="'+esc(safeImg(MK.sticker))+'" alt="Sticker">':'<span>Click, then paste an image (Ctrl+V)</span>'}
 function stickerFrom(file){
   if(!file||!/^image\//.test(file.type))return;
   var rd=new FileReader();
@@ -4993,6 +5118,8 @@ function updBand(){
   r.forEach(function(x){sum+=+x.value;var c=$('#v-mark [data-cv="'+x.dataset.crit+'"]');if(c)c.textContent=fmtS(x.value)});
   var o=$('#mkOverall');if(o&&r.length)o.textContent=fmtS(roundFor(sum/r.length,e));
 }
+// the database refused the grade: keep the box, its text and the unsaved mark
+function gradeFail(a){var c=curSub(),m=$('#mkMsg');if(m&&c&&c.id===a.id)m.textContent='Could not save. Try again.';else toast('Could not save the grade. Open the submission and try again.')}
 function saveGrade(){
   var a=curSub();if(!a)return;var e=exOf(a.ex),msg=$('#mkMsg'),link=($('#mkLink').value||'').trim();
   if(link&&!VOCRE.test(link)){if(msg)msg.textContent='The link must be a Vocaroo link, for example https://vocaroo.com/abc123.';return}
@@ -5008,12 +5135,12 @@ function saveGrade(){
     if(keepG)upd.grade=g;
     var finW=function(){a.annotations=ann;a.overallComment=upd.overallComment;W.dirty=false;MK.wgt=false;renderMark();var m=$('#mkMsg');if(m)m.textContent=keepG?'Saved. The student sees '+gLabel(g)+'.':'Comments saved.'};
     var locW=function(){if(keepG)gradesLocal[a.id]=g;finW()};
-    if(a.sample||String(a.id).indexOf('local-')===0||!dbh)locW();else dbh.doc('attempts/'+a.id).update(upd).then(finW,locW);
+    if(a.sample||String(a.id).indexOf('local-')===0||(!dbh&&!DBON))locW();else if(!dbh)gradeFail(a);else{if(msg)msg.textContent='Saving…';dbh.doc('attempts/'+a.id).update(upd).then(finW,function(){gradeFail(a)})}
     return;
   }
   var fin=function(){if(MK.sp)MK.sp.dirty=false;renderMark();var m=$('#mkMsg');if(m)m.textContent='Saved. The student sees '+gLabel(g)+'.'};
   var loc=function(){gradesLocal[a.id]=g;fin()};
-  if(a.sample||String(a.id).indexOf('local-')===0||!dbh)loc();else dbh.doc('attempts/'+a.id).update({grade:g}).then(fin,loc);
+  if(a.sample||String(a.id).indexOf('local-')===0||(!dbh&&!DBON))loc();else if(!dbh)gradeFail(a);else{if(msg)msg.textContent='Saving…';dbh.doc('attempts/'+a.id).update({grade:g}).then(fin,function(){gradeFail(a)})}
 }
 
 /* ---------- Roster (CSV) ---------- */
@@ -5221,7 +5348,6 @@ function cpPvBtnHTML(){if(CP.skill==='listening'&&CP.ltype==='dl')return ''; /* 
   return '<button type="button" class="btn sm" data-act="cp-pv-open" aria-haspopup="dialog"'+(h?'':' disabled title="Nothing to preview yet: '+need+'"')+'>'+(h?'Preview · <span class="cprdy">ready</span>':'Preview ('+need+')')+'</button>'}
 function renderAddTop(){var box=$('#cpAddTop');if(!box)return;var bar=cpAddBarHTML(cpPvBtnHTML());box.innerHTML=bar;
   var fb=cpAddBarHTML(''),ft=$('#cpPvFt'),cut=fb.indexOf('<'+'p class="okmsg');if(ft)ft.innerHTML=(cut<0?fb:fb.slice(0,cut)).replace('id="cpAddBar"','');
-  if(EDIT&&cpValid()){['#cpAddTop','#cpPvFt'].forEach(function(q){var b=$(q+' [data-act="add-ex"]');if(b){b.textContent='Save changes';b.insertAdjacentHTML('afterend',' <button class="btn" data-act="ex-cancel" type="button">Cancel edit</button>')}})}
   if(!cpHasPrev())cpPvClose()}
 var CPPV_BACK=null;
 function cpPvOpen(){var m=$('#cpPv');if(!m||!cpHasPrev())return;CPPV_BACK=document.activeElement;m.hidden=false;document.body.classList.add('cppvlock');pvStart();var x=$('#cpPv [data-act="cp-pv-close"]');if(x){try{x.focus({preventScroll:true})}catch(e){}}}
@@ -5835,13 +5961,6 @@ function addExercise(gate){ // gate = the Add button (the replace question is as
     if(gate?uiGate(gate,rq):!confirm(rq.title+(rq.text?' '+rq.text:'')))return}
   var xb=CP.book===XTRA,rec=Object.assign({bookId:CP.book,testId:CP.test,part:xb?exIds(XTRA,CP.test,CP.skill).length+1:CP.slot,ts:Date.now()},cpDocOf(parsed));
   if(xb)rec.cat=tName(CP.test);
-  if(EDIT){
-    var E=EDIT,upd=Object.assign({},rec,{ts:E.ts||rec.ts}),done=function(){
-      var rl=function(l){for(var i=0;i<l.length;i++)if(l[i].id===E.id){l[i]=Object.assign({id:E.id,docId:E.docId},upd);return true}return false};
-      if(!rl(customDocs))rl(localCustom);EDIT=null;cpPvClose();rebuildCustom();var m=$('#addMsg');if(m)m.textContent='Saved.';toast('Exercise updated.')};
-    if(dbh&&E.docId)dbh.doc('exercises/'+E.docId).set(upd).then(done,done);else done();
-    return;
-  }
   var where=bookShort(CP.book)+' · '+tName(CP.test)+' · '+SNAME[CP.skill]+(xb?'':' · '+CP_PF[CP.skill]+' '+CP.slot);
   var fin=function(){cpPvClose();CP.adding=false;CP.msg='Added “'+rec.title+'” to '+where+'.';if(xb)CP.xnew=null;rebuildCustom();renderSlotMap();cpWarnUpdate()};
   var loc=function(){
@@ -5886,6 +6005,49 @@ document.addEventListener('keydown',function(e){if(!UIA)return;var r=UIR;
   if(e.key==='Enter'&&e.target&&e.target.id==='uiIn'){e.preventDefault();uiAct('ui-ok');return}
   if(e.key==='Tab'&&r&&r.querySelectorAll){var F=[].slice.call(r.querySelectorAll('button,input')),i=F.indexOf(document.activeElement);if(!F.length)return;
     if(e.shiftKey&&i<=0){e.preventDefault();F[F.length-1].focus()}else if(!e.shiftKey&&i===F.length-1){e.preventDefault();F[0].focus()}}},true);
+/* ---------- Focus for the app's own dialogs (same rules as uiDraw) ----------
+   dlgSync() compares what is on screen with DLG: a box that appeared takes the focus (unless its own code already did), a box that
+   went away gives it back; a box that is only redrawn is left alone. It runs from a MutationObserver, so no open / close path can
+   forget it. Modal boxes keep Tab inside; #vpop is a small non-modal popup. Esc stays with each box's own listener. */
+var DLG_IDS=['stfModal','adModal','enModal','rmSheet','mkSheet','fbBox','mkModal','vpop'],DLG={},DLGF=[]; /* topmost first; DLGF = recent focus */
+var DLG_Q='button,[href],input,select,textarea,summary,audio[controls],[tabindex]';
+function dlgShown(el){var n=el;while(n&&n!==document.body){if(n.hidden)return false;n=n.parentNode}return true}
+function dlgEl(id){var el=document.getElementById(id);return el&&dlgShown(el)?el:null}
+function dlgIn(el,n){while(n){if(n===el)return true;n=n.parentNode}return false}
+function dlgList(el){return [].slice.call(el.querySelectorAll(DLG_Q)).filter(function(x){return !x.disabled&&x.getAttribute('tabindex')!=='-1'&&(!x.getClientRects||x.getClientRects().length>0)})}
+function dlgFocus(x){if(x&&x.focus)try{x.focus({preventScroll:true})}catch(e){x.focus()}}
+function dlgNote(n){if(!n||n===document.body||n===DLGF[0])return;DLGF.unshift(n);if(DLGF.length>8)DLGF.pop()}
+function dlgBusyTyping(){var a=document.activeElement;if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return true;var s=window.getSelection&&window.getSelection();return !!(s&&!s.isCollapsed)}
+function dlgBack(o){var a=document.activeElement;if(a&&a!==document.body&&a.isConnected!==false)return; /* someone already moved the focus on purpose */
+  var n=o.back;if(!n)return;if(n.isConnected===false){var d=n.dataset||{};n=d.act&&!/["\\]/.test(d.act+(d.id||'')+(d.w||''))?document.querySelector('[data-act="'+d.act+'"]'+(d.id?'[data-id="'+d.id+'"]':'')+(d.w?'[data-w="'+d.w+'"]':'')):null}
+  dlgFocus(n)}
+function dlgSync(){
+  var shut=[];
+  DLG_IDS.forEach(function(id){var el=dlgEl(id),o=DLG[id];
+    if(!el){if(o){delete DLG[id];shut.push(o)}return}
+    if(id!=='vpop'&&el.setAttribute)el.setAttribute('aria-modal','true');
+    if(o)return;
+    var back=null,i,a=document.activeElement;for(i=0;i<DLGF.length;i++)if(!dlgIn(el,DLGF[i])&&DLGF[i].id!==id){back=DLGF[i];break}
+    DLG[id]={back:back};
+    if(id==='vpop'&&dlgBusyTyping()){DLG[id].back=null;return} /* never pull the caret or the selection away */
+    if(dlgIn(el,a))return;
+    var f=el.querySelectorAll?dlgList(el)[0]:null;if(f)dlgFocus(f)});
+  shut.forEach(dlgBack);
+}
+document.addEventListener('focusin',function(e){dlgNote(e.target)});
+document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('button,a,[tabindex]');if(t)dlgNote(t)},true); /* Safari does not focus a clicked button */
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Tab'||UIA)return;var el=null,i;
+  for(i=0;i<DLG_IDS.length&&!el;i++)if(DLG_IDS[i]!=='vpop')el=dlgEl(DLG_IDS[i]);
+  var pv=document.getElementById('cpPv');if(!el||!el.querySelectorAll||(pv&&!pv.hidden))return; /* #cpPv is always in the page, only hidden */
+  var F=dlgList(el);['wcTb','fxPop'].forEach(function(id){var x=dlgEl(id);if(x&&x.querySelectorAll)F=F.concat(dlgList(x))}); /* toolbars of this box drawn on <body> */
+  if(!F.length)return;var k=F.indexOf(document.activeElement);
+  if(e.shiftKey&&k<=0){e.preventDefault();F[F.length-1].focus()}else if(!e.shiftKey&&(k<0||k===F.length-1)){e.preventDefault();F[0].focus()}});
+/* narrow watch, never a subtree: the dialogs are children of <body>, of #adModalRoot, or drawn by #v-mark / #v-errors. Typing and redraws of
+   a lesson are not observed. */
+var DLGMO=window.MutationObserver?new MutationObserver(dlgSync):null;
+function dlgWatch(el){if(DLGMO&&el)DLGMO.observe(el,{childList:true,attributes:true,attributeFilter:['hidden']})}
+dlgWatch(document.body);dlgWatch(document.getElementById('v-mark'));dlgWatch(document.getElementById('v-errors'));
 /* ---------- Shell ---------- */
 function setThemeLbl(d){$('#themeBtn').innerHTML='<span class="lt">'+(d?'Light mode':'Dark mode')+'</span><span class="ic">'+(d?'☀':'☾')+'</span>'}
 function applyTheme(t){document.documentElement.setAttribute('data-theme',t);lsSet('md-theme',t);setThemeLbl(t==='dark')}
@@ -5913,11 +6075,15 @@ function tabsFor(){return U.role==='assistant'?[['hwa','Dashboard'],['hwa-asg','
 /* Lucky Wheel is hidden from regular students for now (owner, 11/2026): WHEEL_STUDENTS=true shows it again. Testers keep it; staff get a preview. */
 var WHEEL_STUDENTS=false;function wheelOn(){return WHEEL_STUDENTS||lmTester()}
 var TABK='';function tabsDraw(t){var L=tabsFor();TABK=L.map(function(x){return x[0]}).join();$('#tabs').innerHTML=L.map(function(x){return '<button role="tab" data-act="tab" data-tab="'+x[0]+'" aria-selected="'+(x[0]===t)+'">'+x[1]+'</button>'}).join('')}
+/* screen entrance animation: class on the section for 400ms, only when the screen changes; live redraws drop it first */
+var UXK='',uxT=null,uxEl=null;
+function uxStop(){clearTimeout(uxT);if(uxEl&&uxEl.classList)uxEl.classList.remove('ux-in');uxEl=null}
+function uxEnter(id,key){if(key===UXK)return;UXK=key;uxStop();var el=$('#v-'+id);if(!el||!el.classList)return;el.classList.add('ux-in');uxEl=el;uxT=setTimeout(uxStop,400)}
 function showTab(t){
   TAB=t;stopAudio();clearTimer();MK.open=false;recClearAll();if(t!=='create')cpPvClose();
   if(t!=='admin'){AD.modal=null;var amr=document.getElementById('adModalRoot');if(amr)amr.innerHTML=''} // leaving Admin closes its confirm box
   ['login','lib','cards','errors','ranks','wheel','bag','set','prize','xps','dash','asg','mark','roster','create','admin','hwa'].forEach(function(n){$('#v-'+n).hidden=true});
-  if(!U){var lv=$('#v-login');lv.hidden=false;if(!DEMO&&lsGet('md-email')&&!window.MD_USER){lv.setAttribute('data-wait','');setTimeout(function(){lv.removeAttribute('data-wait')},10000)}else lv.removeAttribute('data-wait');$('#tabs').hidden=true;$('#who').hidden=true;$('#sbBtn').hidden=true;document.body.classList.remove('nav-on');document.body.classList.add('lg');sbInit();return}
+  if(!U){var lv=$('#v-login');lv.hidden=false;if(!DEMO&&lsGet('md-email')&&!window.MD_USER){lv.setAttribute('data-wait','');setTimeout(function(){if(lv.getAttribute('data-wait')==='')lv.setAttribute('data-wait','slow')},10000)}else lv.removeAttribute('data-wait');$('#tabs').hidden=true;$('#who').hidden=true;$('#sbBtn').hidden=true;document.body.classList.remove('nav-on');document.body.classList.add('lg');sbInit();uxStop();UXK='';return}
   $('#v-login').removeAttribute('data-wait');document.body.classList.remove('lg');
   if(t!=='library'&&!tabsFor().some(function(x){return x[0]===t})){t=tabsFor()[0][0];TAB=t} // a tab this role does not have
   $('#tabs').hidden=tabsFor().length<2;document.body.classList.toggle('nav-on',!$('#tabs').hidden);$('#sbBtn').hidden=$('#tabs').hidden;sbSet(SB.open);/* keeps the open / closed state */$('#who').hidden=false;$('#whoName').innerHTML=(U.role==='student'?avatarHTML(U.email,28,true)+' ':'')+'<b>'+esc(U.role==='student'?nameOf(U.email):U.name)+'</b>'+(lmTester()?' <span class="pill tst" title="Tester account: hidden from class lists, Dashboard and Leaderboard. Work is still saved.">Tester mode</span>':'')+(U.adm||U.role==='student'?'':'<span class="rl"> · '+(U.role==='assistant'?'Homework Assistant':U.role)+'</span>');
@@ -5927,6 +6093,7 @@ function showTab(t){
   if(t==='admin')renderAdmin();
   if(t==='library')renderLib();if(t==='cards')renderCards();if(t==='errors'){EP=null;EN.rv=null;renderErrors()}if(t==='ranks')renderRanks();if(t==='wheel')renderWheel();if(t==='bag')renderBag();if(t==='set')renderSettings();if(t==='prize')renderPrize();if(t==='xps')renderXps();if(t==='dash')renderDash();if(t==='roster')renderRoster();if(t==='create'){renderCpPrompt();renderPrev()}if(t==='mark')renderMark();
   if(t==='asg'){AG.form=null;AG.open=null;AG.cur=null;AG.sub='list';renderAsg()}
+  if(t==='library'&&(NAV.ex||NAV.daily||(LIBT==='lm'&&LMV))){uxStop();UXK=''}else uxEnter(id,t);
 }
 // Class join link (?join=CODE): membership comes from the class list (Google Sheet / names) and the usual sign-up, so a signed-in
 // account is only told whether this is its class; nothing is written here (a student in another class asks the teacher to move them).
@@ -5940,16 +6107,24 @@ function joinCheck(){var c=joinCode();if(!c||!U)return;joinClear();if(DEMO)retur
     uiAsk({title:t,text:msg,ok:'OK'})},function(){})}
 function signIn(email){
   var u=findUser(email),m=$('#lgMsg');
-  if(!u){m.textContent=(dbh&&!dbReady)?'Still loading the class list. Try again in a moment.':'This email is not on your class list.';return false}
-  m.textContent='';U=u;RP=0;lsSet('md-email',u.email);AD.sub='users';AD.users=null;AD.loadErr='';AD.err='';AD.modal=null;AD.locked=false;AD.sheet=null;AD.shErr='';NAV={book:null,test:null,skill:null,ex:null};PANE='q';
+  if(!u){$('#v-login').removeAttribute('data-wait');m.textContent=(dbh&&!dbReady)?'Still loading the class list. Try again in a moment.':'This email is not on your class list.';return false}
+  m.textContent='';U=u;DONEMSG={};lsSet('md-email',u.email);AD.sub='users';AD.users=null;AD.loadErr='';AD.err='';AD.modal=null;AD.locked=false;AD.sheet=null;AD.shErr='';NAV={book:null,test:null,skill:null,ex:null};PANE='q';
   showTab(tabsFor()[0][0]);joinCheck();return true;
 }
+/* live data never redraws the Library while someone types in it (focus would be lost): LIBD remembers it and libFlush redraws after the
+   field is left, never between a press and its click */
+var LIBD=false,PTRDOWN=false;
+function libTyping(){var a=document.activeElement;return !!(a&&a.closest&&a.closest('#v-lib')&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))}
+function libFlush(){if(!LIBD||PTRDOWN||libTyping())return;LIBD=false;if(U&&TAB==='library'&&!NAV.ex&&!NAV.daily)renderLib()}
+document.addEventListener('pointerdown',function(){PTRDOWN=true},true);
+['pointerup','pointercancel'].forEach(function(ev){document.addEventListener(ev,function(){PTRDOWN=false;if(LIBD)setTimeout(libFlush,350)},true)});
+document.addEventListener('focusout',function(){if(LIBD)setTimeout(libFlush,0)});
 function refreshLive(){
-  if(!U)return;updMarq();
+  if(!U)return;uxStop();updMarq();
   if(TABK&&tabsFor().map(function(x){return x[0]}).join()!==TABK)tabsDraw(TAB); /* e.g. the tester flag arrived with the roster */
   if(TAB==='dash')renderDash();
   else if(TAB==='admin'&&AD.sub==='students')renderRoster();
-  else if(TAB==='library'&&!NAV.ex&&!NAV.daily)renderLib();
+  else if(TAB==='library'&&!NAV.ex&&!NAV.daily){if(libTyping())LIBD=true;else renderLib()}
   else if(TAB==='cards'&&!CV)renderCards();
   else if(TAB==='errors'){var ec=document.activeElement;if(EP||EN.rv||EN.confirm)enUpdateCounts();else if(!(ec&&ec.closest&&ec.closest('#v-errors')&&/INPUT|SELECT/.test(ec.tagName)))renderErrorsKeep()}
   else if(TAB==='ranks')renderRanks();
@@ -5973,6 +6148,7 @@ document.addEventListener('click',function(e){
   if(FXP&&!e.target.closest('#fxPop')&&!e.target.closest('[data-why]'))fxPopClose();
   var t=e.target.closest('[data-act]');if(!t)return;var a=t.dataset.act,au=$('#aud');
   if(t.tagName==='BUTTON'&&t.closest('summary'))e.preventDefault(); // a button in a <details> header must not open/close it
+  if(a==='ux-reload'){location.reload();return}
   if(a==='sb-toggle'){sbSet(!SB.open,true,true);return}
   if(a==='sb-close'){sbSet(false,true);return}
   if((a==='tab'||a==='nav'||a==='next'||a==='lx'||a==='daily')&&recUnsaved()&&uiGate(t,{title:'Leave without saving the recording?',text:REC_LEAVE,ok:'Leave',danger:true,cancel:'Stay'}))return;
@@ -5996,6 +6172,7 @@ document.addEventListener('click',function(e){
   if(a==='cx-copy'){var cv=CXP[t.dataset.k]||'',cno=function(){toast('Copy failed. Select the text and copy it by hand.')};try{navigator.clipboard.writeText(cv).then(function(){toast('Copied.')},cno)}catch(x){cno()}return}
   if(a==='fx-tip'){if(t.getAttribute('data-why')!=null)fxPopOpen(t);fxHot(t);return}
   if(a==='sub-s')return submitSpeaking(t);
+  if(a==='sp-resend'){var rx=exOf(t.dataset.ex),rp=rx&&PENDSUB[subKey(rx.id)];if(rp&&!rp.busy){t.disabled=true;subMsg('<p style="margin:0" role="status">Sending…</p>');sendSpeaking(rx,subKey(rx.id),rp.rec,true)}return}
   if(a==='timer')return startTimer();
   if(a==='retry'){renderPlayer();return}
   if(a==='stu'){F.sel=t.dataset.k;return renderDash()}
@@ -6003,7 +6180,6 @@ document.addEventListener('click',function(e){
   if(a==='theme')return applyTheme(curDark()?'light':'dark');
   if(a==='logout'){U=null;VP=null;showPop();lsSet('md-email','');return showTab('library')}
   if(a==='demo'){$('#lgEmail').value=t.dataset.email;return signIn(t.dataset.email)}
-  if(a==='rpage'){RP=+t.dataset.p;return renderLib()}
   if(a==='imdone')return imDone(t.dataset.asg);
   if(a==='needtime'){NEEDTIME={};NEEDTIME[t.dataset.asg]=true;PASSCONF=null;return renderLib()}
   if(a==='pass-ask'){PASSCONF={asg:t.dataset.asg,kind:t.dataset.kind};return renderLib()}
@@ -6078,7 +6254,6 @@ document.addEventListener('click',function(e){
   if(a==='rd-file'){if(RD.busy)return true;var rf=$('#rdFile');if(rf){rf.value='';rf.click()}return true}
   if(a==='al-gen')return alGen();
   if(a==='al-trn')return alTranscribe();
-  if(a==='cp-wide')return cpPvOpen();
   if(a==='cp-pv-open')return cpPvOpen();
   if(a==='cp-pv-close')return cpPvClose();
   if(a==='cp-goadd'){cpPvClose();var sc0=$('#cpSlotCard');if(sc0&&sc0.scrollIntoView)sc0.scrollIntoView({block:'start'});var ab=$('#cpAddTop [data-act="add-ex"]');if(ab){try{ab.focus({preventScroll:true})}catch(x){}}return}
@@ -6520,7 +6695,6 @@ function errSub(e){
   for(var i=0;i<ERR_MAP.length;i++)if(ERR_MAP[i][1].test(c))return ERR_MAP[i][0];
   return String(e.type||'').toLowerCase()==='vocabulary'?'Word Choice':'Verb Form & Modal Verbs';
 }
-function errMain(sub){for(var i=0;i<ERR_TAX.length;i++)if(ERR_TAX[i][1].indexOf(sub)>-1)return ERR_TAX[i][0];return 'Grammar'}
 function errGroups(L){
   var G={};
   L.forEach(function(e){var c=errSub(e),g=G[c]||(G[c]={name:c,all:[],due:0,mast:0});g.all.push(e);if(errDue(e))g.due++;if(e.mastered)g.mast++});
@@ -6639,7 +6813,7 @@ function enAct(a,t){
   return false;
 }
 /* ---------- Profile: XP, levels, streak, spins ---------- */
-var XPV={},SPIN_XP=300;
+var SPIN_XP=300;
 // Exercise groups (g_*): XP for the 1st, 2nd, 3rd, 4th+ pass (70%+) of the week, as a list; g_*_low = under 70% (always the same).
 // The old keys exFirst/exLow/lesson/lessonLow/wri/spk are no longer used (old saved values in config/xp are ignored).
 var XPD={d_wotd:10,d_syn:10,d_dict:10,d_dcl:10,d_ra:10,d_sp1:10,d_sp3:10,review:15,
@@ -6958,8 +7132,8 @@ function lbIni(n){return String(n||'?').split(/\s+/).filter(Boolean).slice(0,2).
 function lbAvHTML(email,badge){
   var p=profFor(email),nm=nameOf(email),lv=lvOf(+p.xp||0).i,url=safeImg(p.avatar),fr=safeImg(imgMap()['frame'+lv]),fc=frCfg(lv);
   var d=badge?Math.round(badge*.5):36,w=badge?Math.max(3,Math.round(badge*.03)):3;
-  var av='<span class="avw lbav" style="--s:'+d+'px">'+(badge?'<span class="lbglow" aria-hidden="true"></span>':'')+'<span class="av2" style="background:'+LB_PAL[lbHash(nm)%6]+'">'+(url?'<img src="'+esc(url)+'" alt="">':esc(lbIni(nm)))+'</span>'+
-    (fr?'<img class="avfi" src="'+esc(fr)+'" alt="" style="width:'+fc.s+'%;height:'+fc.s+'%;left:calc(50% + '+fc.x+'%);top:calc(50% + '+fc.y+'%)">':'<span class="avf" style="border-color:'+LB_RING[lv]+';border-width:'+w+'px;inset:-'+w+'px"></span>')+'</span>';
+  var av='<span class="avw lbav" style="--s:'+d+'px">'+(badge?'<span class="lbglow" aria-hidden="true"></span>':'')+'<span class="av2" style="background:'+LB_PAL[lbHash(nm)%6]+'">'+(url?'<img loading="lazy" src="'+esc(url)+'" alt="">':esc(lbIni(nm)))+'</span>'+
+    (fr?'<img loading="lazy" class="avfi" src="'+esc(fr)+'" alt="" style="width:'+fc.s+'%;height:'+fc.s+'%;left:calc(50% + '+fc.x+'%);top:calc(50% + '+fc.y+'%)">':'<span class="avf" style="border-color:'+LB_RING[lv]+';border-width:'+w+'px;inset:-'+w+'px"></span>')+'</span>';
   return badge?'<div class="lbbadge" style="width:'+badge+'px;height:'+Math.round(d+badge*.14)+'px;padding-top:'+Math.round(badge*.1)+'px">'+av+'</div>':av;
 }
 function lbNum(x){return RKM==='streak'?x.st:x.xp}
@@ -6999,7 +7173,6 @@ function renderRanks(){
 var PZ={freeze:{i:'🧊',n:'Streak Freeze',d:'Protects your streak once. Used automatically.'},hint:{i:'💡',n:'Free Hint Pass',d:'Opens a Writing hint without the mini-quiz. Applies automatically once hints are switched on.'},ext:{i:'⏳',n:'1-day Extension',d:'Adds 24 hours to one weekly homework.'},title:{i:'🏷️',n:'Leaderboard title',d:'Shown next to your name.'},ctitle:{i:'✏️',n:'Custom title',d:'Write your own title for the leaderboard.'},peek:{i:'👀',n:'Answer Peek',d:'Shows the correct answers right after one failed submit.'},mat:{i:'📚',n:'Study material',d:'Exclusive file from your teacher.'},pen:{i:'🖍️',n:'Highlighter pen',d:'A small gift from your teacher.'},vip:{i:'⭐',n:'VIP Essay Correction',d:'Detailed correction, down to the comma, for one Writing task.'},tea:{i:'🧋',n:'Bubble tea or coffee voucher',d:'Worth up to 40k VND.'},mock20:{i:'🎤',n:'Mock Speaking 1-on-1 · 20% off',d:'15-minute session discount code.'},mock25:{i:'🎤',n:'Mock Speaking 1-on-1 · 25% off',d:'15-minute session discount code.'},xp:{i:'✨',n:'Bonus XP',d:'+100 XP'},custom:{i:'🎁',n:'Prize',d:'A prize from your teacher.'}};
 var WINVN={pen:'bút highlight',vip:'thẻ VIP Essay Correction',tea:'voucher trà sữa / cà phê',mock20:'mã giảm 20% Mock Speaking 1-on-1',mock25:'mã giảm 25% Mock Speaking 1-on-1'};
 var TITLES=['Grammar Nazi','Vocab Hunter','Night Owl'],TIERNAME={1:'Common',2:'Materials',3:'Teacher perk',4:'Real-life'},TCOL={1:'#64748b',2:'#12896f',3:'#7c3aed',4:'#d97706'};
-var SLICES=[4,1,2,1,3,1,2,1];
 var cfgDocs=[],localMat=null,localImg={},codeDocs=[],localCodes=[],redDocs=[],localRed=[],winDocs=[],sampleWins=[],sampleCodes=[],BAG={},WH={rot:0,busy:false,res:null},actx=null;
 function makeSampleExtras(){
   var n=Date.now();
@@ -7009,7 +7182,7 @@ function makeSampleExtras(){
 function cfgGet(id){var d=cfgDocs.filter(function(x){return x.docId===id})[0];return d||null}
 function matList(){var d=cfgGet('materials');if(d&&d.list&&d.list.length)return d.list;return localMat||[{title:'Numbers and spelling: listening cheat sheet',url:'https://example.com/listening-numbers.pdf'},{title:'Task 1 trend vocabulary list',url:'https://example.com/task1-vocab.pdf'},{title:'TFNG tricks: one-page guide',url:'https://example.com/tfng.pdf'}]}
 function imgMap(){var d=cfgGet('images');return Object.assign({},(d&&d.map)||{},localImg)}
-function iconOf(kind){var m=safeImg(imgMap()[kind]);return m?'<img src="'+esc(m)+'" alt="">':(PZ[kind]?PZ[kind].i:'🎁')}
+function iconOf(kind){var m=safeImg(imgMap()[kind]);return m?'<img loading="lazy" src="'+esc(m)+'" alt="">':(PZ[kind]?PZ[kind].i:'🎁')}
 var allCodes=function(){return sampleCodes.concat(codeDocs,localCodes)};
 // the voucher code of an Inventory item: from codes (only my own codes are loaded), or an old item that still carries the code
 function invCode(it){if(!it)return '';if(it.code)return String(it.code);if(!it.codeId)return '';var c=allCodes().filter(function(x){return x.docId===it.codeId||x.id===it.codeId})[0];return c&&c.code?String(c.code):''}
@@ -7240,7 +7413,6 @@ function imgFrom(kind,file){
 }
 
 /* teacher: prize setup */
-function saveMat(list){localMat=list;if(dbh)dbh.doc('config/materials').set({list:list}).then(function(){},function(){});renderPrize()}
 function renderPrize(){
   var el=$('#v-prize');if(!U||U.role!=='teacher'){el.innerHTML='';return}
   var P=prizeList(),C=allCodes(),R=redDocs.concat(localRed).sort(function(a,b){return b.ts-a.ts});
@@ -7272,7 +7444,7 @@ function avatarRaw(lv,url,name,size,plain){
   var fr=plain?'':imgMap()['frame'+lv],fc=frCfg(lv);
   // url / frame come from profiles / config (a student writes their own profile): escaped like any other DB value
   url=safeImg(url);fr=safeImg(fr);
-  return '<span class="avw" style="--s:'+(+size||36)+'px"><span class="av2">'+(url?'<img src="'+esc(url)+'" alt="">':esc(initials(name||'?')))+'</span>'+(fr?'<img class="avfi" src="'+esc(fr)+'" alt="" style="width:'+fc.s+'%;height:'+fc.s+'%;left:calc(50% + '+fc.x+'%);top:calc(50% + '+fc.y+'%)">':plain?'':'<span class="avf" style="border-color:'+RCOL[lv]+'"></span>')+'</span>';
+  return '<span class="avw" style="--s:'+(+size||36)+'px"><span class="av2">'+(url?'<img loading="lazy" src="'+esc(url)+'" alt="">':esc(initials(name||'?')))+'</span>'+(fr?'<img loading="lazy" class="avfi" src="'+esc(fr)+'" alt="" style="width:'+fc.s+'%;height:'+fc.s+'%;left:calc(50% + '+fc.x+'%);top:calc(50% + '+fc.y+'%)">':plain?'':'<span class="avf" style="border-color:'+RCOL[lv]+'"></span>')+'</span>';
 }
 // Prizes › Rank frames › Live Avatar Preview: the admin's avatar drawn by avatarRaw (the same function as everywhere in the app)
 // with the frame of the chosen rank, big (podium, 112px) and small (list, 38px). RFV = the rank shown.
@@ -7398,7 +7570,7 @@ function xSave(){
     if(!rl(customDocs))rl(localCustom);XED=null;rebuildCustom();toast('Exercise updated.');renderLib()};
   if(dbh&&E.docId)dbh.doc('exercises/'+E.docId).set(upd).then(done,done);else done();
 }
-var APP_VERSION='2026-12-24a'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-24b'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;
@@ -7498,10 +7670,6 @@ function extAct(a,t){
 var LPROMPT="You are an expert IELTS curriculum designer and a strict JSON formatter. I will give you an IELTS Listening transcript along with its original questions and answers.\n\nOutput ONLY one raw JSON object. No markdown fences, no greetings, no explanations outside the JSON.\n\nRules:\n- All CCQs must be written in English.\n- Everything (vocabulary, paraphrase, trap, dictation blanks) must follow the EXACT order the information appears in the transcript.\n- \"transcript_segment\" fields must be copied verbatim from the transcript, including speaker labels if present.\n- Do not invent facts not in the transcript.\n- For stage_3_dictation: NEVER blank a word that is an answer to one of the original test questions (the student already practised those). Blank other useful words from the transcript instead: vocabulary, collocations, connectors, reduced or hard-to-hear words that the original test did not check. Spread the blanks through the WHOLE transcript: never leave 4 or more consecutive sentences without a blank, so students never listen to a long stretch with nothing to fill in. Before choosing blanks, list the original answers and make sure none of them is blanked.\n\nFollow this EXACT schema:\n\n{\n  \"title\": \"Short descriptive title\",\n  \"skill\": \"listening\",\n  \"material\": \"Full transcript. Separate turns with \\n\\n. Include speaker names in CAPS followed by a colon, e.g. AMBER: text\",\n\n  \"stage_1_vocabulary\": [\n    {\n      \"target_word\": \"exact word/phrase from transcript\",\n      \"context_sentence\": \"exact sentence containing it\",\n      \"image_search_keyword\": \"short keyword for teacher to search an image\",\n      \"guessing_options\": [\"meaning A\", \"meaning B\", \"meaning C\", \"meaning D\"],\n      \"correct_option_index\": 0,\n      \"flashcard\": {\n        \"meaning_en\": \"English definition\",\n        \"synonyms\": \"1 or 2 simple synonyms, comma-separated\",\n        \"meaning_vi\": \"Vietnamese translation\",\n        \"word_family\": \"related forms, e.g. noun/verb/adj\",\n        \"collocations\": \"2 common collocations\",\n        \"new_example\": \"a brand new natural example sentence\"\n      },\n      \"ccq\": {\n        \"question\": \"Concept Checking Question in English (Yes/No or A/B)\",\n        \"options\": [\"Option A\", \"Option B\"],\n        \"correct_index\": 0\n      }\n    }\n  ],\n  // exactly 5 items, pick genuinely teachable vocabulary, not proper nouns/numbers\n\n  \"stage_2_autopsy\": {\n    \"paraphrase_highlight\": [\n      {\n        \"question_text\": \"the exact test question/note sentence, with the already-known correct answer filled into the blank\",\n        \"transcript_segment\": \"verbatim excerpt from the transcript (can be multiple lines/speakers) that contains the proof\",\n        \"highlight_target\": \"the exact substring inside transcript_segment the student must highlight, copied character for character (same punctuation, spacing and case; no speaker label)\",\n        \"question_phrase\": \"the key words of the question that are paraphrased\",\n        \"transcript_phrase\": \"the words in the transcript that say the same thing\",\n        \"explanation\": \"short note on how the highlighted part confirms the answer\"\n      }\n    ],\n    // exactly 3 items, in transcript order\n\n    \"trap_alert\": [\n      {\n        \"transcript_segment\": \"verbatim excerpt containing the trap\",\n        \"question\": \"short question about the detail\",\n        \"options\": [\"wrong but tempting answer\", \"correct answer\"],\n        \"correct_index\": 1,\n        \"explanation\": \"why the other option is a trap (signpost word, correction, change of mind, etc.)\"\n      }\n    ]\n    // exactly 2 items, in transcript order\n  },\n\n  \"stage_3_dictation\": {\n    \"cloze_material\": \"full transcript, same speaker format as material, but replace each target word/phrase with __________ (10 underscores) in the order they appear. Choose 15-25 targets (at least one blank in every 3 consecutive sentences), none of them an original test answer\",\n    \"answers\": [\"answer for blank 1\", \"answer for blank 2\", \"...\"]\n  },\n\n  \"stage_4_summary\": {\n    \"guided_summary_text\": \"a natural 80-120 word summary of the transcript, with exactly 5 blanks written as __________ (10 underscores each)\",\n    \"summary_answers\": [\"word1\", \"word2\", \"word3\", \"word4\", \"word5\"]\n  },\n\n  \"stage_5_retest\": {\n    \"title\": \"short title matching the original test's style, e.g. a company/place/topic name\",\n    \"instructions\": \"Write ONE WORD AND/OR A NUMBER for each answer.\",\n    \"questions\": [\n      \"1. short gapped sentence or note line, IELTS-style, concise\",\n      \"2. ...\",\n      \"... up to 10\"\n    ],\n    \"answers\": [\"answer1\", \"answer2\", \"... up to 10\"]\n  }\n}\n\nImportant for stage_5_retest: write 10 NEW questions testing comprehension of details NOT already directly tested by the original 10 questions provided, but still about information present in the transcript. Keep each question short and in genuine IELTS note-completion style (not long academic sentences). Keep them in the order the relevant information appears in the transcript.";
 var EXAMPLE_L="{\n \"title\": \"Bankside Recruitment Agency\",\n \"skill\": \"listening\",\n \"material\": \"AMBER: Hello William. This is Amber, you said to phone if I wanted to get more information about the job agency you mentioned. Is now a good time?\\n\\nWILLIAM: Oh, hi Amber. Yes. Fine. So the agency I was talking about is called Bankside, they\u2019re based in Docklands, I can tell you the address now, 497 Eastside.\\n\\nAMBER: OK, thanks. So is there anyone in particular I should speak to there?\\n\\nWILLIAM: The agent I always deal with is called Becky Jamieson.\\n\\nAMBER: Let me write that down, Becky...\\n\\nWILLIAM: Jamieson, J-A-M-I-E-S-O-N.\\n\\nAMBER: Do you have her direct line?\\n\\nWILLIAM: Yes, it\u2019s in my contacts somewhere, right, here we are: 078 double 6, 510 triple 3. I wouldn\u2019t call her until the afternoon if I were you, she\u2019s always really busy in the morning trying to fill last-minute vacancies. She\u2019s really helpful and friendly so I\u2019m sure it would be worth getting in touch with her for an informal chat.\\n\\nAMBER: It\u2019s mainly clerical and admin jobs they deal with, isn\u2019t it?\\n\\nWILLIAM: That\u2019s right. I know you\u2019re hoping to find a full-time job in the media eventually, but Becky mostly recruits temporary staff for the finance sector, which will look good on your CV, and generally pays better too.\\n\\nAMBER: Yeah, I\u2019m just a bit worried because I don\u2019t have much office experience.\\n\\nWILLIAM: I wouldn\u2019t worry. They\u2019ll probably start you as a receptionist, or something like that. So what\u2019s important for that kind of job isn\u2019t so much having business skills or knowing lots of different computer systems, it\u2019s communication that really matters, so you\u2019d be fine there. And you\u2019ll pick up office skills really quickly on the job. It\u2019s not that complicated.\\n\\nAMBER: OK good. So how long do people generally need temporary staff for? It would be great if I could get something lasting at least a month.\\n\\nWILLIAM: That shouldn\u2019t be too difficult. But you\u2019re more likely to be offered something for a week at first, which might get extended. It\u2019s unusual to be sent somewhere for just a day or two.\\n\\nAMBER: Right. I\u2019ve heard the pay isn\u2019t too bad, better than working in a shop or a restaurant.\\n\\nWILLIAM: Oh yes, definitely. The hourly rate is about \u00a310, 11 if you\u2019re lucky.\\n\\nAMBER: That\u2019s pretty good. I was only expecting to get eight or nine pounds an hour.\\n\\nWILLIAM: Do you want me to tell you anything about the registration process?\\n\\nAMBER: Yes, please. I know you have to have an interview.\\n\\nWILLIAM: The interview usually takes about an hour and you should arrange that about a week in advance.\\n\\nAMBER: I suppose I should dress smartly if it\u2019s for office work, I can probably borrow a suit from Mum.\\n\\nWILLIAM: Good idea. It\u2019s better to look too smart than too casual.\\n\\nAMBER: Will I need to bring copies of my exam certificates or anything like that?\\n\\nWILLIAM: No, they don\u2019t need to see those, I don\u2019t think.\\n\\nAMBER: What about my passport?\\n\\nWILLIAM: Oh yes, they will ask to see that.\\n\\nAMBER: OK.\\n\\nWILLIAM: I wouldn\u2019t get stressed about the interview though. It\u2019s just a chance for them to build a relationship with you, so they can try and match you to a job which you\u2019ll like. So there are questions about personality that they always ask candidates, fairly basic ones. And they probably won\u2019t ask anything too difficult like what your plans are for the future.\\n\\nAMBER: Hope not.\\n\\nWILLIAM: Anyway, there are lots of benefits to using an agency, for example, the interview will be useful because they\u2019ll give you feedback on your performance so you can improve next time.\\n\\nAMBER: And they\u2019ll have access to jobs which aren\u2019t advertised.\\n\\nWILLIAM: Exactly, most temporary jobs aren\u2019t advertised.\\n\\nAMBER: And I expect finding a temporary job this way takes a lot less time, it\u2019s much easier than ringing up individual companies.\\n\\nWILLIAM: Yes indeed. Well I think...\",\n \"stage_1_vocabulary\": [\n  {\n   \"target_word\": \"temporary\",\n   \"context_sentence\": \"Becky mostly recruits temporary staff for the finance sector\",\n   \"image_search_keyword\": \"temporary job sign\",\n   \"guessing_options\": [\n    \"lasting only a short time\",\n    \"highly skilled\",\n    \"very well paid\",\n    \"full-time permanent\"\n   ],\n   \"correct_option_index\": 0,\n   \"flashcard\": {\n    \"meaning_en\": \"lasting only for a limited time\",\n    \"meaning_vi\": \"t\u1ea1m th\u1eddi\",\n    \"word_family\": \"temporary (adj), temporarily (adv)\",\n    \"collocations\": \"temporary staff, temporary contract\",\n    \"new_example\": \"She took a temporary job at the supermarket over the summer.\"\n   },\n   \"ccq\": {\n    \"question\": \"Does a temporary job usually last forever?\",\n    \"options\": [\n     \"Yes\",\n     \"No\"\n    ],\n    \"correct_index\": 1\n   }\n  },\n  {\n   \"target_word\": \"feedback\",\n   \"context_sentence\": \"they'll give you feedback on your performance so you can improve next time\",\n   \"image_search_keyword\": \"teacher giving feedback\",\n   \"guessing_options\": [\n    \"a type of payment\",\n    \"comments on how you did, to help you improve\",\n    \"a written contract\",\n    \"a job interview question\"\n   ],\n   \"correct_option_index\": 1,\n   \"flashcard\": {\n    \"meaning_en\": \"comments about how well someone did something\",\n    \"meaning_vi\": \"ph\u1ea3n h\u1ed3i, nh\u1eadn x\u00e9t\",\n    \"word_family\": \"feedback (n)\",\n    \"collocations\": \"give feedback, positive feedback\",\n    \"new_example\": \"My teacher gave me useful feedback on my essay.\"\n   },\n   \"ccq\": {\n    \"question\": \"If you get feedback after an interview, can it help you do better next time?\",\n    \"options\": [\n     \"Yes\",\n     \"No\"\n    ],\n    \"correct_index\": 0\n   }\n  },\n  {\n   \"target_word\": \"personality\",\n   \"context_sentence\": \"there are questions about personality that they always ask candidates\",\n   \"image_search_keyword\": \"personality traits\",\n   \"guessing_options\": [\n    \"your work experience\",\n    \"your character and the way you behave\",\n    \"your salary expectation\",\n    \"your educational qualifications\"\n   ],\n   \"correct_option_index\": 1,\n   \"flashcard\": {\n    \"meaning_en\": \"the qualities that make up a person's character\",\n    \"meaning_vi\": \"t\u00ednh c\u00e1ch\",\n    \"word_family\": \"personal (adj), personally (adv), personality (n)\",\n    \"collocations\": \"a strong personality, personality traits\",\n    \"new_example\": \"He has a very outgoing personality.\"\n   },\n   \"ccq\": {\n    \"question\": \"Is personality about how someone behaves and thinks?\",\n    \"options\": [\n     \"Yes\",\n     \"No\"\n    ],\n    \"correct_index\": 0\n   }\n  },\n  {\n   \"target_word\": \"registration\",\n   \"context_sentence\": \"Do you want me to tell you anything about the registration process?\",\n   \"image_search_keyword\": \"registration form\",\n   \"guessing_options\": [\n    \"the process of officially signing up for something\",\n    \"a type of payment\",\n    \"a job interview\",\n    \"a certificate\"\n   ],\n   \"correct_option_index\": 0,\n   \"flashcard\": {\n    \"meaning_en\": \"the process of officially putting your name on a list\",\n    \"meaning_vi\": \"qu\u00e1 tr\u00ecnh \u0111\u0103ng k\u00fd\",\n    \"word_family\": \"register (v), registered (adj), registration (n)\",\n    \"collocations\": \"registration process, registration form\",\n    \"new_example\": \"You need to complete the registration process before you can start the course.\"\n   },\n   \"ccq\": {\n    \"question\": \"Do you usually complete registration before or after joining something?\",\n    \"options\": [\n     \"Before\",\n     \"After\"\n    ],\n    \"correct_index\": 0\n   }\n  },\n  {\n   \"target_word\": \"advertised\",\n   \"context_sentence\": \"most temporary jobs aren't advertised\",\n   \"image_search_keyword\": \"job advertisement\",\n   \"guessing_options\": [\n    \"made publicly known to attract applicants\",\n    \"given a pay rise\",\n    \"interviewed twice\",\n    \"rejected\"\n   ],\n   \"correct_option_index\": 0,\n   \"flashcard\": {\n    \"meaning_en\": \"made known to the public, for example to attract applicants\",\n    \"meaning_vi\": \"\u0111\u01b0\u1ee3c qu\u1ea3ng c\u00e1o / \u0111\u0103ng tin\",\n    \"word_family\": \"advertise (v), advertisement (n), advertising (n)\",\n    \"collocations\": \"heavily advertised, advertised position\",\n    \"new_example\": \"The vacancy wasn't advertised online, so few people knew about it.\"\n   },\n   \"ccq\": {\n    \"question\": \"If a job is not advertised, is it easy for most people to find out about it?\",\n    \"options\": [\n     \"Yes\",\n     \"No\"\n    ],\n    \"correct_index\": 1\n   }\n  }\n ],\n \"stage_2_autopsy\": {\n  \"paraphrase_highlight\": [\n   {\n    \"question_text\": \"Jobs are usually for at least one week.\",\n    \"transcript_segment\": \"But you're more likely to be offered something for a week at first, which might get extended. It's unusual to be sent somewhere for just a day or two.\",\n    \"highlight_target\": \"more likely to be offered something for a week at first\",\n    \"explanation\": \"'More likely' + 'a week at first' shows one week is the usual minimum.\"\n   },\n   {\n    \"question_text\": \"Must bring your passport to the interview.\",\n    \"transcript_segment\": \"AMBER: What about my passport?\\nWILLIAM: Oh yes, they will ask to see that.\",\n    \"highlight_target\": \"they will ask to see that\",\n    \"explanation\": \"'They will ask to see that' confirms the passport is required.\"\n   },\n   {\n    \"question_text\": \"The feedback you receive at interview will benefit you.\",\n    \"transcript_segment\": \"Anyway, there are lots of benefits to using an agency, for example, the interview will be useful because they'll give you feedback on your performance so you can improve next time.\",\n    \"highlight_target\": \"they'll give you feedback on your performance so you can improve next time\",\n    \"explanation\": \"'Feedback ... so you can improve' is the benefit.\"\n   }\n  ],\n  \"trap_alert\": [\n   {\n    \"transcript_segment\": \"Oh yes, definitely. The hourly rate is about \u00a310, 11 if you're lucky.\",\n    \"question\": \"What is the typical hourly pay rate?\",\n    \"options\": [\n     \"\u00a311\",\n     \"\u00a310\"\n    ],\n    \"correct_index\": 1,\n    \"explanation\": \"'11 if you're lucky' means \u00a311 is the exception; the usual rate is about \u00a310.\"\n   },\n   {\n    \"transcript_segment\": \"AMBER: Will I need to bring copies of my exam certificates?\\nWILLIAM: No, they don't need to see those.\\nAMBER: What about my passport?\\nWILLIAM: Oh yes, they will ask to see that.\",\n    \"question\": \"Which document is actually needed for the interview?\",\n    \"options\": [\n     \"Exam certificates\",\n     \"Passport\"\n    ],\n    \"correct_index\": 1,\n    \"explanation\": \"Certificates are rejected ('No'); only the passport is confirmed.\"\n   }\n  ]\n },\n \"stage_3_dictation\": {\n  \"cloze_material\": \"AMBER: Hello William. This is Amber, you said to phone if I wanted to get more information about the job agency you __________. Is now a __________ time?\\n\\nWILLIAM: Oh, hi Amber. Yes. Fine. So the agency I was __________ about is called Bankside, they\u2019re based in Docklands, I can tell you the address now, 497 Eastside.\\n\\nAMBER: OK, thanks. So is there anyone in __________ I should speak to there?\\n\\nWILLIAM: The agent I always __________ with is called Becky Jamieson.\\n\\nAMBER: Let me write that down, Becky...\\n\\nWILLIAM: Jamieson, J-A-M-I-E-S-O-N.\\n\\nAMBER: Do you have her direct line?\\n\\nWILLIAM: Yes, it\u2019s in my __________ somewhere, right, here we are: 078 double 6, 510 triple 3. I wouldn\u2019t call her until the afternoon if I were you, she\u2019s always really busy in the morning trying to fill __________ vacancies. She\u2019s really helpful and friendly so I\u2019m sure it would be worth getting in touch with her for an __________ chat.\\n\\nAMBER: It\u2019s mainly __________ and admin jobs they deal with, isn\u2019t it?\\n\\nWILLIAM: That\u2019s right. I know you\u2019re hoping to find a full-time job in the media __________, but Becky mostly recruits temporary staff for the finance sector, which will look good on your CV, and generally pays better too.\\n\\nAMBER: Yeah, I\u2019m just a bit worried because I don\u2019t have much office experience.\\n\\nWILLIAM: I wouldn\u2019t worry. They\u2019ll probably start you as a __________, or something like that. So what\u2019s important for that kind of job isn\u2019t so much having business skills or knowing lots of different computer systems, it\u2019s communication that really matters, so you\u2019d be fine there. And you\u2019ll pick up office skills really quickly on the job. It\u2019s not that __________.\\n\\nAMBER: OK good. So how long do people generally need temporary staff for? It would be great if I could get something __________ at least a month.\\n\\nWILLIAM: That shouldn\u2019t be too difficult. But you\u2019re more likely to be offered something for a week at first, which might get __________. It\u2019s unusual to be sent somewhere for just a day or two.\\n\\nAMBER: Right. I\u2019ve heard the pay isn\u2019t too bad, better than working in a __________ or a restaurant.\\n\\nWILLIAM: Oh yes, definitely. The __________ rate is about \u00a310, 11 if you\u2019re lucky.\\n\\nAMBER: That\u2019s pretty good. I was only __________ to get eight or nine pounds an hour.\\n\\nWILLIAM: Do you want me to tell you anything about the registration process?\\n\\nAMBER: Yes, please. I know you have to have an interview.\\n\\nWILLIAM: The interview usually takes about an hour and you should __________ that about a week in advance.\\n\\nAMBER: I suppose I should dress __________ if it\u2019s for office work, I can probably borrow a suit from Mum.\\n\\nWILLIAM: Good idea. It\u2019s better to look too smart than too casual.\\n\\nAMBER: Will I need to bring copies of my exam __________ or anything like that?\\n\\nWILLIAM: No, they don\u2019t __________ to see those, I don\u2019t think.\\n\\nAMBER: What about my passport?\\n\\nWILLIAM: Oh yes, they will ask to see that.\\n\\nAMBER: OK.\\n\\nWILLIAM: I wouldn\u2019t get __________ about the interview though. It\u2019s just a chance for them to build a relationship with you, so they can try and __________ you to a job which you\u2019ll like. So there are questions about personality that they always ask candidates, fairly basic ones. And they probably won\u2019t ask anything too difficult like what your plans are for the future.\\n\\nAMBER: Hope not.\\n\\nWILLIAM: Anyway, there are lots of benefits to using an agency, for example, the interview will be useful because they\u2019ll give you feedback on your performance so you can __________ next time.\\n\\nAMBER: And they\u2019ll have access to jobs which aren\u2019t __________.\\n\\nWILLIAM: Exactly, most temporary jobs aren\u2019t advertised.\\n\\nAMBER: And I expect finding a temporary job this way takes a lot __________ time, it\u2019s much easier than ringing up individual companies.\\n\\nWILLIAM: Yes indeed. Well I think...\",\n  \"answers\": [\n   \"mentioned\",\n   \"good\",\n   \"talking\",\n   \"particular\",\n   \"deal\",\n   \"contacts\",\n   \"last-minute\",\n   \"informal\",\n   \"clerical\",\n   \"eventually\",\n   \"receptionist\",\n   \"complicated\",\n   \"lasting\",\n   \"extended\",\n   \"shop\",\n   \"hourly\",\n   \"expecting\",\n   \"arrange\",\n   \"smartly\",\n   \"certificates\",\n   \"need\",\n   \"stressed\",\n   \"match\",\n   \"improve\",\n   \"advertised\",\n   \"less\"\n  ]\n },\n \"stage_4_summary\": {\n  \"guided_summary_text\": \"Amber calls William to ask about a recruitment __________ called Bankside, based in Docklands. He recommends contacting Becky Jamieson, but not too early since she is busy filling last-minute __________ in the mornings. The agency mainly places candidates in __________ and admin roles, with jobs usually lasting at least a __________. Pay is around \u00a310 an hour. Before the interview, Amber should dress smartly and bring her __________, since certificates are not required.\",\n  \"summary_answers\": [\n   \"agency\",\n   \"vacancies\",\n   \"clerical\",\n   \"week\",\n   \"passport\"\n  ]\n },\n \"stage_5_retest\": {\n  \"title\": \"BANKSIDE RECRUITMENT AGENCY\",\n  \"instructions\": \"Write ONE WORD AND/OR A NUMBER for each answer.\",\n  \"questions\": [\n   \"1. Office address number: 497 ______\",\n   \"2. Area where the agency is based: ______\",\n   \"3. Becky's phone number: ______\",\n   \"4. Amber's long-term career goal: a job in the ______\",\n   \"5. Main type of staff Becky recruits: ______ staff\",\n   \"6. Starting role for someone with little office experience: ______\",\n   \"7. Pay is better than a shop or a ______\",\n   \"8. Length of a typical interview: about an ______\",\n   \"9. Purpose of interview, according to William: to build a ______\",\n   \"10. Easier than ringing up individual ______\"\n  ],\n  \"answers\": [\n   \"Eastside\",\n   \"Docklands\",\n   \"07866510333\",\n   \"media\",\n   \"temporary\",\n   \"receptionist\",\n   \"restaurant\",\n   \"hour\",\n   \"relationship\",\n   \"companies\"\n  ]\n }\n}";
 var STG=['Vocabulary','Autopsy','Dictation','Summary','Re-test'];
-var localLsImg={};
-var okUrl=function(u){return /^https?:\/\/\S+$/i.test(String(u||'').trim())};
-function lsImgUrl(exId,i,v){var k=exId+'_'+i,d=cfgGet('lsimg'),m=Object.assign({},(d&&d.map)||{},localLsImg);return m[k]!=null?m[k]:(v&&v.image_url)||''}
-function lsImgHTML(url){return okUrl(url)?'<img class="lsimg" src="'+esc(url)+'" alt="" referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">':''}
 var LS=null;
 var isArr=Array.isArray;
 var nz=function(s){return typeof s==='string'&&s.trim()!==''};
@@ -8539,7 +8707,6 @@ function rmAct(a,t){
   if(a==='rm-retry'){rmIds(D,RM.st).forEach(function(id){delete RM.res[id]});
     if(RM.st===0){RM.o={};RM.k={};RM.tf={};RM.h={};RM.mi={}}else if(RM.st===1)RM.pr={};else if(RM.st===2){RM.g={};RM.c={}}else{RM.w={};RM.sel=null}
     RM.fail=-1;RM.chk[RM.st]=0;rmDraw();rmTop();return true}
-  if(a==='rm-goto'){RM.st=+t.dataset.i;RM.fail=-1;RM.fin=false;rmSheetClose();rmDraw();rmTop();return true}
   if(a==='rm-next'){RM.st++;rmDraw();rmTop();return true}
   if(a==='rm-restart'){if(PV)pvRender();rmTop();return true}
   if(a==='rm-lv'){if(RM.student)return true;RM_TLV=t.dataset.v;renderPlayer();return true}
@@ -8857,7 +9024,7 @@ function adSheetLoad(){
 function adSheetHTML(){
   var s=AD.sheet,op=AD.shOpen||{};
   if(AD.shErr)return '<p class="saved">Could not load. '+esc(AD.shErr)+' <button class="btn sm" type="button" data-act="ad-sh-reload">Try again</button></p>';
-  if(!s)return '<p class="saved">Loading…</p>';
+  if(!s)return '<p class="saved ux-load" role="status">Loading…</p>';
   var C=s.classes||[],tot=+s.total||0,open=C.reduce(function(n,c){return n+(c.open||[]).length},0);
   // left: Connection. The link box is read-only once a Sheet is linked; click it to change the link.
   var con='<div class="ascard"><div class="ash">Connection<span class="pill '+(s.linked?'ok':'bad')+'">'+(s.linked?'Connected':'Disconnected')+'</span></div>'+
@@ -8884,7 +9051,7 @@ function adUnlockHTML(){
 }
 function adListState(){
   if(AD.loadErr)return '<p class="saved">Could not load the list. '+esc(AD.loadErr)+' <button class="btn sm" type="button" data-act="ad-reload">Try again</button></p>';
-  if(!AD.users)return '<p class="saved">Loading…</p>';
+  if(!AD.users)return '<p class="saved ux-load" role="status">Loading…</p>';
   return '';
 }
 function adOpts(list,cur){return list.map(function(o){return '<option value="'+esc(o[0])+'"'+(o[0]===cur?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')}
@@ -9019,7 +9186,6 @@ var HWA_FU=[['none','Not contacted'],['sent','Reminder sent'],['waiting','Awaiti
 function hwaApi(path,body){if(DEMO)return Promise.reject(new Error('The Homework Assistant workspace needs the live site (demo mode).'));
   return authHdr().then(function(h){return adPost(path,body,'',h)}).then(function(d){if(!d._ok){var e=new Error(d.error||'Something went wrong. Try again.');e.status=d._status;throw e}return d})}
 function hwaLoad(cb){HWA.loading=true;HWA.err='';renderHwa();hwaApi('hwa/data',{days:60}).then(function(d){HWA.data=d;HWA.loading=false;renderHwa();if(cb)cb()},function(e){HWA.loading=false;HWA.err=e.message;renderHwa()})}
-function hwaStu(k){var D=HWA.data;return D?(D.students.filter(function(s){return s.key===k})[0]||null):null}
 function hwaA(id){var D=HWA.data;return D?(D.assignments.filter(function(a){return a.id===id})[0]||null):null}
 function hwaSel(cls){return function(x){return cls==='all'||x.cls===cls}}
 // assignment-level numbers for one assignment
@@ -9093,7 +9259,7 @@ function renderHwa(){var el=$('#v-hwa');if(!el)return;if(!U||U.role!=='assistant
   agCollect();
   var D=HWA.data,h='<div class="pad hwa"><div class="sechead"><h2>'+({overview:'Homework dashboard',assign:'Assignments',missing:'Missing homework',watch:'Students to watch'}[HWA.view]||'Homework')+'</h2><button type="button" class="btn sm" data-act="hwa-ref"'+(HWA.loading?' disabled':'')+'>'+(HWA.loading?'Loading…':'Refresh')+'</button></div>';
   if(HWA.err)h+='<p class="err" role="alert">'+esc(HWA.err)+'</p>';
-  if(!D){el.innerHTML=h+(HWA.loading?'<p class="muted" role="status">Loading your classes…</p>':'')+'</div>';if(!HWA.loading&&!HWA.err)hwaLoad();return}
+  if(!D){el.innerHTML=h+(HWA.loading?'<p class="muted ux-load" role="status">Loading your classes…</p>':'')+'</div>';if(!HWA.loading&&!HWA.err)hwaLoad();return}
   if(!D.classes.length){el.innerHTML=h+'<p class="lmempty" role="status"><b>No classes yet.</b><span>The admin has not given you a class. Ask the admin to add one.</span></p></div>';return}
   h+='<div class="hwa-top"><label class="field" for="hwaCls">Class<select id="hwaCls"><option value="all">All my classes</option>'+D.classes.map(function(c){return '<option'+(c===HWA.cls?' selected':'')+'>'+esc(c)+'</option>'}).join('')+'</select></label>'+
     '</div>';
@@ -9101,7 +9267,6 @@ function renderHwa(){var el=$('#v-hwa');if(!el)return;if(!U||U.role!=='assistant
   el.innerHTML=h+'</div>';if(AG.form){AG.form.live=true;syncTree()}}
 function hwaAct(a,t){if(a.indexOf('hwa-')!==0)return false;
   if(a==='hwa-ref'){HWA.msg='';hwaLoad();return true}
-  if(a==='hwa-view'){HWA.view=t.dataset.v;HWA.msg='';AG.form=null;renderHwa();return true}
   if(a==='hwa-new'){var nc=$('#hwaNewCls'),cl=nc?nc.value:'';if(!cl)return true;HWA.newCls=cl;openForm(cl);renderHwa();return true}
   if(a==='hwa-edit'){var ea=hwaA(t.dataset.id);if(ea){openForm(ea.cls,ea);renderHwa()}return true}
   if(a==='hwa-cancel'){var ca=hwaA(t.dataset.id);if(!ca||uiGate(t,{title:'Cancel “'+asgName(ca)+'” for '+ca.cls+'?',text:'Students will no longer see it. This cannot be undone.',ok:'Cancel assignment',danger:true,cancel:'Keep it'}))return true;
@@ -9213,7 +9378,7 @@ function adModalHTML(){
     '<p class="msg" id="adMMsg" aria-live="polite"></p><div class="actions"><button class="btn'+(m.danger?' bad':' pri')+'" type="button" data-act="ad-ok">'+esc(m.ok)+'</button><button class="btn" type="button" data-act="ad-close">Cancel</button></div></div></div>';
 }
 // the admin confirm box is drawn in #adModalRoot, a direct child of <body>: no layout of the Admin page can hide or clip it
-function adModalRoot(){var r=document.getElementById('adModalRoot');if(!r||!r.parentNode){r=document.createElement('div');r.id='adModalRoot';r.className='adm';document.body.appendChild(r)}return r} // class adm: keeps .adm .msg (red error line)
+function adModalRoot(){var r=document.getElementById('adModalRoot');if(!r||!r.parentNode){r=document.createElement('div');r.id='adModalRoot';r.className='adm';document.body.appendChild(r);dlgWatch(r)}return r} // class adm: keeps .adm .msg (red error line)
 function closeAdModal(){AD.modal=null;renderAdmin()}
 // After opening a confirm box: is it really on the screen (has a size, and is the top element where it is drawn)? If not
 // (something on this device hides it), ask with the browser's own dialog instead and run the same action, so it never "does nothing".
@@ -9279,8 +9444,6 @@ function adAct(a,t){
   if(a==='ad-atclear'){AT.res=null;AT.err='';renderAdmin();return true}
   if(a==='ad-open-sheet'){AD.sub='sheet';AD.err='';showTab('admin');return true}
   if(a==='ad-tseed'){adBusy(t,true,'Adding…');adminApi('admin/tester',{op:'seed',email:who}).then(function(d){adBusy(t,false);toast('Sample data added for '+nm+': '+(d.added||0)+' results.')},function(e){adBusy(t,false);adSay(e.message)});return true}
-  if(a==='ad-tester'){var on=t.dataset.on==='1';adBusy(t,true,on?'Turning on…':'Turning off…');
-    adminApi('admin/tester',{op:'set',email:who,on:on}).then(function(){return adDone(nm+(on?' is now a tester: hidden from class lists, Dashboard and Leaderboard.':' is a normal student again.'),adSet(who,{tester:on}))},function(e){adBusy(t,false);adSay(e.message)});return true}
   if(a==='ad-orph-prev'){adBusy(t,true,'Checking…');adminApi('admin/orphans',{op:'preview'}).then(function(d){AD.orph={scanned:d.scanned|0,truncated:!!d.truncated,orphans:d.orphans||[]};renderAdmin()},function(e){adBusy(t,false);adSay(e.message)});return true}
   if(a==='ad-orph-del'){var oe=t.dataset.email,oo=((AD.orph||{}).orphans||[]).filter(function(x){return x.email===oe})[0];if(!oo)return true;
     if(uiGate(t,{title:'Delete ALL learning data left by '+oe+'?',text:oo.attempts+' result'+(oo.attempts===1?'':'s')+', plus their errors, cards, homework, passes, redeems and profile. This cannot be undone.',ok:'Delete data',danger:true}))return true;
@@ -9397,24 +9560,25 @@ populateBookTest();
     var toDocs=function(snap){return snap.docs.map(function(d){return Object.assign({id:d.id,docId:d.id},d.data())})};
     var myEm=String((window.MD_USER&&window.MD_USER.email)||lsGet('md-email')||'').toLowerCase(),isT=DEMO||!!(window.MD_USER&&window.MD_USER.role==='teacher');
     var own=function(c){return isT?db.collection(c):db.collection(c).where('email','==',myEm)};
-    db.collection('roster').onSnapshot(function(s){rosterDocs=toDocs(s);dbReady=true;if(!U&&lsGet('md-email')){if(findUser(lsGet('md-email')))signIn(lsGet('md-email'));}refreshLive()},function(){dbReady=true;if(!U&&window.MD_USER)signIn(window.MD_USER.email)});
-    db.collection('exercises').onSnapshot(function(s){customDocs=toDocs(s);rebuildCustom();refreshLive()},function(){});
-    db.collection('assignments').onSnapshot(function(s){asgDocs=toDocs(s);refreshLive()},function(){});
-    own('hwdone').onSnapshot(function(s){hwdoneDocs=toDocs(s);refreshLive()},function(){});
-    db.collection('classes').onSnapshot(function(s){classDocs=toDocs(s);classDocs.forEach(function(d){delete localClasses[d.docId]});refreshLive()},function(){});
-    db.collection('profiles').onSnapshot(function(s){profDocs=toDocs(s);profDocs.forEach(function(d){var lp=localProf[d.email];if(lp&&(!lp._dirty||(d.season||'')!==(lp.season||'')))delete localProf[d.email]});refreshLive()},function(){});
-    own('cards').onSnapshot(function(s){cardDocs=toDocs(s);refreshLive()},function(){});
-    if(!isT)own('errors').onSnapshot(function(s){errorDocs=toDocs(s);refreshLive()},function(){});
-    db.collection('wins').onSnapshot(function(s){winDocs=toDocs(s);updMarq()},function(){});
-    (window.MD_USER&&window.MD_USER.adm?db.collection('codes'):db.collection('codes').where('to','==',myEm)).onSnapshot(function(s){codeDocs=toDocs(s);if(TAB==='prize')refreshLive()},function(){});
-    own('redeems').onSnapshot(function(s){redDocs=toDocs(s);if(TAB==='prize')refreshLive()},function(){});
-    db.collection('config').onSnapshot(function(s){cfgDocs=toDocs(s);refreshLive()},function(){});
-    own('passes').onSnapshot(function(s){passDocs=toDocs(s);refreshLive()},function(){});
-    var attFail=function(){dbh=null;setStatus('local');dbReady=true};
+    DBON=true;var onErr=function(k){return function(){LIVE[k]=-1;netDraw();refreshLive()}};
+    db.collection('roster').onSnapshot(SNAPOPT,snap('roster',function(s){rosterDocs=toDocs(s);dbReady=LIVE.roster===1||dbReady;if(!U&&lsGet('md-email')){if(findUser(lsGet('md-email')))signIn(lsGet('md-email'));}refreshLive()}),function(){dbReady=true;LIVE.roster=-1;netDraw();if(!U&&window.MD_USER)signIn(window.MD_USER.email);refreshLive()});
+    db.collection('exercises').onSnapshot(SNAPOPT,snap('exercises',function(s){customDocs=toDocs(s);rebuildCustom();refreshLive()}),onErr('exercises'));
+    db.collection('assignments').onSnapshot(SNAPOPT,snap('asg',function(s){asgDocs=toDocs(s);refreshLive()}),onErr('asg'));
+    own('hwdone').onSnapshot(SNAPOPT,snap('hwdone',function(s){hwdoneDocs=toDocs(s);refreshLive()}),onErr('hwdone'));
+    db.collection('classes').onSnapshot(SNAPOPT,snap('cls',function(s){classDocs=toDocs(s);classDocs.forEach(function(d){delete localClasses[d.docId]});refreshLive()}),onErr('cls'));
+    db.collection('profiles').onSnapshot(SNAPOPT,snap('profiles',function(s){profDocs=toDocs(s);profDocs.forEach(function(d){var lp=localProf[d.email];if(lp&&(!lp._dirty||(d.season||'')!==(lp.season||'')))delete localProf[d.email]});refreshLive()}),onErr('profiles'));
+    own('cards').onSnapshot(SNAPOPT,snap('cards',function(s){cardDocs=toDocs(s);refreshLive()}),onErr('cards'));
+    if(!isT)own('errors').onSnapshot(SNAPOPT,snap('errors',function(s){errorDocs=toDocs(s);refreshLive()}),onErr('errors'));
+    db.collection('wins').onSnapshot(SNAPOPT,snap('wins',function(s){winDocs=toDocs(s);updMarq()}),onErr('wins'));
+    (window.MD_USER&&window.MD_USER.adm?db.collection('codes'):db.collection('codes').where('to','==',myEm)).onSnapshot(SNAPOPT,snap('codes',function(s){codeDocs=toDocs(s);if(TAB==='prize')refreshLive()}),onErr('codes'));
+    own('redeems').onSnapshot(SNAPOPT,snap('redeems',function(s){redDocs=toDocs(s);if(TAB==='prize')refreshLive()}),onErr('redeems'));
+    db.collection('config').onSnapshot(SNAPOPT,snap('config',function(s){cfgDocs=toDocs(s);refreshLive()}),onErr('config'));
+    own('passes').onSnapshot(SNAPOPT,snap('passes',function(s){passDocs=toDocs(s);refreshLive()}),onErr('passes'));
+    var attFail=function(){dbh=null;setStatus('local');dbReady=true;NETOFF=true;LIVE.att=-1;netDraw();refreshLive()};
     if(isT){ATT.db=db;ATT.since=Date.now()-ATT_DAYS*864e5;ATT.lo=ATT.since;
-      db.collection('attempts').where('ts','>=',ATT.since).onSnapshot(function(s){ATT.live=toDocs(s);attMerge();setStatus('saved');refreshLive()},attFail);
-      db.collection('attempts').where('kind','==','submission').onSnapshot(function(s){ATT.subs=toDocs(s);attMerge();refreshLive()},function(){})}
-    else db.collection('attempts').where('email','==',myEm).onSnapshot(function(s){ATT.live=toDocs(s);attMerge();setStatus('saved');refreshLive()},attFail);
+      db.collection('attempts').where('ts','>=',ATT.since).onSnapshot(SNAPOPT,snap('att',function(s){ATT.live=toDocs(s);attMerge();setStatus('saved');refreshLive()}),attFail);
+      db.collection('attempts').where('kind','==','submission').onSnapshot(SNAPOPT,snap('subs',function(s){ATT.subs=toDocs(s);attMerge();refreshLive()}),onErr('subs'))}
+    else db.collection('attempts').where('email','==',myEm).onSnapshot(SNAPOPT,snap('att',function(s){ATT.live=toDocs(s);attMerge();setStatus('saved');refreshLive()}),attFail);
   },function(){setStatus('local');dbReady=true});
 })();
 })();

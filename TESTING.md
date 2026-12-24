@@ -779,3 +779,22 @@ Deploy `index.html` **và** `functions/` (Diagnostics: "app 2026-11-06b · serve
 - [ ] Demo: bấm nút chỉ báo "AI look-up works when you are signed in on the live site."
 - [ ] 390px và ≥ 1280px, sáng/tối: popup không tràn, chữ lỗi đọc rõ.
 - [ ] Inventory không còn ô "Daily reminder at 20:00"; Prizes (GV) không còn mục "20:00 reminders"; không hở/lệch khối; Admin › Users hiện app 2026-12-24a, server 2026-12-24b.
+
+## UI polish + an toàn lưu dữ liệu (12/2026)
+Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = DevTools › Network › Offline.
+- [ ] Mọi vai: đổi tab có hiện dần ngắn; để yên khi dữ liệu cập nhật không nháy; bật "giảm chuyển động" thì không còn trượt.
+- [ ] Mọi vai: header có vạch xanh tím, tab đang chọn có vạch; thẻ có bóng nhẹ (tối: viền sáng); không tràn ngang ở 390px.
+- [ ] Mọi vai: Sign in luôn hiện "Signing you in…"; mạng quá chậm hiện nút Try again / Reload.
+- [ ] Học sinh: mạng chậm, Home hiện khung Loading, không hiện "all caught up"; mất mạng thấy "Not synced".
+- [ ] Học sinh: nộp Writing khi mất mạng hiện "Sending…" rồi "Not sent yet"; chữ còn nguyên; có mạng lại thì tự thành "Submitted", chỉ 1 bản, XP cộng 1 lần.
+- [ ] Học sinh: đang gửi mà rời bài rồi mở lại: không hiện như đã nộp, chữ còn; bấm Submit không tạo bản thứ hai.
+- [ ] Học sinh: nộp Speaking (cả "version mới") khi mạng lỗi: có nút gửi lại và gửi lại được.
+- [ ] Học sinh: "I'm done" và tải ảnh khi mất mạng không báo đã nộp, không cộng XP.
+- [ ] Học sinh: Dictation (bài về nhà) nộp bình thường; câu trả lời trong bài luyện đọc được bằng trình đọc màn hình.
+- [ ] Giáo viên / Assistant: Save assignment bấm hai lần chỉ ra 1 bài; lỗi mạng thì form còn nguyên, lưu lại được; sửa bài đã đóng vẫn lưu được.
+- [ ] Giáo viên: chấm khi mất mạng không báo "Saved"; có mạng lại thì lưu.
+- [ ] Assistant: đăng nhập không hiện thanh "Offline".
+- [ ] Giáo viên / Admin: mở hộp chấm bài, Feedback, Mark word, xác nhận Admin: focus vào trong, Tab không lọt ra ngoài, Esc đóng, focus về nút cũ.
+- [ ] Điện thoại: chạm ô nhập không tự phóng to; nút tra từ, đóng popup, bút tô đủ lớn để bấm.
+- [ ] Admin › Users hiện app 2026-12-24b, server 2026-12-24c.
+- [ ] Học sinh: bấm nộp / "I'm done" khi mạng chậm rồi đăng xuất, đăng nhập người khác: người sau không nhận XP, lượt quay hay bản nháp.

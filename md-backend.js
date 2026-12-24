@@ -32,7 +32,26 @@
       document.body.appendChild(b);
     }
     var m = document.getElementById('authMsg');
+    if (ENVB) waitOff();
     if (ENVB && m) { m.textContent = ENVB; m.setAttribute('role', 'alert'); }
+  }
+  /* ---------- waiting for sign-in ---------- */
+  var busyBtn = null; // the Sign in button that stays off until the app opens or something fails
+  function later(fn, ms) { return window.setTimeout ? window.setTimeout(fn, ms) : 0; }
+  function waitOff() { var v = document.getElementById('v-login'); if (v && v.removeAttribute) v.removeAttribute('data-wait'); }
+  function note(text, calm) {
+    var m = document.getElementById('authMsg'); if (!m) return;
+    m.textContent = text || ''; m.style.color = calm ? 'var(--muted)' : '';
+  }
+  function busyOff() { if (busyBtn) { busyBtn.disabled = false; busyBtn = null; } }
+  // whoami did not answer in time: show the sign-in page again with a way to retry
+  function signSlow(retry) {
+    busyOff(); waitOff();
+    note('The server is taking too long to sign you in. Check your internet and try again.');
+    var m = document.getElementById('authMsg'); if (!m || !m.parentNode || document.getElementById('mdRetry')) return;
+    var b = document.createElement('button'); b.type = 'button'; b.id = 'mdRetry'; b.className = 'lgalt'; b.textContent = 'Try again';
+    b.onclick = function () { b.parentNode.removeChild(b); note('Signing you in…', true); retry(); };
+    m.parentNode.insertBefore(b, m.nextSibling);
   }
   function load(src) {
     return new Promise(function (ok, no) {
@@ -198,9 +217,12 @@
     else if (ended === 'norole') say('This account is not set up yet. Ask the admin.');
 
     function run(btn, fn) {
-      btn.disabled = true; say('');
-      fn().then(function () {}, function (e) { say(e && e.message || 'Something went wrong.'); })
-        .then(function () { btn.disabled = false; });
+      btn.disabled = true; busyBtn = btn; note('Signing you in…', true);
+      fn().then(function () {
+        // the app opens from onAuthStateChanged; if nothing happens, give the button back
+        say('Signing you in…', true);
+        later(function () { if (busyBtn !== btn) return; busyOff(); msg.style.color = ''; say('Taking longer than usual. Reload the page.'); }, 15000);
+      }, function (e) { busyOff(); msg.style.color = ''; say(e && e.message || 'Something went wrong.'); });
     }
     formIn.onsubmit = function (ev) {
       ev.preventDefault();
@@ -284,14 +306,19 @@
               checkStatus(fb, em);
               if (!timer) timer = setInterval(function () { checkStatus(fb, em); }, 600000);
             };
-            fetch(API + '/whoami', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t.token }, body: '{}' })
-              .then(function (r) { return r.json().then(function (d) { d._ok = r.ok; return d; }); })
-              .then(function (d) {
-                if (!d._ok) { if (KNOWN[cr]) go(); else end('norole'); return; } // server busy / old server: the token's role, if known
-                if (!d.role) { end('norole'); return; }
-                if (d.role !== cr || !!d.adm !== (t.claims.adm === true)) { end('role'); return; }
-                go();
-              }, function () { if (KNOWN[cr]) go(); else end('norole'); }); // offline: the token's role, if known
+            var check = function () {
+              var over = false, slow = later(function () { over = true; signSlow(check); }, 15000);
+              fetch(API + '/whoami', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t.token }, body: '{}' })
+                .then(function (r) { return r.json().then(function (d) { d._ok = r.ok; return d; }); })
+                .then(function (d) {
+                  if (over) return; if (window.clearTimeout) window.clearTimeout(slow);
+                  if (!d._ok) { if (KNOWN[cr]) go(); else end('norole'); return; } // server busy / old server: the token's role, if known
+                  if (!d.role) { end('norole'); return; }
+                  if (d.role !== cr || !!d.adm !== (t.claims.adm === true)) { end('role'); return; }
+                  go();
+                }, function () { if (over) return; if (window.clearTimeout) window.clearTimeout(slow); if (KNOWN[cr]) go(); else end('norole'); }); // offline: the token's role, if known
+            };
+            check();
           });
         } else if (first) {
           // no saved session: forget a stale local email once, then show the login page
@@ -310,6 +337,7 @@
       }, true);
     }).catch(function () {
       var m = document.getElementById('authMsg');
+      busyOff(); waitOff();
       if (m) m.textContent = 'Could not load Firebase. Check your connection and md-config.js.';
     });
   }

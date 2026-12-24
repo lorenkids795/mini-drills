@@ -27,7 +27,7 @@ function fakeDb(DB) {
     const nx = (p) => query(col, Object.assign({}, st, p));
     return {
       where: (k, op, v) => nx({ f: st.f.concat([[k, op, v]]) }), orderBy: (k, d) => nx({ o: [k, d || 'asc'] }), limit: (n) => nx({ lim: n }), startAfter: (s) => nx({ after: s }),
-      onSnapshot: (ok) => { log.push({ col, kind: 'live', st }); setTimeout(() => ok(snapOf(run())), 0); return () => {}; },
+      onSnapshot: (a, b) => { const ok = typeof a === 'function' ? a : b; /* the app passes options first */ log.push({ col, kind: 'live', st }); setTimeout(() => ok(snapOf(run())), 0); return () => {}; },
       get: () => { log.push({ col, kind: 'get', st }); return Promise.resolve(snapOf(run())); },
       doc: (id) => ({ id, onSnapshot: (ok) => { setTimeout(() => ok({ id, exists: !!(DB[col] || {})[id], data: () => (DB[col] || {})[id] }), 0); return () => {}; }, get: () => Promise.resolve({ id, exists: false, data: () => undefined }), set: () => Promise.resolve(), update: () => Promise.resolve(), delete: () => Promise.resolve() }),
       add: (d) => Promise.resolve({ id: 'new' }),

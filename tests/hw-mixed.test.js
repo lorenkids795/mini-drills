@@ -15,7 +15,7 @@ const MIX = { id: 'm1', cls: '7h30', name: 'HW MIX', start: now - DAY, due: now 
   ext: [{ id: 'x1', link: 'https://forms.example.com/a', src: 'Google Form', note: 'Do part A.' }, { id: 'x2', link: 'https://quizlet.example.com/b', src: '', note: '' }] };
 const tea = () => { const B = boot({ samples: true, hooks: HOOKS }); B.T.setRoster(ROSTER); return B; };
 const stu = () => { const B = boot({ samples: true, hooks: HOOKS, user: { name: 'Lan', email: 'lan@x.com', role: 'student', cls: '7h30' } }); B.T.setRoster(ROSTER); return B; };
-const dates = (B) => { B.el('fSd').value = '2026-11-01'; B.el('fDd').value = '2026-11-08'; B.el('fDt').value = '22:00'; B.el('fNm').value = 'HW'; };
+const dates = (B) => { B.el('fSd').value = '2027-11-01'; B.el('fDd').value = '2027-11-08'; B.el('fDt').value = '22:00'; B.el('fNm').value = 'HW'; };
 const newForm = (B) => { B.T.AG.cur = '7h30'; B.T.openForm('7h30'); B.T.renderAsg(); dates(B); };
 // the fake DOM does not read value="…" from the HTML: copy the form state into the fields, like a real browser shows them
 const fill = (B) => { B.T.AG.form.ext.forEach((x, i) => { B.el('fXl' + i).value = x.link; B.el('fXs' + i).value = x.src; B.el('fXn' + i).value = x.note; }); };

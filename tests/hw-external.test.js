@@ -24,7 +24,7 @@ const tea = () => { const B = boot({ samples: true, hooks: HOOKS }); B.T.setRost
   });
   await t('save External only: link required (http/https only); saved record = ext [{x1, link, note, source}], ex [], type external', () => {
     const B = tea(); B.T.AG.cur = '7h30'; B.T.openForm('7h30'); B.T.renderAsg(); B.press({ act: 'ax-add' });
-    B.el('fSd').value = '2026-11-01'; B.el('fDd').value = '2026-11-08'; B.el('fDt').value = '22:00'; B.el('fNm').value = 'Form 1'; B.el('fXl0').value = 'javascript:alert(1)'; B.el('fXn0').value = 'Take a screenshot.'; B.el('fXs0').value = 'Google Form';
+    B.el('fSd').value = '2027-11-01'; B.el('fDd').value = '2027-11-08'; B.el('fDt').value = '22:00'; B.el('fNm').value = 'Form 1'; B.el('fXl0').value = 'javascript:alert(1)'; B.el('fXn0').value = 'Take a screenshot.'; B.el('fXs0').value = 'Google Form';
     B.T.saveAsg(); assert.ok(/External task 1: paste the full link, starting with https/.test(B.el('asgMsg').textContent) && !B.T.localAsg.length, 'unsafe link refused');
     B.el('fXl0').value = 'https://forms.example.com/x'; B.T.saveAsg(); const r = B.T.localAsg[0];
     assert.ok(r && r.type === 'external' && r.ext.length === 1 && r.ext[0].id === 'x1' && r.ext[0].link === 'https://forms.example.com/x' && r.ext[0].note === 'Take a screenshot.' && r.ext[0].src === 'Google Form' && r.ex.length === 0 && r.cls === '7h30' && r.link === 'https://forms.example.com/x');
@@ -42,7 +42,7 @@ const tea = () => { const B = boot({ samples: true, hooks: HOOKS }); B.T.setRost
   });
   await t('after an upload (hwdone with a screenshot): Submitted + time + thumbnail + Replace; survives a reload (same record); late upload says so', () => {
     const B = stu(); B.T.setAsg([EXT]); B.T.setHw([{ id: 'lan-x-com_e1', email: 'lan@x.com', asgId: 'e1', ts: now, status: 'submitted', shot: { id: 'a'.repeat(22), url: '/api/image/' + 'a'.repeat(22), ts: now }, updatedAt: now }]);
-    B.press({ act: 'hw-xopen', k: 'e1|x1' }); let h = B.T.homeworkHTML(); assert.ok(/<span class="best">Submitted<\/span>/.test(h) && />Submitted · /.test(h) && h.includes('<img src="/api/image/' + 'a'.repeat(22)) && h.includes('>Replace screenshot<'));
+    B.press({ act: 'hw-xopen', k: 'e1|x1' }); let h = B.T.homeworkHTML(); assert.ok(/<span class="best">Submitted<\/span>/.test(h) && />Submitted · /.test(h) && h.includes('<img loading="lazy" src="/api/image/' + 'a'.repeat(22)) && h.includes('>Replace screenshot<'));
     const L = Object.assign({}, EXT, { id: 'e2', start: now - 5 * DAY, due: now - DAY }); B.T.setAsg([L]); assert.ok(/Missing/.test(B.T.homeworkHTML()), 'overdue + no screenshot = Missing');
     B.T.setHw([{ email: 'lan@x.com', asgId: 'e2', ts: now, shot: { id: 'b'.repeat(22), url: '/api/image/' + 'b'.repeat(22), ts: now } }]); assert.ok(!B.T.homeworkHTML().includes('hwext'), 'submitted after the deadline: no longer listed as to-do');
   });

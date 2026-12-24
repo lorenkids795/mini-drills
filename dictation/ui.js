@@ -174,7 +174,9 @@ export function mountPractice(el, o) {
       else if (r.status === "locked") fb[id] = { text: "Answer these first: " + (r.waitFor || []).join(", ") + ".", cls: "dl-muted" };
       else if (r.status === "reviewed") fb[id] = { text: "Found " + r.score.reviewMatches + " of " + r.score.reviewDen + ". (Review only: no score.)" };
       else if (r.score) fb[id] = { text: fbText(r.score) + (r.status === "duplicate_ignored" ? " Same answer as before: not counted again." : "") + (r.reviewAvailable ? "" : " Review opens after: " + (r.reviewWaitsFor || []).join(", ") + "."), cls: r.score.exact || r.score.correct ? "dl-ok" : "dl-bad" };
-      draw(); root.querySelector('[data-dl-item="' + CSS.escape(id) + '"] button')?.focus();
+      draw(); const item = root.querySelector('[data-dl-item="' + CSS.escape(id) + '"]'); item?.querySelector(".btn.pri")?.focus({ preventScroll: true });
+      // write the result into the (already present, empty) live region a moment later, so screen readers announce it
+      const live = item?.querySelector(".dl-fb"); if (live) { const text = live.textContent; live.textContent = ""; setTimeout(() => { live.textContent = text; }, 80); }
     }, "btn pri"));
     if (it.kind !== "review" && run.reviewGate(id).open) actions.append(btn(shown[id] ? "Hide review" : "Review", () => { shown[id] = !shown[id]; if (shown[id]) run.review(id); save(); draw(); }));
     box.append(ctl, actions, f); if (shown[id] && it.kind !== "review") { const rv = run.review(id); if (rv.status === "ok") box.append(reviewEl(rv.review)); }

@@ -18,16 +18,24 @@
 
 ### Khối JS
 
+Hàm thêm ở đợt 122 (xem CHANGELOG 122):
+- Trạng thái tải/lỗi: `liveState(ks)`, `liveHTML(ks, empty)`; biến `LIVE`; `snap(key, next)` và `SNAPOPT` (~2181) bọc mọi `onSnapshot` ở Boot (~9564–9581).
+- Hiệu ứng vào màn hình: `uxStop()`, `uxEnter(id, key)` (đặt trước `showTab`).
+- Focus hộp thoại: `dlgTop()`, `dlgList(el)`, `dlgSync()` (MutationObserver, cuối khối Shell).
+- Gửi bài: `sendSub(key, rec, cb)` (dùng bởi `submitWriting`, `submitSpeaking`).
+- Đăng nhập: `run(btn, fn)` ở `md-backend.js`.
+- Server: `fsCommitNew(env, first, rest)` ở `functions/api/[[path]].js`, dùng bởi `dictation-server.js`.
+
 | Khối | Dòng | Hàm chính | Biến trạng thái | data-act |
 |---|---|---|---|---|
 | Helpers (không có marker) | 1860–1879 | idTok, authHdr, safeImg, safeColor, esc, lsGet/lsSet, pad, fmtD, monthKey, fmtT | CFG, $, $$, MONTHS | |
-| Weeks and deadlines | 1880 | weekStartDate, iso, fromISO, dueOf, weekLabel, leftLabel, thisWk, shiftWk, fmtDue | | |
+| Weeks and deadlines | 1880 | weekStartDate, iso, fromISO, dueOf, thisWk, shiftWk, fmtDue | | |
 | Library data | 1894 | exName, exOf, qOf, tagOf, exSub | BOOKS, TESTS, SKILLS, LIBMAP, EXS, customEx, SAMPLE_IDS | |
 | Extra practice | 1976 | xKey, xCats, catName, testsOf, tName, bookOf, exIds, locOf, rebuildCustom, exJSON | XTRA, LIB_HIDE | |
-| Roster | 2029 | allRoster, meFromToken, findUser, classCfg, joinNew, joinLink, coverImgHTML, clsStatus, acctMap, liveEmails, liveAtt, myCls, clsOk | CLS, rosterDocs, classDocs, JOIN_RE | |
+| Roster | 2029 | allRoster, meFromToken, findUser, classCfg, joinNew, joinLink, coverImgHTML, clsStatus, acctMap, liveEmails, myCls, clsOk | CLS, rosterDocs, classDocs, JOIN_RE | |
 | State | 2107 | setStatus | dbh, U, F, realAttempts | |
 | Sample data | 2123 | mulberry, makeSample | | |
-| Attempts and progress | 2142 | attemptsOf, doneMap, prog, progHTML, partLabel, doneLabel | | |
+| Attempts and progress | 2142 | attemptsOf, doneMap, prog, partLabel, doneLabel | | |
 | Assignments (dữ liệu) | 2160 | asgExt, normAsg, isExt, asgSummary, safeLink, hwShots, allAsgs, hwDone, asgSib, **asgState** (→ `MDHW.asgEval`) | DEMO_ASG | |
 | Library views + Home homework | 2215 | crumbs, homeworkHTML, hwCardHTML, extHwHTML, hwShotUpload, passesOf, passFor, effDue, actionsHTML, usePass, imDone | HWTODO, HWX, HWUP, PASS | nav, hw-xopen, hw-shot, imdone, needtime, pass-use/ask/cancel |
 | Recent results + icon kỹ năng | 2360 | passPct, rsInfo, rsCell, recentHTML, skIco, lpvHTML, libTestHTML | PASS_PCT, SKC, SKSVG, ICO_* | fb-open, ex-edit, ex-del, lx |

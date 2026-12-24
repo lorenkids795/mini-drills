@@ -1,7 +1,7 @@
 # CLAUDE.md — Mini Drills IELTS
 
 > **Luôn trả lời người dùng bằng tiếng Việt.** Tên hàm, biến, CSS, thông báo commit giữ tiếng Anh.
-> File này giữ ngắn (≤ 150 dòng). Chi tiết: `docs/CODEMAP.md` (bản đồ code, route), `docs/DATA.md` (API, KV, Firestore, schema, giới hạn), `docs/DESIGN.md` (màu, token, component, nguyên tắc UI/UX), `docs/CHANGELOG.md` (lịch sử — "mục N" trong code/tài liệu = mục N ở đây), `docs/BACKLOG.md` (việc còn lại), `docs/specs/` (spec theo việc). Chỉ mở khi cần.
+> File này giữ ngắn (≤ 150 dòng). Chi tiết: `docs/CODEMAP.md` (bản đồ code, route), `docs/DATA.md` (API, KV, Firestore, schema, giới hạn), `docs/DESIGN.md` (màu, token, component, nguyên tắc UI/UX), `docs/CHANGELOG.md` (lịch sử — "mục N" trong code/tài liệu = mục N ở đây), `docs/BACKLOG.md` (việc còn lại), `docs/REQUIREMENTS.md` (yêu cầu FR/NFR và trạng thái), `docs/specs/` (spec theo việc). Chỉ mở khi cần.
 
 ## 1. Dự án
 SPA giao và làm **bài tập về nhà IELTS** (giao diện tiếng Anh). Vai trò: **Student** (bài về nhà theo tuần — hạn Chủ nhật 22:00, Library Cambridge 7–21 + Extra practice + Learning Materials, Daily practice, flashcard, Error Notebook, XP/rank/season, Leaderboard), **Teacher** (Classes/bài giao, Marking Writing/Speaking, Dashboard, Library), **Admin** (`adm`: thêm Create, Prizes, Admin), **Homework Assistant** (`assistant`: chỉ giao bài/theo dõi/báo cáo qua `/api/hwa/*`), **Tester** (học sinh có `roster.tester`). Site: Cloudflare Pages, push `main` = tự deploy.

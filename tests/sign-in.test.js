@@ -101,6 +101,14 @@ const flush = async () => { for (let i = 0; i < 20; i++) await new Promise((r) =
     const k = B.calls.filter((c) => c.url === '/api/login'); assert.strictEqual(k.length, 1); assert.deepStrictEqual(JSON.parse(k[0].opt.body), { email: 'a@b.c', password: 'secret1' });
     assert.strictEqual(B.byId('authMsg').textContent, 'Wrong email or password.');
   });
+  await t('sign in: the button stays off and says "Signing you in…" while waiting; an error gives it back', async () => {
+    let answer; const B = boot((url) => (url === '/api/login' ? new Promise((r) => { answer = r; }) : new Promise(() => {})));
+    B.byId('sEmail').value = 'a@b.c'; B.byId('sPass').value = 'secret1';
+    const f = B.root.children.find((c) => c.tagName === 'FORM'), b = f.children.find((c) => c.tagName === 'BUTTON'); f.onsubmit({ preventDefault() {} }); await flush();
+    assert.strictEqual(b.disabled, true); assert.strictEqual(B.byId('authMsg').textContent, 'Signing you in…');
+    answer({ ok: false, json: () => Promise.resolve({ error: 'Wrong email or password.' }) }); await flush();
+    assert.strictEqual(b.disabled, false); assert.strictEqual(B.byId('authMsg').textContent, 'Wrong email or password.');
+  });
   await t('first time posts /api/register with nameId after Find; nameId "" on the teacher-added-email path', async () => {
     let B = boot(NAMES); B.btn('First time here? Create your password').onclick();
     B.byId('rCode').value = 'AB2C3D4E'; B.btn('Find my class').onclick(); await flush();

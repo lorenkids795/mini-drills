@@ -17,7 +17,7 @@ const clone = (o) => JSON.parse(JSON.stringify(o));
 function fakeDb() {
   const writes = [];
   const snap = { docs: [], forEach() {}, size: 0, empty: true };
-  const q = (col) => { const o = { where: () => o, orderBy: () => o, limit: () => o, startAfter: () => o, onSnapshot: (ok) => { setTimeout(() => ok(snap), 0); return () => {}; }, get: () => Promise.resolve(snap),
+  const q = (col) => { const o = { where: () => o, orderBy: () => o, limit: () => o, startAfter: () => o, onSnapshot: (a, b) => { const ok = typeof a === 'function' ? a : b; /* the app passes options first */ setTimeout(() => ok(snap), 0); return () => {}; }, get: () => Promise.resolve(snap),
     doc: (id) => ({ id, onSnapshot: (ok) => { setTimeout(() => ok({ id, exists: false, data: () => undefined }), 0); return () => {}; }, get: () => Promise.resolve({ id, exists: false, data: () => undefined }),
       set: (d) => { writes.push('set ' + col + '/' + id); return Promise.resolve(); }, update: () => { writes.push('update ' + col + '/' + id); return Promise.resolve(); }, delete: () => { writes.push('delete ' + col + '/' + id); return Promise.resolve(); } }),
     add: (d) => { writes.push('add ' + col); return Promise.resolve({ id: 'new' + writes.length }); } }; return o; };

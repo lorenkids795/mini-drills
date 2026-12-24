@@ -1,6 +1,6 @@
-// One command for the static checks (and, with --all, every tests/*.test.js, one after another).
+// One command for the static checks (and, with --all, every tests/*.test.js, 4 at a time).
 //   node tests/check.js         syntax, ES5, md-config.js demo:false, no inline onclick (about 1 s)
-//   node tests/check.js --all   the same + all Node tests (about 30 s)
+//   node tests/check.js --all   the same + all Node tests (about 10 s)
 // Do not run --all twice at the same time: site-build / staging tests write short-lived files in the repo root.
 'use strict';
 const fs = require('fs'), os = require('os'), path = require('path'), cp = require('child_process');
@@ -43,16 +43,27 @@ syntax('build.js', 'build.js');
 if (/<[^>]+\sonclick=/i.test(html)) bad.push('index.html: inline onclick (use data-act)');
 if (!/demo\s*:\s*false/.test(read('md-config.js'))) bad.push('md-config.js: demo must be false');
 
-if (process.argv.includes('--all')) {
-  const files = fs.readdirSync(__dirname).filter((f) => /\.test\.js$/.test(f)).sort();
-  let ok = 0;
-  files.forEach((f) => {
-    const r = node([path.join('tests', f)]);
-    if (r.status === 0) { ok++; return; }
-    const lines = tail(r).split('\n'), fails = lines.filter((l) => /^FAIL/.test(l));
+function finish() {
+  if (bad.length) { console.log('CHECK FAIL (' + bad.length + ')\n- ' + bad.join('\n- ')); process.exit(1); }
+  console.log('CHECK OK');
+}
+// These write short-lived files in the repo root (dist/, md-zz-test.js): they run alone, after the others.
+const ALONE = ['site-build.test.js', 'staging.test.js'], POOL = 4;
+const runTest = (f) => new Promise((done) => {
+  cp.execFile(process.execPath, [path.join('tests', f)], { cwd: ROOT, encoding: 'utf8', timeout: 120000, maxBuffer: 1 << 26 }, (err, stdout, stderr) => {
+    if (!err) return done(1);
+    const lines = (String(stderr) + String(stdout) || err.message).trim().split('\n'), fails = lines.filter((l) => /^FAIL/.test(l));
     bad.push('tests/' + f + '\n  ' + (fails.length ? fails : lines.slice(-4)).slice(0, 6).join('\n  '));
+    done(0);
   });
+});
+async function runAll() {
+  const files = fs.readdirSync(__dirname).filter((f) => /\.test\.js$/.test(f)).sort();
+  const queue = files.filter((f) => !ALONE.includes(f)); let ok = 0;
+  const worker = async () => { while (queue.length) { const r = await runTest(queue.shift()); ok += r; } };
+  await Promise.all(Array.from({ length: POOL }, worker));
+  for (const f of files.filter((x) => ALONE.includes(x))) { const r = await runTest(f); ok += r; }
+  if (ok + bad.filter((b) => b.startsWith('tests/')).length !== files.length) bad.push('check.js: some test files were not counted');
   console.log('tests: ' + ok + '/' + files.length + ' files passed');
 }
-if (bad.length) { console.log('CHECK FAIL (' + bad.length + ')\n- ' + bad.join('\n- ')); process.exit(1); }
-console.log('CHECK OK');
+if (process.argv.includes('--all')) runAll().then(finish); else finish();
