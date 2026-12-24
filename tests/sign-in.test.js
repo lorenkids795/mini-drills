@@ -21,13 +21,13 @@ function mkEl(tag) {
 const walk = (e, f) => { f(e); e.children.forEach((c) => walk(c, f)); };
 const text = (e) => { let s = e.textContent || ''; e.children.forEach((c) => { s += text(c); }); return s; };
 
-function boot(fetchFn, cfg, envReply) { // cfg = MD_CONFIG (default production), envReply = what GET /api/env answers
+function boot(fetchFn, cfg, envReply, search) { // cfg = MD_CONFIG (default production), envReply = what GET /api/env answers
   const card = mkEl('div'), host = mkEl('form'); host.setAttribute('id', 'loginForm'); card.appendChild(host);
   const byId = (id) => { let f = null; walk(card, (e) => { if (!f && e.id === id) f = e; }); return f; };
   const doc = { readyState: 'complete', head: mkEl('head'), createElement: mkEl, createTextNode: (s) => { const n = mkEl('#text'); n.textContent = s; return n; },
     getElementById: byId, querySelector: (s) => (s === '#v-login .login' ? card : s === '#loginForm' ? host : null), addEventListener() {} };
   const calls = [];
-  const W = { document: doc, console, Promise, JSON, Object, Array, String, Error, encodeURIComponent, setInterval: () => 0, location: { reload() {} },
+  const W = { document: doc, console, Promise, JSON, Object, Array, String, Error, encodeURIComponent, setInterval: () => 0, location: { reload() {}, search: search || '' },
     sessionStorage: { getItem: () => null, setItem() {}, removeItem() {} }, localStorage: { getItem: () => null, setItem() {}, removeItem() {} },
     MD_CONFIG: cfg || { demo: false, api: '/api', firebase: {} },
     fetch: (url, opt) => { if (url === '/api/env') return Promise.resolve({ ok: true, json: () => Promise.resolve(envReply || { env: 'production', ok: true, problems: [] }) }); calls.push({ url, opt }); return fetchFn ? fetchFn(url, opt) : new Promise(() => {}); } };
@@ -109,17 +109,29 @@ const flush = async () => { for (let i = 0; i < 20; i++) await new Promise((r) =
     answer({ ok: false, json: () => Promise.resolve({ error: 'Wrong email or password.' }) }); await flush();
     assert.strictEqual(b.disabled, false); assert.strictEqual(B.byId('authMsg').textContent, 'Wrong email or password.');
   });
-  await t('first time posts /api/register with nameId after Find; nameId "" on the teacher-added-email path', async () => {
-    let B = boot(NAMES); B.btn('First time here? Create your password').onclick();
-    B.byId('rCode').value = 'AB2C3D4E'; B.btn('Find my class').onclick(); await flush();
-    B.byId('rName').value = 'n1'; B.byId('rEmail').value = 'a@b.c'; B.byId('rPass').value = 'secret1';
-    B.root.children.filter((c) => c.tagName === 'FORM')[1].onsubmit({ preventDefault() {} }); await flush();
-    let k = B.calls.filter((c) => c.url === '/api/register'); assert.strictEqual(k.length, 1); assert.deepStrictEqual(JSON.parse(k[0].opt.body), { nameId: 'n1', email: 'a@b.c', password: 'secret1' });
-    B = boot(NAMES); B.btn('First time here? Create your password').onclick(); B.btn('My teacher already added my email').onclick();
-    assert.strictEqual(B.byId('rCode').attrs.required, undefined); assert.strictEqual(B.byId('rName').attrs.required, undefined);
-    B.byId('rEmail').value = 'a@b.c'; B.byId('rPass').value = 'secret1';
-    B.root.children.filter((c) => c.tagName === 'FORM')[1].onsubmit({ preventDefault() {} }); await flush();
-    k = B.calls.filter((c) => c.url === '/api/register'); assert.strictEqual(k.length, 1); assert.deepStrictEqual(JSON.parse(k[0].opt.body), { nameId: '', email: 'a@b.c', password: 'secret1' });
+  const reg = (B) => B.root.children.filter((c) => c.tagName === 'FORM')[1];
+  const fill = (B) => { B.byId('rName').value = 'n1'; B.byId('rEmail').value = 'a@b.c'; B.byId('rPass').value = 'secret1'; };
+  await t('first time posts /api/register with nameId and the normalised class code; no "teacher added my email" path', async () => {
+    const B = boot(NAMES); B.btn('First time here? Create your password').onclick();
+    B.byId('rCode').value = 'ab2c-3d4e'; B.btn('Find my class').onclick(); await flush(); fill(B); B.byId('rCode').value = 'ab2c 3d4e';
+    reg(B).onsubmit({ preventDefault() {} }); await flush();
+    const k = B.calls.filter((c) => c.url === '/api/register'); assert.strictEqual(k.length, 1); assert.deepStrictEqual(JSON.parse(k[0].opt.body), { nameId: 'n1', code: 'AB2C3D4E', email: 'a@b.c', password: 'secret1' });
+    assert.ok(!/My teacher already added my email|I have a class code/.test(text(B.root)));
+    assert.ok(text(reg(B)).indexOf('Did your teacher add your email already? Ask them for your first password, then sign in.') >= 0);
+    assert.strictEqual(B.byId('rCode').attrs.required, 'required'); assert.strictEqual(B.byId('rName').attrs.required, 'required');
+  });
+  await t('join link: the code of the link is sent with the sign-up', async () => {
+    const B = boot((url) => (url.indexOf('/api/join?') === 0 ? Promise.resolve({ ok: true, json: () => Promise.resolve({ title: 'Class A' }) }) : NAMES(url)), null, null, '?join=ab2c3d4e');
+    await flush(); fill(B); reg(B).onsubmit({ preventDefault() {} }); await flush();
+    const k = B.calls.filter((c) => c.url === '/api/register'); assert.strictEqual(k.length, 1); assert.strictEqual(JSON.parse(k[0].opt.body).code, 'AB2C3D4E');
+  });
+  await t('a refused sign-up shows the server sentence, keeps what was typed and gives the button back', async () => {
+    const MSG = 'We could not create this account. If you already have a password, use Sign in. If not, ask your teacher.';
+    const B = boot((url) => (url === '/api/register' ? Promise.resolve({ ok: false, json: () => Promise.resolve({ error: MSG }) }) : NAMES(url)));
+    B.btn('First time here? Create your password').onclick(); B.byId('rCode').value = 'AB2C3D4E'; B.btn('Find my class').onclick(); await flush(); fill(B);
+    reg(B).onsubmit({ preventDefault() {} }); await flush();
+    assert.strictEqual(B.byId('authMsg').textContent, MSG); assert.strictEqual(B.btn('Create my password').disabled, false);
+    assert.deepStrictEqual(['rCode', 'rName', 'rEmail', 'rPass'].map((id) => B.byId(id).value), ['AB2C3D4E', 'n1', 'a@b.c', 'secret1']);
   });
   await t('no teacher self sign-up anywhere: no setup key field, no "Create your teacher password"; no subtitle; student first time still there', () => {
     const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'md-backend.js'), 'utf8'), html = require('fs').readFileSync(require('path').join(__dirname, '..', 'index.html'), 'utf8');
@@ -129,7 +141,8 @@ const flush = async () => { for (let i = 0; i < 20; i++) await new Promise((r) =
   });
   await t('server: a teacher email (TEACHERS or added by the admin) cannot create its own password, even with the old setup key', () => {
     const S = require('fs').readFileSync(require('path').join(__dirname, '..', 'functions', 'api', '[[path]].js'), 'utf8');
-    assert.ok(/if \(teachers\(env\)\.indexOf\(email\) >= 0 \|\| \(await staffMap\(env\)\)\[email\] \|\| \(await assistMap\(env\)\)\[email\]\) \{\s*return fail\('Teacher accounts are set up by the admin/.test(S));
+    assert.ok(/if \(teachers\(env\)\.indexOf\(email\) >= 0 \|\| \(await staffMap\(env\)\)\[email\] \|\| \(await assistMap\(env\)\)\[email\]\) return fail\(SIGNUP_NO, 409\);/.test(S));
+    assert.ok(/if \(email === adminEmail\(env\) \|\|[^\n]*return fail\(SIGNUP_NO, 409\);/.test(S), 'the admin email too');
     assert.ok(!/body\.setupKey|ADMIN_SETUP_KEY\)\.length/.test(S), 'the setup-key route is gone');
   });
   await t('every input and select has an id and a name (autofill)', () => { const B = boot(); walk(B.root, (e) => { if (e.tagName === 'INPUT' || e.tagName === 'SELECT') { assert.ok(e.id, 'id'); assert.strictEqual(e.attrs.name, e.id); } }); });

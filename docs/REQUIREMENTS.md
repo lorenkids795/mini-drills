@@ -12,7 +12,7 @@
 | FR-A3 | Token ký thật đi qua được route cần đăng nhập (`/api/whoami`, `ai/*`, `hwa/*`, `dictation/*`) | Tất cả | Có | `auth-hardening.test.js` (sau lỗi mục 119) |
 | FR-A4 | Học sinh bị kick không đăng nhập được; app kiểm `/api/status` lúc khởi động và 10 phút/lần | Học sinh | Có | `admin-kick.test.js`, `auth-hardening.test.js` |
 | FR-A5 | Giáo viên bị Remove/kick mất quyền đọc, ghi dữ liệu ngay | Giáo viên | Chưa: phiên cũ vẫn dùng được Firestore (BACKLOG C3) | Không |
-| FR-A6 | Đăng ký học sinh bằng mã lớp; danh sách tên chỉ hiện khi nhập đúng mã | Học sinh | Một phần (roster lộ tên, BACKLOG C1) | `dash-join-mark.test.js`, `auth-hardening.test.js` (`/api/names`) |
+| FR-A6 | Đăng ký học sinh bằng mã lớp; danh sách tên chỉ hiện khi nhập đúng mã | Học sinh | Một phần (roster lộ tên, BACKLOG C1; email không xác minh nên ai có mã lớp vẫn nhận tên người khác, BACKLOG C9) | `dash-join-mark.test.js`, `auth-hardening.test.js` (`/api/names`), `register.test.js` |
 | FR-A7 | Giáo viên không tự đăng ký; mật khẩu do admin đặt | Giáo viên | Có | `auth-hardening.test.js` |
 
 ### 1.2 Bài về nhà
@@ -41,7 +41,7 @@
 ### 1.4 Writing và Speaking
 | Mã | Yêu cầu | Vai trò | Trạng thái | Test phủ |
 |---|---|---|---|---|
-| FR-W1 | Bài chỉ hiện "Submitted" khi cơ sở dữ liệu đã nhận; lỗi thì giữ bản nháp trên máy và có nút Try again | Học sinh | Một phần (bản ghi âm gửi lỗi chỉ giữ trong tab, BACKLOG D6) | `save-safety.test.js` |
+| FR-W1 | Bài chỉ hiện "Submitted" khi cơ sở dữ liệu đã nhận; lỗi thì giữ bản nháp trên máy và có nút Try again | Học sinh | Có (bản ghi âm Speaking giữ trên máy trong IndexedDB) | `save-safety.test.js` |
 | FR-W2 | Bấm Submit hai lần hoặc gửi lại không tạo hai bài; đăng xuất/đổi tài khoản khi đang gửi không cộng XP cho người khác | Học sinh | Có | `save-safety.test.js` |
 | FR-W3 | Ghi âm Speaking tối đa 8 MB; giới hạn lượt theo IP và email | Học sinh | Có (theo code) | Test tay |
 

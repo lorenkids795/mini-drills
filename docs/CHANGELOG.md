@@ -612,3 +612,20 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - **Test mới**: `tests/save-safety.test.js`, `tests/server-reliability.test.js`, `tests/ui-polish.test.js`; `tests/check.js` chạy 4 luồng song song (khoảng 13 s).
    - **Chưa làm**: chưa xem trên trình duyệt thật (390 px, 1280 px, sáng/tối, giảm chuyển động). Cần kiểm theo TESTING.md mục mới.
    - Việc người dùng phải làm: không cần biến môi trường mới. `firestore.rules` không đổi, không cần dán lại.
+123. **Trạng thái đồng bộ, mất mạng, ghi âm Speaking giữ trên máy (24/12/2026, BACKLOG D5, D6, D10, D11)** (`APP_VERSION` `2026-12-24b` → `2026-12-24c`; không đổi API, không đổi rules):
+   - **D5**: bài nộp đang chờ server (hwdone, bài làm) không tính là đã làm, hiện nhãn "Not sent yet" ở Home. Các đường ghi hwdone dùng bản mới nhất kể cả đang chờ, để không đè mất ảnh hay dấu done.
+   - **D11**: nhãn trạng thái chỉ "Up to date" khi server xác nhận. Snapshot chỉ đổi metadata (`pendSnap`, `syncState`) thì không vẽ lại bài đang làm.
+   - **D10**: sau 12 giây chưa có dữ liệu (`netWatch`, `netDraw`) hiện thông báo và nút Reload trong `#netBar`, tự ẩn khi có dữ liệu.
+   - **D6**: bản ghi âm Speaking gửi lỗi giữ trong IndexedDB trên máy (`keepOpen`, `keepAll`, `keepPurge`, `KEEP_DAYS=30`), khóa theo email, mã bản ghi và bài giao. Chỉ khôi phục khi khớp đúng cả ba. Tìm lại qua "Open the recording" (`sp-new`). Bài giao đã đóng chỉ nghe và xóa. Đổi bài giao khi đang ghi bị chặn. Demo không lưu.
+   - **Test mới**: `tests/status-recordings.test.js`. `node tests/check.js` đạt (51/51 file Node, CHECK OK).
+   - **Chưa kiểm**: Firestore thật khi tắt/bật mạng; iPhone Safari; 390 px và giao diện tối trên trình duyệt thật. Chỉ kiểm bằng đọc code và test Node với DOM giả.
+   - Việc người dùng phải làm: không cần biến môi trường, không cần dán lại `firestore.rules`.
+124. **Đăng ký bằng tên + mã lớp, bỏ "My teacher already added my email", C4/C5 (12/2026, BACKLOG C4, C5 cũ)** (spec `docs/specs/2026-12-24-signup-and-profile-ids.md`; `APP_VERSION` `2026-12-24d`, `API_VERSION` `2026-12-24d`):
+   - **Đăng ký** (`/api/register`, `functions/api/[[path]].js` ~910): bắt buộc `nameId` và mã lớp; thiếu `nameId` → 403 trước khi tra cứu. Mọi lỗi liên quan email (không có trong roster, đã có mật khẩu, giáo viên/admin, bị khóa) trả một câu chung. Email trùng slug với người khác bị từ chối. Đăng ký thành công xóa `off:<email>='kicked'`.
+   - **Giao diện**: bỏ nút "My teacher already added my email" (`md-backend.js` `ui()`), thay bằng dòng hướng dẫn hỏi giáo viên mật khẩu đầu tiên.
+   - **Kick** (`functions/api/[[path]].js`): không xóa `profiles` của email khác trùng slug (`tests/server-purge.test.js`). Đặt mật khẩu của học sinh có trong roster xóa `off:<email>='kicked'`; giữ `paused`/`moved`.
+   - **Rules** (`firestore.rules`): hàm `ownId(id, rest)` cho create `hwdone` và `profiles`; `stagingRules` báo `ownId` để xem rules mới đã lên staging chưa.
+   - **Admin › My account › Diagnostics**: nút "Check record IDs" gọi `POST /api/admin/idcheck` (`adminIdCheck`, `index.html` ~9581–9600). Chỉ đọc, không ghi hay xóa gì.
+   - **Test mới**: `tests/register.test.js`, `tests/idcheck-ui.test.js`; sửa `tests/auth-hardening.test.js`, `tests/server-purge.test.js`.
+   - **Chưa kiểm**: rules chưa chạy trên emulator (`tests/rules.emu.js` ngoài bộ chính); chưa xem trên trình duyệt (390 px, sáng/tối); chưa deploy staging.
+   - **Việc người dùng phải làm (Console/Admin)**: (1) staging trước: dán `firestore.rules` mới, kiểm `ownId` trong `stagingRules`; (2) production sau khi staging ổn: dán rules, đặt mật khẩu cho mọi học sinh "No password yet" có sẵn email (Admin › Users); (3) không cần biến môi trường mới.

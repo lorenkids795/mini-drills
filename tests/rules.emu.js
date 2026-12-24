@@ -39,6 +39,23 @@ const VM = (() => { const d = new Date(Date.now() + 7 * 36e5); return d.getUTCFu
   });
   let pass = 0, fail = 0; const out = [];
   const t = async (name, p) => { try { await p; pass++; out.push('PASS ' + name); } catch (e) { fail++; out.push('FAIL ' + name + ' -> ' + (e && e.message || e)); } };
+  // ---- C4: hwdone / profiles can only be CREATED at the writer's own id (slug(email), slug(email)_asgId)
+  const prof = (email) => ({ email, xp: 10 }), rec = (email, asgId) => ({ email, asgId, done: true });
+  await t('C4 profile at own id: accepted', assertSucceeds(setDoc(doc(S, 'profiles/s-x-com'), prof('s@x.com'))));
+  await t("C4 profile at another student's id: refused", assertFails(setDoc(doc(S, 'profiles/p2-x-com'), prof('s@x.com'))));
+  await t('C4 profile at a random id: refused', assertFails(addDoc(collection(S, 'profiles'), prof('s@x.com'))));
+  await t('C4 homework record at own id: accepted', assertSucceeds(setDoc(doc(S, 'hwdone/s-x-com_asgG'), rec('s@x.com', 'asgG'))));
+  await t("C4 homework record at another student's id: refused", assertFails(setDoc(doc(S, 'hwdone/p2-x-com_asgH'), rec('s@x.com', 'asgH'))));
+  await t('C4 homework record at a random id: refused', assertFails(addDoc(collection(S, 'hwdone'), rec('s@x.com', 'asgH'))));
+  await t('C4 homework record whose id names another assignment than its data: refused', assertFails(setDoc(doc(S, 'hwdone/s-x-com_asgH'), rec('s@x.com', 'asgI'))));
+  await t('C4 old profile with another id can still be updated', assertSucceeds(updateDoc(doc(S, 'profiles/s'), { xp: 11 })));
+  await env.withSecurityRulesDisabled(async (c) => { await setDoc(doc(c.firestore(), 'hwdone/oldid'), rec('s@x.com', 'asgB')); });
+  await t('C4 old homework record with another id (open assignment) can still be updated', assertSucceeds(updateDoc(doc(S, 'hwdone/oldid'), { done: false })));
+  // the rules' slug must be the app's slug(), also with special characters at both ends
+  for (const [em, id] of [['an.le+ielts_1@x.com', 'an-le-ielts-1-x-com'], ['_an@x.com', 'an-x-com'], ['an-@x.com', 'an-x-com']]) {
+    await env.withSecurityRulesDisabled(async (c) => { await deleteDoc(doc(c.firestore(), 'profiles/' + id)); });
+    await t('C4 slug of ' + em + ' = ' + id, assertSucceeds(setDoc(doc(as('slug-' + em, { em, role: 'student' }), 'profiles/' + id), prof(em))));
+  }
   // ---- D1a vouchers
   await t('student cannot list all codes', assertFails(getDocs(collection(S, 'codes'))));
   await t('student can list only own codes (to == me)', assertSucceeds(getDocs(query(collection(S, 'codes'), where('to', '==', 's@x.com')))));

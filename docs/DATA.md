@@ -9,11 +9,12 @@
    - **Vai trò ở client**: ở site thật luôn lấy từ `window.MD_USER` (`meFromToken()` trong `findUser()`, `isT` ở Boot). Boot **chờ** `MD_USER` rồi mới `signIn` (khung đăng nhập hiện "Signing you in…" qua `#v-login[data-wait]`). `CFG.teachers` chỉ còn dùng cho demo.
    - **Admin**: lần đăng nhập đầu tạo `acct:` từ `ADMIN_PASSWORD` (`seedAdmin`). Login trả thêm `adminKey` (KV `adm:<key>`, 12 giờ), lưu ở `sessionStorage['md-akey']`, gửi bằng header `X-Admin-Key`. Hết hạn → tab Admin hiện ô "Enter your admin password to continue" (`/api/admin/unlock`).
    - **Tạm khóa / đổi email / kick**: KV `off:<email>` = `'1'`, `'moved:<email mới>'` hoặc `'kicked'`. Trong Users, học sinh có nút **Kick** (không còn nút Pause). Login từ chối; `md-backend.js` gọi `GET /api/status?em=` lúc khởi động và 10 phút/lần, bị khóa thì `signOut()` và hiện lý do (`sessionStorage['md-ended']`).
-   - Học sinh đăng ký lần đầu: chọn lớp, chọn tên (từ collection `names` chưa có ai nhận), rồi nhập email và mật khẩu. Server đặt `names/{id}.claimed=true` (có precondition `updateTime`) và tạo `roster/{email}`.
+   - Học sinh đăng ký lần đầu: chọn lớp, chọn tên (từ collection `names` chưa có ai nhận), nhập mã lớp, email và mật khẩu. `/api/register` bắt buộc `nameId` và mã lớp; thiếu thì từ chối trước khi tra cứu, nên mọi email trả như nhau. Mọi lỗi liên quan email (không có trong roster, đã có mật khẩu, là giáo viên/admin, bị khóa tạm) trả cùng một câu. Email trùng slug với người khác bị từ chối. Server đặt `names/{id}.claimed=true` (có precondition `updateTime`), tạo `roster/{email}`, đặt mật khẩu, và xóa `off:<email>='kicked'` nếu có (học sinh bị Kick rồi thêm lại). Không còn nút "My teacher already added my email": học sinh có email trong roster nhưng chưa có mật khẩu thì giáo viên/admin đặt mật khẩu đầu tiên.
    - Giáo viên: email trong biến `TEACHERS` hoặc do admin thêm (KV `staff`). **Mật khẩu chỉ do admin đặt** (Admin › Teachers / Users › Change password); `/api/register` từ chối mọi email giáo viên (403), không còn đường `ADMIN_SETUP_KEY` (mục 7.70).
    - Giới hạn thử: sai 10 lần thì khóa 15 phút; tối đa 30 lần đăng ký mỗi IP mỗi giờ.
 3. **Realtime**: ở phần Boot, app mở `onSnapshot` cho các collection. Teacher đọc tất cả; student đọc `where('email','==',myEm)` qua helper `own(col)`. Mỗi snapshot cập nhật một mảng `xxxDocs` rồi gọi `refreshLive()`, hàm này vẽ lại tab đang mở. Không vẽ lại khi người dùng đang gõ trong input.
 4. **Dự phòng**: khi ghi Firestore lỗi, dữ liệu được giữ trong mảng `local*` và một số cấu hình lưu localStorage. Ghi dữ liệu theo mẫu: `if(dbh)dbh.collection('x').add(rec).then(ok,fallback);else fallback();`
+5. **Lưu trên máy (IndexedDB)**: bản ghi âm Speaking gửi lỗi được giữ trong IndexedDB (`keepOpen`, `keepAll`, `keepPurge`, `KEEP_DAYS=30`), khóa theo email, mã bản ghi và bài giao. Chỉ khôi phục khi khớp đúng cả ba; khi bài được server nhận thì xóa. Demo không lưu. Trình duyệt không có IndexedDB thì không ghi được. Bài trắc nghiệm chưa gửi chưa có lưu tạm (BACKLOG D12).
 
 ### Endpoint `/api` và KV
 
@@ -23,7 +24,7 @@
 | GET | `/api/status` | cần `Authorization: Bearer <ID token>`, chỉ trả trạng thái của chính email trong token (`verifyIdToken`, bỏ qua `?em=`); không token → `{ok}`. `{ok}` / `{off}` / `{moved}` / `{kicked}` (MD-6) |
 | GET | `/api/join?code=` | (11/2026) mã tham gia lớp 8 ký tự → `{cls, title}` (`joinLookup`, đọc `classes` có `code` bằng `fsQueryDocs`; sai dạng 400, không có 404, lớp Archived 410, 60 lần/IP/giờ KV `jn:<ip>`). **Chỉ đọc**, không ghi thành viên |
 | POST | `/api/whoami` | (11/2026) `Authorization: Bearer <ID token>` → `{role, adm}` = vai trò server cho email này **lúc này** (`roleOf`; không có → `role:''`, `code:'norole'`). `md-backend.js` so với claims của token trước khi mở app (mục 84) |
-| POST | `/api/login`, `/api/register` | đăng nhập, đăng ký (admin nhận thêm `adminKey`) |
+| POST | `/api/login`, `/api/register` | đăng nhập, đăng ký (`/api/register`: `{nameId, code, email, password}`, thiếu `nameId` → 403; admin nhận thêm `adminKey`) |
 | POST | `/api/reset` | form cũ của giáo viên (xác thực bằng mật khẩu giáo viên); **chỉ đổi được mật khẩu học sinh** (giáo viên/admin → 403) |
 | POST | `/api/admin/unlock` | `{password}` → `adminKey` mới |
 | POST | `/api/admin/users` | mọi tài khoản + `status` (`active`/`paused`/`moved`) + `hasPassword` |
@@ -37,6 +38,7 @@
 | POST | `/api/admin/aitest` | `{text, task}`: admin thử một bài bất kỳ với Gemini thật (cùng `AI_PROMPT`, `AI_SCHEMA`, `cleanAi`), **không ghi gì**, không tốn lượt HS; trả `{ai, ms, model, raw, dropped}`. KV `aitest:<ngày>`, 200/ngày. Frontend: Admin → AI test (`AT`, `adAiTestHTML`, `adAiTestRun`; demo dùng `demoCorrections`) |
 | POST | `/api/admin/tester` | `{op:'create', email, name, cls, password}` = tạo tài khoản học sinh thử nghiệm (`roster/{email}` có `tester:true`, không cần dòng trong Sheet, mật khẩu do admin gõ); `{op:'set', email, on}` = bật/tắt cờ `tester` (tìm bằng `rosterRow`) |
 | POST | `/api/admin/teachers` | `{op, name, email, password}`, `op` = `'add'` hoặc `'remove'` |
+| POST | `/api/admin/idcheck` | `{}` + `X-Admin-Key`, **chỉ đọc** (`adminIdCheck`): tìm `profiles` và bài về nhà có id không khớp email chủ. Không ghi, không xóa. Nút "Check record IDs" ở Admin › My account › Diagnostics |
 | POST | `/api/audio?kind=speaking\|feedback\|lesson` | body = file nhị phân, `Content-Type` = loại audio (`audio/webm`, `ogg`, `mp4`, `mpeg`, `wav`, `x-m4a`), tối đa 8 MB → `{id, url:'/api/audio/<id>', size}`. `speaking`: cần `Authorization: Bearer <ID token>` (đã đăng nhập), 20 lần/IP/giờ (KV `aup:<ip>`) và 20 lần/email/giờ (KV `aue:<email>`), lưu 365 ngày. `feedback`/`lesson`: cần `X-Staff-Key`, không hết hạn |
 | GET/HEAD | `/api/audio/<id>` | trả file đúng `Content-Type`, `Accept-Ranges: bytes`, **hỗ trợ `Range` (206/416)** cho Safari/iPhone; `Cache-Control: private, max-age=31536000, immutable`; không có → 404 |
 | POST | `/api/ai/lesson` | `{title, transcript, questions?, prompt, tzo}` + `X-Staff-Key`: Gemini viết bài Listening 5 giai đoạn. `prompt` do app gửi (= preset `l5`: `LPROMPT` hoặc template admin đã lưu) để **chỉ có một bản prompt**. Server kiểm sơ bộ đủ 5 khóa `stage_*` (`LESSON_KEYS`), thiếu `material` thì lấy transcript; kiểm đầy đủ do client (`parseLesson`). KV `ail:<email>:<ngày>`, 30/ngày |
@@ -119,7 +121,7 @@ Prompt AI (`AI_PROMPT`) và schema (`AI_SCHEMA`) nằm ở server, không ở cl
 
 **Khóa đăng nhập (MD-5, 12/2026)**: `checkPassword(env,email,pw,ip)` dùng 3 bộ đếm KV: `rl:<email>:<ip>` (10 lần/15 phút), `rlip:<ip>` (50 lần/giờ, mọi email), `rlg:<email>` (100 lần/giờ, mọi mạng). Đúng mật khẩu chỉ xóa `rl:<email>:<ip>`. `clearLocks(env,email)` (admin reset/mở khóa/kick) xóa `rlg:`, `rl:<email>` cũ và mọi `rl:<email>:*` (dùng `MD_KV.list`).
 
-**Rủi ro đã biết (không đổi nếu chưa duyệt)**: người cùng mạng (cùng Wi-Fi) vẫn khóa tạm được nhau; `/api/register` với `nameId` không kiểm mã lớp (phải biết id); `/api/env` công khai project/branch/sha (không có bí mật).
+**Rủi ro đã biết (không đổi nếu chưa duyệt)**: người cùng mạng (cùng Wi-Fi) vẫn khóa tạm được nhau; `/api/register` yêu cầu mã lớp nhưng không xác minh email: ai có mã lớp vẫn nhận được tên chưa đăng ký của bạn khác (BACKLOG C9); `/api/env` công khai project/branch/sha (không có bí mật).
 
 **Dictation xóa mềm (12/2026)**: `dlLessons/<lid>.deleted=true` (+ `deletedTs`, `deletedBy`) = bài bị admin xóa; không xóa phiên bản hay bài làm học sinh. Khôi phục: xóa trường `deleted` (và Publish lại nếu cần).
 

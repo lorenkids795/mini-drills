@@ -33,7 +33,7 @@ function boot(DB, kv, pageSize) {
       list: async (o) => { const all = Object.keys(KV).filter((k) => k.indexOf(o.prefix) === 0).sort().filter((k) => !o.cursor || k > o.cursor), ps = pageSize || 1000, page = all.slice(0, ps);
         return { keys: page.map((name) => ({ name })), list_complete: all.length <= ps, cursor: page.length ? page[page.length - 1] : undefined }; } } };
   const ctx = vm.createContext({ fetch, console: { log() {}, error() {} }, Response: class { constructor(b, o) { this.body = b; this.status = (o && o.status) || 200; } }, URL, TextEncoder, TextDecoder, crypto: globalThis.crypto, atob, btoa, setTimeout, Date, Math, JSON });
-  vm.runInContext(SRC + '\n;this.T={idUser,checkPassword,clearLocks,savePassword,onRequest,setWho:function(w){verifyIdToken=async function(){return w}},setKeys:function(k){FB_KEYS=k;FB_KEYS_AT=Date.now()}};accessToken=async()=>"tok";', ctx, { filename: 'server.js' });
+  vm.runInContext(SRC + '\n;this.T={idUser,checkPassword,clearLocks,savePassword,onRequest,resetPassword,adminPassword,setWho:function(w){verifyIdToken=async function(){return w}},setKeys:function(k){FB_KEYS=k;FB_KEYS_AT=Date.now()}};accessToken=async()=>"tok";', ctx, { filename: 'server.js' });
   return { T: ctx.T, env, DB, KV, puts, parse: (r) => JSON.parse(r.body) };
 }
 const req = (url, headers) => ({ url: 'https://x.test' + url, method: 'GET', headers: { get: (k) => (headers && headers[k]) || null } });
@@ -151,6 +151,20 @@ const wrong = async (B, em, ip, n) => { for (let i = 0; i < n; i++) await B.T.ch
     assert.strictEqual((await who(await token({ em: E, exp: now - 100 }))).status, 401, 'expired');
     const p = good.split('.'); p[1] = b64(JSON.stringify({ aud: 'p1', iss: 'https://securetoken.google.com/p1', sub: 'x', iat: now, exp: now + 3600, em: 'admin@x.com' }));
     assert.strictEqual((await who(p.join('.'))).status, 401, 'forged');
+  });
+  // ---- a password set by a teacher / admin lifts off:=kicked (student added again by CSV), never paused / moved
+  await t('reset and admin/password clear off:<email>=kicked of a listed student, keep paused / moved', async () => {
+    const DB = () => ({ roster: { [E]: { email: E, name: 'Stu', cls: '17h', role: 'student' } } });
+    for (const how of ['reset', 'admin']) {
+      for (const [off, left] of [['kicked', undefined], ['1', '1'], ['moved:n@x.com', 'moved:n@x.com']]) {
+        const B = boot(DB(), { 'off:stu@x.com': off, staff: JSON.stringify({ 't@x.com': { name: 'T' } }) });
+        await B.T.savePassword(B.env, 't@x.com', 'teacher-pw');
+        const r = how === 'reset' ? await B.T.resetPassword(B.env, { email: 't@x.com', password: 'teacher-pw', target: E, newPassword: 'first-pw' }, '1.1.1.1')
+          : await B.T.adminPassword(B.env, { email: E, newPassword: 'first-pw' }, '1.1.1.1');
+        assert.strictEqual(r.status, 200, how + ' ' + off + ' ' + r.body); assert.strictEqual(B.KV['off:stu@x.com'], left, how + ' ' + off);
+        assert.strictEqual(await B.T.checkPassword(B.env, E, 'first-pw', '1.1.1.1'), 'ok');
+      }
+    }
   });
   await t('API_VERSION bumped', () => { { const m = /const API_VERSION = '(\d{4}-\d{2}-\d{2}[a-z]?)'/.exec(SRC); assert.ok(m && m[1] >= '2026-12-23a', 'API_VERSION at least 2026-12-23a'); }; });
 

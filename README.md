@@ -87,13 +87,13 @@ Cloudflare có thể chạy `/api` ở máy chủ thuộc khu vực Gemini chặ
 ## 4. Dùng
 - Giáo viên: admin đặt mật khẩu ở Admin › Teachers (hoặc Users › Change password) rồi đưa cho giáo viên → giáo viên mở site → **Teacher sign in**.
 - Tab **Students** → dán danh sách CSV với cột `name, course, class` → Import. Học sinh tự chọn tên trên trang đăng nhập.
-- Nếu đã biết email học sinh, thêm cột `email`: học sinh bấm "My teacher already added my email" để đặt mật khẩu.
+- Nếu đã biết email học sinh, thêm cột `email`. Học sinh có email nhưng chưa có mật khẩu (Admin › Users, nhãn "No password yet") thì admin đặt mật khẩu đầu tiên cho em rồi đưa cho học sinh; học sinh đăng nhập ở **Sign in**.
 - Audio nghe: ở tab **Create** → Listening → khung **Audio** → Upload a file (mp3/m4a/wav, tối đa 8 MB) hoặc Record. Audio tự gắn vào bài. Cách cũ (bỏ mp3 vào thư mục `audio/` và ghi `"audio_url": "audio/ten-file.mp3"`) vẫn dùng được.
 - Bài Reading 4 giai đoạn: Create → tab **Reading** → dán bài đọc → **Generate reading lesson** → kiểm tra preview → chọn Book, Test → Add.
 - Bài Listening 5 giai đoạn: Create → Listening → 5-stage lesson → (có audio thì bấm **Transcribe from audio**) → dán/sửa transcript → **Generate 5-stage lesson** → kiểm tra preview → Add.
 
 ## Giới hạn
-- Học sinh nhập email tự do: ai có mã lớp thì có thể đăng ký trước tên của bạn khác trong lớp. Giáo viên kiểm tra tab Students nếu thấy lạ.
+- Học sinh nhập email tự do, email không được xác minh: ai có mã lớp thì có thể đăng ký trước tên của bạn khác trong lớp. Đăng ký bắt buộc chọn tên và nhập mã lớp; email trùng với người khác bị từ chối. Giáo viên kiểm tra tab Students nếu thấy lạ (BACKLOG C9).
 - Danh sách tên chưa đăng ký không còn công khai: phải nhập đúng **mã lớp** mới thấy tên của lớp đó (không kèm email). Lớp chưa có mã thì giáo viên bấm Class settings → Join link → Create join link. Ai có mã đều xem được các tên này, nên chỉ gửi mã cho lớp.
 - Sau khi giáo viên đổi mật khẩu, thiết bị đang đăng nhập sẵn của học sinh vẫn dùng tiếp được. (Muốn đẩy thiết bị ra: admin bấm Pause, tối đa 10 phút.)
 - AI chữa lỗi Writing chạy trên site thật (cần `GEMINI_KEY`). Tra từ bằng AI (`/api/ai/lookup`) chạy trên site thật, 30 lượt/ngày mỗi học sinh. Chưa có email nhắc (ô nhắc 20:00 đã bỏ, xem CHANGELOG 120).

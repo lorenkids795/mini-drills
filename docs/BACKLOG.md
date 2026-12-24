@@ -31,20 +31,19 @@
 | C1 | `roster` lộ tên + email | Mọi người đã đăng nhập đọc được cả bảng (`firestore.rules`, `allow read: if signedIn()`) | L |
 | C2 | Điểm tự chấm và XP | Trình duyệt học sinh tính rồi ghi; người biết viết script cộng được XP | L |
 | C3 | Thu hồi phiên giáo viên bị remove/kick | Phiên cũ vẫn đọc, ghi được Firestore vì rules chỉ xét claims. Cần thu hồi token (identitytoolkit `validSince`, cần quyền service account). Chủ dự án quyết | L |
-| C4 | Rules `hwdone`/`profiles` create không ràng buộc id theo slug | Người khác có thể chiếm id trước. Cần đổi rules và dán lên Console (staging trước) | M |
-| C5 | Đăng ký không cần mã lớp khi email đã có trong roster | Liên quan C1; cần chặn để roster là nguồn duy nhất | M |
+| C6 | `classes.code` đọc được bởi mọi người đăng nhập | Ai đăng nhập đọc được mã lớp, nên không còn là bí mật của lớp. Liên quan C1 | M |
+| C7 | `cards` create không ràng buộc id | Không ràng buộc id theo slug như `hwdone`/`profiles` (đã làm ở C4 cũ). Cần đổi rules, dán Console (staging trước) | M |
+| C8 | Hai email trùng slug vẫn dùng chung chỗ lưu | Đăng ký đồng thời có thể lọt dù đã có kiểm tra trùng slug. Cần ràng buộc ở server | M |
+| C9 | Đăng ký không xác minh email | Ai có mã lớp nhận được tên chưa đăng ký của bạn khác. Cần xác minh email hoặc duyệt tay | L |
 
 ## D. Kiểm và dọn
 | Mã | Việc | Hiện trạng | Cỡ |
 |---|---|---|---|
 | D1 | Test tay | TESTING.md còn hơn 560 ô chưa đánh dấu. Nên rút thành một danh sách ngắn theo vai trò | M |
-| D2 | Việc trên Console | Repo không cho biết đã làm chưa: dán `firestore.rules` bản mới nhất, chạy Voucher check (CHANGELOG 89). Chủ dự án xác nhận | – |
+| D2 | Việc trên Console | Repo không cho biết đã làm chưa: dán `firestore.rules` bản mới nhất (bản có `ownId`, chưa dán; staging trước), đặt mật khẩu cho học sinh "No password yet", chạy Voucher check (CHANGELOG 89). `tests/rules.emu.js` chưa chạy trên emulator. Chủ dự án xác nhận | – |
 | D3 | Nhánh git cũ | Đã nằm hết trong `main`: `feat/create-student-preview`, `feature/dictation-lab`, `feature/extra-tab`, `phase-b`, `sec/md-5-6`, `static-output` | S |
 | D4 | `ai-worker.js` | DEPRECATED, chờ đồng ý xóa | S |
-| D5 | Home tạm tính bài đang chờ gửi là đã làm | Sai với học sinh khi bài chưa được server nhận | S |
-| D6 | Bản ghi âm gửi lỗi chỉ giữ trong bộ nhớ tab | Đóng tab là mất. Cần lưu tạm bền hơn hoặc báo rõ | M |
 | D7 | Bài Dictation cũ có `dlSubs` nhưng thiếu `attempts` | Có thể còn sót từ trước mục 122 (giáo viên không thấy bài). Cần op admin xem trước rồi tạo bù từ `dlSubs.record` | M |
 | D8 | Font-size và style inline viết cứng | Gom về token `--fs-*` (CLAUDE.md mục 5) | S |
 | D9 | Kiểm trình duyệt thật và khoảng trống test | Xem mục mới trong TESTING.md. Chưa có test cho `rateCard`, `errRate`, `markDaily`, `rollStreak`, Daily | M |
-| D10 | Loading đứng mãi khi mất mạng ngay lúc mở trang | SDK không báo lỗi; nên hiện nút Reload sau 10–15 giây | S |
-| D11 | Nhãn trạng thái có thể ghi "saved" khi bài làm đọc từ cache | Callback `attempts` ở Boot gọi `setStatus('saved')` | S |
+| D12 | Bài trắc nghiệm chưa gửi được vẫn mất khi đóng tab | Không có Firestore persistence; cần lưu tạm trên máy như bản ghi âm Speaking (IndexedDB) | M |

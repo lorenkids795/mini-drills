@@ -1780,7 +1780,11 @@ p.empty::before{content:"";display:block;width:36px;height:36px;margin:0 auto va
 .netbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2);margin:var(--sp-5) 0 0}
 .netbar.bad{background:var(--bad-bg);color:var(--bad)}
 .netbar .btn{color:var(--ink)}
-.status[data-off="1"]::after{content:"Not synced";margin-left:var(--sp-2);font-size:var(--fs-xs);font-weight:600;color:var(--ink)}
+.status[data-off="1"]::after,.status[data-s="send"]::after,.status[data-s="unsent"]::after,.status[data-s="cache"]::after{content:"Not saved";margin-left:var(--sp-2);font-size:var(--fs-xs);font-weight:600;color:var(--ink)}
+.status[data-s="send"]::after{content:"Sending…"}.status[data-s="unsent"]::after{content:"Not sent yet"}.status[data-s="cache"]::after{content:"Not synced"}
+.status[data-s="send"] i{background:var(--accent)}.status[data-s="unsent"] i,.status[data-s="cache"] i{background:var(--more)}
+.lrow .pc.wait{color:var(--ink)}.pc.wait svg{width:14px;height:14px;margin-right:var(--sp-1);vertical-align:-2px;color:var(--warn)}
+.recdel{margin-left:auto;color:var(--bad);min-height:44px;min-width:44px}
 #waitReload{display:none}
 #v-login[data-wait="slow"] .login::before{content:'Still signing in\2026'}
 #v-login[data-wait="slow"] .login>#waitReload{display:inline-flex;margin-top:var(--sp-5)}
@@ -1864,7 +1868,7 @@ p.empty::before{content:"";display:block;width:36px;height:36px;margin:0 auto va
       <h3>Class list</h3>
       <p class="h" id="sheetNote" hidden>Class list comes from Google Sheet (managed by Admin). New students pick their class and name from the Sheet on the sign-in page. <button class="btn sm" type="button" data-act="ad-open-sheet" id="sheetNoteBtn" hidden>Open Admin › Google Sheet</button></p>
       <div id="csvBox">
-      <p class="h">Paste your class list as CSV. Columns: <span class="mono">name, course, class</span> (course is optional). Each student then picks their class and name on the sign-in page and sets their own email and password. If you already know a student's email, add an <span class="mono">email</span> column and fill it in for that student.</p>
+      <p class="h">Paste your class list as CSV. Columns: <span class="mono">name, course, class</span> (course is optional). Students without an email pick their class and name on the sign-in page and set their own password. If you know a student's email, add an <span class="mono">email</span> column: you then set that student's first password.</p>
       <textarea class="csv" id="csvIn" spellcheck="false" aria-label="CSV text" placeholder="name,course,class&#10;Nguyen Van An,Foundation,Class 6.0-A&#10;Tran Thi Binh,Foundation,Class 6.0-A"></textarea>
       <div class="actions"><button class="btn pri" type="button" data-act="import-csv">Import list</button><span class="saved" id="rMsg" aria-live="polite"></span></div>
       </div>
@@ -1904,7 +1908,7 @@ p.empty::before{content:"";display:block;width:36px;height:36px;margin:0 auto va
 </div>
 
 <script src="md-config.js?v=2026-11-04b"></script>
-<script src="md-backend.js?v=2026-12-24a"></script>
+<script src="md-backend.js?v=2026-12-24d"></script>
 <script src="md-chart.js?v=2026-11-04b"></script><script src="md-hw.js?v=2026-11-12a"></script>
 <script src="lm-content.js?v=2026-11-04b"></script>
 <script src="lm-engine.js?v=2026-11-04b"></script>
@@ -2163,7 +2167,7 @@ function clsOk(c){var l=myCls();return !l||l.indexOf(c)>=0}
 function myClsNote(){return U&&U.role==='teacher'&&!U.adm&&!myCls()?'<p class="banner">No class has your name ('+esc(U.name)+') in the Google Sheet column "Giáo viên" yet, so every class is shown. Ask the admin to make the name in the Sheet match your teacher name.</p>':''}
 
 /* ---------- State ---------- */
-var dbh=null,dbReady=false,attemptDocs=[],localAttempts=[],sampleData=[],asgDocs=[],localAsg=[],passDocs=[],localPass=[],samplePass=[],gradesLocal={},PASSCONF=null,hwdoneDocs=[],localHwdone=[],NEEDTIME={},DONEMSG={};
+var dbh=null,dbReady=false,attemptDocs=[],localAttempts=[],sampleData=[],asgDocs=[],localAsg=[],passDocs=[],localPass=[],samplePass=[],gradesLocal={},PASSCONF=null,hwdoneDocs=[],hwSeen=null,localHwdone=[],NEEDTIME={},DONEMSG={};
 var U=null,TAB='library',NAV={book:null,test:null,skill:null,ex:null};
 var done=false,PANE='q',timerId=null,demoWav=null;
 var F={course:'all',cls:'all',stu:'all',month:'all',year:'all',sample:DEMO,sel:null,tab:'overview'};
@@ -2179,20 +2183,59 @@ function liveHTML(ks,empty){var s=liveState(ks);return s==='ok'?empty:s==='load'
 /* Listeners ask for metadata changes so that an EMPTY answer from the cache (offline) is not taken for "there is nothing": the server's
    confirmation of the same empty result only arrives as a metadata-only change. Once received, such changes are ignored (no redraw). */
 var SNAPOPT={includeMetadataChanges:true};
-function snap(key,next){return function(s){
+function snap(key,next){if(SNAPK.indexOf(key)<0)SNAPK.push(key);return function(s){
   var had=LIVE[key]===1;
   if(had&&s.docChanges&&!s.docChanges().length)return;
   if(!had&&!(s.metadata&&s.metadata.fromCache&&!s.docs.length))LIVE[key]=1;
+  netSettle();
   next(s)}}
-function netDraw(){var el=$('#netBar');if(!el)return;var bad=Object.keys(LIVE).some(function(k){return LIVE[k]===-1}),btn='<button type="button" class="btn sm" data-act="ux-reload">Reload</button>';el.hidden=!(NETOFF||bad);
-  el.innerHTML=NETOFF?'<div class="banner netbar bad" role="alert"><span><b>Offline.</b> New work stays in this window only and is not saved. Check your internet, then reload.</span>'+btn+'</div>':bad?'<div class="banner netbar" role="alert"><span>Some information could not be loaded.</span>'+btn+'</div>':''}
+/* Writes the server has not confirmed yet (hasPendingWrites). The student's own attempts are marked _pending, so they never count as done;
+   an unconfirmed hwdone record is replaced by its last confirmed version (HWWAIT = the screenshots only the unconfirmed one has).
+   ATTOK = ids the server has confirmed once (a later small update of the same document does not make it "pending" again).
+   The confirmation is a metadata-only change, which snap() ignores: a changed set of pending ids is passed through anyway. */
+var ATTOK={},HWOK={},HWWAIT={},SYNC={cache:false,att:false,hw:false};
+function isPend(d){return !!(d.metadata&&d.metadata.hasPendingWrites)}
+function attDocs(s){return s.docs.map(function(d){var o=Object.assign({id:d.id,docId:d.id},d.data());
+  if(!isPend(d))ATTOK[d.id]=1;else if(!ATTOK[d.id])o._pending=1;
+  return o})}
+function hwDocs(s){HWWAIT={};var out=[];s.docs.forEach(function(d){var o=Object.assign({id:d.id,docId:d.id},d.data());
+  if(!isPend(d)){HWOK[d.id]=o;return out.push(o)}
+  var was=HWOK[d.id],had=was?hwShots(was):{},now=hwShots(o),k=o.asgId;
+  Object.keys(now).forEach(function(x){if(!had[x]||had[x].url!==now[x].url)(HWWAIT[k]||(HWWAIT[k]={}))[x]=1});
+  if(was)out.push(was)});return out}
+// key = 'att' or 'hwdone': note what is still unconfirmed (and, for attempts, whether this is the cache), then hand the snapshot on
+function pendSnap(key,apply){var inner=snap(key,function(s){apply(s);refreshLive()}),sig='';return function(s){
+  var ns=s.docs.filter(isPend).map(function(d){return d.id}).join(),changed=ns!==sig;sig=ns;
+  if(key==='att'){SYNC.att=!!ns;SYNC.cache=!!(s.metadata&&s.metadata.fromCache)}else SYNC.hw=!!ns;
+  if(key==='att')setStatus('saved');else syncDraw();
+  // only the server's confirmation (no document changed): take the new data, redraw nothing but the Home rows that show "Not sent yet"
+  if(changed&&LIVE[key]===1&&s.docChanges&&!s.docChanges().length){apply(s);return pendRedraw()}
+  inner(s)}}
+function pendRedraw(){if(!U||U.role!=='student'||TAB!=='library'||NAV.ex||NAV.daily)return;if(libTyping())LIBD=true;else renderLib()}
+// what "saved" really means now. local (a lost listener) is decided by the caller.
+function syncState(){var p=SYNC.att||SYNC.hw||Object.keys(PENDSUB||{}).some(function(k){return PENDSUB[k].busy});
+  return p&&SYNC.cache?'unsent':SYNC.cache?'cache':p?'send':'saved'}
+// did the server receive this attempt? (demo / no database: what is on this device is all there is)
+function received(a){return !a._pending&&!(DBON&&!DEMO&&String(a.id).indexOf('local-')===0)}
+/* offline when the page opens: the SDK reports no error and "Loading" would stay for ever. After 12 s without the data: say so, with Reload.
+   It hides itself as soon as the data arrives. */
+var SNAPK=[],SLOW=false,SLOWT=0,NETHTML='';
+function netWaiting(){return (!dbReady&&!!(window.MD_USER||lsGet('md-email')))||SNAPK.some(function(k){return !LIVE[k]})}
+function netWatch(){SLOW=false;clearTimeout(SLOWT);SLOWT=setTimeout(function(){SLOWT=0;SLOW=true;netDraw()},12000)}
+function netSettle(){if(netWaiting())return;if(SLOWT){clearTimeout(SLOWT);SLOWT=0}if(SLOW){SLOW=false;netDraw()}}
+function netDraw(){var el=$('#netBar');if(!el)return;var bad=Object.keys(LIVE).some(function(k){return LIVE[k]===-1}),lg=$('#v-login'),slow=SLOW&&netWaiting()&&!(lg&&lg.getAttribute('data-wait')!=null),btn='<button type="button" class="btn sm" data-act="ux-reload">Reload</button>';el.hidden=!(NETOFF||bad||slow);
+  var h=NETOFF?'<div class="banner netbar bad" role="alert"><span><b>Offline.</b> New work stays in this window only and is not saved. Check your internet, then reload.</span>'+btn+'</div>':bad?'<div class="banner netbar" role="alert"><span>Some information could not be loaded.</span>'+btn+'</div>':slow?'<div class="banner netbar" role="alert"><span>Still loading. Check your internet.</span>'+btn+'</div>':'';
+  if(h!==NETHTML){el.innerHTML=h;NETHTML=h}} /* rewritten only when it changes: no repeated announcement, focus stays on Reload */
+var STTXT={saved:'Up to date. Your work is saved on the server.',send:'Sending your work. Keep this tab open.',unsent:'No connection. Keep this tab open until your work is sent.',cache:'Showing the last data received. It may be out of date.',local:'Not connected. New work is not saved.',wait:'Connecting…'};
 function setStatus(s){
-  var el=$('#status'),prev=el.getAttribute('data-s');s=(s==='saved'||s==='local')?s:'wait';el.setAttribute('data-s',s);
+  var el=$('#status'),prev=el.getAttribute('data-s');s=s==='saved'?syncState():s==='local'?'local':'wait';el.setAttribute('data-s',s);
   var sp=$('span',el);if(sp)sp.textContent='';
-  el.title={saved:'Connected. Results save automatically.',local:'No data store. Results are kept for this session only.',wait:'Connecting…'}[s];
+  el.title=STTXT[s];
   el.setAttribute('role','img');el.setAttribute('aria-label',el.title);el.setAttribute('data-off',s==='local'&&!DEMO?'1':'');
-  if(prev==='saved'&&s==='local'&&!DEMO)toast('Connection lost. Changes are kept on this device only.');
+  if(prev&&prev!=='wait'&&prev!=='local'&&s==='local'&&!DEMO)toast('Connection lost. New work is not saved.');
 }
+// after a write starts or ends: refresh the label, unless there is no connection state to refine
+function syncDraw(){var el=$('#status'),p=el&&el.getAttribute('data-s');if(p&&p!=='wait'&&p!=='local')setStatus('saved')}
 
 /* ---------- Sample data ---------- */
 var BASE={'Numbers & units':.42,'Spelling':.36,'Self-correction trap':.5,'Times & days':.3,'Listening vocabulary':.24,'Detail':.2,'Inference':.3,'T/F/NG':.5,'Matching information':.4,'Paraphrase':.35,'Gap fill':.33,'Multiple choice':.3,'Matching':.38};
@@ -2215,7 +2258,7 @@ function makeSample(){
 
 /* ---------- Attempts and progress ---------- */
 function attemptsOf(email){var me=nEm(email),a=realAttempts().filter(function(x){return nEm(x.email)===me});if(isDemoStudent(email))a=a.concat(sampleData.filter(function(x){return x.email===email}));return a}
-function doneMap(email,since,until){var m={};attemptsOf(email).forEach(function(a){if(since&&a.ts<since)return;if(until&&a.ts>until)return;var o=m[a.ex]||(m[a.ex]={best:0,total:a.total,n:0,band:null});o.best=Math.max(o.best,a.score);o.total=a.total;o.n++;var g=gradeOf(a);if(g)o.band=g.overall});return m}
+function doneMap(email,since,until){var m={};attemptsOf(email).filter(received).forEach(function(a){if(since&&a.ts<since)return;if(until&&a.ts>until)return;var o=m[a.ex]||(m[a.ex]={best:0,total:a.total,n:0,band:null});o.best=Math.max(o.best,a.score);o.total=a.total;o.n++;var g=gradeOf(a);if(g)o.band=g.overall});return m}
 function prog(ids,dm){var d=ids.filter(function(i){return dm[i]}).length;return {d:d,t:ids.length,p:ids.length?Math.round(d/ids.length*100):0}}
 function allIdsBook(b){var o=[];testsOf(b).forEach(function(t){SKILLS.forEach(function(s){o=o.concat(exIds(b,t,s))})});return o}
 function allIdsTest(b,t){var o=[];SKILLS.forEach(function(s){o=o.concat(exIds(b,t,s))});return o}
@@ -2246,7 +2289,9 @@ function asgSummary(a){var n=normAsg(a),k=n.ex.filter(exOf).length,x=n.ext.lengt
 function safeLink(u){u=String(u||'').trim();return /^https?:\/\/[^\s<>"']+$/i.test(u)?u:''}
 // the student's proof for an external assignment = the hwdone record with a screenshot (one source of truth for "submitted")
 function upsertHwdone(did,rec){localHwdone=localHwdone.filter(function(x){return x.id!==did});localHwdone.push(Object.assign({id:did},rec))}
-function hwRec(email,id){var r=hwdoneDocs.concat(localHwdone).filter(function(d){return d.email===email&&d.asgId===id});return r.sort(function(a,b){return (b.updatedAt||b.ts||0)-(a.updatedAt||a.ts||0)})[0]||null}
+// hwdoneDocs = everything the snapshot has, unconfirmed writes included: every WRITE starts from it (set() replaces the whole record).
+// hwSeen = the confirmed view (students), for what is SHOWN: ok = true.
+function hwRec(email,id,ok){var r=((ok&&hwSeen)||hwdoneDocs).concat(localHwdone).filter(function(d){return d.email===email&&d.asgId===id});return r.sort(function(a,b){return (b.updatedAt||b.ts||0)-(a.updatedAt||a.ts||0)})[0]||null}
 // screenshots of one hwdone record, by external task id (old records: "shot" = task x1)
 function hwShots(r){var o={};if(r&&r.shot&&r.shot.url)o.x1=r.shot;if(r&&r.shots&&typeof r.shots==='object')Object.keys(r.shots).forEach(function(k){var x=r.shots[k];if(x&&x.url)o[k]=x});return o}
 function hwImg(u){u=String(u||'');return safeImg(u)||(/^\/api\/image\/[A-Za-z0-9_-]{22}$/.test(u)||/^blob:/.test(u)?u:'')}
@@ -2264,7 +2309,7 @@ function demoAsgs(){
 function allAsgs(){return asgDocs.concat(localAsg).concat(demoAsgs()).map(normAsg)}
 function currentAsg(cls){var n=Date.now();return allAsgs().filter(function(a){return a.cls===cls&&a.start<=n&&a.due>=n}).sort(function(a,b){return b.start-a.start})[0]||null}
 // the Library part was turned in ("I'm done!"): done flag, or an old record without screenshots (written by I'm done before 10/2026)
-function hwDone(email,id){return hwdoneDocs.concat(localHwdone).some(function(d){return d.email===email&&d.asgId===id&&(d.done===true||(!d.shot&&!d.shots))})}
+function hwDone(email,id){return (hwSeen||hwdoneDocs).concat(localHwdone).some(function(d){return d.email===email&&d.asgId===id&&(d.done===true||(!d.shot&&!d.shots))})}
 // status of one student for one assignment. Two separate things (11/2026):
 //  - completion = the real work: each Library exercise done before the deadline + a screenshot per external task.
 //    fin = every part done (libComp && extFin). This alone decides "complete", the % and "finished everything".
@@ -2274,14 +2319,23 @@ function hwDone(email,id){return hwdoneDocs.concat(localHwdone).some(function(d)
 // the other assignments of the same class, with this student's late pass (md-hw.js: an attempt without an assignment link
 // that fits another open assignment's window is never guessed into this one)
 function asgSib(a,email){return MDHW.sibOf(allAsgs().filter(function(x){return x.cls===a.cls&&x.id!==a.id&&!x.tOnly}),function(id){return passFor(email,id)})}
-function asgState(a,email,now){a=normAsg(a);now=now||Date.now();var p=passFor(email,a.id),ids=a.ex.filter(exOf),sc=doneMap(email,a.start,0),sh=hwShots(hwRec(email,a.id));
+function asgState(a,email,now){a=normAsg(a);now=now||Date.now();var p=passFor(email,a.id),ids=a.ex.filter(exOf),sc=doneMap(email,a.start,0),sh=hwShots(hwRec(email,a.id,true));
   // the parts and their states come from the shared rules (md-hw.js), the same ones the Homework Assistant's server uses:
   // done (complete on time) · late (complete after the deadline, still counted) · incomplete (blank answers) · unverified (older attempt) · none
-  var E=MDHW.asgEval({id:a.id,start:a.start,due:a.due,ext:a.ext},{attempts:attemptsOf(email),hw:{shot:null,shots:sh},pass:p,now:now,ex:ids,sib:asgSib(a,email)}),due=new Date(E.due),P={},dm={};
+  var all=attemptsOf(email),got=all.filter(received),inp=function(list){return {attempts:list,hw:{shot:null,shots:sh},pass:p,now:now,ex:ids,sib:asgSib(a,email)}};
+  var A={id:a.id,start:a.start,due:a.due,ext:a.ext},E=MDHW.asgEval(A,inp(got)),due=new Date(E.due),P={},dm={},wait={};
+  // work started but not received by the server, and not done otherwise: PENDSUB failed or a fallback kept in this tab = 'unsent'
+  var mine=!!U&&nEm(U.email)===nEm(email);
+  ids.forEach(function(id){
+    if(E.parts.some(function(o){return o.kind==='ex'&&o.id===id&&(o.st==='done'||o.st==='late')}))return;
+    var p2=mine&&PENDSUB[subKey(id)],l=all.filter(function(x){return x.ex===id&&x.ts>=a.start&&!received(x)});
+    if(p2&&p2.rec&&p2.rec.ts>=a.start)wait[id]=p2.busy?'sending':'unsent';
+    else if(wait[id])return;
+    else if(l.length)wait[id]=l.some(function(x){return x._pending})?'sending':'unsent'});
   E.parts.forEach(function(q){if(q.kind==='ex'){P[q.id]=q;if(q.st==='done'||q.st==='late')dm[q.id]=sc[q.id]||{best:0,total:0,n:1,band:null}}});
-  var X=a.ext.map(function(x){var q=E.parts.filter(function(o){return o.kind==='ext'&&o.id===x.id})[0]||{st:'none'};return {x:x,s:q.shot||null,late:q.st==='late',st:q.st}});
+  var X=a.ext.map(function(x){var q=E.parts.filter(function(o){return o.kind==='ext'&&o.id===x.id})[0]||{st:'none'};return {x:x,s:q.shot||null,late:q.st==='late',st:q.st,wait:!q.shot&&!!(mine&&HWWAIT[a.id]&&HWWAIT[a.id][x.id])}});
   var libSub=!!ids.length&&hwDone(email,a.id),extFin=X.every(function(t){return !!t.s}),libComp=ids.every(function(i){return !!dm[i]}),fin=E.fin;
-  return {a:a,due:due,ids:ids,dm:dm,P:P,pr:prog(ids,dm),X:X,over:E.over,st:E.st,late:E.late,unverified:E.unverified,incomplete:E.incomplete,libSub:libSub,libComp:libComp,libFin:libComp&&(!ids.length||libSub),extFin:extFin,fin:fin,turned:fin&&(!ids.length||libSub),done:E.done,n:E.n}}
+  return {a:a,due:due,ids:ids,dm:dm,P:P,wait:wait,pr:prog(ids,dm),X:X,over:E.over,st:E.st,late:E.late,unverified:E.unverified,incomplete:E.incomplete,libSub:libSub,libComp:libComp,libFin:libComp&&(!ids.length||libSub),extFin:extFin,fin:fin,turned:fin&&(!ids.length||libSub),done:E.done,n:E.n}}
 
 
 
@@ -2326,22 +2380,27 @@ function hwCardHTML(x){var a=x.a,p=passFor(U.email,a.id),miss=x.over&&!x.fin,sho
   var h='<div class="hw'+(x.X.length?' hwext':'')+(miss?' late':'')+'"><div class="sechead"><span class="chips2"><span class="chip">'+esc(asgName(a))+'</span>'+(miss?'<span class="chip" style="background:var(--bad-bg);color:var(--bad)">Missing</span>':'')+'</span><span class="meta hwdue">'+(x.over?'<span class="hwdate">Was due </span><b>'+fmtDue(x.due)+'</b>':'<span class="hwdate">Due '+fmtDue(x.due)+' · </span><b>'+leftOf(x.due)+'</b>')+'</span></div>';
   if(shown.length||xs.length)h+='<div class="lrows">'+shown.map(function(id){
       var e=exOf(id),l=locOf(id),d=x.dm[id],q=x.P&&x.P[id]||{},bad=!d&&x.over;
-      return '<button class="lrow" data-act="nav" data-book="'+l.book+'" data-test="'+l.test+'" data-skill="'+l.skill+'" data-ex="'+id+'" data-asg="'+esc(a.id)+'"><span><b>'+esc(e.title)+'</b>'+(q.st==='late'?'<small>Done late (late pass)</small>':'')+'</span>'+pcHTML(e,d,bad,partLabel(q,bad))+'</button>';
+      return '<button class="lrow" data-act="nav" data-book="'+l.book+'" data-test="'+l.test+'" data-skill="'+l.skill+'" data-ex="'+id+'" data-asg="'+esc(a.id)+'"><span><b>'+esc(e.title)+'</b>'+(q.st==='late'?'<small>Done late (late pass)</small>':'')+'</span>'+(!d&&x.wait[id]?waitHTML(x.wait[id]):pcHTML(e,d,bad,partLabel(q,bad)))+'</button>';
     }).join('')+xs.map(function(o){return extHwHTML(x,o.t,o.i)}).join('')+'</div>';
   if(p)h+='<p class="due" style="margin:10px 0 0">Extended with your '+PASS[p.kind].label+'.</p>';
   h+=x.ids.length?actionsHTML(x):(x.turned?'<p class="okline">All done ✓ Nice work.</p>':'');
+  var wk=Object.keys(x.wait),nl=wk.filter(function(i){return x.wait[i]==='unsent'}).length,nw=wk.length-nl+x.X.filter(function(t){return t.wait}).length;
+  if(nl)h+='<p class="muted hwleft" role="status">'+nl+(nl>1?' exercises':' exercise')+' not saved. Open '+(nl>1?'them':'it')+' and try again when you are online.</p>';
+  if(nw)h+='<p class="muted hwleft" role="status">'+nw+(nw>1?' exercises':' exercise')+' not sent yet. Keep this tab open. '+(nw>1?'They count once they are sent.':'It counts once it is sent.')+'</p>';
   return h+'</div>'}
+// right column of a row whose work the server has not received yet
+function waitHTML(kind){return '<div class="pc wait"><div class="prog"><i style="width:0"></i></div><span><svg viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="5.5"/><path d="M7 4v3.2l2 1.3"/></svg>'+(kind==='unsent'?'Not sent':'Not sent yet')+'</span></div>'}
 // one external task (student): instructions, Open link, its own screenshot = Submitted (not a mark of correctness)
 // one external task (student) = one row titled with its Source ("External task" when empty), status on the right like an exercise.
 // Pressing the row opens its details: instructions, Open link, the screenshot and Upload / Replace (a screenshot = submitted, never "correct").
 var HWX={},HWUP={}; // HWX = open task rows, HWUP = upload state per 'assignment|task'
 function extHwHTML(x,t,i){var a=x.a,k=a.id+'|'+t.x.id,up=HWUP[k]||{},r=t.s,img=r?hwImg(r.url):'',open=!!(HWX[k]||up.busy||up.err),pid='hwxd_'+a.id+'_'+t.x.id,nm=t.x.src||'External task',bad=!r&&x.over;
-  var st=r?'<div class="pc"><div class="prog"><i style="width:100%;background:var(--good)"></i></div><span class="best">'+(t.st==='unverified'?'After deadline · not counted':t.late?'Submitted late':'Submitted')+'</span></div>':'<div class="pc'+(bad?' bad':'')+'"><div class="prog"><i style="width:0"></i></div><span>'+(bad?'Missed':'Waiting')+'</span></div>';
+  var st=r?'<div class="pc"><div class="prog"><i style="width:100%;background:var(--good)"></i></div><span class="best">'+(t.st==='unverified'?'After deadline · not counted':t.late?'Submitted late':'Submitted')+'</span></div>':t.wait?waitHTML('sending'):'<div class="pc'+(bad?' bad':'')+'"><div class="prog"><i style="width:0"></i></div><span>'+(bad?'Missed':'Waiting')+'</span></div>';
   var h='<button type="button" class="lrow hwxr'+(open?' open':'')+'" data-act="hw-xopen" data-k="'+esc(k)+'" aria-expanded="'+open+'" aria-controls="'+esc(pid)+'"><span><b>'+esc(nm)+'</b>'+(t.x.src?'<small>External task</small>':'')+'</span>'+st+'</button>';
   if(!open)return h;
   h+='<div class="hwxd" id="'+esc(pid)+'">'+(t.x.note?'<p class="hwnote">'+esc(t.x.note)+'</p>':'')+
     '<div class="hwxrow">'+(t.x.link?'<a class="btn" href="'+esc(t.x.link)+'" target="_blank" rel="noopener noreferrer">Open link ↗</a>':'<span class="err">The link is missing. Ask your teacher.</span>')+
-    '<span class="pill'+(r?' ok':'')+'" role="status">'+(r?(t.st==='unverified'?'After deadline · not counted':t.late?'Submitted late':'Submitted')+' · '+esc(fmtDue(new Date(r.ts))):'Not submitted')+'</span></div>';
+    '<span class="pill'+(r?' ok':t.wait?' pend':'')+'" role="status">'+(r?(t.st==='unverified'?'After deadline · not counted':t.late?'Submitted late':'Submitted')+' · '+esc(fmtDue(new Date(r.ts))):t.wait?'Not sent yet':'Not submitted')+'</span></div>';
   if(r&&img)h+='<a class="hwthumb" href="'+esc(img)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+esc(img)+'" alt="Your screenshot for '+esc(nm)+'"></a>';
   if(x.over){h+='<p class="muted hwhelp" role="status">'+(t.st==='unverified'?'This screenshot came after the deadline, so it does not count. ':'')+'The deadline has passed. '+(passFor(U.email,a.id)?'Your late pass has ended too.':'Only a late pass can reopen it.')+'</p>';return h+'</div>'}
   h+='<div class="hwact"><button class="btn'+(r?'':' pri')+'" type="button" data-act="hw-shot" data-asg="'+esc(a.id)+'" data-x="'+esc(t.x.id)+'"'+(up.busy?' disabled':'')+'>'+(up.busy?'Uploading… '+(up.pct||0)+'%':r?'Replace screenshot':'Upload screenshot')+'</button>'+
@@ -3379,8 +3438,12 @@ function maAct(a,t){
 }
 function audioTagHTML(url,cls){var u=String(url||'');return /^(\/api\/audio\/[A-Za-z0-9_-]{22}|blob:)/.test(u)?'<audio class="recaud'+(cls?' '+cls:'')+'" controls preload="none" src="'+esc(u)+'"></audio>':''}
 function recorderHTML(rid,opts){
-  var R=REC[rid];if(!R){R=REC[rid]={st:'idle',err:'',pct:0};if(opts.saved&&opts.saved.url){R.st='saved';R.saved=opts.saved}}
-  R.opts=opts;
+  var R=REC[rid],fresh=false;
+  // another account in the same window, or the same question opened for another assignment (a copy that could not be kept stays)
+  if(R&&R.keep&&opts.keep&&(R.keep.email!==opts.keep.email||(R.keep.asg!==opts.keep.asg&&(!R.blob||R.kept)))){recReset(rid);R=null}
+  if(!R){R=REC[rid]={st:'idle',err:'',pct:0};fresh=true;if(opts.saved&&opts.saved.url){R.st='saved';R.saved=opts.saved}}
+  R.opts=opts;if(opts.keep&&!R.keep)R.keep=opts.keep;
+  if(fresh&&R.keep)keepRestore(rid);
   return '<div class="rec" id="rec_'+esc(rid)+'">'+recInner(rid)+'</div>';
 }
 function recInner(rid){
@@ -3391,16 +3454,20 @@ function recInner(rid){
   if(R.st==='rec')return h+'<div class="recrow recing" aria-live="polite"><span class="recdot on" aria-hidden="true"></span><span class="mono rect" id="rect_'+r+'">'+fmtT(Math.floor((Date.now()-R.t0)/1000))+' / '+mx+'</span>'+
     '<span class="recmeter" aria-hidden="true"><i id="recm_'+r+'"></i></span><button class="btn sm" type="button" data-act="rec-stop" data-rid="'+r+'">■ Stop</button></div>';
   if(R.st==='done'&&o.local)return h+AT(R.url)+'<div class="recrow"><span class="saved">Listen to yourself, then record again or finish.</span>'+redo+'</div>'+err; // practice only: never uploaded
-  if(R.st==='done')return h+AT(R.url)+'<div class="recrow"><button class="btn pri sm" type="button" data-act="rec-use" data-rid="'+r+'">Use this recording</button>'+redo+'</div>'+err;
-  if(R.st==='up')return h+AT(R.url)+'<p class="saved" aria-live="polite">Uploading… <span id="recp_'+r+'">'+R.pct+'</span>%</p>';
+  var kl=recKeepHTML(R),del=R.keep?'<button type="button" class="linkish recdel" data-act="rec-del" data-rid="'+r+'" aria-label="Delete recording, '+esc(o.part||'Recording')+'">Delete</button>':'';
+  if(R.st==='done')return h+AT(R.url)+kl+'<div class="recrow"><button class="btn pri sm" type="button" data-act="rec-use" data-rid="'+r+'">Use this recording</button>'+redo+del+'</div>'+err;
+  if(R.st==='up')return h+AT(R.url)+'<p class="saved" aria-live="polite">Uploading… <span id="recp_'+r+'">'+R.pct+'</span>%</p>'+(R.nokeep?kl:'');
+  if(R.st==='saved'&&R.keep)return h+AT(R.saved.url)+kl+'<div class="recrow">'+redo+del+'</div>';
   if(R.st==='saved')return h+AT(R.saved.url)+'<div class="recrow"><span class="recok" aria-live="polite">Saved ✓</span>'+redo+'</div>';
-  if(R.st==='err')return h+AT(R.url)+err+'<div class="recrow"><button class="btn pri sm" type="button" data-act="rec-use" data-rid="'+r+'">Retry</button>'+redo+'</div>';
+  if(R.st==='err')return h+AT(R.url)+err+kl+'<div class="recrow"><button class="btn pri sm" type="button" data-act="rec-use" data-rid="'+r+'">Try again</button>'+redo+del+'</div>';
   if(!recSupported())return h+'<p class="saved">Recording is not available in this browser.</p>'+(file?'<div class="recrow">'+file+'</div>':'')+err;
   return h+'<div class="recrow"><button class="btn recbtn" type="button" data-act="rec-start" data-rid="'+r+'"><span class="recdot" aria-hidden="true"></span>Record</button><span class="recmax">Max '+mx+'</span>'+file+'</div>'+err;
 }
 function recRender(rid){
   var R=REC[rid];if(!R)return;
-  var b=document.getElementById('rec_'+rid);if(b)b.innerHTML=recInner(rid);
+  var b=document.getElementById('rec_'+rid);
+  if(b){var af=document.activeElement,had=!!(af&&b.contains&&b.contains(af));b.innerHTML=recInner(rid);
+    if(had){var f=b.querySelector('button');if(f)f.focus()}} // the pressed button was replaced: keep the focus in this recorder
   if(R.opts&&R.opts.onChange)R.opts.onChange(rid);
 }
 function recErrMsg(e){
@@ -3415,7 +3482,7 @@ function recStart(rid){
   var R=REC[rid];if(!R||R.st==='rec')return;
   if(RECV&&RECV!==rid)recStop(RECV);
   if(!recSupported()){R.err='Recording is not available in this browser.';recRender(rid);return}
-  R.err='';
+  R.err='';R.touched=true;
   var fail=function(e){R.st='idle';R.err=recErrMsg(e);recRender(rid)};
   try{
     navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
@@ -3458,22 +3525,22 @@ function recEnd(rid){
   var type=recBase((R.mr&&R.mr.mimeType)||recMime())||'audio/webm',blob=new Blob(R.chunks||[],{type:type});
   R.mr=null;R.chunks=null;
   if(!blob.size){R.st='idle';R.err='Nothing was recorded. Try again.';recRender(rid);return}
-  recLocal(R,blob,type);recRender(rid);
+  recLocal(R,blob,type);R.ts=Date.now();keepSave(rid);recRender(rid);
 }
 function recLocal(R,blob,type){
   if(R.url){try{URL.revokeObjectURL(R.url)}catch(e){}}
-  R.blob=blob;R.type=type;R.url=URL.createObjectURL(blob);R.st='done';R.err='';R.saved=null;
+  R.blob=blob;R.type=type;R.url=URL.createObjectURL(blob);R.st='done';R.err='';R.saved=null;R.kept=false;R.restored=false;
 }
 function recUse(rid){
   var R=REC[rid];if(!R||!R.blob)return;
   R.st='up';R.pct=0;R.err='';recRender(rid);
   audioUpload(R.blob,R.opts.kind,function(p){R.pct=p;var e=document.getElementById('recp_'+rid);if(e)e.textContent=p}).then(function(d){
     if(REC[rid]!==R)return;
-    R.saved={id:d.id,url:d.url,size:d.size||R.blob.size,dur:R.dur||0,type:R.type};R.st='saved';recRender(rid);
+    R.saved={id:d.id,url:d.url,size:d.size||R.blob.size,dur:R.dur||0,type:R.type};R.st='saved';keepSave(rid);recRender(rid);
   },function(e){
     if(REC[rid]!==R)return;
-    if(e&&e.needUnlock){R.st='err';R.err='Your session ended: enter your password, then press Retry.';recRender(rid);staffUnlock(function(){recUse(rid)});return}
-    R.st='err';R.err=(e&&e.message)||'Upload failed. Press Retry.';recRender(rid);
+    if(e&&e.needUnlock){R.st='err';R.err='Your session ended: enter your password, then press Try again.';recRender(rid);staffUnlock(function(){recUse(rid)});return}
+    R.st='err';R.err=(e&&e.message)||'Upload failed. Press Try again.';recRender(rid);
   });
 }
 function recFile(rid,f){
@@ -3481,8 +3548,8 @@ function recFile(rid,f){
   var t=audFileType(f);
   if(!t){R.err='This file type is not supported. Use mp3, m4a, wav, webm or ogg.';recRender(rid);return}
   if(f.size>AUD_MAX){R.err='The file is too big (8 MB at most).';recRender(rid);return}
-  recLocal(R,new Blob([f],{type:t}),t);R.dur=0;
-  try{var au=new Audio();au.preload='metadata';au.onloadedmetadata=function(){if(isFinite(au.duration))R.dur=Math.round(au.duration)};au.src=R.url}catch(e){}
+  recLocal(R,new Blob([f],{type:t}),t);R.dur=0;R.ts=Date.now();R.touched=true;keepSave(rid);
+  try{var au=new Audio();au.preload='metadata';au.onloadedmetadata=function(){if(isFinite(au.duration)){R.dur=Math.round(au.duration);keepSave(rid)}};au.src=R.url}catch(e){}
   recRender(rid);
 }
 function recReset(rid){
@@ -3495,14 +3562,18 @@ function recReset(rid){
 function recClearAll(){Object.keys(REC).forEach(recReset);REC={};RECV=null}
 function recStopAll(){if(RECV)recStop(RECV)}
 // a recording that is not uploaded yet (would be lost when leaving)
-function recUnsaved(){return Object.keys(REC).some(function(k){var s=REC[k].st;return !(REC[k].opts&&REC[k].opts.local)&&(s==='done'||s==='err'||s==='up'||s==='rec')})}
+function recUnsaved(){return Object.keys(REC).some(function(k){var R=REC[k],s=R.st;if(R.opts&&R.opts.local)return false;if(s==='rec'||s==='up')return true;return R.keep?!!R.blob&&!R.kept:s==='done'||s==='err'})}
 function recAct(a,t){
   if(a.indexOf('rec-')!==0)return false;
   var rid=t.dataset.rid,R=REC[rid];if(!R)return true;
   if(a==='rec-start')recStart(rid);
   else if(a==='rec-stop')recStop(rid);
   else if(a==='rec-use')recUse(rid);
-  else if(a==='rec-redo'){var o=R.opts;recReset(rid);REC[rid]={st:'idle',err:'',pct:0,opts:o};recRender(rid)}
+  else if(a==='rec-redo'){var o=R.opts,kp=R.keep,kk=R.kk;recReset(rid);REC[rid]={st:'idle',err:'',pct:0,opts:o,keep:kp,kk:kk,touched:true};recRender(rid)} // the kept copy stays until a new recording replaces it
+  else if(a==='rec-del'){
+    if(uiGate(t,{title:'Delete this recording?',text:'It has not been submitted. You cannot get it back.',ok:'Delete recording',cancel:'Keep it',danger:true}))return true;
+    var o2=R.opts,kp2=R.keep;if(R.kk)keepDel(R.kk);recReset(rid);REC[rid]={st:'idle',err:'',pct:0,opts:o2,keep:kp2,touched:true};recRender(rid);
+    var bx=document.getElementById('rec_'+rid),rb=bx&&bx.querySelector&&bx.querySelector('button');if(rb)rb.focus()}
   else if(a==='rec-file'){var fi=document.getElementById('recf_'+rid);if(fi)fi.click()}
   return true;
 }
@@ -3511,6 +3582,92 @@ document.addEventListener('change',function(e){var t=e.target;if(t&&t.classList&
 document.addEventListener('visibilitychange',function(){if(document.hidden)recStopAll()});
 window.addEventListener('beforeunload',function(e){if(recUnsaved()){e.preventDefault();e.returnValue=''}});
 var REC_LEAVE='You have a recording that is not saved yet. Leave without it?';
+
+/* ---------- Speaking recordings kept on this device (IndexedDB) until the server has the submission ----------
+   A student's recording is written as soon as it is made (before the upload), one per account + question + assignment. It is deleted only when
+   the submission has reached the server, or the student records again (asked first). Records older than KEEP_DAYS are removed.
+   Never submitted by itself. No IndexedDB / no space: the recorder says so (R.nokeep) and works as before. */
+var KEEPDB=null,KEEPQ=null,KEEP_DAYS=30;
+function keepOpen(cb){
+  if(KEEPDB)return cb(KEEPDB);
+  if(KEEPQ)return void KEEPQ.push(cb);
+  var ix=window.indexedDB,rq;if(!ix)return cb(null);
+  KEEPQ=[cb];
+  var end=function(db){var q=KEEPQ||[];KEEPQ=null;KEEPDB=db;q.forEach(function(f){f(db)})};
+  try{rq=ix.open('md-recordings',1);
+    rq.onupgradeneeded=function(){rq.result.createObjectStore('rec',{keyPath:'k'})};
+    rq.onsuccess=function(){var db=rq.result;db.onversionchange=function(){db.close();KEEPDB=null};end(db)};
+    rq.onerror=function(){end(null)};
+  }catch(e){end(null)}
+}
+function keepRun(mode,fn,done){
+  keepOpen(function(db){
+    if(!db)return done(false);
+    try{var tx=db.transaction('rec',mode),rq=fn(tx.objectStore('rec')),over=false,end=function(ok){if(over)return;over=true;done(ok,ok&&rq?rq.result:null)};
+      tx.oncomplete=function(){end(true)};tx.onerror=tx.onabort=function(){end(false)};
+    }catch(e){KEEPDB=null;done(false)}
+  });
+}
+function keepDel(k){keepRun('readwrite',function(st){return st['delete'](k)},function(){})}
+// every kept record (all accounts); the old ones are removed on the way
+function keepAll(cb){keepRun('readonly',function(st){return st.getAll()},function(ok,list){
+  var old=Date.now()-KEEP_DAYS*864e5;cb((list||[]).filter(function(x){if(x.ts<old){keepDel(x.k);return false}return true}))})}
+// is this uploaded file already part of a submission the server has?
+function keepSent(id){return !!U&&attemptsOf(U.email).some(function(a){return a.kind==='submission'&&received(a)&&(a.audio||[]).some(function(x){return x.id===id})})}
+function keepSave(rid){
+  var R=REC[rid];if(!R||!R.keep||!R.blob)return;
+  var k=R.keep.email+'|'+rid+'|'+R.keep.asg,prev=R.kk;R.kk=k;if(!R.ts)R.ts=Date.now();
+  keepRun('readwrite',function(st){return st.put({k:k,email:R.keep.email,rid:rid,asg:R.keep.asg,blob:R.blob,type:R.type,dur:R.dur||0,ts:R.ts,saved:R.saved||null})},function(ok){
+    if(ok){if(prev&&prev!==k)keepDel(prev)}
+    if(REC[rid]===R&&(R.kept!==ok||!!R.nokeep!==!ok)){R.kept=ok;R.nokeep=!ok;recRender(rid)}});
+}
+// a fresh recorder gets back what was kept for this account, question and assignment (never another assignment's)
+function keepRestore(rid){
+  var R=REC[rid];
+  keepAll(function(list){
+    if(REC[rid]!==R||R.st!=='idle'||R.touched||!U||nEm(U.email)!==R.keep.email)return;
+    var x=list.filter(function(x){return x.email===R.keep.email&&x.rid===rid&&x.asg===R.keep.asg})[0];if(!x)return;
+    if(x.saved&&keepSent(x.saved.id)){keepDel(x.k);return}
+    R.blob=x.blob;R.type=x.type;R.dur=x.dur||0;R.ts=x.ts;R.kk=x.k;R.saved=x.saved||null;R.url=URL.createObjectURL(x.blob);R.st=x.saved?'saved':'done';R.restored=true;R.kept=true;recRender(rid);
+  });
+}
+// the line under the player: where this recording is now
+function recKeepHTML(R){
+  if(!R.keep||!R.blob)return '';
+  var w=R.nokeep?'<p class="recerr" role="alert">⚠ This device cannot keep the recording. Do not close this tab before you submit.</p>':'',d=R.restored?'Recorded '+fmtDue(new Date(R.ts))+'. ':'';
+  if(R.st==='saved')return '<p class="saved" role="status">'+d+'Uploaded ✓ Press "Submit recordings" to send it.</p>'+w;
+  return w||(R.kept?'<p class="saved" role="status">'+d+'Kept on this device, not submitted yet.</p>':'');
+}
+// Recordings of this exercise still on this device, for every assignment: the recorders only take back their own assignment's copy, so the
+// others are found here. "Open the recording" goes to that assignment; when it can no longer be opened: play and delete only.
+// lk = this screen cannot send anything; ed = the recorders are on screen (their own copies are in them already).
+var KEPTV={lk:false,ed:false};
+function keptShow(ex,lk,ed){
+  if(!U||U.role!=='student'||PV||!window.indexedDB)return;var me=nEm(U.email),pre='sp_'+ex.id+'_';KEPTV={lk:!!lk,ed:!!ed};
+  keepAll(function(list){
+    var el=$('#spKept');if(!el||NAV.ex!==ex.id||!U||nEm(U.email)!==me)return;
+    var cur=PCTX||'',G={},h='';
+    list.forEach(function(x){
+      if(x.email!==me||x.rid.indexOf(pre)!==0||!/^\d+$/.test(x.rid.slice(pre.length))||(x.saved&&keepSent(x.saved.id))||(ed&&x.asg===cur))return;
+      (G[x.asg]||(G[x.asg]=[])).push(x)});
+    Object.keys(G).forEach(function(asg){
+      var here=asg===cur,C=here?null:exCtx(ex.id,asg||null),can=here?!lk:!C.lock&&(C.ctx?C.ctx.id:'')===asg,a=allAsgs().filter(function(o){return o.id===asg})[0];
+      h+='<div class="banner" role="status">A recording '+(here?'':'for <b>'+esc(a?asgName(a):asg?'an earlier homework':'free practice')+'</b> ')+'on this device is not submitted.'+
+        (can?' <button class="linkish" data-act="sp-new" data-ex="'+esc(ex.id)+'" data-asg="'+esc(asg)+'" type="button">Open the recording</button>':'')+'</div>';
+      if(!can)h+=G[asg].map(function(x){var p=spParts(ex)[+x.rid.slice(pre.length)],nm=p?p.part:'Recording';
+        return '<div class="spaud"><span class="spp">'+esc(nm)+'</span>'+audioTagHTML(URL.createObjectURL(x.blob))+'<div class="recrow"><button type="button" class="linkish recdel" data-act="kept-del" data-k="'+esc(x.k)+'" data-ex="'+esc(ex.id)+'" aria-label="Delete recording, '+esc(nm)+'">Delete</button></div></div>'}).join('');
+    });
+    el.innerHTML=h;
+  });
+}
+// the server has these uploaded files in a submission: their copies are not needed any more
+function keepForget(email,ids){if(!ids.length||!window.indexedDB)return;var me=nEm(email);
+  keepAll(function(list){list.forEach(function(x){if(x.email===me&&x.saved&&ids.indexOf(x.saved.id)>=0)keepDel(x.k)})})}
+// after live data: a submission that arrived while the page was closed
+function keepPurge(){
+  if(!U||U.role!=='student'||!window.indexedDB)return;var me=nEm(U.email);
+  keepAll(function(list){if(!U||nEm(U.email)!==me)return;list.forEach(function(x){if(x.email===me&&x.saved&&keepSent(x.saved.id))keepDel(x.k)})});
+}
 
 // Upload one audio Blob -> {id, url, size}. XHR so the progress can be shown. Demo: a local blob: link, nothing is sent.
 function audioUpload(blob,kind,prog){
@@ -3530,7 +3687,7 @@ function audioUpload(blob,kind,prog){
       if(x.status>=200&&x.status<300&&d.id)ok(d);
       else no(new Error((d.error||'Upload failed.')+' (code: http'+x.status+')'));
     };
-    x.onerror=function(){no(new Error('Upload failed: no connection. Check your internet, then press Retry.'))};
+    x.onerror=function(){no(new Error('Upload failed: no connection. Check your internet, then press Try again.'))};
     x.send(blob);
     });
   });
@@ -3740,7 +3897,8 @@ function renderPlayer(){
   if(REC_EX!==NAV.ex){recClearAll();REC_EX=NAV.ex} // recorders belong to one exercise
   var C=PV?{open:[],ctx:null,lock:null}:exCtx(NAV.ex,NAV.asg),lk=C.lock;PCTX=C.ctx?C.ctx.id:'';if(WNEW!==NAV.ex)WNEW=null;if(WVER&&WVER.ex!==NAV.ex)WVER=null;
   if(lk&&!((ex.kind==='writing'||ex.kind==='speaking'||ex.kind==='readaloud')&&mySub(ex.id))){
-    libHost().innerHTML='<div class="pane single"><div class="phead"><span class="chip">'+SNAME[ex.skill]+'</span><h2>'+esc(ex.title)+'</h2></div>'+ctxBarHTML(C,ex.id)+'<div class="actions"><button class="btn" data-act="nav" data-book="'+NAV.book+'" data-test="'+NAV.test+'" data-skill="'+NAV.skill+'" type="button">Back to the list</button></div></div>';
+    libHost().innerHTML='<div class="pane single"><div class="phead"><span class="chip">'+SNAME[ex.skill]+'</span><h2>'+esc(ex.title)+'</h2></div>'+ctxBarHTML(C,ex.id)+'<div id="spKept"></div><div class="actions"><button class="btn" data-act="nav" data-book="'+NAV.book+'" data-test="'+NAV.test+'" data-skill="'+NAV.skill+'" type="button">Back to the list</button></div></div>';
+    if(ex.kind==='speaking'||ex.kind==='readaloud')keptShow(ex,true);
     return;
   }
   var teacher=U.role==='teacher',ban=lk||PV?'':ctxBarHTML(C,ex.id); // teachers preview: nothing is saved (saveAttempt is skipped for teachers), no banner
@@ -4207,7 +4365,7 @@ var PENDSUB={},SUBSCR=0; // SUBSCR = which drawing of a lesson is on screen (ren
 function subKey(exId){return U.email+'|'+exId}
 function sendSub(key,rec,cb){ // cb = {ok(how), slow(), fail()}
   var p=PENDSUB[key]||(PENDSUB[key]={id:''});p.busy=true;p.rec=rec;
-  var fail=function(){p.busy=false;cb.fail()};
+  var fail=function(){p.busy=false;syncDraw();cb.fail()};
   if(!dbh){if(DBON)return fail(); /* the connection was lost: nothing is saved */
     delete PENDSUB[key];saveAttempt(rec).then(cb.ok);return}
   if(!p.id)p.id=slug(U.email)+'_sub_'+Date.now()+'_'+Math.floor(Math.random()*1e6);
@@ -4222,7 +4380,7 @@ function sendSub(key,rec,cb){ // cb = {ok(how), slow(), fail()}
       if(sameSub(d.data?d.data():null,rec))return done();
       p.id='';lost() /* the server holds an earlier text: the next try is a new document */},lost)};
   try{w=dbh.collection('attempts').doc(p.id).set(out)}catch(e){w=Promise.reject(e)}
-  w.then(done,refused);
+  w.then(done,refused);syncDraw();
 }
 function sameSub(d,rec){var ids=function(x){return (x.audio||[]).map(function(y){return y.id}).join()};
   return !d||(d.text===rec.text&&d.link===rec.link&&ids(d)===ids(rec))}
@@ -4275,7 +4433,7 @@ function spAudio(ex){
 function spSync(){
   var ex=NAV.ex&&exOf(NAV.ex),b=$('#submit'),li=$('#spLink');if(!ex||!b||done)return;
   var ok=spAudio(ex).length>0||VOCRE.test(li?li.value.trim():'');b.disabled=!ok;
-  var hint=$('#spHint');if(hint)hint.textContent=ok?'':'Record your answer, then press "Use this recording" to save it.';
+  var hint=$('#spHint');if(hint)hint.textContent=ok?'':'Record your answer, then press "Use this recording" to upload it.';
 }
 function renderSpeaking(ex,head,ban){
   var subs=mySubs(ex.id),sub=subs[0]||null,lk=sub&&lockInfo(ex.id),un=U&&U.role==='student'&&PENDSUB[subKey(ex.id)];
@@ -4287,8 +4445,8 @@ function renderSpeaking(ex,head,ban){
   ban+=lost;
   if(sub)ban+='<p class="banner">New version: your earlier submission is kept. <button class="linkish" data-act="w-view" type="button">Back to my submission</button></p>';
   var P=spParts(ex),can=recSupported();
-  var rec=function(i){return can?recorderHTML(spRid(ex,i),{max:P[i].max,kind:'speaking',label:'Your answer · '+P[i].part+' (max '+fmtT(P[i].max)+')',onChange:spSync}):''};
-  var h='<div class="pane single">'+head+ban,i=0;
+  var rec=function(i){return can?recorderHTML(spRid(ex,i),{max:P[i].max,kind:'speaking',part:P[i].part,keep:U.role==='student'&&!PV&&!DEMO?{email:nEm(U.email),asg:PCTX||''}:null,label:'Your answer · '+P[i].part+' (max '+fmtT(P[i].max)+')',onChange:spSync}):''};
+  var h='<div class="pane single">'+head+ban+'<div id="spKept"></div>',i=0;
   if(ex.kind==='readaloud')h+=(ex.focus?'<p class="banner"><b>Focus:</b> '+esc(ex.focus)+'</p>':'')+'<div class="essay" style="margin-bottom:6px">'+esc(ex.text||'')+'</div>'+rec(i++);
   else{
     if(ex.part1&&ex.part1.length)h+='<h3 style="font-size:var(--fs-md)">Part 1</h3><ol class="sp-q">'+ex.part1.map(function(q){return '<li>'+esc(q)+'</li>'}).join('')+'</ol>'+rec(i++);
@@ -4301,7 +4459,7 @@ function renderSpeaking(ex,head,ban){
   var voc='<label class="lbl" for="spLink">Vocaroo link</label><p class="muted" style="margin:0 0 8px;font-size:var(--fs-sm)">Record at <a href="https://vocaroo.com" target="_blank" rel="noopener">vocaroo.com</a>, click Save &amp; Share, copy the link and paste it here.</p><input class="linkin" id="spLink" placeholder="https://vocaroo.com/..." autocomplete="off"><div id="spPrev"></div>';
   h+=(can?'<details class="vocalt"><summary>Recording does not work? Paste a Vocaroo link instead</summary>'+voc+'</details>':'<p class="banner">Recording is not available in this browser. Record on vocaroo.com and paste the link below.</p>'+voc)+
     '<p class="saved" id="spHint" aria-live="polite"></p><p class="err" id="spErr"></p><div class="actions"><button class="btn pri" data-act="sub-s" id="submit" type="button" disabled>Submit recordings</button><span class="saved" id="saveMsg"></span></div><div id="result"></div></div>';
-  $('#libBody').innerHTML=h;spSync();
+  $('#libBody').innerHTML=h;spSync();keptShow(ex,false,true);
 }
 // recordings of a submission (new: attempt.audio; old: Vocaroo link)
 function subAudioHTML(a,mini){
@@ -4313,8 +4471,10 @@ function renderSubmittedSpeaking(ex,head,ban,a,lk,list){
   done=true;list=list||[a];var n=((a.audio||[]).length)+(a.link?1:0);
   $('#libBody').innerHTML='<div class="pane single">'+head+ban+versionsHTML(list,a)+subStatusHTML(a)+
     '<p class="lbl">Your recording'+(n>1?'s':'')+'</p>'+subAudioHTML(a)+
+    '<div id="spKept"></div>'+
     (a.notes?'<p class="lbl">Your notes</p><div class="essay">'+esc(a.notes)+'</div>':'')+
     (lk?'':'<div class="actions"><button class="btn sm" data-act="sp-new" data-ex="'+esc(ex.id)+'" type="button">Record a new version</button></div>')+nextBtns(true)+'</div>';
+  keptShow(ex,lk);
 }
 function startTimer(){
   clearTimer();var left=60,el=$('#tmr');el.textContent='1:00';
@@ -4325,7 +4485,10 @@ function submitSpeaking(gate){ // gate = the Submit button (the question is aske
   if(link&&!VOCRE.test(link)){er.textContent='Paste a Vocaroo link, for example https://vocaroo.com/abc123.';return}
   if(!au.length&&!link){er.textContent='Record your answer and press "Use this recording", or paste a Vocaroo link.';return}
   if(RECV){er.textContent='Stop the recording first.';return}
-  if(Object.keys(REC).some(function(k){var st=REC[k].st;return st==='done'||st==='err'||st==='up'})&&(gate?uiGate(gate,{title:'Submit without the unsaved recording?',text:'A recording is not saved yet (press "Use this recording" to keep it).',ok:'Submit without it',cancel:'Go back'}):!confirm('A recording is not saved yet (press "Use this recording"). Submit without it?')))return;
+  var open=Object.keys(REC).map(function(k){return REC[k]}).filter(function(R){return R.st==='done'||R.st==='err'||R.st==='up'});
+  if(open.length){
+    var q={title:'Submit without one recording?',text:'One recording is not uploaded yet. '+(open.every(function(R){return R.kept&&!R.nokeep})?'It stays on this device, not submitted.':'It will be lost.'),ok:'Submit without it',cancel:'Go back'};
+    if(gate?uiGate(gate,q):!confirm(q.title+' '+q.text))return}
   er.textContent='';
   var real=!PV&&U&&U.role!=='teacher',key=real?subKey(ex.id):'';
   if(real&&PENDSUB[key]&&PENDSUB[key].busy){er.textContent='Your last submission is still sending. Keep this tab open.';return}
@@ -4342,14 +4505,16 @@ function sendSpeaking(ex,key,rec,resend){
   var em=U.email,scr=SUBSCR,here=function(){return scr===SUBSCR&&NAV.ex===ex.id},sent=(rec.audio||[]).map(function(x){return x.id});
   sendSub(key,rec,{
     ok:function(how){
+      if(how==='db'||DEMO)keepForget(em,sent); /* the server has the submission */
       if(!sameUser(em))return;
+      // the recordings now belong to the submission: the next version starts with empty recorders
+      spParts(ex).forEach(function(p,i){var R=REC[spRid(ex,i)];if(R&&R.st==='saved'&&sent.indexOf(R.saved.id)>=0)recReset(spRid(ex,i))});
       if(resend){toast('Your recording was submitted.');subRedraw(ex)}
-      else if(here()){subMsg('<p style="margin:0" role="status"><b>Submitted.</b> Your teacher will listen and give feedback.</p>'+nextBtns(U.role==='student'));var m=$('#saveMsg');if(m)m.textContent=how==='db'?'Saved.':'Kept for this session only.';
-        // the recordings now belong to the submission: the next version starts with empty recorders
-        spParts(ex).forEach(function(p,i){var R=REC[spRid(ex,i)];if(R&&R.st==='saved'&&sent.indexOf(R.saved.id)>=0)recReset(spRid(ex,i))})}
+      else if(here()){subMsg('<p style="margin:0" role="status"><b>Submitted.</b> Your teacher will listen and give feedback.</p>'+nextBtns(U.role==='student'));var m=$('#saveMsg');if(m)m.textContent=how==='db'?'Saved.':'Kept for this session only.'}
       else{toast('Your recording was submitted.');subRedraw(ex)}
       onAttemptSaved(ex,0,0,false)},
-    slow:function(){if(sameUser(em)&&here())subMsg('<p style="margin:0" role="status"><b>Not sent yet.</b> Keep this tab open.</p>')},
+    slow:function(){var safe=Object.keys(REC).some(function(k){var R=REC[k];return R.saved&&sent.indexOf(R.saved.id)>=0&&R.kept&&!R.nokeep});
+      if(sameUser(em)&&here())subMsg('<p style="margin:0" role="status"><b>Not sent yet.</b> Keep this tab open.'+(safe?' Your recording is kept on this device.':'')+'</p>')},
     fail:function(){
       if(!sameUser(em))return;
       if(!here())return toast('Could not send your recording. Open the task again to resend it.');
@@ -5169,7 +5334,7 @@ function importCSV(){
     else if(nm)pend.push({id:slug(cl+'-'+nm),name:nm,course:co,cls:cl});
   });
   if(!out.length&&!pend.length){msg.textContent='No valid rows found.';return}
-  var fin=function(){msg.textContent='Imported '+out.length+' students with email and '+pend.length+' names. Students pick their name on the sign-in page and set their own password.';renderRoster()};
+  var fin=function(){msg.textContent='Imported '+out.length+' students with email and '+pend.length+' names.'+(out.length?' Set a first password for new students with an email.':'')+(pend.length?' Students without an email pick their name on the sign-in page.':'');renderRoster()};
   if(dbh){
     var ops=out.map(function(r){return dbh.doc('roster/'+r.email).set(Object.assign({ts:Date.now()},r))});
     pend.forEach(function(p){ops.push(dbh.doc('names/'+p.id).set({name:p.name,course:p.course,cls:p.cls,ts:Date.now()},{merge:true}))});
@@ -6156,7 +6321,10 @@ document.addEventListener('click',function(e){
   try{if(extAct(a,t))return}catch(err){actFail(a,err);return}
   if(a==='tab'){if(SB.open&&!sbWide())sbSet(false,!!t.closest('#sideNav'));NAV.daily=null;DY=null;if(CV&&CV.where==='daily')CV=null;return showTab(t.dataset.tab)}
   if(a==='nav'){XED=null;var nb=t.dataset.book||null,nt=t.dataset.test||null,ns=t.dataset.skill||null,ne=t.dataset.ex||null;LIBX={book:nb,test:nt,skill:ns};NAV={book:ne?nb:null,test:ne?nt:null,skill:ne?ns:null,ex:ne,asg:ne&&t.dataset.asg||null};PANE='q';return showTab('library')}
-  if(a==='ctx-pick'){NAV.asg=t.dataset.asg||null;PANE='q';renderLib();window.scrollTo&&window.scrollTo(0,0);return}
+  if(a==='ctx-pick'){ // another assignment = other recorders: never while recording, and ask before dropping one that could not be kept
+    if(RECV){toast('Stop the recording first.');return}
+    if(recUnsaved()){if(uiGate(t,{title:'Leave without saving the recording?',text:REC_LEAVE,ok:'Leave',danger:true,cancel:'Stay'}))return;recClearAll()}
+    NAV.asg=t.dataset.asg||null;PANE='q';renderLib();window.scrollTo&&window.scrollTo(0,0);return}
   if(a==='next'){NAV.ex=t.dataset.ex;PANE='q';renderLib();window.scrollTo&&window.scrollTo(0,0);return}
   if(a==='pane'){PANE=t.dataset.pane;var p=$('#player');if(p)p.setAttribute('data-pane',PANE);$$('.ptabs button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.pane===PANE)});return}
   if(a==='aplay'){if(au){if(au.paused)au.play().catch(function(){});else au.pause()}return}
@@ -6167,11 +6335,14 @@ document.addEventListener('click',function(e){
   if(a==='ai-retry'){aiRun();return}
   if(a==='w-new'){var wsub=mySubs(t.dataset.ex).filter(function(x){return x.id===t.dataset.id})[0]||mySub(t.dataset.ex),wk='md-draft-'+U.email+'-'+t.dataset.ex;WNEW=t.dataset.ex;if(wsub&&(!lsGet(wk)||wsub!==mySub(t.dataset.ex)))lsSet(wk,wsub.text||''); /* from an older version: start from that text */renderPlayer();window.scrollTo&&window.scrollTo(0,0);return}
   if(a==='w-view'){WNEW=null;renderPlayer();return}
-  if(a==='sp-new'){var sx=exOf(t.dataset.ex);if(sx)spParts(sx).forEach(function(p,i){recReset(spRid(sx,i))});WNEW=t.dataset.ex;renderPlayer();window.scrollTo&&window.scrollTo(0,0);return}
+  if(a==='sp-new'){var sx=exOf(t.dataset.ex),to=t.dataset.asg;
+    if(to!=null){if(recUnsaved()&&uiGate(t,{title:'Leave without saving the recording?',text:REC_LEAVE,ok:'Leave',danger:true,cancel:'Stay'}))return;NAV.asg=to||null} /* the recording's own assignment */
+    if(sx)spParts(sx).forEach(function(p,i){recReset(spRid(sx,i))});WNEW=t.dataset.ex;renderPlayer();window.scrollTo&&window.scrollTo(0,0);return}
   if(a==='ai-card'){var v=AIX&&(AIX.vocabulary_upgrades||[])[+t.dataset.i];if(!v)return;saveCard({w:vuWord(v),ipa:'',pos:'',en:v.vi?'':v.note||'',vi:v.vi||'',ex:v.example||'',syn:v.original?[v.original]:[],ant:[]});if(vuHas(v)){t.disabled=true;t.textContent='Added ✓'}return}
   if(a==='cx-copy'){var cv=CXP[t.dataset.k]||'',cno=function(){toast('Copy failed. Select the text and copy it by hand.')};try{navigator.clipboard.writeText(cv).then(function(){toast('Copied.')},cno)}catch(x){cno()}return}
   if(a==='fx-tip'){if(t.getAttribute('data-why')!=null)fxPopOpen(t);fxHot(t);return}
   if(a==='sub-s')return submitSpeaking(t);
+  if(a==='kept-del'){if(uiGate(t,{title:'Delete this recording?',text:'It has not been submitted. You cannot get it back.',ok:'Delete recording',cancel:'Keep it',danger:true}))return;keepDel(t.dataset.k);var kx=exOf(t.dataset.ex);if(kx)keptShow(kx,KEPTV.lk,KEPTV.ed);return}
   if(a==='sp-resend'){var rx=exOf(t.dataset.ex),rp=rx&&PENDSUB[subKey(rx.id)];if(rp&&!rp.busy){t.disabled=true;subMsg('<p style="margin:0" role="status">Sending…</p>');sendSpeaking(rx,subKey(rx.id),rp.rec,true)}return}
   if(a==='timer')return startTimer();
   if(a==='retry'){renderPlayer();return}
@@ -7570,7 +7741,7 @@ function xSave(){
     if(!rl(customDocs))rl(localCustom);XED=null;rebuildCustom();toast('Exercise updated.');renderLib()};
   if(dbh&&E.docId)dbh.doc('exercises/'+E.docId).set(upd).then(done,done);else done();
 }
-var APP_VERSION='2026-12-24b'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-24d'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;
@@ -9400,13 +9571,33 @@ function envDiagHTML(){var e=window.MD_ENV;if(DEMO)return '';if(!e)return '<p cl
   if(e.problems&&e.problems.length)h+='<p class="banner" role="alert">'+esc(e.problems.join('; '))+'</p>';
   h+='<h4>Late-pass markers (this month)</h4><p class="sub">Monthly late passes used before the quota check get their marker, so they count for this month too. Preview first.</p><div class="actions"><button type="button" class="btn" data-act="ad-pqm" data-dry="1"'+(PQM.busy?' disabled':'')+'>Preview</button> <button type="button" class="btn" data-act="ad-pqm"'+(PQM.busy||!PQM.miss?' disabled':'')+'>Create missing markers</button></div>'+(PQM.msg?'<p class="sub" role="status">'+esc(PQM.msg)+'</p>':'');
   h+='<h4>Class-list IDs</h4><p class="sub">Students whose class-list row has an old id (capitals, typed by hand) cannot sign in or hand in homework. Preview lists them; Fix moves each row to its email (a backup is saved first; results and accounts are not touched).</p><div class="actions"><button type="button" class="btn" data-act="ad-rid" data-dry="1"'+(RID.busy?' disabled':'')+'>Preview</button> <button type="button" class="btn" data-act="ad-rid"'+(RID.busy||!RID.n?' disabled':'')+'>Fix class-list IDs</button></div>'+(RID.msg?'<p class="sub" role="status">'+esc(RID.msg)+'</p>':'');
+  h+=idcHTML();
   h+='<h4>Old 1-day Extensions (Lucky Wheel)</h4><p class="sub">Unused extensions with no server record can no longer be used. Preview shows counts; Retire marks them “No longer valid” (a backup is saved first, nothing is deleted).</p><div class="actions"><button type="button" class="btn" data-act="ad-extl" data-dry="1"'+(EXL.busy?' disabled':'')+'>Preview</button> <button type="button" class="btn" data-act="ad-extl"'+(EXL.busy||!EXL.n?' disabled':'')+'>Retire old extensions</button></div>'+(EXL.msg?'<p class="sub" role="status">'+esc(EXL.msg)+'</p>':'');
   if(!stg)return h;
   h+='<h4>Staging test data</h4><p class="sub">Made-up accounts and records for testing on this staging site only.</p><div class="actions"><button type="button" class="btn pri" data-act="ad-stg-seed"'+(STGS.busy||!e.ok?' disabled':'')+'>Create staging test data</button> <button type="button" class="btn" data-act="ad-stg-bulk"'+(STGS.busy||!e.ok?' disabled':'')+'>Add 620 attempts (large data)</button></div><h4>QA exercises</h4><p class="sub">Real STAGING/QA exercises (Cam 21 · Test 4) and assignments for the tester (class Test) and STG-A.</p><div class="actions"><button type="button" class="btn" data-act="ad-stg-qa" data-dry="1"'+(STGS.busy||!e.ok?' disabled':'')+'>Preview QA fixture</button> <button type="button" class="btn pri" data-act="ad-stg-qa"'+(STGS.busy||!e.ok?' disabled':'')+'>Create / update QA fixture</button></div>'+(STGS.plan?'<div class="tscr"><table class="dtbl"><thead><tr><th>Record</th><th>Title</th><th>Action</th></tr></thead><tbody>'+STGS.plan.map(function(x){return '<tr><td class="mono">'+esc(x.col+'/'+x.id)+'</td><td>'+esc(x.title||'')+'</td><td>'+esc(x.act)+'</td></tr>'}).join('')+'</tbody></table></div>':'')+'<p class="saved" aria-live="polite">'+esc(STGS.msg)+'</p>';
   if(STGS.acc)h+='<p class="sub">New passwords are shown only now. Copy them to a safe place; they are not stored anywhere you can read again.</p><div class="tscr"><table class="dtbl"><thead><tr><th>Account</th><th>Role</th><th>Class</th><th>Password</th></tr></thead><tbody>'+STGS.acc.map(function(x){return '<tr><td>'+esc(x.email)+'</td><td>'+esc(x.role)+'</td><td>'+esc(x.cls||'—')+'</td><td class="mono">'+esc(x.password)+'</td></tr>'}).join('')+'</tbody></table></div>';
   return h}
-var PQM={},EXL={},RID={};
+var PQM={},EXL={},RID={},IDC={};
+/* Record IDs (read only, admin/idcheck): XP profiles and homework records stored under an id that is not their owner's, and emails that
+   would share one id. Nothing here changes data. */
+function idcTable(title,total,head,rows){
+  if(!total)return '';
+  return '<p class="sub" style="margin:var(--sp-2) 0 0"><b>'+esc(title)+': '+(+total)+'</b>'+(total>rows.length?' (first '+rows.length+' shown)':'')+'</p>'+
+    (rows.length?'<div class="tscr"><table class="dtbl"><thead><tr>'+head.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+esc(c||'—')+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>':'')}
+function idcResultHTML(d){
+  var p=d.profiles||{},w=d.hwdone||{},u=d.dupes||{},n=+d.problems||0,part=d.complete!==true;
+  var h='<p class="'+(n||part?'banner':'sub')+'" role="status">'+(n?plural(n,'problem')+' found.':part?'':'No problems found.')+(part?' The check is incomplete: not everything could be read, so there may be more.':'')+
+    ' Checked '+(+p.scanned||0)+' profiles, '+(+w.scanned||0)+' homework records, '+(+u.scanned||0)+' class-list rows.</p>';
+  h+=idcTable('XP profiles under the wrong id',+p.bad||0,['Stored id','Email','Expected id'],(p.sample||[]).map(function(x){return [x.id,x.email,x.expected]}));
+  h+=idcTable('Homework records under the wrong id',+w.bad||0,['Stored id','Email','Assignment','Expected id'],(w.sample||[]).map(function(x){return [x.id,x.email,x.asgId,x.expected]}));
+  h+=idcTable('Emails that share one id',+u.count||0,['Shared id','Emails'],(u.sample||[]).map(function(x){return [x.slug,(x.emails||[]).join(', ')]}));
+  return h}
+function idcHTML(){
+  return '<h4>Record IDs</h4><p class="sub">Finds XP profiles and homework records stored under an id that does not match their email. Read only.</p><div class="actions"><button type="button" class="btn" data-act="ad-idc"'+(IDC.busy?' disabled':'')+'>Check record IDs</button></div>'+
+    (IDC.busy?'<p class="sub" role="status">Checking…</p>':IDC.err?'<p class="banner" role="alert">'+esc(IDC.err)+'</p>':IDC.d?idcResultHTML(IDC.d):'')}
 function adAct(a,t){
+  if(a==='ad-idc'){if(IDC.busy)return true;IDC={busy:true};renderAdmin();
+    adminApi('admin/idcheck',{}).then(function(d){IDC={d:d};renderAdmin()},function(e){IDC={err:(e&&e.message)||'Could not check the record IDs.'};renderAdmin()});return true}
   if(a==='ad-rid'){var rd=t.dataset.dry==='1',rgo=function(){RID.busy=true;RID.msg='Working…';renderAdmin();adminApi('admin/rosterids',rd?{op:'preview'}:{op:'apply',confirm:'MOVE'}).then(function(d){RID.busy=false;
       var rows=d.rows||[],lst=rows.slice(0,8).map(function(r){return r.name+' ('+r.to+'): '+r.state}).join(' · ');
       if(d.dry){RID.n=d.toMove||0;RID.msg=d.legacy+' of '+d.roster+' rows have an old id · '+d.toMove+' can be fixed'+(lst?' · '+lst:'')+'.'}
@@ -9551,6 +9742,7 @@ if(prev&&(DEMO||window.MD_USER)&&findUser(prev)){signIn(prev)}else showTab('libr
 populateBookTest();
 (function(){
   var c=window.claude;
+  netWatch();
   if(!c||!c.use){setStatus('local');dbReady=true;return}
   Promise.resolve(c.use('db')).then(function(db){
     if(!db){setStatus('local');dbReady=true;return}
@@ -9560,11 +9752,11 @@ populateBookTest();
     var toDocs=function(snap){return snap.docs.map(function(d){return Object.assign({id:d.id,docId:d.id},d.data())})};
     var myEm=String((window.MD_USER&&window.MD_USER.email)||lsGet('md-email')||'').toLowerCase(),isT=DEMO||!!(window.MD_USER&&window.MD_USER.role==='teacher');
     var own=function(c){return isT?db.collection(c):db.collection(c).where('email','==',myEm)};
-    DBON=true;var onErr=function(k){return function(){LIVE[k]=-1;netDraw();refreshLive()}};
-    db.collection('roster').onSnapshot(SNAPOPT,snap('roster',function(s){rosterDocs=toDocs(s);dbReady=LIVE.roster===1||dbReady;if(!U&&lsGet('md-email')){if(findUser(lsGet('md-email')))signIn(lsGet('md-email'));}refreshLive()}),function(){dbReady=true;LIVE.roster=-1;netDraw();if(!U&&window.MD_USER)signIn(window.MD_USER.email);refreshLive()});
+    DBON=true;var onErr=function(k){return function(){LIVE[k]=-1;netSettle();netDraw();refreshLive()}};
+    db.collection('roster').onSnapshot(SNAPOPT,snap('roster',function(s){rosterDocs=toDocs(s);dbReady=LIVE.roster===1||dbReady;if(!U&&lsGet('md-email')){if(findUser(lsGet('md-email')))signIn(lsGet('md-email'));}refreshLive()}),function(){dbReady=true;LIVE.roster=-1;netSettle();netDraw();if(!U&&window.MD_USER)signIn(window.MD_USER.email);refreshLive()});
     db.collection('exercises').onSnapshot(SNAPOPT,snap('exercises',function(s){customDocs=toDocs(s);rebuildCustom();refreshLive()}),onErr('exercises'));
     db.collection('assignments').onSnapshot(SNAPOPT,snap('asg',function(s){asgDocs=toDocs(s);refreshLive()}),onErr('asg'));
-    own('hwdone').onSnapshot(SNAPOPT,snap('hwdone',function(s){hwdoneDocs=toDocs(s);refreshLive()}),onErr('hwdone'));
+    own('hwdone').onSnapshot(SNAPOPT,isT?snap('hwdone',function(s){hwdoneDocs=toDocs(s);refreshLive()}):pendSnap('hwdone',function(s){hwdoneDocs=toDocs(s);hwSeen=hwDocs(s)}),onErr('hwdone'));
     db.collection('classes').onSnapshot(SNAPOPT,snap('cls',function(s){classDocs=toDocs(s);classDocs.forEach(function(d){delete localClasses[d.docId]});refreshLive()}),onErr('cls'));
     db.collection('profiles').onSnapshot(SNAPOPT,snap('profiles',function(s){profDocs=toDocs(s);profDocs.forEach(function(d){var lp=localProf[d.email];if(lp&&(!lp._dirty||(d.season||'')!==(lp.season||'')))delete localProf[d.email]});refreshLive()}),onErr('profiles'));
     own('cards').onSnapshot(SNAPOPT,snap('cards',function(s){cardDocs=toDocs(s);refreshLive()}),onErr('cards'));
@@ -9574,11 +9766,11 @@ populateBookTest();
     own('redeems').onSnapshot(SNAPOPT,snap('redeems',function(s){redDocs=toDocs(s);if(TAB==='prize')refreshLive()}),onErr('redeems'));
     db.collection('config').onSnapshot(SNAPOPT,snap('config',function(s){cfgDocs=toDocs(s);refreshLive()}),onErr('config'));
     own('passes').onSnapshot(SNAPOPT,snap('passes',function(s){passDocs=toDocs(s);refreshLive()}),onErr('passes'));
-    var attFail=function(){dbh=null;setStatus('local');dbReady=true;NETOFF=true;LIVE.att=-1;netDraw();refreshLive()};
+    var attFail=function(){dbh=null;setStatus('local');dbReady=true;NETOFF=true;LIVE.att=-1;netSettle();netDraw();refreshLive()};
     if(isT){ATT.db=db;ATT.since=Date.now()-ATT_DAYS*864e5;ATT.lo=ATT.since;
-      db.collection('attempts').where('ts','>=',ATT.since).onSnapshot(SNAPOPT,snap('att',function(s){ATT.live=toDocs(s);attMerge();setStatus('saved');refreshLive()}),attFail);
+      db.collection('attempts').where('ts','>=',ATT.since).onSnapshot(SNAPOPT,pendSnap('att',function(s){ATT.live=toDocs(s);attMerge();keepPurge()}),attFail);
       db.collection('attempts').where('kind','==','submission').onSnapshot(SNAPOPT,snap('subs',function(s){ATT.subs=toDocs(s);attMerge();refreshLive()}),onErr('subs'))}
-    else db.collection('attempts').where('email','==',myEm).onSnapshot(SNAPOPT,snap('att',function(s){ATT.live=toDocs(s);attMerge();setStatus('saved');refreshLive()}),attFail);
+    else db.collection('attempts').where('email','==',myEm).onSnapshot(SNAPOPT,pendSnap('att',function(s){ATT.live=attDocs(s);attMerge();keepPurge()}),attFail);
   },function(){setStatus('local');dbReady=true});
 })();
 })();

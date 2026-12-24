@@ -19,7 +19,7 @@
 ### Khối JS
 
 Hàm thêm ở đợt 122 (xem CHANGELOG 122):
-- Trạng thái tải/lỗi: `liveState(ks)`, `liveHTML(ks, empty)`; biến `LIVE`; `snap(key, next)` và `SNAPOPT` (~2181) bọc mọi `onSnapshot` ở Boot (~9564–9581).
+- Trạng thái tải/lỗi: `liveState(ks)`, `liveHTML(ks, empty)`; biến `LIVE`; `snap(key, next)` và `SNAPOPT` (~2181) bọc mọi `onSnapshot` ở Boot (~9564–9581). `pendSnap` (~2207) cho hwdone/attempts; `netWatch/netDraw` (~2224–2226) vẽ `#netBar`. Ghi âm Speaking giữ trên máy: `keepOpen` (~3591), `keepAll`, `keepPurge` (~3667).
 - Hiệu ứng vào màn hình: `uxStop()`, `uxEnter(id, key)` (đặt trước `showTab`).
 - Focus hộp thoại: `dlgTop()`, `dlgList(el)`, `dlgSync()` (MutationObserver, cuối khối Shell).
 - Gửi bài: `sendSub(key, rec, cb)` (dùng bởi `submitWriting`, `submitSpeaking`).
@@ -101,7 +101,7 @@ Dispatch ở cuối file (~2912–2999). Xác thực: **Bearer** = Firebase ID t
 | POST | /image?kind=hwshot | Bearer | imageUpload (590) |
 | POST | /audio?kind=speaking / feedback, lesson | Bearer / staff | audioUpload (540) |
 | POST | /whoami | Bearer | whoami (2553) |
-| POST | /login, /register | mật khẩu | login (843), register (864) |
+| POST | /login, /register | mật khẩu | login (843), register (~905, cần nameId + mã lớp; `adminIdCheck` ~3052 cho `/admin/idcheck`) |
 | POST | /reset | mật khẩu GV | resetPassword (919) |
 | POST | /admin/unlock, /staff/unlock | mật khẩu | adminUnlock (1023), staffUnlock (494) |
 | POST | /ai/correct, /ai/practice | Bearer | aiCorrect (2407), aiPractice (2460) |

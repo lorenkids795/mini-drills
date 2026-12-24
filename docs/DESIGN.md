@@ -46,6 +46,7 @@ Quy tắc:
 3. Mọi chuyển động nằm trong `@media (prefers-reduced-motion:no-preference)`; keyframe dùng `backwards`, không `forwards`/`both`, và không phần tử nào có `opacity:0` sẵn.
 
 ## Component dùng chung
+Nhãn trạng thái (`#status`, `setStatus`): chỉ "Up to date" khi server xác nhận; "Not sent yet" ở Home cho bài đang chờ gửi; "Not synced" khi đọc từ cache; thanh `#netBar` (role=alert, nút Reload) sau 12 giây chưa có dữ liệu.
 `.btn` (`.sm`, `.sec`, `.bad`, `.iconbtn`; cao ≥ 40px, cảm ứng ≥ 44px) · `.pill` (`.role`, `.tst`, `.pend`) · `.seg` (nút liền) · `.lucard` · `.essay` (bài viết) · `.modal`/`.mbox` · `#uiDlg` (hộp xác nhận chung `uiAsk`/`uiGate`) · `.msheet` (bottom sheet) · `.fxpop` (popover) · icon SVG nét (`ICO_EDIT`, `ICO_DEL`, `ICO_SPK`, `ICO_GEAR`, `ICO_FLAME`, `SKSVG`, `DICO`, `LM_ICO`).
 
 ⚠ Tên class đã bị CSS điện thoại dùng: **không dùng lại `.lt`, `.rl`, `.ic`**. `.rmhl` chỉ dùng trong `.rmhd2`.

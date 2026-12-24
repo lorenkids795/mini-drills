@@ -47,6 +47,10 @@ service cloud.firestore {
     function mySlug() {
       return me().replace('[^a-z0-9]+', '-').replace('^-|-$', '');
     }
+    // tài liệu riêng chỉ được TẠO ở đúng id của email mình: không chiếm trước chỗ của người khác
+    function ownId(id, rest) {
+      return id == mySlug() + rest;
+    }
     function passDays(asg) {
       let path = /databases/$(database)/documents/passes/$(mySlug() + '_' + asg);
       let k = exists(path) ? get(path).data.get('kind', '') : '';
@@ -102,10 +106,11 @@ service cloud.firestore {
     }
 
     // ---- Dữ liệu riêng của từng học sinh (có trường email) ----
-    // nộp / ảnh chụp bài ngoài: chỉ khi bài giao còn mở (hạn + late pass)
+    // nộp / ảnh chụp bài ngoài: chỉ khi bài giao còn mở (hạn + late pass); tạo mới chỉ ở id <slug của mình>_<asgId>
     match /hwdone/{id} {
       allow read: if teacher() || ownsOld();
-      allow create: if ownsNew() && request.resource.data.asgId is string && asgOpen(request.resource.data.asgId);
+      allow create: if ownsNew() && request.resource.data.asgId is string
+        && ownId(id, '_' + request.resource.data.asgId) && asgOpen(request.resource.data.asgId);
       allow update: if ownsOld() && ownsNew() && request.resource.data.asgId == resource.data.asgId && asgOpen(resource.data.asgId);
       allow delete: if admin();
     }
@@ -169,7 +174,7 @@ service cloud.firestore {
     // Mã voucher KHÔNG nằm trong profile nữa (inv chỉ giữ codeId; mã nằm ở codes, xem dưới). Profile cũ còn inv.code: Admin › Tools › Voucher check.
     match /profiles/{id} {
       allow read: if signedIn();
-      allow create: if ownsNew()
+      allow create: if ownsNew() && ownId(id, '')
         && numIn('xp', 0, 1000) && numIn('xpLife', 0, 1000) && numIn('spins', 0, 2) && numIn('freezes', 0, 2) && numIn('peek', 0, 2)
         && !('seasons' in request.resource.data) && !('pity' in request.resource.data);
       allow update: if ownsOld() && ownsNew()

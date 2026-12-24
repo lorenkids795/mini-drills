@@ -22,14 +22,14 @@
 6. [ ] **Phiên admin**: mở tab trình duyệt mới → Admin → Users → thấy ô "Enter your admin password to continue" → nhập mật khẩu → danh sách hiện ra (không bị đăng xuất khỏi app).
 7. [ ] **My account**: đổi mật khẩu admin (nhập mật khẩu hiện tại sai → báo lỗi; đúng → đổi được). Đăng xuất, đăng nhập bằng mật khẩu mới.
 8. [ ] **Không tự khóa admin**: dòng Admin trong Users không có nút Pause / Change password (chỉ có "My account").
-9. [ ] **Giáo viên thường**: tab Students vẫn có form "Reset a student password" như cũ và dùng được. Admin thì không thấy form này (dùng tab Admin).
+9. [ ] **Giáo viên thường**: tab Students vẫn có form "Set a student password" (đổi tên, dùng như cũ) và dùng được. Admin thì không thấy form này (dùng tab Admin).
 10. [ ] **Demo**: đổi tạm `md-config.js` thành `demo: true`, chạy thử: 3 nút Teacher / Student · Minh Anh / Admin đều vào được; tab Admin có banner "Demo: changes are not saved". **Nhớ đổi lại `demo: false`.**
 11. [ ] Giao diện sáng/tối (nút Dark mode) và trên điện thoại (bảng Users thành dạng thẻ, không bị tràn ngang).
 
 ## Giai đoạn 2 — Google Sheet
 1. [ ] Sheet đã chia sẻ "Anyone with the link → Viewer". Admin → **Google Sheet** → dán link → **Save & check** → thấy "51 students in 3 classes: 7h30, 15h, 17h", bảng 5 dòng đầu và danh sách "Not registered yet" theo lớp.
 2. [ ] Thử dán một link Sheet **chưa chia sẻ** → báo lỗi dễ hiểu (Share → Anyone with the link).
-3. [ ] Trang đăng nhập → Student → "First time here?" → ô **Class** có 7h30, 15h, 17h (đúng thứ tự giờ) + "My teacher already added my email". Chọn 17h → thấy cả VĂN THIÊN và VĂN THIỆN.
+3. [ ] Trang đăng nhập → Student → "First time here?" → ô **Class** có 7h30, 15h, 17h (đúng thứ tự giờ) (không còn nút "My teacher already added my email"). Chọn 17h → thấy cả VĂN THIÊN và VĂN THIỆN.
 4. [ ] Đăng ký một học sinh (chọn lớp, tên, nhập email, mật khẩu) → vào app được. Tải lại trang đăng ký → tên đó **không còn** trong danh sách. Admin → Users thấy học sinh đó với lớp 17h, Grade 10.
 5. [ ] Hai máy cùng chọn một tên rồi bấm gần như cùng lúc → chỉ một máy thành công, máy kia báo "That name was just taken".
 6. [ ] Thêm một dòng mới vào Sheet → bấm **Refresh now** (hoặc chờ 5 phút) → tên mới hiện ở form đăng ký.
@@ -274,7 +274,7 @@ Làm trên bản Preview sau khi đã deploy (cả `functions/` và file `_heade
 3. [ ] Học sinh ghi âm Speaking → "Use this recording" → upload xong, nộp được. Giáo viên ghi voice feedback / audio bài Listening vẫn chạy.
 4. [ ] Học sinh làm bài, quay Wheel, dùng Streak Freeze / Answer Peek, sửa Settings, đánh dấu flashcard: không có lỗi; tải lại trang, XP / spin / vật phẩm vẫn đúng (rules mới không chặn việc bình thường).
 5. [ ] Bảng Leaderboard và avatar vẫn hiện ảnh; ảnh bìa lớp, sticker chấm bài, icon quà, khung rank vẫn hiện.
-6. [ ] Form cũ "Reset a student password" (Admin › Students): đổi mật khẩu một học sinh được; nhập email giáo viên → báo "Only student passwords can be reset here…".
+6. [ ] Form "Set a student password" (Admin › Students): đổi mật khẩu một học sinh được; nhập email giáo viên → báo "Only student passwords can be reset here…".
 7. [ ] (Tùy chọn, kiểm tra chặn) Mở site trong một trang web khác bằng `<iframe>` → trình duyệt từ chối hiển thị.
 
 ## Icon site + Daily practice dạng thẻ dọc
@@ -758,7 +758,7 @@ Deploy `index.html` **và** `functions/` (Diagnostics: "app 2026-11-06b · serve
 - [ ] Mã sai / lớp đã đóng / mã trống: báo lỗi rõ, danh sách tên vẫn bị khóa; mở /api/names không có ?code= báo lỗi 400.
 - [ ] Lớp đã hết tên: báo "Everyone in ... already has an account".
 - [ ] Link tham gia (join link) mới mở: tự điền mã, tự tải tên lớp, chỉ cần chọn tên; link sai báo lỗi và quay về đăng nhập.
-- [ ] "My teacher already added my email" ẩn phần mã/tên, nút đổi thành "I have a class code"; đăng ký bằng email đã được GV thêm thành công; bấm lại quay về nhập mã.
+- [ ] Trang đăng ký không còn "My teacher already added my email"; có dòng bảo học sinh đã được thêm email thì hỏi giáo viên mật khẩu đầu tiên rồi Sign in.
 - [ ] Lớp chưa có mã (GV chưa tạo join link): học sinh không tra được tên, cần GV tạo mã ở Class settings; 390px không tràn ngang, đọc được bằng screen reader.
 
 ## Dictation — xóa bài (12/2026)
@@ -798,3 +798,22 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 - [ ] Điện thoại: chạm ô nhập không tự phóng to; nút tra từ, đóng popup, bút tô đủ lớn để bấm.
 - [ ] Admin › Users hiện app 2026-12-24b, server 2026-12-24c.
 - [ ] Học sinh: bấm nộp / "I'm done" khi mạng chậm rồi đăng xuất, đăng nhập người khác: người sau không nhận XP, lượt quay hay bản nháp.
+
+## Trạng thái gửi bài + giữ bản ghi Speaking (12/2026) — app 2026-12-24c
+- [ ] Học sinh tắt mạng rồi nộp bài/"I'm done": hàng ghi "Not sent yet", không tính %; header Sending… / Not sent yet; bật mạng lại thì tự thành done, header hết chữ, không nộp trùng.
+- [ ] Mạng chậm/chập chờn: nộp 2 ảnh external rồi bấm "I'm done!" ngay: sau khi gửi xong còn đủ cả 2 ảnh và dấu done.
+- [ ] Mở trang khi mạng treo: sau 12 giây có "Still loading" + Reload, mạng về thì tự ẩn; màn đăng nhập chỉ có 1 nút Reload.
+- [ ] iPhone Safari (cả tab riêng tư): ghi âm, đóng tab, mở lại: bản ghi còn và nghe được, "Try again" nộp được; nộp xong mở lại không còn. Riêng tư/đầy bộ nhớ: thấy cảnh báo ⚠.
+- [ ] Máy dùng chung: tài khoản khác không thấy bản ghi; Delete hỏi xác nhận (Esc = giữ).
+- [ ] Bài nằm trong 2 bài giao: đổi bài giao không mất đoạn ghi (đang ghi mà đổi thì báo "Stop the recording first."); "Open the recording" mở đúng bài; bài đã đóng chỉ nghe/xóa.
+- [ ] 390px và 1280px, sáng + tối: header có chữ trạng thái không tràn, hàng "Not sent yet" và nút Delete gọn, bấm được (≥44px).
+
+## Siết đăng ký + khóa id hồ sơ/bài nộp (C4, C5, 12/2026) — làm trên staging; app/server 2026-12-24d
+- [ ] Production trước khi merge: Admin › Users, đặt mật khẩu cho mọi học sinh "No password yet" có sẵn email. Dán `firestore.rules` mới (staging trước); Diagnostics thấy `ownId`.
+- [ ] Đăng ký bằng mã lớp và bằng link mời được (cả lớp nối Sheet); mã sai/thiếu báo lỗi; hai máy chọn một tên chỉ một máy thành công.
+- [ ] Email đã có trong lớp, email giáo viên, email đã có mật khẩu hay đang paused: cùng một câu "We could not create this account…", tên vẫn còn trong danh sách.
+- [ ] Giáo viên "Set a student password" / Admin đặt mật khẩu đầu tiên: học sinh đăng nhập được, kể cả em bị Kick rồi thêm lại bằng CSV; em đang paused vẫn bị khóa.
+- [ ] Học sinh cũ: nộp ảnh, "I'm done!", nhận XP bình thường; học sinh mới có hồ sơ XP.
+- [ ] Admin › Diagnostics › Check record IDs: có kết quả hoặc "No problems found", không sửa dữ liệu; học sinh/giáo viên không thấy nút.
+- [ ] 390px và 1280px, sáng/tối: form đăng ký, form đặt mật khẩu, bảng Record IDs không tràn trang (bảng cuộn ngang).
+- [ ] `tests/rules.emu.js` chạy trên máy có emulator (CHƯA chạy khi QA).

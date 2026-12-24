@@ -129,14 +129,13 @@
     var rHint = h('p', { 'class': 'h', text: 'Your teacher gives you this code or a join link.' });
     var rTitle = h('p', { 'class': 'h', 'aria-live': 'polite' });
     var rName = h('select', { id: 'rName', name: 'rName', required: 'required', disabled: 'disabled' }, [h('option', { value: '', text: 'Find your class first' })]);
-    var rMode = h('button', { type: 'button', 'class': 'lglink', text: 'My teacher already added my email' });
-    var byEmail = false;
+    var rKnown = h('p', { 'class': 'h', text: 'Did your teacher add your email already? Ask them for your first password, then sign in.' });
     var codeBoxes = [field('Class code', rCode), rFind, rHint, rTitle, field('Your name', rName)];
     var rEmail = inp('rEmail', 'email', 'you@example.com', 'email');
     var rPass = inp('rPass', 'password', 'At least 6 characters', 'new-password');
     var rBtn = h('button', { type: 'submit', 'class': 'lgbtn', text: 'Create my password' });
     var formReg = h('form', { hidden: 'hidden' }, [
-      codeBoxes[0], codeBoxes[1], codeBoxes[2], codeBoxes[3], codeBoxes[4], rMode, field('Your email', rEmail), field('Choose a password', rPass), rBtn]);
+      codeBoxes[0], codeBoxes[1], codeBoxes[2], codeBoxes[3], codeBoxes[4], rKnown, field('Your email', rEmail), field('Choose a password', rPass), rBtn]);
     var toIn = h('button', { type: 'button', 'class': 'lgalt', hidden: 'hidden', text: 'I already have a password' });
 
     /* teacher: sign in */
@@ -174,13 +173,6 @@
     }
     rFind.onclick = function () { findClass(); };
     rCode.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.keyCode === 13) { ev.preventDefault(); findClass(); } });
-    function setByEmail(on) {
-      byEmail = on; codeBoxes.forEach(function (x) { x.hidden = on; });
-      if (on) { rCode.removeAttribute('required'); rName.removeAttribute('required'); } else { rCode.setAttribute('required', 'required'); rName.setAttribute('required', 'required'); }
-      rMode.textContent = on ? 'I have a class code' : 'My teacher already added my email';
-      say('');
-    }
-    rMode.onclick = function () { setByEmail(!byEmail); };
 
     function show(which) {
       formIn.hidden = which !== 'student'; toReg.hidden = which !== 'student'; toTeach.hidden = which !== 'student';
@@ -201,7 +193,7 @@
       try { sessionStorage.setItem('md-join', jcode); } catch (e) {}
       fetch(API + '/join?code=' + encodeURIComponent(jcode)).then(function (r) { return r.json().then(function (d) { d._ok = r.ok; return d; }); }).then(function (d) {
         if (!d._ok) { say(d.error || 'This join link is not valid.'); try { sessionStorage.removeItem('md-join'); } catch (e) {} return; }
-        show('reg'); setByEmail(false); rCode.value = jcode;
+        show('reg'); rCode.value = jcode;
         findClass().then(function () {
           if (!rName.disabled) say('Joining ' + d.title + ': choose your name, then create your password. Already have an account? Press "I already have a password".', true);
         });
@@ -231,7 +223,7 @@
     formReg.onsubmit = function (ev) {
       ev.preventDefault();
       run(rBtn, function () {
-        return post('register', { nameId: byEmail ? '' : rName.value, email: rEmail.value, password: rPass.value }).then(enter);
+        return post('register', { nameId: rName.value, code: normCode(rCode.value), email: rEmail.value, password: rPass.value }).then(enter);
       });
     };
     formT.onsubmit = function (ev) {
@@ -247,19 +239,19 @@
     var tg = inp('rsTarget', 'email', 'student@example.com', 'off');
     var np = inp('rsNew', 'password', 'At least 6 characters', 'new-password');
     var ap = inp('rsMine', 'password', 'Your own password', 'current-password');
-    var btn = h('button', { type: 'submit', 'class': 'btn pri', text: 'Set new password' });
+    var btn = h('button', { type: 'submit', 'class': 'btn pri', text: 'Set password' });
     var m = h('p', { 'class': 'saved', 'aria-live': 'polite' });
     var f = h('form', { id: 'mdReset', style: 'display:flex;flex-direction:column;gap:12px;max-width:420px;margin-top:22px' }, [
-      h('h3', { text: 'Reset a student password' }),
-      h('p', { 'class': 'h', text: 'A student forgot the password? Type their email and a new password, then give it to them. They can sign in with it right away.' }),
-      field('Student email', tg), field('New password for the student', np), field('Your own password (to confirm it is you)', ap), btn, m]);
+      h('h3', { text: 'Set a student password' }),
+      h('p', { 'class': 'h', text: 'For a new student whose email you added, or one who forgot their password. Type the email and a password, then give it to them.' }),
+      field('Student email', tg), field('Password for the student', np), field('Your own password (to confirm it is you)', ap), btn, m]);
     pad.appendChild(f);
     f.onsubmit = function (ev) {
       ev.preventDefault();
       var me = (window.MD_USER && window.MD_USER.email) || '';
       btn.disabled = true; m.textContent = ''; m.style.color = '';
       post('reset', { email: me, password: ap.value, target: tg.value, newPassword: np.value }).then(function () {
-        m.textContent = 'Done. ' + tg.value.trim().toLowerCase() + ' can sign in with the new password.';
+        m.textContent = 'Done. ' + tg.value.trim().toLowerCase() + ' can sign in with this password.';
         tg.value = ''; np.value = ''; ap.value = '';
       }, function (e) { m.textContent = e && e.message || 'Something went wrong.'; m.style.color = 'var(--bad, #b42323)'; })
         .then(function () { btn.disabled = false; });

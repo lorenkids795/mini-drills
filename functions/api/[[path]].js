@@ -901,32 +901,52 @@ async function login(env, body, ip) {
   return json(res);
 }
 
+// Self sign-up (C5): only by choosing an unclaimed name of the class that owns the class code. An email alone is never enough:
+// a student the admin already added by email gets the first password from a teacher (/api/reset) or the admin (admin/password).
+// Code and name are checked before anything is written; every problem with the email gets the same answer.
+const SIGNUP_BYMAIL = 'Ask your teacher for your first password, then use Sign in. New here? Enter your class code and choose your name.';
+const SIGNUP_NO = 'We could not create this account. If you already have a password, use Sign in. If not, ask your teacher.';
 async function register(env, body, ip) {
   const email = normEmail(body.email), pw = String(body.password || ''), nameId = String(body.nameId || '');
   if (!emailOk(email)) return fail('Enter a valid email.');
   if (pw.length < 6) return fail('Password needs at least 6 characters.');
   if ((await bump(env, 'reg:' + ip, 3600)) > 30) return fail('Too many sign-ups from this network. Try again later.', 429);
-  // the admin password only comes from ADMIN_PASSWORD (first login), never from this form
-  if (email === adminEmail(env)) return fail('This is the admin email. Use Sign in.', 403);
-  if (await env.MD_KV.get('acct:' + email)) return fail('This email already has a password. Use Sign in. If you forgot it, ask your teacher to reset it.', 409);
-  const off = await offState(env, email);
-  if (off && off !== 'kicked') return fail(OFF_MSG[off], 403); // a kicked student may register again
+  if (!nameId) return fail(SIGNUP_BYMAIL, 403); // before any look-up: the same answer for every email
+  const k = await classOfCode(env, body.code, NAMES_NO_CODE); // not counted on jn:<ip>: reg:<ip> already limits this route
+  if (k.res) return k.res;
+  const cls = String(k.c.cls);
 
-  // Teacher accounts are set up by the admin only (Admin › Teachers / Users › Change password). A teacher email can never
-  // create its own password here (the old ADMIN_SETUP_KEY route is gone) and never falls through to a student sign-up.
-  if (teachers(env).indexOf(email) >= 0 || (await staffMap(env))[email] || (await assistMap(env))[email]) {
-    return fail('Teacher accounts are set up by the admin. Ask the admin for your password, then use Teacher sign in.', 403);
+  // the name: in the class of the code, and not taken
+  let sh = null;
+  try { sh = await sheetRows(env, true); } catch (e) { return fail('Could not read the class list. Try again in a minute.', 503); }
+  const GONE = 'That name is no longer on the class list. Reload the page and pick again.';
+  const TAKEN = 'That name was already taken. Pick it again from the list, or ask your teacher.';
+  let row = null, n = null;
+  if (sh) {
+    row = sh.rows.filter((r) => r.id === nameId)[0];
+    if (!row || row.cls !== cls) return fail(GONE, 409);
+    if ((await takenSet(env)).taken(row)) return fail(TAKEN, 409);
+  } else {
+    n = await fsGet(env, 'names', nameId);
+    if (!n || n.data.cls !== cls) return fail(GONE, 409);
+    if (n.data.claimed) return fail(TAKEN, 409);
   }
 
+  // the email. The admin password only comes from ADMIN_PASSWORD and teacher accounts are set up by the admin only.
+  // paused / moved stay locked; a kicked student may register again.
+  if (email === adminEmail(env) || (await env.MD_KV.get('acct:' + email))) return fail(SIGNUP_NO, 409);
+  const off = await offState(env, email);
+  if (off && off !== 'kicked') return fail(SIGNUP_NO, 409);
+  if (teachers(env).indexOf(email) >= 0 || (await staffMap(env))[email] || (await assistMap(env))[email]) return fail(SIGNUP_NO, 409);
+  // already on the class list, or another listed email that gives the same slug (= the same profile / homework ids)
+  // direct read first: fsList stops at 3000 rows, and an existing row must never be overwritten
+  if (await fsGet(env, 'roster', email)) return fail(SIGNUP_NO, 409);
+  const mine = slug(email);
+  if ((await fsList(env, 'roster')).some((r) => slug(normEmail(r.email || r.id)) === mine)) return fail(SIGNUP_NO, 409);
+
   let name = '';
-  let sh = null;
-  try { sh = nameId ? await sheetRows(env, true) : null; } catch (e) { return fail('Could not read the class list. Try again in a minute.', 503); }
   if (sh) {
-    // Sheet linked: the name must be in the Sheet now and not taken; names/{id} is created only once
-    const row = sh.rows.filter((r) => r.id === nameId)[0];
-    if (!row) return fail('That name is no longer on the class list. Reload the page and pick again.', 409);
-    if (await fsGet(env, 'roster', email)) return fail('This email is already on the class list. Choose "my teacher already added my email" instead.', 409);
-    if ((await takenSet(env)).taken(row)) return fail('That name was already taken. Pick it again from the list, or ask your teacher.', 409);
+    // names/{id} is created only once, so two sign-ups for one name cannot both win
     const okClaim = await fsCreate(env, 'names', row.id, {
       name: row.name, cls: row.cls, course: row.course, teacher: row.teacher, claimed: true, email, sid: row.id, ts: Date.now(),
     });
@@ -935,24 +955,25 @@ async function register(env, body, ip) {
     await fsPut(env, 'roster', email, {
       email, name, role: 'student', course: row.course, cls: row.cls, teacher: row.teacher, self: true, sid: row.id, ts: Date.now(),
     });
-  } else if (nameId) {
-    const n = await fsGet(env, 'names', nameId);
-    if (!n || n.data.claimed) return fail('That name was already taken. Pick it again from the list.', 409);
-    if (await fsGet(env, 'roster', email)) return fail('This email is already on the class list. Choose "my teacher already added my email" instead.', 409);
+  } else {
     const okClaim = await fsUpdate(env, 'names', nameId, { claimed: true, email }, n.updateTime);
     if (!okClaim) return fail('That name was just taken. Reload and pick again.', 409);
     name = n.data.name;
     await fsPut(env, 'roster', email, {
       email, name, role: 'student', course: n.data.course || '', cls: n.data.cls || '', self: true, ts: Date.now(),
     });
-  } else {
-    const row = await fsGet(env, 'roster', email);
-    if (!row || row.data.role === 'teacher') return fail('This email is not on the class list. Pick your name, or ask your teacher.', 404);
-    name = row.data.name;
   }
   await savePassword(env, email, pw);
   if (off === 'kicked') await env.MD_KV.delete('off:' + email);
   return json({ token: await customToken(env, email, { role: 'student', name }), user: { email, name, role: 'student' } });
+}
+
+// A student who was kicked and then added again (CSV) has off:<email>='kicked': a password set by a teacher / admin lifts it.
+// paused / moved are never touched.
+async function unlockKicked(env, email) {
+  if ((await offState(env, email)) !== 'kicked') return;
+  const who = await roleOf(env, email);
+  if (who && who.role === 'student') await env.MD_KV.delete('off:' + email);
 }
 
 // A teacher sets a new password for a student (or another teacher). The teacher proves who they are with their own password.
@@ -972,6 +993,7 @@ async function resetPassword(env, body, ip) {
   if (tr.role !== 'student') return fail('Only student passwords can be reset here. Teacher passwords are changed by the admin (Admin › Users).', 403);
   await savePassword(env, target, npw);
   await clearLocks(env, target);
+  await unlockKicked(env, target);
   return json({ ok: true });
 }
 
@@ -1014,6 +1036,7 @@ async function adminPassword(env, body, ip) {
   }
   await savePassword(env, email, pw);
   await clearLocks(env, email);
+  await unlockKicked(env, email);
   return json({ ok: true });
 }
 
@@ -1180,7 +1203,7 @@ async function rosterRow(env, email) {
 }
 
 // Shown in Admin → Users, so the admin can see that the latest functions/ folder is deployed. Change it with each server update.
-const API_VERSION = '2026-12-24c';
+const API_VERSION = '2026-12-24d';
 
 async function adminKick(env, body) {
   const email = normEmail(body.email);
@@ -1259,8 +1282,10 @@ async function purgeStudent(env, email) {
   for (const col of PURGE_COLS) {
     out[col] = await fsDeleteNames(env, await fsQueryEq(env, col, 'email', email)); // every doc of these collections has the owner's email
   }
-  const pid = slug(email);
-  out.profiles = (await fsGet(env, 'profiles', pid)) ? (await fsDelete(env, 'profiles', pid), 1) : 0;
+  // two emails can give the same slug (a.b@ / a_b@): never delete a profile that carries someone else's email
+  const pid = slug(email), prof = await fsGet(env, 'profiles', pid);
+  const own = !!prof && (!prof.data.email || normEmail(prof.data.email) === normEmail(email));
+  out.profiles = own ? (await fsDelete(env, 'profiles', pid), 1) : 0;
   return out;
 }
 
@@ -2639,13 +2664,19 @@ async function joinLookup(env, request, url) {
   if (r.res) return r.res;
   return json({ cls: String(r.c.cls), title: String(r.c.title || r.c.cls) });
 }
-// Shared by /api/join and /api/names (MD-6): normalise + validate the code, 60 lookups per IP per hour (key jn:<ip>), find the class.
+// Shared by /api/join and /api/names (MD-6): 60 lookups per IP per hour (key jn:<ip>), then classOfCode.
 // -> { c } or { res } (a ready error answer: 400 / 429 / 404 / 410).
 async function classByCode(env, request, raw, noCodeMsg) {
+  const ip = request.headers.get('CF-Connecting-IP') || 'x';
+  return classOfCode(env, raw, noCodeMsg, async () => ((await bump(env, 'jn:' + ip, 3600)) > 60 ? fail('Too many tries. Wait an hour and try again.', 429) : null));
+}
+const NAMES_NO_CODE = 'Enter your class code. Your teacher has it (Class settings \u203a Join link).';
+// Normalise + validate the code and find the class. limit (optional) runs between the two and may return an error answer.
+async function classOfCode(env, raw, noCodeMsg, limit) {
   const code = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (!/^[A-HJ-NP-Z2-9]{8}$/.test(code)) return { res: fail(noCodeMsg || 'This join link is not valid. Ask your teacher for the current link.', 400) };
-  const ip = request.headers.get('CF-Connecting-IP') || 'x';
-  if ((await bump(env, 'jn:' + ip, 3600)) > 60) return { res: fail('Too many tries. Wait an hour and try again.', 429) };
+  const stop = limit ? await limit() : null;
+  if (stop) return { res: stop };
   const c = (await fsQueryDocs(env, 'classes', 'code', code)).filter((d) => d && d.cls)[0];
   if (!c) return { res: fail('This join code does not match any class. Ask your teacher for the current link.', 404) };
   if (c.status === 'archived') return { res: fail('This class is closed. Ask your teacher.', 410) };
@@ -2653,7 +2684,7 @@ async function classByCode(env, request, raw, noCodeMsg) {
 }
 // GET /api/names?code=XXXXXXXX -> { cls, title, names: [{ id, name }] }: unclaimed names of the class that owns the code (MD-6).
 async function namesForCode(env, request, url) {
-  const r = await classByCode(env, request, url.searchParams.get('code'), 'Enter your class code. Your teacher has it (Class settings \u203a Join link).');
+  const r = await classByCode(env, request, url.searchParams.get('code'), NAMES_NO_CODE);
   if (r.res) return r.res;
   const cls = String(r.c.cls);
   const names = (await listNames(env)).filter((n) => n.cls === cls).map((n) => ({ id: n.id, name: n.name }));
@@ -2862,7 +2893,7 @@ async function stagingRules(env) {
     if (rr.ok) {
       const d = await rr.json(), src = ((d.source && d.source.files) || []).map((f) => f.content || '').join(String.fromCharCode(10));
       out.firestore = { release: fsr.updateTime, rulesetCreated: d.createTime, chars: src.length, sha256: (await sha256Hex(src)).slice(0, 16),
-        has: { vnMonth: /vnMonth/.test(src), passq: /match \/passq\//.test(src), sts: /sts == request\.time/.test(src), asgOpen: /function asgOpen/.test(src), classProof: /function inAsgClass/.test(src), classFailClosed: /return exists\(rosterPath\(\)\) &&/.test(src), exInAsg: /function asgHasEx/.test(src) } };
+        has: { vnMonth: /vnMonth/.test(src), passq: /match \/passq\//.test(src), sts: /sts == request\.time/.test(src), asgOpen: /function asgOpen/.test(src), classProof: /function inAsgClass/.test(src), classFailClosed: /return exists\(rosterPath\(\)\) &&/.test(src), exInAsg: /function asgHasEx/.test(src), ownId: /function ownId/.test(src) } };
     } else out.firestore = { release: fsr.updateTime, error: rr.status };
   }
   return json(out);
@@ -3020,6 +3051,45 @@ async function adminStaging(env, body) {
 }
 
 // helpers handed to dictation-server.js (one place, so its tests can pass fakes)
+/* POST /api/admin/idcheck (X-Admin-Key), C4: READ ONLY, nothing is ever written or deleted.
+   profiles/<id> must be slug(email), hwdone/<id> slug(email)_asgId (any other id = made before the rules checked it), and no two
+   roster emails should give the same slug. One query per collection (only the fields needed), so far below the Workers
+   sub-request limit; complete:false = a collection reached ID_CHECK_MAX. A failed read is an error, never "0 problems". */
+const ID_CHECK_MAX = 20000;
+const ID_CHECK_SAMPLE = 20;
+async function fsSelect(env, col, fields) {
+  const r = await fs(env, 'POST', ':runQuery', { structuredQuery: { from: [{ collectionId: col }], select: { fields: fields.map((f) => ({ fieldPath: f })) }, limit: ID_CHECK_MAX } });
+  if (!r.ok) throw new Error('firestore query ' + col + ' ' + r.status);
+  const rows = await r.json();
+  if (!Array.isArray(rows) || rows.some((x) => x && x.error)) throw new Error('firestore query ' + col + ' incomplete');
+  return rows.filter((x) => x && x.document).map((x) => Object.assign(fromFields(x.document.fields), { id: decodeURIComponent(x.document.name.split('/').pop()) }));
+}
+async function adminIdCheck(env) {
+  let profiles, hwdone, roster;
+  try {
+    [profiles, hwdone, roster] = await Promise.all([fsSelect(env, 'profiles', ['email']), fsSelect(env, 'hwdone', ['email', 'asgId']), fsSelect(env, 'roster', ['email', 'role'])]);
+  } catch (e) {
+    console.log('[api] idcheck', String((e && e.message) || e).slice(0, 200));
+    return fail('Could not read the database, so nothing was checked. Try again in a minute.', 502);
+  }
+  const report = (docs, expect, row) => {
+    const bad = docs.filter((d) => d.id !== expect(d) || !expect(d));
+    return { scanned: docs.length, bad: bad.length, sample: bad.slice(0, ID_CHECK_SAMPLE).map((d) => row(d, expect(d))) };
+  };
+  const p = report(profiles, (d) => slug(normEmail(d.email)), (d, expected) => ({ id: d.id, email: String(d.email || ''), expected }));
+  const h = report(hwdone, (d) => (d.email && d.asgId ? slug(normEmail(d.email)) + '_' + d.asgId : ''), (d, expected) => ({ id: d.id, email: String(d.email || ''), asgId: String(d.asgId || ''), expected }));
+  const by = new Map();
+  roster.forEach((r) => {
+    if (r.role === 'teacher') return;
+    const e = normEmail(r.email || r.id), k = slug(e);
+    if (!by.has(k)) by.set(k, new Set());
+    by.get(k).add(e);
+  });
+  const dup = [...by].filter((x) => x[1].size > 1);
+  const d = { scanned: roster.length, count: dup.length, sample: dup.slice(0, ID_CHECK_SAMPLE).map((x) => ({ slug: x[0], emails: [...x[1]] })) };
+  const complete = [profiles, hwdone, roster].every((x) => x.length < ID_CHECK_MAX);
+  return json({ ok: true, complete, problems: p.bad + h.bad + d.count, profiles: p, hwdone: h, dupes: d });
+}
 const teacherName = async (env, email) => { const st = await staffMap(env); return (st[email] && st[email].name) || ''; };
 const dlDeps = () => ({ fsGet, fsPut, fsCreate, fsCommitNew, fsUpdate, fsDelete, fsList, fsQueryDocs, fsQueryRange, idUser, staffEmail, rosterRow, normEmail, slug, json, fail, adminEmail, teacherName, askGemini, aiReady, saveErrors, dayOf });
 export async function onRequest(ctx) {
@@ -3090,6 +3160,7 @@ export async function onRequest(ctx) {
       if (route === 'admin/passmarkers') return await adminPassMarkers(env, body);
       if (route === 'admin/extlegacy') return await adminExtLegacy(env, body);
       if (route === 'admin/rosterids') return await adminRosterIds(env, body);
+      if (route === 'admin/idcheck') return await adminIdCheck(env);
       if (route === 'admin/users') return await adminUsers(env);
       if (route === 'admin/password') return await adminPassword(env, body, ip);
       if (route === 'admin/active') return await adminActive(env, body);

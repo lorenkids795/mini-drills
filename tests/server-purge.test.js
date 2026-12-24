@@ -59,6 +59,12 @@ const student = (em) => ({
     const DB = student('3667@gmail.com'), B = boot(DB); await B.T.purgeStudent(B.env, '3667@gmail.com');
     assert.ok(DB.attempts.z1 && DB.errors.z2 && DB.profiles['other-x-com'] && DB.codes.k1 && DB.wins.w1);
   });
+  await t('Kick keeps the profile of another email with the same slug; a profile without email is still deleted', async () => {
+    const DB = { profiles: { 'a-b-x-com': { email: 'a_b@x.com', xp: 90 } } }, B = boot(DB), r = await B.T.purgeStudent(B.env, 'a.b@x.com');
+    assert.strictEqual(r.profiles, 0); assert.ok(DB.profiles['a-b-x-com']);
+    assert.strictEqual((await B.T.purgeStudent(B.env, 'a_b@x.com')).profiles, 1); assert.ok(!DB.profiles['a-b-x-com']);
+    const DB2 = { profiles: { 'a-b-x-com': { xp: 1 } } }, B2 = boot(DB2); assert.strictEqual((await B2.T.purgeStudent(B2.env, 'a.b@x.com')).profiles, 1);
+  });
   await t('purge = one query per collection (stays far below the Workers sub-request limit)', async () => {
     const DB = student('a@b.c'), B = boot(DB); await B.T.purgeStudent(B.env, 'a@b.c');
     assert.ok(B.calls.length <= 19, 'calls: ' + B.calls.length); assert.ok(!B.calls.some((c) => /\/documents\/(attempts|errors|cards)(\?|$)/.test(c.url)), 'no full collection scan');
