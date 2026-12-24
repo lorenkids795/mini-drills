@@ -93,8 +93,8 @@ Cloudflare có thể chạy `/api` ở máy chủ thuộc khu vực Gemini chặ
 - Bài Listening 5 giai đoạn: Create → Listening → 5-stage lesson → (có audio thì bấm **Transcribe from audio**) → dán/sửa transcript → **Generate 5-stage lesson** → kiểm tra preview → Add.
 
 ## Giới hạn
-- Học sinh nhập email tự do: ai biết tên và lớp thì có thể đăng ký trước tên đó. Giáo viên kiểm tra tab Students nếu thấy lạ.
-- Danh sách tên chưa đăng ký của từng lớp hiển thị công khai trên trang đăng nhập (không kèm email).
+- Học sinh nhập email tự do: ai có mã lớp thì có thể đăng ký trước tên của bạn khác trong lớp. Giáo viên kiểm tra tab Students nếu thấy lạ.
+- Danh sách tên chưa đăng ký không còn công khai: phải nhập đúng **mã lớp** mới thấy tên của lớp đó (không kèm email). Lớp chưa có mã thì giáo viên bấm Class settings → Join link → Create join link. Ai có mã đều xem được các tên này, nên chỉ gửi mã cho lớp.
 - Sau khi giáo viên đổi mật khẩu, thiết bị đang đăng nhập sẵn của học sinh vẫn dùng tiếp được. (Muốn đẩy thiết bị ra: admin bấm Pause, tối đa 10 phút.)
 - AI chữa lỗi Writing chạy trên site thật (cần `GEMINI_KEY`). Tra từ bằng AI (`/api/ai/lookup`) chạy trên site thật, 30 lượt/ngày mỗi học sinh. Chưa có email nhắc (ô nhắc 20:00 đã bỏ, xem CHANGELOG 120).
 - Rules: học sinh chỉ đọc/ghi bài của mình, giáo viên đọc tất cả. Bảng `roster` (tên và email cả lớp) vẫn đọc được bởi mọi người đã đăng nhập.

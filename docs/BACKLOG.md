@@ -6,8 +6,7 @@
 ## A. Làm được ngay
 | Mã | Việc | Hiện trạng (bằng chứng) | Cỡ |
 |---|---|---|---|
-| A4 | README lỗi thời | Mục Giới hạn vẫn viết danh sách tên hiện công khai; từ MD-6 (CHANGELOG 114) phải có mã lớp | S |
-| A5 | Popup từ vựng chưa đóng bằng Esc | Popup tra từ chưa đóng được bằng phím Esc; cần thêm xử lý phím Esc cho popup này | S |
+| – | (trống: A1–A5 đã xong) | CHANGELOG 120, 121 | – |
 
 ## B. Cần chủ dự án quyết trước
 | Mã | Việc | Câu hỏi | Cỡ |
