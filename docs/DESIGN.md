@@ -47,12 +47,18 @@ Quy tắc:
 
 ## Component dùng chung
 Nhãn trạng thái (`#status`, `setStatus`): chỉ "Up to date" khi server xác nhận; "Not sent yet" ở Home cho bài đang chờ gửi; "Not synced" khi đọc từ cache; thanh `#netBar` (role=alert, nút Reload) sau 12 giây chưa có dữ liệu.
-`.btn` (`.sm`, `.sec`, `.bad`, `.iconbtn`; cao ≥ 40px, cảm ứng ≥ 44px) · `.pill` (`.role`, `.tst`, `.pend`) · `.seg` (nút liền) · `.lucard` · `.essay` (bài viết) · `.modal`/`.mbox` · `#uiDlg` (hộp xác nhận chung `uiAsk`/`uiGate`) · `.msheet` (bottom sheet) · `.fxpop` (popover) · icon SVG nét (`ICO_EDIT`, `ICO_DEL`, `ICO_SPK`, `ICO_GEAR`, `ICO_FLAME`, `SKSVG`, `DICO`, `LM_ICO`).
+`.btn` (`.sm`, `.sec`, `.bad`, `.iconbtn`; cao ≥ 40px, cảm ứng ≥ 44px) · `.pill` (`.role`, `.tst`, `.pend`) · `.seg` (nút liền) · `.lucard` · `.essay` (bài viết) · `.modal`/`.mbox` (`#pwModal` = popup đổi mật khẩu học sinh, 420px, 390px toàn màn hình) · `.banner.pwnote` (lời nhắc đổi mật khẩu ở Home, nút `.btn.sm` không `.pri`, × `.iconbtn`) · `#uiDlg` (hộp xác nhận chung `uiAsk`/`uiGate`) · `.msheet` (bottom sheet) · `.fxpop` (popover) · icon SVG nét (`ICO_EDIT`, `ICO_DEL`, `ICO_SPK`, `ICO_GEAR`, `ICO_FLAME`, `SKSVG`, `DICO`, `LM_ICO`).
 
 ⚠ Tên class đã bị CSS điện thoại dùng: **không dùng lại `.lt`, `.rl`, `.ic`**. `.rmhl` chỉ dùng trong `.rmhd2`.
 
 ## Responsive
 Điện thoại `@media (max-width:640px)`, thử 390px; máy tính ≥ 1280px. Sidebar ≥ 1024px cột 208px, < 1024px drawer. Sticky ở đáy điện thoại không được che ô nhập (`:has(…:focus)`).
+
+## Quy tắc dùng lại (25/12/2026, CHANGELOG 126)
+1. **Chỉ báo "đã lưu / xong" sau khi ghi được.** Lỗi thì giữ nội dung trên màn hình, hiện toast lỗi và cho bấm lại (mẫu: `saveDoc(write, done)`, `saveGrade`). Không đổi bản cục bộ rồi báo xong trước khi server xác nhận.
+2. **Hỏi trước khi mất nội dung chưa lưu** bằng `uiGate` (`danger:true`, nút hủy là "Stay"/"Cancel"): đóng hộp chấm có chỉnh sửa (`MK.dirty`), bỏ form giao bài (`agDrop`), rời bài làm dở (`workDraft`), xóa thẻ/quà. Form trống hoặc chưa đổi thì đóng ngay, không hỏi.
+3. **Thanh dính nhả khi gõ trên điện thoại.** Khi ô nhập có focus, thanh dính (Dictation `.dlaud`, Reading `.rmdock`, nút hành động) chuyển `position:static` để không che ô nhập khi bàn phím mở.
+4. **Mở bài về đầu trang, quay lại đúng chỗ cũ.** Từ danh sách mở bài thì cuộn lên đầu; về danh sách thì trả lại vị trí đã nhớ (`HOMEY`). "Try again" đưa người dùng về đầu khung bài (`pvTop()`), không để nút ở đáy trang.
 
 ## Nguyên tắc UI/UX (nguyên văn CLAUDE.md 5b cũ)
 

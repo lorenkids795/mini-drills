@@ -1,7 +1,7 @@
 // MD-5 (lockout per email + IP, clearLocks) and MD-6 (/api/status only for the signed-in user, /api/names needs a class code).
 // Runs the real functions/api/[[path]].js in Node with a fake Firestore REST API and a fake KV. No network.
 // Not covered here: a full successful /api/login (needs the service-account signing key); the lock logic is tested through checkPassword,
-// which login / staff unlock / admin unlock / reset / admin password all call with the client IP.
+// which login / staff unlock / admin unlock / reset / admin password / change password all call with the client IP.
 // Run: node tests/auth-hardening.test.js
 'use strict';
 const assert = require('assert'), fs = require('fs'), path = require('path'), vm = require('vm');
@@ -87,8 +87,8 @@ const wrong = async (B, em, ip, n) => { for (let i = 0; i < n; i++) await B.T.ch
   });
   await t('every old rl:<email> delete is now clearLocks (and the callers pass ip)', () => {
     assert.strictEqual((SRC.match(/MD_KV\.delete\('rl:'/g) || []).length, 1, 'only clearLocks itself deletes the legacy key'); assert.strictEqual((SRC.match(/await clearLocks\(env, /g) || []).length, 5);
-    assert.strictEqual((SRC.match(/checkPassword\(env, [^\n]*, ip\);/g) || []).length, 5);
-    ['login(env, body, ip)', 'resetPassword(env, body, ip)', 'adminUnlock(env, body, ip)', 'staffUnlock(env, body, ip)', 'adminPassword(env, body, ip)'].forEach((c) => assert.ok(SRC.indexOf('return await ' + c) >= 0, c));
+    assert.strictEqual((SRC.match(/checkPassword\(env, [^\n]*, ip\);/g) || []).length, 6);
+    ['login(env, body, ip)', 'resetPassword(env, body, ip)', 'adminUnlock(env, body, ip)', 'staffUnlock(env, body, ip)', 'adminPassword(env, body, ip)', 'changePassword(env, request, body, ip)'].forEach((c) => assert.ok(SRC.indexOf('return await ' + c) >= 0, c));
   });
 
   // ---- MD-6a /api/status

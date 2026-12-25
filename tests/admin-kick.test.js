@@ -242,7 +242,7 @@ const kicks = (B) => B.W.calls.filter((c) => /\/api\/admin\/kick$/.test(c.url));
     B.input({ dataset: { pw: 'p1' } }); assert.strictEqual(B.el('attr:pzc:p1').textContent, '30.86%'); assert.strictEqual(B.el('attr:pzc:p4').textContent, '5.56%'); assert.strictEqual(B.el('attr:pzt:1').textContent, 'tier 50% · total weight 162');
   });
   await t('Prizes: removing a prize recalculates the tier', () => {
-    const B = boot(); B.T.showTab('prize'); B.press({ act: 'pr-rm', id: 'p12' }); const v = B.el('v-prize').innerHTML; assert.ok(/total weight 90/.test(v)); assert.ok(/data-pzc="p10">3.33%</.test(v), '5% × 60/90');
+    const B = boot(); B.T.showTab('prize'); B.press({ act: 'pr-rm', id: 'p12' }); assert.ok(/^Remove the prize/.test(B.asking()), 'asks first'); B.ok(); const v = B.el('v-prize').innerHTML; assert.ok(/total weight 90/.test(v)); assert.ok(/data-pzc="p10">3.33%</.test(v), '5% × 60/90');
   });
   // regression: the other Users / Admin buttons still open their boxes or send their request
   await t('Change password opens its box', () => { const B = boot(); B.press({ act: 'ad-pw', email: 'nghiatucayfai@gmail.com' }); assert.ok(B.AD.modal && /Change password/.test(B.AD.modal.title)); });

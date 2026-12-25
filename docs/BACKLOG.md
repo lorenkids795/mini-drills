@@ -1,6 +1,6 @@
 # BACKLOG — việc còn lại của Mini Drills
 
-> Lập 24/12/2026 từ code, CHANGELOG, DATA.md và các nhánh git. Cỡ: S < 30 dòng · M vài hàm · L nhiều file / dữ liệu / quyền (cần duyệt spec).
+> Lập 24/12/2026 từ code, CHANGELOG, DATA.md và các nhánh git. Cập nhật 25/12/2026 (đợt UI, CHANGELOG 126). Cỡ: S < 30 dòng · M vài hàm · L nhiều file / dữ liệu / quyền (cần duyệt spec).
 > Xong việc nào thì xóa dòng đó và ghi vào CHANGELOG. Chạy: `/team <mã việc>`, ví dụ `/team A1`.
 
 ## A. Làm được ngay
@@ -24,6 +24,10 @@
 | B11 | Giáo viên xóa được bài giao | Hiện chỉ Assistant có nút xóa bài giao | M |
 | B12 | Giới hạn subrequest Cloudflare gói Free | Gói Free tối đa 50 subrequest; `hwaData` cần ≥ 3 lệnh/HS, có thể lỗi từ khoảng 15 HS trở lên. Cần biết gói đang dùng và gom truy vấn | M |
 | B13 | Chế độ luyện từng thẻ Error Notebook (`en-open`) | Không còn nút vào. Khôi phục hay bỏ? | S |
+| B14 | Giao một bài cho nhiều lớp (ô "Also assign to") | Không đổi schema (mỗi lớp một bản ghi), nhưng sửa/xóa về sau phải xử lý nhiều bản ghi. Làm không? | M |
+| B15 | Writing: rời trang 3 lần thì xóa bài | Cuộc gọi hoặc kéo thông báo trên điện thoại cũng tính. Giữ, nới, hay chỉ ghi nhận cho giáo viên? (S10 chỉ đổi chữ cảnh báo) | S |
+| B16 | Writing khóa: thêm "Back to Home" | Khi khóa, breadcrumb ẩn; điện thoại chỉ quay ra qua ☰. Có thêm nút không? | S |
+| B17 | Tab Inventory khi Lucky Wheel tắt | Giữ tab (chỉ hiện chữ trống, S15) hay ẩn hẳn? | S |
 
 ## C. An toàn
 | Mã | Việc | Hiện trạng | Cỡ |
@@ -35,6 +39,7 @@
 | C7 | `cards` create không ràng buộc id | Không ràng buộc id theo slug như `hwdone`/`profiles` (đã làm ở C4 cũ). Cần đổi rules, dán Console (staging trước) | M |
 | C8 | Hai email trùng slug vẫn dùng chung chỗ lưu | Đăng ký đồng thời có thể lọt dù đã có kiểm tra trùng slug. Cần ràng buộc ở server | M |
 | C9 | Đăng ký không xác minh email | Ai có mã lớp nhận được tên chưa đăng ký của bạn khác. Cần xác minh email hoặc duyệt tay | L |
+| C10 | Đổi mật khẩu không đăng xuất thiết bị khác | `/api/changepw` (CHANGELOG 125) không thu hồi phiên cũ; học sinh nghi bị chiếm vẫn dùng được đến khi admin Pause (tối đa 10 phút) rồi Resume. Cần thu hồi token như C3 hoặc đặt lại "validSince" | L |
 
 ## D. Kiểm và dọn
 | Mã | Việc | Hiện trạng | Cỡ |
@@ -44,6 +49,7 @@
 | D3 | Nhánh git cũ | Đã nằm hết trong `main`: `feat/create-student-preview`, `feature/dictation-lab`, `feature/extra-tab`, `phase-b`, `sec/md-5-6`, `static-output` | S |
 | D4 | `ai-worker.js` | DEPRECATED, chờ đồng ý xóa | S |
 | D7 | Bài Dictation cũ có `dlSubs` nhưng thiếu `attempts` | Có thể còn sót từ trước mục 122 (giáo viên không thấy bài). Cần op admin xem trước rồi tạo bù từ `dlSubs.record` | M |
-| D8 | Font-size và style inline viết cứng | Gom về token `--fs-*` (CLAUDE.md mục 5) | S |
-| D9 | Kiểm trình duyệt thật và khoảng trống test | Xem mục mới trong TESTING.md. Chưa có test cho `rateCard`, `errRate`, `markDaily`, `rollStreak`, Daily | M |
-| D12 | Bài trắc nghiệm chưa gửi được vẫn mất khi đóng tab | Không có Firestore persistence; cần lưu tạm trên máy như bản ghi âm Speaking (IndexedDB) | M |
+| D8 | Font-size và style inline viết cứng | Gom về token `--fs-*` (CLAUDE.md mục 5). Còn 27 chỗ `style="…font-size…"` trong `index.html` (đếm 25/12/2026) | S |
+| D9 | Kiểm trình duyệt thật và khoảng trống test | Đợt 25/12 thêm `tests/ui-staff.test.js`, `tests/ui-student.test.js` (đọc code, DOM giả) nhưng chưa xem trình duyệt. Vẫn không có test nào nhắc `rateCard`, `errRate`, `markDaily`, `rollStreak`, Daily (đã grep `tests/`) | M |
+| D12 | Bài trắc nghiệm chưa gửi vẫn mất khi tải lại hoặc đóng tab (gộp: lưu nháp Reading/Listening qua tải lại) | Đã có hỏi khi rời bài (S2, `workDraft`), nhưng chưa lưu tạm. Cần lưu trên máy như bản ghi âm Speaking (IndexedDB), hoặc theo tài khoản (collection + rules, chủ dự án quyết) | M |
+| D13 | XP lưu lỗi chỉ giữ trong bộ nhớ (`putProf`) | Khi ghi profile lỗi, bản cục bộ chỉ giữ trong bộ nhớ (`_dirty`); nếu tải lại trang trước lần lưu sau thì mất phần XP đó. Có từ trước đợt 25/12. Cần lưu tạm trên máy hoặc thử lại khi khởi động | M |

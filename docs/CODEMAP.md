@@ -23,6 +23,7 @@ Hàm thêm ở đợt 122 (xem CHANGELOG 122):
 - Hiệu ứng vào màn hình: `uxStop()`, `uxEnter(id, key)` (đặt trước `showTab`).
 - Focus hộp thoại: `dlgTop()`, `dlgList(el)`, `dlgSync()` (MutationObserver, cuối khối Shell).
 - Gửi bài: `sendSub(key, rec, cb)` (dùng bởi `submitWriting`, `submitSpeaking`).
+- Ghi có báo (25/12): `saveDoc(write, done)` (~4895) chỉ báo xong khi ghi được; `agDrop(t)` (~4767) hỏi trước khi bỏ form giao bài; `workDraft()` (~4000) hỏi trước khi rời bài làm dở; `HOMEY` (~3928) nhớ vị trí cuộn.
 - Đăng nhập: `run(btn, fn)` ở `md-backend.js`.
 - Server: `fsCommitNew(env, first, rest)` ở `functions/api/[[path]].js`, dùng bởi `dictation-server.js`.
 
@@ -50,16 +51,16 @@ Hàm thêm ở đợt 122 (xem CHANGELOG 122):
 | Writing/Speaking + biểu đồ T1 | 3763–4197 | chartHTML, chLineHTML, writingTask, marksHTML, correctedHTML, fxPopOpen, aiHTML, aiRun, renderWriting, submitWriting, renderSpeaking, submitSpeaking, renderSubmittedWriting | AIR, WNEW, WVER, CH_EXAMPLE | fx-tip, cx-copy, ai-card, ai-retry, w-new, w-view, sub-w, sub-s, sp-new |
 | Teacher dashboard | 4198 | dRing, dCard, dLine, dRank, renderDash | DRC | dtab, stu |
 | Assignments (teacher) | 4319 | pickBooks, treeHTML, agCollect, openForm, formHTML, hwRows, hwSubCell, hwCompCell, dlAssignable | AG, MKI | pk-*, ax-add/rm, asg-cancel, save-asg |
-| Attempts loaded by need + Classes | 4419 | attMerge, attNeed, attCapHTML, hwMatrixHTML, classCard, saveClass, ceHTML, settingsHTML, clsDelete, renderAsg, saveAsg | ATT, CE | att-older, asg-open/edit, cls-*, ce-*, cs-* |
+| Attempts loaded by need + Classes | 4419 | attMerge, attNeed, attCapHTML, hwMatrixHTML, classCard, saveClass, saveDoc, asgOweHTML, ceHTML, settingsHTML, clsDelete, renderAsg, saveAsg | ATT, CE | att-older, asg-open/edit, cls-*, ce-*, cs-* |
 | Marking | 4604 | gradeOf, subsAll, mkCls, showFb, mkSheet, mkAct | CRIT | mk-word, mk-close, fb-close |
 | Speaking marking v4 | 4687 | spInit, spAuto, spOverall, spModalHTML, spDraw, spAct, spGrade | SP_RB, SPG | sp-*, save-grade |
-| Writing marking | 4811 | wcInit, wcSel, wcDraw, wcAct, wModalHTML, modalHTML, mkList, renderMark, saveGrade | MK_TST | wc-*, stk-*, mclose |
-| Roster (CSV) | 4978 | parseCSV, importCSV, rosterStudents, renderRoster | | |
+| Writing marking | 4811 | wcInit, wcSel, wcDraw, wcAct, wModalHTML, modalHTML, mkList, renderMark, saveGrade | MK_TST, MK (`MK.dirty` cờ chưa lưu) | wc-*, stk-*, mclose, mk-filter, mk-next |
+| Roster (CSV) | 4978 | parseCSV, importCSV (hỏi trước khi bỏ người không có trong CSV), rosterStudents, renderRoster | | |
 | Create | 5028–5857 | parseAI, parseWS, renderSlotMap, renderXSlot, cpValid, renderAddTop, checkJSON, renderPrev, preview học sinh thật: PV/pvStart/pvRender/pvEnd/libHost/exFromDoc/cpDocOf (popup #cpPv; chặn ghi ở saveAttempt + caller), cpSkill, renderAudBox, renderAutoL, alGen, renderRdBox, rdBuild, rdRun, rdRvHTML, rdRevise, rdImport, **addExercise** | CP, AL, RD, RV, WSD | add-ex, cp-*, al-*, rd-*, ws-*, |
 | Hộp xác nhận chung | 5858 | uiAsk, uiDraw, uiAct, **uiGate** | UIA, UIGO | ui-ok, ui-cancel, ui-box |
 | Shell | 5890–6153 | applyTheme, sbSet, sbInit, **tabsFor**, wheelOn, tabsDraw, **showTab**, joinCheck, **signIn**, refreshLive; listener click (~5968, gọi `extAct` trong try), change, input, paste, keydown | SB, HWA_TABS, WHEEL_STUDENTS | tab, logout |
-| Vocabulary / flashcards | 6154 | lookupWord, showPop, setCard, rateCard, reviewHTML, rvRate, renderCards | DICT, CV, VP | vp-*, rv-*, card-del |
-| Error Notebook | 6340 | errList, errDue, setErr, errRate, enPick, enFallback, renderErrors, enCheck, enStartReview, enAct | EN, EP, ERR_DAYS | en-* |
+| Vocabulary / flashcards | 6154 | lookupWord, showPop, setCard, rateCard, reviewHTML, rvRate, renderCards, delCard (hỏi trước khi xóa) | DICT, CV, VP | vp-*, rv-*, card-del |
+| Error Notebook | 6340 | errList, errDue, setErr, errRate, enPick, enFallback, renderErrors, enCheck, enStartReview, enAct, enClear (hỏi trước khi xóa hết) | EN, EP, ERR_DAYS | en-*, en-clear |
 | Profile / XP / season | 6636 | xpv, xpForExercise, lvOf, seasonPatch, gainXP, myProf, **putProf**, rollStreak, **addXP**, grantSpin, markDaily, onAttemptSaved, onHwDone | XPD, RANK_START, TIERS | |
 | Daily practice | 6759 | todaysTypes, dailyHTML, buildDaily, renderDailyTask, dyAct, dcardHTML | DTYPES, DKS, DY | dy-*, dback, dnext, dpick |
 | Leaderboard | 6939 | lbAvHTML, lbList, renderRanks | RK, RKM, LB_PAL | rk-set, rk-mode |
@@ -103,6 +104,7 @@ Dispatch ở cuối file (~2912–2999). Xác thực: **Bearer** = Firebase ID t
 | POST | /whoami | Bearer | whoami (2553) |
 | POST | /login, /register | mật khẩu | login (843), register (~905, cần nameId + mã lớp; `adminIdCheck` ~3052 cho `/admin/idcheck`) |
 | POST | /reset | mật khẩu GV | resetPassword (919) |
+| POST | /changepw | ID token học sinh | changePassword (~889); giao diện: Settings `#pwModal`, `.pwnote` ở Home, `MD_CHANGEPW` (md-backend.js) |
 | POST | /admin/unlock, /staff/unlock | mật khẩu | adminUnlock (1023), staffUnlock (494) |
 | POST | /ai/correct, /ai/practice | Bearer | aiCorrect (2407), aiPractice (2460) |
 | POST | /spin, /pass | Bearer | spinWheel (1472), passItem (1536) |

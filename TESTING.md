@@ -817,3 +817,23 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 - [ ] Admin › Diagnostics › Check record IDs: có kết quả hoặc "No problems found", không sửa dữ liệu; học sinh/giáo viên không thấy nút.
 - [ ] 390px và 1280px, sáng/tối: form đăng ký, form đặt mật khẩu, bảng Record IDs không tràn trang (bảng cuộn ngang).
 - [ ] `tests/rules.emu.js` chạy trên máy có emulator (CHƯA chạy khi QA).
+
+## Học sinh tự đổi mật khẩu (12/2026) — app/server 2026-12-25a (chưa xem trên trình duyệt)
+- [ ] Giáo viên "Set a student password" (hoặc Admin đặt): học sinh đăng nhập thấy lời nhắc ở Home; × ẩn trong phiên, phiên mới hiện lại; đổi xong mất hẳn.
+- [ ] Settings › Change password: đổi được, đăng xuất, mật khẩu cũ bị từ chối, mật khẩu mới vào được. GV/Admin/Assistant không thấy nút và lời nhắc.
+- [ ] Sai mật khẩu cũ, < 6 ký tự, trùng cũ, hai ô khác nhau: lỗi đúng ô, chữ còn; sai 10 lần thì báo đợi 15 phút.
+- [ ] Tắt mạng rồi bấm đổi: báo chưa xác nhận, không báo thành công; bấm hai lần chỉ gửi một lần.
+- [ ] Popup: focus ô đầu, Tab ở trong, Enter gửi, Esc/×/Cancel đóng và focus về nút cũ; mở lại thì ô trống; trình quản lý mật khẩu lưu đúng email.
+- [ ] Admin tạm dừng học sinh đang mở popup rồi bấm đổi: không đổi được.
+- [ ] 390px (iPhone, mở bàn phím vẫn cuộn tới nút) và 1280px, sáng + tối: popup, lời nhắc, dòng Password gọn, không tràn, không tự phóng to.
+
+## Đợt cải tiến giao diện GV + học sinh (12/2026) — app 2026-12-25b (chưa xem trên trình duyệt; thử 390px và 1280px, sáng/tối)
+- [ ] GV chấm bài: đã gõ/đổi thì bấm nền, Close, Esc, đóng tab đều hỏi (Esc trong hộp hỏi chỉ đóng hộp hỏi); "To mark"/"Next unmarked" đúng. Form giao bài: chưa đổi thì đóng ngay, đổi rồi thì hỏi; sang tab khác quay lại còn nguyên.
+- [ ] GV/Admin mất mạng: Import CSV, lưu lớp/quà/mã, Add exercise không báo thành công; Import CSV thiếu học sinh có hộp nêu số em và tên; "Copy missing list" đúng tên; mật khẩu mới copy được, đổi trang con thì mất.
+- [ ] HS đang làm Reading/Listening: Home/breadcrumb/Sign out/đóng tab hỏi một lần, Stay giữ câu trả lời, cuộn, audio; chưa chọn gì hoặc đã nộp thì không hỏi. Xong bài về nhà có "Next homework" rồi "Back to Home"; mở/về bài cuộn đúng chỗ.
+- [ ] HS: Writing thiếu từ có hỏi; rời trang 3 lần mất chữ đúng như lời báo; nộp lỗi thấy "Not saved" và Home không tính xong; Remove từ / Delete all errors hỏi trước; Settings đổi ảnh không mất chữ đang gõ.
+- [ ] 390px (điện thoại thật, mở bàn phím): tab Passage/Questions dính và nhớ chỗ; trình phát Dictation dính mà không che ô gõ; cột tên bảng bài nộp dính; bảng Flashcards không cuộn ngang; bộ lọc Marking không tràn.
+- [ ] Đăng nhập: tiêu đề đổi theo form; nhập đủ mã lớp thì tự tìm, focus ô tên; mã sai rồi sửa thì tìm lại được.
+- [ ] Đợt cuối, GV mất mạng/bị từ chối: sửa bài tập, xóa bài, XP, khung avatar, ảnh quà không báo xong, chữ còn; gõ tiếp lúc "Saving…" bài chấm thì chữ còn và đóng vẫn hỏi; dữ liệu chưa tải xong thì không có "Copy missing list".
+- [ ] HS: đổi quà khi mất mạng thì quà chưa bị đánh dấu dùng, bấm lại không ra 2 yêu cầu; bài quá hạn có "Back to Home", chỉ nhắc "I need more time" khi còn pass; bấm lại bài giao đang chọn không hỏi.
+- [ ] Điện thoại thật: Dictation đang gõ thì trình phát gọn, chạm Play/lùi không tắt bàn phím; Reading dock không che ô gõ. Đăng ký trúng tên vừa bị lấy: danh sách tự tải lại, email/mật khẩu còn. Admin › Users: app 2026-12-25b, server 2026-12-25a.

@@ -27,7 +27,7 @@ import { dlStaff, dlAdmin, dlPractice, dlHomework, dlRaw, dlReapMaybe, dlCheck }
 // Claims: { em, role: 'student' | 'teacher', nm, adm?: true }. The admin has role 'teacher' + adm, so every
 // teacher check in the app and in firestore.rules keeps working.
 // KV keys:
-//   acct:<email>   { salt, hash, ts }            password
+//   acct:<email>   { salt, hash, ts, tmp? }      password (tmp: a teacher / admin chose it for a student; the app asks to change it)
 //   rl:<email>:<ip> wrong-password counter per email + IP (10 = locked 15 minutes); rlip:<ip> 50/hour any email; rlg:<email> 100/hour any IP
 //   staff          { "<email>": { name, ts } }   teachers added by the admin
 //   off:<email>    '1' = paused, 'moved:<new>'   blocks login; the app checks /api/status every 10 minutes
@@ -875,9 +875,30 @@ async function clearLocks(env, email) {
     cursor = r.cursor;
   }
 }
-async function savePassword(env, email, pw) {
+// tmp: true only when a teacher / admin sets a STUDENT's password (/api/reset, admin/password); every other save drops the flag.
+async function savePassword(env, email, pw, tmp) {
   const h = await hashPassword(pw);
-  await env.MD_KV.put('acct:' + email, JSON.stringify({ salt: h.salt, hash: h.hash, ts: Date.now() }));
+  const acct = { salt: h.salt, hash: h.hash, ts: Date.now() };
+  if (tmp) acct.tmp = true;
+  await env.MD_KV.put('acct:' + email, JSON.stringify(acct));
+}
+
+// POST /api/changepw { oldPassword, newPassword } (Authorization: Bearer <ID token>): a student changes their own password.
+// The email comes only from the verified token; any email in the body is ignored.
+// A wrong old password is 403 code 'oldpw', not 401, so the app does not take it for an expired session.
+async function changePassword(env, request, body, ip) {
+  const who = await idUser(env, request);
+  if (!who) return needSignIn();
+  const r = await roleOf(env, who.em); // the role now, not the token's claims
+  if (!r || r.role !== 'student') return fail('Only students can change their password here.', 403);
+  const old = String((body && body.oldPassword) || ''), pw = String((body && body.newPassword) || '');
+  if (pw.length < 6) return fail('The new password needs at least 6 characters.');
+  if (pw === old) return fail('The new password must be different from the current one.');
+  const st = await checkPassword(env, who.em, old, ip);
+  if (st === 'locked') return fail('Too many tries. Wait 15 minutes and try again.', 429);
+  if (st !== 'ok') return json({ error: 'Your current password is wrong.', code: 'oldpw' }, 403);
+  await savePassword(env, who.em, pw); // a failed KV write throws: the answer is an error, never ok
+  return json({ ok: true });
 }
 
 async function login(env, body, ip) {
@@ -991,7 +1012,7 @@ async function resetPassword(env, body, ip) {
   const tr = await roleOf(env, target);
   if (!tr) return fail('That email is not on the class list.', 404);
   if (tr.role !== 'student') return fail('Only student passwords can be reset here. Teacher passwords are changed by the admin (Admin › Users).', 403);
-  await savePassword(env, target, npw);
+  await savePassword(env, target, npw, true); // a student (checked above): the app asks them to change it
   await clearLocks(env, target);
   await unlockKicked(env, target);
   return json({ ok: true });
@@ -1027,14 +1048,18 @@ async function adminPassword(env, body, ip) {
   const email = normEmail(body.email), pw = String(body.newPassword || '');
   if (!emailOk(email)) return fail('Enter a valid email.');
   if (pw.length < 6) return fail('The new password needs at least 6 characters.');
+  let student = false; // a student's password chosen by the admin is marked tmp
   if (email === adminEmail(env)) {
     const st = await checkPassword(env, email, String(body.oldPassword || ''), ip);
     if (st === 'locked') return fail('Too many tries. Wait 15 minutes and try again.', 429);
     if (st !== 'ok') return fail('Your current password is wrong.', 401);
-  } else if (!(await roleOf(env, email)) && !(await rosterRow(env, email))) {
-    return fail('This email is not a student or teacher in the app.', 404);
+  } else {
+    const who = await roleOf(env, email);
+    const row = who ? null : await rosterRow(env, email); // an old class-list id: roleOf does not see it
+    if (!who && !row) return fail('This email is not a student or teacher in the app.', 404);
+    student = who ? who.role === 'student' : row.data.role !== 'teacher';
   }
-  await savePassword(env, email, pw);
+  await savePassword(env, email, pw, student);
   await clearLocks(env, email);
   await unlockKicked(env, email);
   return json({ ok: true });
@@ -1203,7 +1228,7 @@ async function rosterRow(env, email) {
 }
 
 // Shown in Admin → Users, so the admin can see that the latest functions/ folder is deployed. Change it with each server update.
-const API_VERSION = '2026-12-24d';
+const API_VERSION = '2026-12-25a';
 
 async function adminKick(env, body) {
   const email = normEmail(body.email);
@@ -2691,7 +2716,8 @@ async function namesForCode(env, request, url) {
   return json({ cls, title: String(r.c.title || cls), names });
 }
 
-// POST /api/whoami (Authorization: Bearer <Firebase ID token>) -> { role: 'admin'|'teacher'|'assistant'|'student'|'', adm }
+// POST /api/whoami (Authorization: Bearer <Firebase ID token>) -> { role: 'admin'|'teacher'|'assistant'|'student'|'', adm, tmpPw? }
+// tmpPw: true (students only, left out otherwise) = the current password was set by a teacher / admin.
 // = the account type the server gives this email now (roleOf). The app compares it with the token's claims, which are fixed at
 // sign-in: a browser that signed in before the admin changed the account (e.g. made it a Homework Assistant) is asked to sign in again.
 async function whoami(env, request) {
@@ -2699,7 +2725,14 @@ async function whoami(env, request) {
   if (!who) return needSignIn();
   const r = await roleOf(env, who.em);
   if (!r) return json({ role: '', adm: false, code: 'norole' });
-  return json({ role: r.role, adm: !!r.adm });
+  const out = { role: r.role, adm: !!r.adm };
+  if (r.role === 'student') {
+    try { // only a reminder: a failed read must not break sign-in
+      const acct = await env.MD_KV.get('acct:' + who.em, 'json');
+      if (acct && acct.tmp === true) out.tmpPw = true;
+    } catch (e) { console.log('[api] whoami: password flag not read'); }
+  }
+  return json(out);
 }
 
 /* ---------- Environments (11/2026): staging must never touch production ----------
@@ -3130,6 +3163,7 @@ export async function onRequest(ctx) {
     if (route === 'whoami') return await whoami(env, request);
     if (route === 'login') return await login(env, body, ip);
     if (route === 'register') return await register(env, body, ip);
+    if (route === 'changepw') return await changePassword(env, request, body, ip);
     if (route === 'reset') return await resetPassword(env, body, ip);
     if (route === 'admin/unlock') return await adminUnlock(env, body, ip);
     if (route === 'staff/unlock') return await staffUnlock(env, body, ip);

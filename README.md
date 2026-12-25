@@ -3,7 +3,8 @@
 Đăng nhập KHÔNG dùng Google, KHÔNG gửi mã:
 - Học sinh: lần đầu chọn lớp → chọn tên → nhập email + tự đặt mật khẩu. Các lần sau chỉ email + mật khẩu. Thiết bị được nhớ, không phải đăng nhập lại (trừ khi bấm Sign out hoặc xóa dữ liệu trình duyệt).
 - Giáo viên: admin tạo tài khoản và mật khẩu (Admin › Teachers, hoặc Admin › Users › Change password); giáo viên đăng nhập bằng "Teacher sign in". Giáo viên **không** tự tạo mật khẩu được.
-- Học sinh quên mật khẩu: nhắn giáo viên/admin → admin vào **Admin → Users** → Change password → báo mật khẩu mới cho học sinh. (Giáo viên không còn tab Students.)
+- Học sinh tự đổi mật khẩu trong Settings (dòng Password, cần mật khẩu hiện tại). Nếu giáo viên/admin vừa đặt mật khẩu, Home sẽ nhắc đổi (mật khẩu đặt trước bản 25/12/2026 không được nhắc).
+- Học sinh quên mật khẩu hiện tại: nhắn giáo viên/admin → admin vào **Admin → Users** → Change password → báo mật khẩu mới cho học sinh. (Giáo viên không còn tab Students.)
 - Phần xác thực nằm trong thư mục `functions/` (Cloudflare Pages Functions), tự chạy khi deploy.
 
 ## 1. GitHub

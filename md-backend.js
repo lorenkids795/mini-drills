@@ -81,7 +81,7 @@
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) {
-        if (!r.ok) throw new Error(d.error || 'Something went wrong. Try again.');
+        if (!r.ok) { var bad = new Error(d.error || 'Something went wrong. Try again.'); bad.status = r.status; throw bad; }
         return d;
       });
     }, function () { throw new Error('No connection. Check your internet and try again.'); });
@@ -113,13 +113,14 @@
     // Sign-in v2: no Student / Teacher tabs; the role is switched by the text links (see the sign-in spec)
     var root = h('div', { id: 'mdAuth' });
     var msg = h('p', { 'class': 'msg', id: 'authMsg', 'aria-live': 'polite' });
-    var say = function (t, ok) { msg.textContent = t || ''; msg.style.color = ok ? 'var(--ok, #12896f)' : ''; };
+    var say = function (t, ok) { msg.textContent = t || ''; msg.style.color = ok ? 'var(--good, #12703f)' : ''; };
 
     /* student: sign in */
     var sEmail = inp('sEmail', 'email', 'you@example.com', 'email');
     var sPass = inp('sPass', 'password', '', 'current-password');
     var sBtn = h('button', { type: 'submit', 'class': 'lgbtn', text: 'Sign in' });
-    var formIn = h('form', {}, [field('Email', sEmail), field('Password', sPass), sBtn]);
+    var sForgot = h('p', { 'class': 'h', text: 'Forgot your password? Ask your teacher for a new one.' });
+    var formIn = h('form', {}, [field('Email', sEmail), field('Password', sPass), sForgot, sBtn]);
     var toReg = h('button', { type: 'button', 'class': 'lgalt', text: 'First time here? Create your password' });
     var toTeach = h('button', { type: 'button', 'class': 'lglink', text: 'Teacher sign in' });
 
@@ -154,23 +155,38 @@
     function resetNames(txt) {
       rName.innerHTML = ''; rName.appendChild(h('option', { value: '', text: txt })); rName.disabled = true;
     }
+    // one look-up per code (the server limits them): the answer is kept; a failed or refused-for-now look-up may be tried again
+    var seen = {};
+    function fetchNames(code) {
+      if (!seen[code]) seen[code] = fetch(API + '/names?code=' + encodeURIComponent(code)).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (d) { d._ok = r.ok; if (!r.ok && (r.status === 429 || r.status >= 500)) delete seen[code]; return d; });
+      }, function (e) { delete seen[code]; throw e; });
+      return seen[code];
+    }
+    // the name list is ready: move on to it, unless the person is already somewhere else
+    function toName() {
+      var a = document.activeElement;
+      if (rName.focus && (!a || a === rCode || a === rFind || a === document.body)) rName.focus();
+    }
+    var shownCode = '';
     function findClass() {
-      var code = normCode(rCode.value); rCode.value = code; rTitle.textContent = '';
-      if (code.length < 6) { say('Type the class code from your teacher.'); return Promise.resolve(); }
-      rFind.disabled = true; resetNames('Finding your class...'); say('');
-      return fetch(API + '/names?code=' + encodeURIComponent(code)).then(function (r) {
-        return r.json().catch(function () { return {}; }).then(function (d) { d._ok = r.ok; return d; });
-      }).then(function (d) {
+      var code = normCode(rCode.value); rCode.value = code;
+      if (code.length < 6) { rTitle.textContent = ''; say('Type the class code from your teacher.'); return Promise.resolve(); }
+      if (code === shownCode && !rName.disabled) return Promise.resolve(); // already listed: keep the chosen name
+      shownCode = code; rTitle.textContent = ''; rFind.disabled = true; resetNames('Finding your class...'); say('');
+      return fetchNames(code).then(function (d) {
+        if (shownCode !== code) return; // another code was looked up meanwhile
         if (!d._ok) { resetNames('Find your class first'); say(d.error || 'This class code is not valid.'); return; }
         var list = Array.isArray(d.names) ? d.names : [];
         rTitle.textContent = 'Class: ' + (d.title || '');
         if (!list.length) { resetNames('No names left'); say('Everyone in ' + (d.title || 'this class') + ' already has an account. Sign in, or ask your teacher.'); return; }
         resetNames('Choose your name'); rName.disabled = false;
         list.forEach(function (n) { rName.appendChild(h('option', { value: n.id, text: n.name })); });
-        say('');
-      }, function () { resetNames('Find your class first'); say('Could not load the class list. Check your internet.'); })
-        .then(function () { rFind.disabled = false; });
+        say(''); toName();
+      }, function () { if (shownCode !== code) return; resetNames('Find your class first'); say('Could not load the class list. Check your internet.'); })
+        .then(function () { if (shownCode === code) rFind.disabled = false; });
     }
+    rCode.addEventListener('change', function () { if (normCode(rCode.value).length >= 8) findClass(); });
     rFind.onclick = function () { findClass(); };
     rCode.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.keyCode === 13) { ev.preventDefault(); findClass(); } });
 
@@ -178,6 +194,8 @@
       formIn.hidden = which !== 'student'; toReg.hidden = which !== 'student'; toTeach.hidden = which !== 'student';
       formReg.hidden = which !== 'reg'; toIn.hidden = which !== 'reg';
       formT.hidden = which !== 'teacher'; toStu.hidden = which !== 'teacher';
+      var h1 = card.querySelector && card.querySelector('h1');
+      if (h1) h1.textContent = which === 'reg' ? 'Create your password' : which === 'teacher' ? 'Teacher sign in' : 'Sign in';
       say('');
     }
     toTeach.onclick = function () { show('teacher'); };
@@ -223,7 +241,15 @@
     formReg.onsubmit = function (ev) {
       ev.preventDefault();
       run(rBtn, function () {
-        return post('register', { nameId: rName.value, code: normCode(rCode.value), email: rEmail.value, password: rPass.value }).then(enter);
+        var code = normCode(rCode.value);
+        return post('register', { nameId: rName.value, code: code, email: rEmail.value, password: rPass.value }).then(enter, function (e) {
+          delete seen[code]; shownCode = ''; // the name may have just been taken: "Find my class" asks for a fresh list
+          // 409 about the name itself ("That name ..."): fetch the list once now; email and password stay, the name is chosen again
+          if (e.status !== 409 || !/^That name /.test(e.message) || normCode(rCode.value) !== code) throw e;
+          return findClass().then(function () {
+            throw new Error(rName.disabled ? msg.textContent || e.message : 'That name is no longer available. Choose your name again.');
+          });
+        });
       });
     };
     formT.onsubmit = function (ev) {
@@ -258,6 +284,32 @@
     };
   }
 
+  /* ---------- a signed-in student changes their own password (the dialog is in index.html) ----------
+     Rejects with {status, code, message}; status 0 = no answer from the server. Nothing is stored or logged. */
+  function pwFail(status, code, message) { return { status: status, code: code || '', message: message || '' }; }
+  window.MD_CHANGEPW = function (oldPassword, newPassword) {
+    // 30 s without a full answer = status 0; the first of answer / time limit wins, a later answer changes nothing
+    return new Promise(function (ok, no) {
+      var over = false, ctl = window.AbortController ? new window.AbortController() : null;
+      var timer = later(function () { over = true; if (ctl) ctl.abort(); no(pwFail(0)); }, 30000);
+      var end = function (fn, v) { if (over) return; over = true; if (window.clearTimeout) window.clearTimeout(timer); fn(v); };
+      var offline = function () { throw pwFail(0); };
+      ready.then(function (fb) {
+        var cu = fb.auth().currentUser; if (!cu) throw pwFail(401);
+        return cu.getIdToken().then(function (tok) {
+          if (over) return; // the time limit passed while waiting: send nothing
+          return fetch(API + '/changepw', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: JSON.stringify({ oldPassword: oldPassword, newPassword: newPassword }), signal: ctl ? ctl.signal : undefined })
+            .then(function (r) {
+              return r.json().catch(function () { return {}; }).then(function (d) {
+                if (!r.ok || d.ok !== true) throw pwFail(r.status, d.code, d.error);
+              });
+            }, offline);
+        }, offline);
+      }).then(function () { if (!over && window.MD_USER) window.MD_USER.tmpPw = false; end(ok); },
+        function (e) { end(no, e && e.status !== undefined ? e : pwFail(0)); });
+    });
+  };
+
   /* ---------- session ---------- */
   // Paused or moved (email changed by the admin): sign out and show why on the sign-in page.
   function checkStatus(fb, em) {
@@ -290,8 +342,9 @@
               try { sessionStorage.setItem('md-ended', why); sessionStorage.removeItem('md-akey'); sessionStorage.removeItem('md-skey'); localStorage.removeItem('md-email'); } catch (e) {}
               fb.auth().signOut().then(function () { location.reload(); });
             };
-            var go = function () {
-              window.MD_USER = { name: t.claims.nm || '', email: em, role: cr, adm: t.claims.adm === true };
+            var go = function (tmpPw) {
+              // tmpPw: the password was set by a teacher / the admin, so the app asks the student to change it
+              window.MD_USER = { name: t.claims.nm || '', email: em, role: cr, adm: t.claims.adm === true, tmpPw: tmpPw === true };
               var rf = document.getElementById('mdReset');
               if (rf && window.MD_USER.adm) rf.hidden = true;
               resolveDb(fb.firestore());
@@ -307,7 +360,7 @@
                   if (!d._ok) { if (KNOWN[cr]) go(); else end('norole'); return; } // server busy / old server: the token's role, if known
                   if (!d.role) { end('norole'); return; }
                   if (d.role !== cr || !!d.adm !== (t.claims.adm === true)) { end('role'); return; }
-                  go();
+                  go(d.tmpPw);
                 }, function () { if (over) return; if (window.clearTimeout) window.clearTimeout(slow); if (KNOWN[cr]) go(); else end('norole'); }); // offline: the token's role, if known
             };
             check();
@@ -330,7 +383,7 @@
     }).catch(function () {
       var m = document.getElementById('authMsg');
       busyOff(); waitOff();
-      if (m) m.textContent = 'Could not load Firebase. Check your connection and md-config.js.';
+      if (m) m.textContent = 'Could not start sign-in. Check your internet and reload the page.';
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

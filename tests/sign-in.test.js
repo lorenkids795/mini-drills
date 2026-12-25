@@ -72,6 +72,49 @@ const flush = async () => { for (let i = 0; i < 20; i++) await new Promise((r) =
     B.byId('rCode').value = 'ZZZZZZZZ'; B.btn('Find my class').onclick(); await flush();
     assert.strictEqual(B.byId('authMsg').textContent, 'This class code is not valid.'); assert.strictEqual(B.byId('rName').disabled, true);
   });
+  // ---- student UI audit S13 / S20
+  await t('each view names itself in the heading; Forgot password line under Password', () => {
+    const B = boot(); const h1 = mkEl('h1'); B.card.querySelector = (q) => (q === 'h1' ? h1 : null);
+    B.btn('First time here? Create your password').onclick(); assert.strictEqual(h1.textContent, 'Create your password');
+    B.btn('I already have a password').onclick(); assert.strictEqual(h1.textContent, 'Sign in');
+    B.btn('Teacher sign in').onclick(); assert.strictEqual(h1.textContent, 'Teacher sign in');
+    assert.ok(text(B.root).includes('Forgot your password? Ask your teacher for a new one.'));
+  });
+  const typed = async (B, v) => { B.byId('rCode').value = v; (B.byId('rCode').listeners.change || []).forEach((f) => f()); await flush(); };
+  const lookups = (B) => B.calls.filter((c) => c.url.indexOf('/api/names') === 0).length;
+  await t('a full code is looked up by itself, once; then the name box gets the focus unless the person moved on', async () => {
+    const B = boot(NAMES); B.btn('First time here? Create your password').onclick(); let got = 0; B.byId('rName').focus = () => got++;
+    await typed(B, 'AB2C'); assert.strictEqual(lookups(B), 0);
+    await typed(B, 'ab2c3d4e'); assert.strictEqual(lookups(B), 1); assert.strictEqual(got, 1);
+    B.btn('Find my class').onclick(); await typed(B, 'AB2C3D4E'); assert.strictEqual(lookups(B), 1, 'once per code');
+    await typed(B, 'ZZZZZZZZ'); await typed(B, 'ab2c3d4e'); assert.strictEqual(lookups(B), 2); assert.strictEqual(B.byId('rName').disabled, false);
+    const C = boot(NAMES); C.btn('First time here? Create your password').onclick(); let stolen = 0; C.byId('rName').focus = () => stolen++; C.doc.activeElement = C.byId('rEmail');
+    await typed(C, 'AB2C3D4E'); assert.strictEqual(stolen, 0);
+  });
+  await t('409 about the name: the list is loaded again once, email and password stay, the name must be chosen again; other errors load nothing', async () => {
+    const go = async (status, error) => {
+      const B = boot((url) => (url === '/api/register' ? Promise.resolve({ ok: false, status, json: () => Promise.resolve({ error }) }) : NAMES(url)));
+      B.btn('First time here? Create your password').onclick(); B.byId('rCode').value = 'AB2C3D4E'; B.btn('Find my class').onclick(); await flush();
+      B.byId('rName').value = 'n1'; B.byId('rEmail').value = 'me@x.com'; B.byId('rPass').value = 'secret12';
+      B.root.children.filter((c) => c.tagName === 'FORM')[1].onsubmit({ preventDefault() {} }); await flush(); return B;
+    };
+    for (const e of ['That name was already taken. Pick it again from the list, or ask your teacher.', 'That name is no longer on the class list. Reload the page and pick again.', 'That name was just taken. Reload and pick again.']) {
+      const B = await go(409, e);
+      assert.strictEqual(lookups(B), 2, e); assert.strictEqual(B.byId('rEmail').value, 'me@x.com'); assert.strictEqual(B.byId('rPass').value, 'secret12');
+      assert.strictEqual(B.byId('rName').disabled, false); assert.strictEqual(B.byId('rName').children[0].textContent, 'Choose your name');
+      assert.strictEqual(B.byId('authMsg').textContent, 'That name is no longer available. Choose your name again.');
+    }
+    for (const [s, e] of [[409, 'We could not create this account. If you already have a password, use Sign in. If not, ask your teacher.'], [429, 'Too many sign-ups from this network. Try again later.'], [503, 'Could not read the class list. Try again in a minute.'], [400, 'Enter a valid email.']]) {
+      const B = await go(s, e); assert.strictEqual(lookups(B), 1, e); assert.strictEqual(B.byId('authMsg').textContent, e);
+    }
+  });
+  await t('after a failed sign-up, Find my class fetches a fresh name list', async () => {
+    const B = boot((url) => (url === '/api/register' ? Promise.resolve({ ok: false, status: 409, json: () => Promise.resolve({ error: 'Name taken.' }) }) : NAMES(url)));
+    B.btn('First time here? Create your password').onclick(); B.byId('rCode').value = 'AB2C3D4E'; B.btn('Find my class').onclick(); await flush();
+    B.root.children.filter((c) => c.tagName === 'FORM')[1].onsubmit({ preventDefault() {} }); await flush();
+    B.btn('Find my class').onclick(); await flush();
+    assert.strictEqual(B.calls.filter((c) => c.url.indexOf('/api/names') === 0).length, 2);
+  });
   // ---- environment guard (staging never reaches production)
   const STGCFG = (fb, err) => ({ demo: false, env: 'staging', api: '/api', teachers: [], firebase: fb, envError: err || '' });
   const FB = { apiKey: 'AIzaSyB000000000000000000000000000000', authDomain: 'md-stg.firebaseapp.com', projectId: 'md-stg', appId: '1:5:web:ab' };

@@ -14,6 +14,7 @@
 | FR-A5 | Giáo viên bị Remove/kick mất quyền đọc, ghi dữ liệu ngay | Giáo viên | Chưa: phiên cũ vẫn dùng được Firestore (BACKLOG C3) | Không |
 | FR-A6 | Đăng ký học sinh bằng mã lớp; danh sách tên chỉ hiện khi nhập đúng mã | Học sinh | Một phần (roster lộ tên, BACKLOG C1; email không xác minh nên ai có mã lớp vẫn nhận tên người khác, BACKLOG C9) | `dash-join-mark.test.js`, `auth-hardening.test.js` (`/api/names`), `register.test.js` |
 | FR-A7 | Giáo viên không tự đăng ký; mật khẩu do admin đặt | Giáo viên | Có | `auth-hardening.test.js` |
+| FR-A8 | Học sinh tự đổi mật khẩu (`/api/changepw`, Settings); mật khẩu do giáo viên/admin đặt thì app nhắc đổi ở Home (`tmpPw`). Chưa xem trên trình duyệt; đổi mật khẩu không đăng xuất thiết bị khác (BACKLOG C10) | Học sinh | Có (server + giao diện tĩnh; chưa kiểm tay) | `change-password.test.js`, `change-password-ui.test.js` |
 
 ### 1.2 Bài về nhà
 | Mã | Yêu cầu | Vai trò | Trạng thái | Test phủ |
@@ -32,6 +33,7 @@
 |---|---|---|---|---|
 | FR-R1 | Reading chấm tự động; đạt từ 70% | Học sinh | Có | `reading.test.js` |
 | FR-R2 | Ô trống chưa điền: hỏi xác nhận trước khi nộp; ghi là "Submitted · Incomplete", không "Completed" | Học sinh | Có | Test tay (`reading-workspace.test.js` chưa xác nhận) |
+| FR-R3 | Reading, Listening còn câu trả lời chưa nộp: bấm Home, breadcrumb, Next hoặc đóng tab thì hỏi "Leave this exercise?"; không hỏi khi chưa trả lời hoặc đã nộp (25/12, S1–S2) | Học sinh | Có (theo code) | `ui-student.test.js`; chưa kiểm tay |
 | FR-L1 | Listening: lời thoại ẩn với học sinh trước khi làm khi bài có audio; bài không có audio vẫn hiện để làm được | Học sinh | Có | Test tay |
 | FR-L2 | Learning Materials mở cho học sinh chỉ khi bài `published` | Học sinh | Có | `lm-access.test.js` |
 | FR-D1 | Dictation: học sinh nộp một lần; bài làm ghi nguyên tử (`dlSubs` + `attempts`, `fsCommitNew`); lỗi ghi trả 503, không lưu nửa vời | Học sinh | Có | `dictation-server.test.js` |
@@ -51,6 +53,7 @@
 | FR-C1 | Giao bài: lưu lỗi thì giữ form và báo lỗi; bấm Save hai lần chỉ tạo một bài (`saveAsg`) | Giáo viên | Có | `save-safety.test.js`, `asg-scope.test.js` |
 | FR-C2 | Mỗi lớp có mã tham gia 8 ký tự; mã sai 404, lớp Archived 410 | Giáo viên, HS | Có | `dash-join-mark.test.js`, `auth-hardening.test.js` |
 | FR-C3 | Đang tải thì hiện Loading, lỗi thì có Try again; chỉ báo "trống" khi server xác nhận là trống | Học sinh, GV | Có | `ui-polish.test.js` |
+| FR-C4 | Giáo viên: lưu lớp, quà, bài tập, bài giao, Import CSV chỉ báo xong khi đã ghi được; lỗi giữ nội dung. Import CSV hỏi trước khi bỏ học sinh không có trong CSV; đóng form giao bài chưa lưu thì hỏi (25/12, T2, T4, T9, T17–T18) | Giáo viên | Có (theo code) | `ui-staff.test.js`; chưa kiểm tay |
 
 ### 1.6 Marking
 | Mã | Yêu cầu | Vai trò | Trạng thái | Test phủ |
@@ -134,7 +137,7 @@ Cột "Hiện trạng" chỉ ghi điều đã kiểm. Mục chưa đo ghi "chưa
 ### 2.6 Responsive
 | Mã | Mục tiêu đo được | Hiện trạng | Cách kiểm |
 |---|---|---|---|
-| NFR-18 | Không tràn ngang ở 390 px; đủ chức năng ở ≥ 1280 px | Chưa xem trên trình duyệt thật sau đợt UI polish | Test tay (TESTING.md) |
+| NFR-18 | Không tràn ngang ở 390 px; đủ chức năng ở ≥ 1280 px | Chưa xem trên trình duyệt thật sau đợt UI polish và đợt 25/12 | Test tay (TESTING.md) |
 
 ### 2.7 Tương thích dữ liệu cũ
 | Mã | Mục tiêu đo được | Hiện trạng | Cách kiểm |
