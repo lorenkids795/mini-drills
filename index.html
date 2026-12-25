@@ -52,7 +52,7 @@
 
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;padding-inline:16px;padding-block:0}
-.app{max-width:1180px;margin:0 auto;padding-block:20px 56px}
+.app{max-width:1600px;margin:0 auto;padding-block:20px 56px}
 h1,h2,h3,h4{margin:0;text-wrap:balance;line-height:1.25}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -416,7 +416,7 @@ body.lg .shell{margin-top:0}
 
 .player{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
 .pane{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:22px;min-width:0}
-.pane.single{max-width:760px}
+.pane.single{max-width:1080px;margin-inline:auto}
 .mat{position:sticky;top:8px;max-height:82vh;overflow:auto}
 .ptabs{display:none;gap:4px;margin-bottom:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:3px}
 .ptabs button{flex:1;border:0;background:transparent;border-radius:var(--r-sm);padding:.55rem;font-weight:600;color:var(--muted)}
@@ -538,7 +538,7 @@ td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:now
 .pad h3{font-size:1.05rem;margin-bottom:6px}
 .pad p.h{margin:0 0 12px;color:var(--muted);font-size:var(--fs-body)}
 .csv{width:100%;min-height:130px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:.7rem;font-family:var(--mono);font-size:var(--fs-sm);line-height:1.5;resize:vertical}
-#v-create{display:flex;flex-direction:column;gap:var(--sp-5);max-width:960px;margin-inline:auto;width:100%}#v-create .cpslot{margin-top:0}
+#v-create{display:flex;flex-direction:column;gap:var(--sp-5);max-width:1120px;margin-inline:auto;width:100%}#v-create .cpslot{margin-top:0}
 .create{display:block;padding-top:0}#cpEditor{display:flex;flex-direction:column;gap:var(--sp-5)}#cpEditor>.step{margin:0}
 .cpPv{z-index:50;padding:var(--sp-4)}.cpPv[hidden]{display:none}.cpPvBox{width:min(1100px,94vw);max-height:min(88vh,900px);padding:0;display:flex;flex-direction:column;overflow:hidden}
 .cpPvHd{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-4);flex-wrap:wrap;padding:var(--sp-4) var(--sp-5);border-bottom:1px solid var(--line);background:var(--surface)}.cpPvHd h3{margin:0}.cpPvHd .cpt{margin:0}.cpPvX{min-width:44px;min-height:44px}
@@ -994,7 +994,7 @@ h4.tk.sect{font-size:1.3rem;font-weight:800;text-transform:none;letter-spacing:-
 .seg button{border:0;background:none;color:var(--muted);padding:.35rem .95rem;font-weight:600;font-size:.85rem;cursor:pointer}
 .seg button+button{border-left:1px solid var(--line)}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
-.lb{max-width:900px;margin:0 auto}
+.lb{max-width:1040px;margin:0 auto}
 .lbtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.lbtop h2{margin:0}.lbby{font-size:12px;color:var(--muted)}
 .lb .rkbar{margin:8px 0 22px}.lb .subtabs button{border-bottom-width:2px}
 .lbseg{border-radius:10px}.lbseg button{font-size:13px;padding:7px 14px}
@@ -1095,7 +1095,7 @@ h4.tk.sect{font-size:1.3rem;font-weight:800;text-transform:none;letter-spacing:-
 .dlraw{border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;margin:0 0 8px}.dlraw summary{cursor:pointer;min-height:32px}.dlri{padding:6px 0;border-top:1px solid var(--line);line-height:1.6}.dlans{white-space:pre-wrap;word-break:break-word}
 /* Dictation result (.dlres): scoped, so the Writing feedback (aiHTML) is unchanged. Gap --sp-5 between blocks. */
 #dlAud:not(:empty){margin-bottom:var(--sp-5)}
-.dlres{display:flex;flex-direction:column;gap:var(--sp-5);max-width:760px}
+.dlres{display:flex;flex-direction:column;gap:var(--sp-5)}
 .dlres .dlsum{margin:0;gap:var(--sp-3)}.dlres .dlsum div{padding:var(--sp-4);border-radius:var(--r-md)}
 .dlres .dlsum b{font-size:var(--fs-lg);line-height:1.3}.dlres .dlsum b.ok{color:var(--good)}.dlres .dlsum b.no{color:var(--bad)}
 .dlres .dlsum span{display:block;margin-top:var(--sp-1);color:var(--muted);font-size:var(--fs-sm)}
@@ -1152,7 +1152,7 @@ h4.tk.sect{font-size:1.3rem;font-weight:800;text-transform:none;letter-spacing:-
 .rmtp{width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-body);cursor:pointer;display:grid;place-items:center}
 .rmtp:hover{background:var(--line)}.rmtp:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 /* Stage 1 Deep reading: passage left (sticky) + questions right on wide screens, "Show passage" on phones */
-.pane.single.rm.rmwide{max-width:1180px}
+.pane.single.rm.rmwide{max-width:none}
 /* sticky top of a Reading lesson: stage bar | timer, Demo helper under them (always visible while scrolling) */
 .rm .rmtop{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;margin:0 0 12px;padding:8px 0}
 .rm .rmtop .lsbar{position:static;margin:0;box-shadow:none}
@@ -1361,7 +1361,7 @@ mark.wch.act,mark.wch:focus-visible{outline:2px solid var(--accent);outline-offs
   .rmpsg{padding-bottom:0}}
 /* Reading workspace (11/2026): full width, folding paragraphs, Pronouns side panel, highlight modes, first-time tip */
 .pane.single.rm{max-width:none;width:100%;padding-left:clamp(14px,2vw,32px);padding-right:clamp(14px,2vw,32px)}
-.pane.single.rm:not(.rmwide) #rmBody,.pane.single.rm:not(.rmwide)>.actions{max-width:880px;margin-left:auto;margin-right:auto}
+.pane.single.rm:not(.rmwide) #rmBody,.pane.single.rm:not(.rmwide)>.actions{max-width:1040px;margin-left:auto;margin-right:auto}
 .rm .rmp{max-width:72ch}
 .rmpl{display:flex;align-items:center;gap:6px;margin:12px 0 4px;color:var(--muted);font-size:var(--fs-sm);font-weight:700;user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:default}
 .rmpl:first-child{margin-top:0}
@@ -1781,6 +1781,23 @@ body.nav-on .side .tabs button{display:flex;align-items:center;gap:var(--sp-2);p
 .cstats div:nth-child(1){--c:var(--sk-l)}.cstats div:nth-child(2){--c:var(--sk-s)}.cstats div:nth-child(3){--c:var(--sk-r)}
 .cstats div,.ens:not(.due):not(.mast){background:color-mix(in srgb,var(--c,var(--sk-l)) 8%,var(--surface))}
 .cstats b,.ens:not(.due):not(.mast) b{color:var(--c,var(--sk-l))}
+/* ---------- Wide screens (12/2026): use the width. Text blocks keep their own 72ch limit; phones and tablets are unchanged. */
+.wwide #fixes,.wwide #result{max-width:1080px;margin-inline:auto}.ls .lsseg,.ls .lsc .ex{max-width:80ch}.lmfocus{max-width:1180px;margin-inline:auto}
+@media (min-width:1024px){body.nav-on{padding-inline:clamp(20px,2vw,40px)}}
+@media (min-width:1280px){
+  .pane.single.wwide{max-width:none}
+  .hgrid>.daily{margin-top:calc(1.45rem*1.25 + 22px)} /* level with the first homework card, under its heading */
+  .hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--sp-5);align-items:start}
+  .hgrid.todo{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+  .wsplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--sp-5);align-items:start}
+  .wsplit>.wtsk{position:sticky;top:var(--sp-3);max-height:calc(100vh - 24px);overflow:auto}
+  .cpPvBody .wsplit>.wtsk{position:static;max-height:none}
+  .wans>.lbl:first-child{margin-top:0}
+  .wans .wbox{min-height:min(60vh,640px)}.wans .essay{max-width:none}
+  .mq .opts:not(.h),.ls .lsc .opts:not(.h){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .player .mq .opts:not(.h){grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:1500px){.rs-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.rs{aspect-ratio:auto;padding:var(--sp-4)}.rs-top>b{font-size:var(--fs-md)}}
 /* Light/dark switch: the whole page cross-fades (themeFade). html.thfade is only for browsers without View Transitions */
 @media (prefers-reduced-motion:no-preference){
   ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:ease-in-out}
@@ -3399,7 +3416,7 @@ function renderLib(){
   if(XED)return renderEditor();
   if(LIBT==='lm'&&LMV){var lcur=lmLesson(LMV);if(lcur&&lmVisible(lcur)){$('#libBody').innerHTML='<div class="lmfocus">'+lmLessonHTML(lcur)+'</div>';return}LMV=null}
   var dm=doneMap(U.email),h='',stu=U.role==='student';
-  if(stu){h+=pwNoteHTML();var hwh=homeworkHTML();h+=HWTODO?hwh+dailyHTML():dailyHTML()+hwh} // homework first while something is still to do
+  if(stu){h+=pwNoteHTML();var hwh=homeworkHTML();hwh='<div class="hgw">'+hwh+'</div>';h+='<div class="hgrid'+(HWTODO?' todo':'')+'">'+(HWTODO?hwh+dailyHTML():dailyHTML()+hwh)+'</div>'} // homework first while something is still to do
   if(stu)h+='<div class="sechead" style="margin-top:26px"><h2>Library</h2></div>'+libTabsHTML();
   else h+='<div class="sechead"><h2>Library</h2></div>'+libTabsHTML(); // the tabs below already say Cambridge / Learning Materials
   if(LIBT==='lm'){h+=lmHTML();if(stu)h+=recentHTML();$('#libBody').innerHTML=h;return}
@@ -4421,10 +4438,10 @@ function renderSubmittedWriting(ex,head,ban,a,lk,list){
   WL.on=false;setLock(false);done=true;list=list||[a];
   var txt=String(a.text||''),ai=aiOf(a)?a.ai:null,items=ai?aiItems(ai):fixItems(a.fixes),found=items.length&&fixSpans(txt,items).length;
   var live=!DEMO&&!!dbh&&String(a.id).indexOf('local-')!==0&&Date.now()-(a.ts||0)<2*3600e3;
-  var h='<div class="pane single">'+head+ban+versionsHTML(list,a)+subStatusHTML(a)+writingTask(ex)+'<p class="lbl">Your answer</p>'+
+  var h='<div class="pane single wwide">'+head+ban+versionsHTML(list,a)+subStatusHTML(a)+'<div class="wsplit"><div class="wtsk">'+writingTask(ex)+'</div><div class="wans"><p class="lbl">Your answer</p>'+
     '<p class="cxnote" id="wSubNote"'+(found?'':' hidden')+'>Mistakes are highlighted in red. The numbers match the corrections below.</p>'+
     '<div class="essay wmarked" id="wSub">'+(found?answerHTML(txt,items):esc(txt))+'</div>'+
-    '<div class="wmeta"><span><span class="mono">'+(a.words||wordCount(txt))+'</span> words</span></div><div id="fixes">';
+    '<div class="wmeta"><span><span class="mono">'+(a.words||wordCount(txt))+'</span> words</span></div></div></div><div id="fixes">';
   if(ai){AIX=ai;h+=aiHTML(ai,txt)}
   else if(items.length)h+='<div class="aib">'+correctionsHTML(txt,items)+'</div>';
   else if(live){AIR={id:a.id,text:txt,ex:ex};h+='<p class="saved" aria-live="polite">AI check in progress… If nothing shows up in a minute, press Check again.</p><div class="actions" style="margin-top:6px"><button class="btn sm" data-act="ai-retry" type="button">Check again</button></div>'}
@@ -4441,9 +4458,10 @@ function renderWriting(ex,head,ban){
   if(sub)ban+='<p class="banner">New version: your earlier submission is kept. <button class="linkish" data-act="w-view" type="button">Back to my submission</button></p>';
   var key='md-draft-'+U.email+'-'+ex.id,draft=PV?'':lsGet(key)||'',lock=!PV&&U.role==='student'; // preview: no saved draft, no leave-the-page rule
   WL.n=lock?(+lsGet('md-wl-'+U.email+'-'+ex.id)||0):0;WL.on=lock;if(lock){setLock(true);$('#crumbs').innerHTML=''}
-  libHost().innerHTML='<div class="pane single">'+head+ban+(lock?'<p class="banner lockmsg" id="wLock">Stay on this page until you submit. Switching to another app or tab 3 times deletes your text.'+(WL.n?' Left so far: '+WL.n+'/3.':'')+'</p>':'')+writingTask(ex)+
-  (t1On(ex)?'<div class="t1grid"><div><label class="lbl" for="wText">Your overview</label>':'<label class="lbl" for="wText">Your answer</label>')+'<textarea class="wbox" id="wText" spellcheck="true">'+esc(draft)+'</textarea>'+(t1On(ex)?'</div>'+t1PanelHTML(ex)+'</div>':'')+'<div class="wmeta"><span id="wCount"></span><span id="wDraft">Drafts save automatically on this device.</span></div>'+
-  '<div class="actions"><button class="btn pri" data-act="sub-w" id="submit" type="button">Submit essay</button><span class="saved" id="saveMsg"></span></div><div id="result"></div></div>';
+  var t1=t1On(ex); /* Task 1 with its overview panel already has two columns */
+  libHost().innerHTML='<div class="pane single wwide">'+head+ban+(lock?'<p class="banner lockmsg" id="wLock">Stay on this page until you submit. Switching to another app or tab 3 times deletes your text.'+(WL.n?' Left so far: '+WL.n+'/3.':'')+'</p>':'')+(t1?'<div>':'<div class="wsplit"><div class="wtsk">')+writingTask(ex)+(t1?'':'</div><div class="wans">')+
+  (t1?'<div class="t1grid"><div><label class="lbl" for="wText">Your overview</label>':'<label class="lbl" for="wText">Your answer</label>')+'<textarea class="wbox" id="wText" spellcheck="true">'+esc(draft)+'</textarea>'+(t1?'</div>'+t1PanelHTML(ex)+'</div>':'')+'<div class="wmeta"><span id="wCount"></span><span id="wDraft">Drafts save automatically on this device.</span></div>'+
+  '<div class="actions"><button class="btn pri" data-act="sub-w" id="submit" type="button">Submit essay</button><span class="saved" id="saveMsg"></span></div>'+(t1?'</div>':'</div></div>')+'<div id="result"></div></div>';
   updWords();
 }
 function updWords(){
@@ -8021,7 +8039,7 @@ function xSave(){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-25d'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-25e'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;

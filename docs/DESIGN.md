@@ -36,7 +36,7 @@ Thang `--sp-1 4px · --sp-2 8px · --sp-3 12px · --sp-4 16px · --sp-5 24px · 
 - Trong nhóm (nhãn↔ô, chip, nút cạnh nhau) `--sp-2`; giữa phần tử trong thẻ `--sp-3`; padding thẻ `--sp-4` (điện thoại) / `--sp-5` (≥ 1024px).
 - **Giữa các khối/section `--sp-5`**; tiêu đề section: trên `--sp-5`, dưới `--sp-2`. Khoảng giữa nhóm luôn ≥ 2× khoảng trong nhóm.
 - Container dùng `gap` (flex/grid), tránh margin rải rác; không khối/nút dính nhau.
-- Độ rộng: văn bản đọc ≤ 72ch; form tạo bài ≤ 720px; popup lớn `min(1100px,94vw)` × `min(88vh,…)`, 390px = toàn màn hình.
+- Độ rộng: `.app` ≤ 1600px; màn làm bài 1 cột ≤ 1080px giữa trang, màn 2 cột (Reading, Writing) hết chiều rộng; văn bản đọc ≤ 72ch; form tạo bài ≤ 720px; popup lớn `min(1100px,94vw)` × `min(88vh,…)`, 390px = toàn màn hình.
 - Nút: tối đa 1 nút nền đặc (CTA) mỗi vùng; phụ = viền `.btn.sm`; xóa/gỡ = `.btn.bad`/link, đặt xa CTA.
 
 ## Chuyển động và bóng (12/2026, spec docs/specs/2026-12-24-ui-polish.md)

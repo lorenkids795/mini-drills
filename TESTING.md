@@ -846,3 +846,8 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 - [ ] Menu bên (HS, GV, Admin, Assistant): mỗi mục có icon màu, chữ dài ("Students to watch") không cắt; mục đang chọn (nền đậm) vẫn rõ icon và vạch trái.
 - [ ] Bài về nhà ở 390px: icon bên trái, thanh tiến độ/"Not sent" nằm dưới tên bài; mở task ngoài (↗) phần chi tiết, Upload vẫn đúng chỗ. Daily practice đã xong vẫn xanh lá.
 - [ ] Thẻ sách, tab kỹ năng, Flashcards/Error Notebook/Inventory, Learning Materials: màu nhạt, chữ đọc rõ; thẻ đang chọn và "Due today" (đỏ) vẫn nổi bật.
+
+## Dùng hết bề ngang — app 2026-12-25e (chưa xem trên trình duyệt; thử 390px, 1280px có menu, 1920px; sáng/tối)
+- [ ] Home HS ≥1280px: hai cột cân, không tràn (cả lúc còn bài và hết bài, có/không banner đổi mật khẩu); 4 ô Recent ở ≥1500px đọc đủ chữ.
+- [ ] Writing (viết, xem lại, Task 1 có overview, preview trong Create): đề dài cuộn được hết trong cột dính, biểu đồ đọc rõ, phần sửa lỗi AI không bị dòng quá dài.
+- [ ] Listening/Dictation/lesson ở 1920px: đáp án 2 cột thẳng hàng, dòng chữ không quá dài; Settings, Flashcards, Error Notebook, Marking, Admin không bị kéo giãn xấu; 390px như cũ.

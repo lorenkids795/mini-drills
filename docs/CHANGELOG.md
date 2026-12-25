@@ -659,3 +659,9 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - **Ở đâu**: icon màu cho từng mục menu (`TABI`, `tabIco`); bài về nhà có icon kỹ năng (`.lrsk`), việc ngoài có ô ↗; icon Daily practice (`DICOC`); thẻ sách ở Home học sinh xen 6 màu; tab kỹ năng trong Library; ô số Flashcards, Error Notebook; vạch dưới header.
    - Learning Materials (`--lm-w/l/r/s`) trỏ về `--sk-*`: một kỹ năng một màu ở mọi nơi (trước đây Reading là cam, Listening là xanh ngọc).
    - **Đã kiểm**: `tests/color-family.test.js`, `tests/contrast.js` (thêm 6 màu, ≥ 4.5:1 sáng và tối). **Chưa kiểm**: chưa xem trên trình duyệt.
+
+129. **Dùng hết bề ngang màn hình lớn (25/12/2026)** (`APP_VERSION` `2026-12-25e`; không đổi server, rules).
+   - `.app` 1180 → 1600px. Màn làm bài `.pane.single` 760px lệch trái → tối đa 1080px, giữa trang; Deep reading hết chiều rộng, các stage sau 880 → 1040px; Create 960 → 1120px; Leaderboard 900 → 1040px; Learning Materials giữ 1180px.
+   - **≥ 1280px**: Home chia 2 cột bài về nhà | Daily practice (`.hgrid`, có bài thì 3:2, hết bài thì 1:1); Writing chia đề bên trái (dính khi cuộn) | bài viết bên phải (`.wwide .wsplit .wtsk .wans`), cả lúc viết và lúc xem lại; Task 1 có bảng overview giữ 2 cột cũ; đáp án trắc nghiệm Listening xếp 2 cột. **≥ 1500px**: Recent results 4 ô một hàng.
+   - Dưới 1280px không chia cột; điện thoại như cũ, máy tính bảng ngang chỉ có khung rộng hơn. Bài đọc vẫn ≤ 72ch, transcript Listening ≤ 80ch, phản hồi AI ≤ 1080px.
+   - **Đã kiểm**: `tests/wide-layout.test.js`. **Chưa kiểm**: chưa xem trên trình duyệt.
