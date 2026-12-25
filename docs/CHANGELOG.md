@@ -714,3 +714,8 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - `scrSnap` ghi màn trước khi đổi, `scrDiff` so sánh: phần giống hệt thì đứng yên; thanh tab/bước đứng yên, nút của nó chuyển màu từ chưa chọn sang được chọn.
    - Daily: dòng hướng dẫn và ghi chú canh giữa cùng nội dung.
    - Test: `tests/screen-transition.test.js` (viết lại). Chưa xem trên trình duyệt.
+
+140. **Hai skill thiết kế cho `ui-designer` (26/12/2026)** (không đổi app, server; không xuất bản lên web).
+   - `.claude/skills/ui-ux-pro-max`: từ `nextlevelbuilder/ui-ux-pro-max-skill` (commit `320c80e`, MIT), dữ liệu + script Python tra cứu tại máy, không gọi mạng. Bỏ test và 3 file dữ liệu chỉ dùng để bảo trì.
+   - `.claude/skills/design-taste-frontend`: từ `Leonxlnx/taste-skill` 2.6 (commit `bada7b7`, MIT), **chỉ lấy tài liệu hướng dẫn**. Bỏ hook tự chạy khi agent dừng, script mở trình duyệt và kho ảnh (~200 MB).
+   - `ui-designer.md`: nạp sẵn hai skill, thứ tự ưu tiên (DESIGN.md thắng skill), cách tra cứu, dòng "Căn cứ" trong spec.

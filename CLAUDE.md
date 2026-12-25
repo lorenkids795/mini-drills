@@ -33,7 +33,7 @@ firestore.rules     dán tay vào Firebase Console
 build.js, build-info.js, _headers (CSP), site.webmanifest, assets/
 tests/              test Node không cần package (*.test.js), app-harness.js (chạy script thật với DOM giả), rules.emu.js (emulator, ngoài bộ chính)
 docs/               tài liệu chi tiết (xem đầu file)
-.claude/agents, skills (md-conventions, team), hooks   "phòng ban" agent (mục 7, 7b)
+.claude/agents, skills (md-conventions, team; ui-ux-pro-max + design-taste-frontend cho `ui-designer`), hooks   "phòng ban" agent (mục 7, 7b)
 README.md (deploy), TESTING.md (checklist test tay), STAGING.md
 ai-worker.js        DEPRECATED, chưa xóa vì chưa được đồng ý
 ```
