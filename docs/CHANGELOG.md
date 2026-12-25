@@ -708,3 +708,9 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - Cách làm: listener `click` ở `window` giữ lần bấm, trình duyệt chụp màn cũ, rồi gửi lại đúng lần bấm đó một lần; bấm đúp không chạy hai lần; nút vừa bị vẽ lại thì bấm vào bản mới của nó. Lần bấm do `uiGate` tạo ra không bị giữ.
    - Thiết bị bật "giảm chuyển động": đổi ngay như trước.
    - Test: `tests/screen-transition.test.js`. Chưa xem trên trình duyệt.
+
+139. **Hiệu ứng chuyển màn: nhanh hơn, chỉ phần nội dung mới (25/12/2026)** (`APP_VERSION` `2026-12-25o`; thay cách làm ở mục 138). Người dùng báo: chậm, nút vừa bấm để lại "tàn dư" rồi mới hiện dần.
+   - Bỏ View Transitions cho chuyển màn (giữ cho đổi sáng/tối) và bỏ việc giữ lần bấm: màn mới vẽ ngay, chỉ phần HTML thật sự mới hiện dần 170ms.
+   - `scrSnap` ghi màn trước khi đổi, `scrDiff` so sánh: phần giống hệt thì đứng yên; thanh tab/bước đứng yên, nút của nó chuyển màu từ chưa chọn sang được chọn.
+   - Daily: dòng hướng dẫn và ghi chú canh giữa cùng nội dung.
+   - Test: `tests/screen-transition.test.js` (viết lại). Chưa xem trên trình duyệt.

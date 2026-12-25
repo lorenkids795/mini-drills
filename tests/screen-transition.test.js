@@ -1,38 +1,52 @@
-// Every change of screen has a transition (SCR_ACT / scrGo): the click is held, sent again once, and never lost or doubled.
+// Change of screen: only new content fades in; unchanged parts and tab / step bars stay still, their buttons glide between colours.
 // Run: node tests/screen-transition.test.js
 'use strict';
 const assert = require('assert');
 const { html } = require('./app-harness.js');
 const code = html.slice(html.indexOf('var SCR_ACT={'), html.indexOf('function curDark(){'));
-let bad = 0; process.on('unhandledRejection', () => { bad++; });
-function page(o) {
-  o = o || {}; const cls = () => { const s = new Set(); return { s, add: (c) => s.add(c), remove: (c) => s.delete(c) }; };
-  const P = { ran: [], queue: [], timers: [], dialog: false, sec: { hidden: false, offsetWidth: 1, classList: cls() }, root: { classList: cls() }, inDoc: true, buttons: [] };
-  const document = { documentElement: P.root, contains: () => P.inDoc };
-  if (o.vt) document.startViewTransition = (f) => { P.queue.push(f); return { ready: Promise.reject(new Error('skipped')), finished: Promise.resolve() }; };
-  const window = { matchMedia: true, addEventListener: (t, f, c) => { assert.ok(t === 'click' && c === true); P.on = f; } };
-  const api = new Function('document', 'window', 'matchMedia', '$', '$$', 'setTimeout', 'clearTimeout', 'PV', 'U', code + ';return {SCR_ACT:SCR_ACT}')(document, window, (q) => ({ matches: !!o.reduce && /reduced-motion/.test(q) }),
-    () => (P.dialog ? {} : null), (q) => (/^section/.test(q) ? [P.sec] : P.buttons), (f) => { P.timers.push(f); }, () => {}, null, o.out ? null : {});
-  P.api = api;
-  P.fire = (b, x) => { const e = Object.assign({ target: b, isTrusted: true, button: 0, preventDefault() {}, stopImmediatePropagation() { e.stopped = true; } }, x); P.on(e); if (!e.stopped && !b.disabled) P.ran.push(b.dataset.act); return e; };
-  P.btn = (act, d) => { const b = { dataset: Object.assign({ act }, d), closest: () => b, click: () => P.fire(b, { isTrusted: false }) }; return b; };
+// tiny elements: n(class, children or text, {color})
+function n(cls, kids, o) {
+  o = o || {}; const e = { cls: cls.split(' '), hidden: !!o.hidden, id: o.id || '', tag: o.tag || 'div', children: Array.isArray(kids) ? kids : [], text: Array.isArray(kids) ? '' : kids || '', col: o.col || 'grey', anim: [] };
+  Object.defineProperty(e, 'outerHTML', { get: () => '<' + e.tag + ' ' + cls + ' ' + e.col + '>' + e.text + (o.words || '') + e.children.map((c) => c.outerHTML).join('') + '</>' });
+  Object.defineProperty(e, 'textContent', { get: () => (e.tag === 'svg' ? '' : e.text + (o.words || '') + e.children.map((c) => c.textContent).join('')) });
+  e.childNodes = e.children.concat(o.words ? [{ nodeType: 3, nodeValue: o.words }] : []); e.matches = (q) => q.split(',').some((x) => (x[0] === '.' ? e.cls.indexOf(x.slice(1)) >= 0 : e.tag === x)); e.animate = (k, t) => { e.anim.push([k, t]); };
+  e.querySelectorAll = () => { const L = []; (function go(x) { x.children.forEach((c) => { if (/^(button|span|i)$/.test(c.tag)) L.push(c); go(c); }); })(e); return L; };
+  return e;
+}
+function world(secs, o) {
+  o = o || {}; const P = { secs, frames: [], stops: 0, dialog: false };
+  const window = { matchMedia: true, getComputedStyle: true, requestAnimationFrame: true, addEventListener: (t, f, c) => { assert.ok(t === 'click' && c === true); P.on = f; } };
+  Object.assign(P, new Function('window', 'matchMedia', '$', '$$', 'getComputedStyle', 'requestAnimationFrame', 'uxStop', 'PV', 'U', code + ';return {SCR_ACT:SCR_ACT,SCR_MS:SCR_MS,scrWatch:scrWatch}')(window, () => ({ matches: !!o.reduce }),
+    () => (P.dialog ? {} : null), () => P.secs, (x) => ({ backgroundColor: 'none', color: x.col, borderTopColor: 'x', borderBottomColor: x.col }), (f) => P.frames.push(f), () => { P.stops++; }, null, {}));
+  P.click = (act, x) => { const b = { dataset: { act }, closest: () => b }; const e = Object.assign({ target: b, preventDefault() { throw new Error('the click is never held'); }, stopImmediatePropagation() { throw new Error('the click is never held'); } }, x); P.on(e); };
+  P.paint = () => P.frames.splice(0).forEach((f) => f());
   return P;
 }
-const has = (P, c) => P.sec.classList.s.has(c);
-(async () => {
-  let P = page({ vt: true }), b = P.btn('dstart'); P.fire(b); assert.deepStrictEqual(P.ran, [], 'held until the old screen is captured'); assert.ok(P.root.classList.s.has('scrvt'));
-  P.queue.shift()(); assert.deepStrictEqual(P.ran, ['dstart'], 'sent once'); assert.ok(has(P, 'scr-in') && !has(P, 'scr-f') && !has(P, 'scr-b')); P.timers.pop()(); assert.ok(!has(P, 'scr-in')); await new Promise((r) => setTimeout(r, 5)); assert.ok(!P.root.classList.s.has('scrvt'));
-  P = page(); P.fire(P.btn('dback')); assert.deepStrictEqual(P.ran, ['dback']); assert.ok(has(P, 'scr-in') && has(P, 'scr-f') && has(P, 'scr-b'), 'older browsers: the new screen fades in; back settles from above');
-  P = page({ vt: true }); P.fire(P.btn('en-next')); assert.deepStrictEqual(P.ran, ['en-next'], 'Error Notebook is not held (iPhone keyboard)'); assert.ok(has(P, 'scr-f'));
-  P = page(); P.fire(P.btn('nav')); assert.ok(has(P, 'scr-b')); P.fire(P.btn('nav', { ex: 'l1' })); assert.ok(!has(P, 'scr-b'));
-  P = page({ vt: true }); P.fire(P.btn('dpick')); assert.deepStrictEqual(P.ran, ['dpick']); assert.strictEqual(P.queue.length, 0, 'other buttons act at once');
-  P = page({ vt: true, reduce: true }); P.fire(P.btn('tab')); assert.deepStrictEqual(P.ran, ['tab']); assert.ok(!has(P, 'scr-in'), 'reduced motion: instant');
-  P = page({ vt: true }); P.dialog = true; P.fire(P.btn('tab')); P.queue.shift()(); assert.deepStrictEqual(P.ran, ['tab']); assert.ok(!has(P, 'scr-in'), '"Leave this exercise?" does not move the page');
-  P = page({ vt: true }); P.fire(P.btn('tab'), { isTrusted: false }); assert.deepStrictEqual(P.ran, ['tab'], 'the click after OK in a question runs at once (uiGate)'); assert.strictEqual(P.queue.length, 0); await null; await null; assert.ok(has(P, 'scr-f'));
-  P = page({ vt: true }); b = P.btn('dnext'); P.fire(b); P.fire(b); P.queue.shift()(); P.inDoc = false; P.queue.shift()(); assert.deepStrictEqual(P.ran, ['dnext'], 'double press: Next is not pressed twice');
-  P = page({ vt: true }); P.fire(P.btn('nav', { ex: 'r1' })); P.inDoc = false; P.buttons = [P.btn('nav', { ex: 'l1' }), P.btn('nav', { ex: 'r1' })]; P.queue.shift()(); assert.deepStrictEqual(P.ran, ['nav'], 'button redrawn by live data: its copy is pressed');
-  P = page({ vt: true }); P.fire(P.btn('tab'), { ctrlKey: true }); assert.strictEqual(P.queue.length, 0); P = page({ vt: true, out: true }); P.fire(P.btn('tab')); assert.strictEqual(P.queue.length, 0, 'signed out: nothing is held');
-  Object.keys(P.api.SCR_ACT).forEach((a) => assert.ok(html.includes("a==='" + a + "'") || html.includes("act==='" + a + "'"), a + ' has a handler'));
-  const css = html.slice(html.indexOf('/* every change of screen (scrGo)'), html.indexOf('/* overlays drawn once')); assert.ok(/pointer-events:none/.test(css) && !/forwards|both/.test(css));
-  await new Promise((r) => setTimeout(r, 10)); assert.strictEqual(bad, 0); console.log('screen-transition: OK');
-})().catch((e) => { console.error(e); process.exit(1); });
+const tab = (t, on) => n('t', t, { tag: 'button', col: on ? 'blue' : 'grey' }), bar = (i) => n('subtabs', [tab('A', i === 0), tab('B', i === 1)]);
+const moved = (e) => e.anim.length + e.children.reduce((a, c) => a + moved(c), 0);
+
+// Library tabs: homework above and the bar stay, the list fades, two buttons change colour
+let hw = () => n('hgrid', [n('hw', 'homework')]), body = n('body', [hw(), bar(0), n('list', 'books')]), S = n('sec', [body], { id: 'v-lib' }), P = world([S]);
+P.click('lib-tab'); body.children = [hw(), bar(1), n('list', 'units')]; P.paint();
+assert.deepStrictEqual(body.children.map((c) => c.anim.length), [0, 0, 1]); assert.strictEqual(moved(body.children[0]), 0);
+const [A, Bt] = body.children[1].children; assert.deepStrictEqual([A.anim[0][0], Bt.anim[0][0]].map((k) => [k[0].color, k[1].color]), [['blue', 'grey'], ['grey', 'blue']]); assert.ok(!('opacity' in A.anim[0][0][0]), 'a tab never fades');
+assert.ok(P.SCR_MS <= 200 && body.children[2].anim[0][1].duration === P.SCR_MS); assert.strictEqual(P.stops, 1, 'the older entrance animation does not run as well');
+// next question: the frame and the title stay
+const q = (t, s) => n('pane dyq', [n('back', 'Back'), n('dyhd', [n('s', s, { tag: 'i', col: s })]), n('dybd', t)]);
+body.children = [q('one', 'grey')]; P.click('dnext'); body.children = [q('two', 'green')]; P.paint();
+const pane = body.children[0]; assert.deepStrictEqual([pane.anim.length, pane.children[0].anim.length, pane.children[1].anim.length, pane.children[2].anim.length], [0, 0, 0, 1]); assert.strictEqual(pane.children[1].children[0].anim.length, 1);
+// a card with an icon that was also there before, and a line with its own words beside an unchanged button: each fades as one piece
+const ic = () => n('ico', '*'.repeat(200), { tag: 'svg' }), card = (t) => n('card', [n('pc', '0%'), n('b', t), n('h', [ic()])]), ipa = (w) => n('ipa', [n('spk', 'say', { tag: 'button' })], { words: w });
+body.children = [card('one'), ipa('/a/'), bar(0)]; P.click('rv-yes'); body.children = [card('two'), ipa('/b/'), bar(0)]; P.paint();
+assert.deepStrictEqual(body.children.map((c) => [c.anim.length, moved(c)]), [[1, 1], [1, 1], [0, 0]]);
+body.children = [card('one'), ipa('/a/')]; body.anim = []; P.click('rv-yes'); body.children = [card('two'), ipa('/b/')]; P.paint(); assert.deepStrictEqual([body.anim.length, moved(body)], [1, 1], 'all new: one fade for the whole block');
+// another section (sidebar tab): all of its content fades; nothing changed / a question opened: nothing moves
+const S2 = n('sec', [n('pad', 'cards'), n('x', 'y', { hidden: true })], { id: 'v-cards' }); P.click('tab'); P.secs = [S2]; P.paint(); assert.deepStrictEqual(S2.children.map((c) => c.anim.length), [1, 0]);
+P.click('tab'); P.paint(); assert.strictEqual(S2.children[0].anim.length, 1);
+P.click('nav'); P.dialog = true; S2.children = [n('pad', 'other')]; P.paint(); assert.strictEqual(moved(S2), 0); P.dialog = false;
+// other buttons, two presses in one frame, reduced motion
+P.click('dpick'); assert.strictEqual(P.frames.length, 0); P.click('tab'); P.click('tab'); assert.strictEqual(P.frames.length, 1); P.paint();
+const R = world([S], { reduce: true }); R.click('tab'); assert.strictEqual(R.frames.length, 0);
+Object.keys(P.SCR_ACT).forEach((a) => assert.ok(html.includes("a==='" + a + "'") || html.includes("act==='" + a + "'"), a + ' has a handler'));
+assert.ok(!/scrvt|scrGo/.test(html)); assert.strictEqual((html.match(/document\.startViewTransition\(/g) || []).length, 1, 'only the light / dark switch fades the whole page');
+console.log('screen-transition: OK');

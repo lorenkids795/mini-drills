@@ -879,8 +879,8 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 - [ ] Flashcards › Review due cards và Error Notebook › Review all due: thẻ lớn, nút dễ bấm.
 - [ ] Bài Listening ngắn trong Library: nút Submit ở đáy khung; bài dài vẫn cuộn bình thường.
 
-## Hiệu ứng chuyển màn — app 2026-12-25n (chưa xem trên trình duyệt)
-- [ ] Đổi qua lại các tab; mở một bài rồi Back; Daily: Start, Next, Finish, Back: màn cũ mờ dần sang màn mới, không nháy trắng, không giật.
-- [ ] Bấm nhanh hai lần vào Next hoặc đổi tab liên tục: không nhảy cóc câu, không kẹt.
-- [ ] Đang làm bài dở, bấm tab khác: hộp "Leave this exercise?" hiện; Stay thì ở lại, Leave thì chuyển màn.
-- [ ] Reading lesson dài đang cuộn giữa trang, bấm Next: về đầu trang, thanh trên/dưới đúng chỗ. Thử cả điện thoại.
+## Hiệu ứng chuyển màn — app 2026-12-25o (chưa xem trên trình duyệt)
+- [ ] Library: bấm qua lại Cambridge / Extra practice / Learning Materials: thanh tab đứng yên, gạch chân và màu chữ chuyển dần; chỉ danh sách bên dưới hiện dần; phần bài về nhà phía trên không nháy.
+- [ ] Dashboard và Admin: đổi tab con, thanh lọc / menu đứng yên.
+- [ ] Daily: Start, Next, Finish, Back: đầu bài đứng yên khi Next, không còn bóng của nút vừa bấm, cảm giác nhanh.
+- [ ] Reading / Listening lesson: Next bước: thanh bước đứng yên, đổi màu dần. Bài dở vẫn hỏi "Leave this exercise?".

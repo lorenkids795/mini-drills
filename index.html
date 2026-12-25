@@ -1910,6 +1910,7 @@ body.nav-on .side .tabs button:focus-visible,.sbout:focus-visible{outline-offset
 .dybd .dsum{padding:var(--sp-4) var(--sp-5)}.dybd .result{text-align:center;align-items:center;padding:var(--sp-6) var(--sp-4)}.dybd .result .score{justify-content:center}.dybd .result .score b{font-size:clamp(2.6rem,6vw,4rem)}
 @media (max-width:899px){.dyq .opts{grid-template-columns:minmax(0,1fr)}}
 @media (min-width:900px){.dyq .opt{min-height:112px;font-size:1.2rem}}
+.dybd>p.muted,.dybd>.saved{text-align:center}
 /* Flashcard review, Error Notebook review */
 .fcard{max-width:960px;min-height:min(calc(100vh - 300px),560px);display:flex;flex-direction:column;justify-content:center;padding:var(--sp-5);border-top:4px solid var(--sk-y)}
 .fcard .big{font-size:clamp(2rem,5.5vw,3.6rem);line-height:1.2;overflow-wrap:anywhere}.fcard .ipa{font-size:1.1rem}
@@ -1958,14 +1959,6 @@ body.nav-on .side .tabs button:focus-visible,.sbout:focus-visible{outline-offset
   .ux-in .hw:nth-child(n+5),.ux-in .rs:nth-child(n+4),.ux-in .tile:nth-child(n+4){animation-delay:120ms}
   .ux-in .prog i,.ux-in .bar i{transform-origin:left;animation:uxGrow .28s var(--ease) 60ms backwards}
   .ux-in .rs-bars .rb{transform-origin:bottom;animation:uxGrowY .28s var(--ease) 60ms backwards}
-  /* every change of screen (scrGo): the old screen fades out while the new one fades in and settles; back = it settles from above.
-     .scr-f = browsers without View Transitions: only the new screen fades in */
-  @keyframes scrIn{from{transform:translateY(16px)}}
-  @keyframes scrBack{from{transform:translateY(-14px)}}
-  .scr-in{animation:scrIn .38s var(--ease) backwards}.scr-in.scr-b{animation-name:scrBack}
-  .scr-in.scr-f{animation:scrIn .38s var(--ease) backwards,uxFade .3s ease backwards}.scr-in.scr-f.scr-b{animation-name:scrBack,uxFade}
-  html.scrvt::view-transition-old(root),html.scrvt::view-transition-new(root){animation-duration:.32s}
-  html.scrvt::view-transition{pointer-events:none}
   /* overlays drawn once (not redrawn by live data) */
   #uiDlg .modal,.msbg{animation:uxFade var(--t-med) ease backwards}
   #uiDlg .mbox,.fxpop{animation:uxRise var(--t-med) var(--ease) backwards}
@@ -6708,41 +6701,53 @@ function themeFade(){
   }
   h.classList.add('thfade');draw();clearTimeout(THTIMER);THTIMER=setTimeout(function(){h.classList.remove('thfade')},500);
 }
-/* Change of screen with a transition. A click on one of these buttons is held for a moment, the browser keeps a picture of the old screen,
-   then the same click is sent again and draws the new one (scrGo). Listens on window, so it runs before every other click handler.
-   A click made by the app itself (uiGate after "OK") is never held, only the new screen is animated. */
-var SCR_ACT={tab:1,nav:1,next:1,retry:1,dstart:1,dnext:1,dback:-1,'dy-sfin':1,'dy-fin':1,'en-home':1,'en-rv':1,'en-grp':1,'en-next':1,'en-rvend':-1,'lib-tab':1,'lm-open':1,'lm-back':-1,'lu-go':1,'u0-go':1,
-  'rv-start':1,'rv-flip':1,'rv-yes':1,'rv-no':1,'rv-end':-1,'ls-next':1,'rm-next':1,'w-new':1,'w-view':-1,'sp-new':1,dtab:1,'cls-open':1,'cls-back':-1,'cls-set':1,'ad-sub':1,
-  'asg-new':1,'asg-edit':1,'asg-cancel':-1,'hwa-new':1,'hwa-edit':1,'hwa-cancel':-1,dcls:1,'ls-retry':1,'rm-retry':1,'rm-restart':1};
-var SCRON=false,SCRT=0,SCREL=null;
-function scrStop(){clearTimeout(SCRT);if(SCREL)['scr-in','scr-f','scr-b'].forEach(function(c){SCREL.classList.remove(c)});SCREL=null}
-function scrPlay(dir,vt){
-  scrStop();if(PV||$('#uiDlg .modal'))return; /* a question was opened instead of a new screen, or the change is inside the Create preview */
-  var el=$$('section[id^="v-"]').filter(function(x){return !x.hidden})[0];if(!el)return;
-  void el.offsetWidth;el.classList.add('scr-in');if(!vt)el.classList.add('scr-f');if(dir<0)el.classList.add('scr-b');
-  SCREL=el;SCRT=setTimeout(scrStop,450);
+/* Change of screen: only the NEW content fades in (SCR_MS). What was already there stays still: a part with the same HTML as before, and the bars of
+   tabs / steps (SCR_BAR), where only the colours of the buttons glide from "not chosen" to "chosen". Nothing is held back and no picture of the old
+   screen is kept. scrWatch() looks at the screen before the change; the rest runs in the same frame, before the browser paints the new screen. */
+var SCR_ACT={tab:1,nav:1,next:1,retry:1,dstart:1,dnext:1,dback:1,'dy-sfin':1,'dy-fin':1,'en-home':1,'en-rv':1,'en-grp':1,'en-next':1,'en-rvend':1,'lib-tab':1,'lm-open':1,'lm-back':1,'lu-go':1,'u0-go':1,
+  'rv-start':1,'rv-flip':1,'rv-yes':1,'rv-no':1,'rv-end':1,'ls-next':1,'rm-next':1,'w-new':1,'w-view':1,'sp-new':1,dtab:1,'cls-open':1,'cls-back':1,'cls-set':1,'ad-sub':1,
+  'asg-new':1,'asg-edit':1,'asg-cancel':1,'hwa-new':1,'hwa-edit':1,'hwa-cancel':1,dcls:1,'ls-retry':1,'rm-retry':1,'rm-restart':1};
+var SCR_BAR='.subtabs,.dbar,.adnav,.lsbar,.rmtop,.dyhd,.lusteps,.lulang,.ptabs,.csnav,.crumbs',SCR_COL=['backgroundColor','color','borderTopColor','borderBottomColor'],SCR_ONE='button,p,li,tr,table,label,summary,h1,h2,h3,h4,svg',SCR_MS=170,SCRW=null;
+function scrSecs(){return $$('section[id^="v-"]').filter(function(x){return !x.hidden})}
+function scrKids(el){return [].slice.call(el.children||[])}
+function scrCols(bar){return [].map.call(bar.querySelectorAll('button,span,i'),function(x){var c=getComputedStyle(x);return SCR_COL.map(function(k){return c[k]})})}
+function scrBarKey(el){var k=SCR_BAR.split(',');for(var i=0;i<k.length;i++)if(el.matches(k[i]))return k[i];return ''}
+/* before: the HTML of every part down to 5 levels, the bars and the colours of their buttons */
+function scrSnap(){
+  var W={ids:'',html:Object.create(null),bars:{},pane:false};
+  scrSecs().forEach(function(sec){W.ids+=sec.id+' ';(function go(el,d){scrKids(el).forEach(function(c){
+    if(c.hidden)return;W.html[c.outerHTML]=1;if(c.matches('.pane'))W.pane=true;var b=scrBarKey(c);if(b)W.bars[b]=scrCols(c);else if(d<5)go(c,d+1)})})(sec,1)});
+  return W;
 }
-/* the same button after a live redraw replaced it */
-function scrFind(t){if(document.contains(t))return t;var k=JSON.stringify(t.dataset);return $$('[data-act="'+t.dataset.act+'"]').filter(function(x){return JSON.stringify(x.dataset)===k})[0]||null}
-function scrGo(t,dir){
-  var h=document.documentElement,v,vt=!!document.startViewTransition&&t.dataset.act.indexOf('en-')!==0; /* Error Notebook: at once, or an iPhone does not open the keyboard for the answer box */
-  function run(){var b=scrFind(t);if(!b)return;SCRON=true;try{b.click()}finally{SCRON=false}scrPlay(dir,vt)}
-  function end(){if(SCRV===v)h.classList.remove('scrvt')}
-  function quiet(){}
-  if(!vt)return run();
-  h.classList.add('scrvt');v=SCRV=document.startViewTransition(run);
-  if(v&&v.ready)v.ready.then(quiet,quiet);if(v&&v.finished)v.finished.then(end,end);
+/* an element that always moves as one piece: a control, a line of text, a row, or anything with its own words between its parts */
+function scrWhole(c){return c.matches(SCR_ONE)||[].some.call(c.childNodes||[],function(n){return n.nodeType===3&&/\S/.test(n.nodeValue)})}
+/* after: the parts that are new (list) and the bars that stayed */
+function scrDiff(W){
+  var L=[],B=[];
+  /* a small repeated bit (icon, "0%") is no reason to split a card: only a control or a real block that stayed is */
+  function kept(c){var b=scrBarKey(c),h=c.outerHTML;return (!!W.html[h]&&(c.matches('button')||(h.length>160&&!!String(c.textContent).trim())))||!!(b&&W.bars[b])||(W.pane&&c.matches('.pane'))}
+  function deep(el,d){return d<5&&!scrWhole(el)&&scrKids(el).some(function(c){return !c.hidden&&(kept(c)||deep(c,d+1))})}
+  scrSecs().forEach(function(sec){
+    if(W.ids.indexOf(sec.id+' ')<0){scrKids(sec).forEach(function(c){if(!c.hidden)L.push(c)});return}
+    (function go(el,d){scrKids(el).forEach(function(c){
+      if(c.hidden||W.html[c.outerHTML])return;var b=scrBarKey(c);
+      if(b&&W.bars[b])B.push([c,W.bars[b]]);else if(kept(c)||deep(c,d))go(c,d+1);else L.push(c)})})(sec,1)});
+  return {list:L,bars:B};
 }
-var SCRV=null;
+function scrPlay(W){
+  if(PV||$('#uiDlg .modal'))return; /* a question was opened instead of a new screen, or the change is inside the Create preview */
+  uxStop();var D=scrDiff(W);
+  D.list.forEach(function(c){if(c.animate)c.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:SCR_MS,easing:'ease-out'})});
+  D.bars.forEach(function(x){var was=x[1],E=x[0].querySelectorAll('button,span,i'),now=scrCols(x[0]);if(now.length!==was.length)return;
+    now.forEach(function(n,i){var a={},b={},ch=false;SCR_COL.forEach(function(k,j){if(n[j]!==was[i][j]){a[k]=was[i][j];b[k]=n[j];ch=true}});if(ch&&E[i].animate)E[i].animate([a,b],{duration:SCR_MS,easing:'ease-out'})})});
+}
+function scrWatch(){
+  if(SCRW||!window.requestAnimationFrame||!window.getComputedStyle||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+  try{SCRW=scrSnap()}catch(e){SCRW=null;return}
+  requestAnimationFrame(function(){var W=SCRW;SCRW=null;try{scrPlay(W)}catch(e){}});
+}
 if(window.addEventListener)window.addEventListener('click',function(e){
-  var t=e.target&&e.target.closest&&e.target.closest('[data-act]'),dir=t&&SCR_ACT[t.dataset.act];
-  if(!dir||SCRON||t.disabled||!U)return;
-  if(t.dataset.act==='nav'&&!t.dataset.ex)dir=-1;
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  if(!e.isTrusted){Promise.resolve().then(function(){scrPlay(dir,false)});return}
-  if(e.button||e.ctrlKey||e.metaKey||e.shiftKey)return;
-  e.preventDefault();e.stopImmediatePropagation();scrGo(t,dir);
-},true);
+  var t=e.target&&e.target.closest&&e.target.closest('[data-act]');if(t&&U&&!t.disabled&&SCR_ACT[t.dataset.act])scrWatch()},true);
 function curDark(){var t=document.documentElement.getAttribute('data-theme');if(t)return t==='dark';return !!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)}
 // Admin: everything (Students and XP live inside Admin). Teacher: only their classes (see myCls). Student: unchanged.
 var HWA_TABS={hwa:'overview','hwa-asg':'assign','hwa-miss':'missing','hwa-watch':'watch'};
@@ -7017,7 +7022,7 @@ document.addEventListener('keydown',function(e){
   if(CV&&U&&CV.i<CV.q.length&&(e.key===' '||e.key==='Backspace')&&!/INPUT|TEXTAREA|SELECT/.test((e.target&&e.target.tagName)||'')&&((TAB==='cards'&&CV.where==='tab')||(TAB==='library'&&NAV.daily==='review'))){
     e.preventDefault();
     if(e.repeat)return;
-    if(e.key===' '){if(!CV.flip){CV.flip=true;rerenderReview();scrPlay(1,false)}return}
+    if(e.key===' '){if(!CV.flip){scrWatch();CV.flip=true;rerenderReview()}return}
     bsPress(); // works before and after the card is turned over
     return;
   }
@@ -7192,10 +7197,10 @@ function rerenderReview(){if(CV&&CV.where==='daily')renderLib();else renderCards
 var BS_GAP=300,bsT=null,bsCard=-1;
 function bsClear(){if(bsT){clearTimeout(bsT);bsT=null}bsCard=-1}
 function bsPress(){
-  if(bsT&&bsCard===CV.i){bsClear();rvRate(false);scrPlay(1,false);return}
+  if(bsT&&bsCard===CV.i){bsClear();scrWatch();rvRate(false);return}
   bsClear();bsCard=CV.i;
   var fb=$('.fcard .btn.good');if(fb)fb.classList.add('kpress');
-  bsT=setTimeout(function(){var i=bsCard;bsT=null;bsCard=-1;if(CV&&CV.i===i&&CV.i<CV.q.length){rvRate(true);scrPlay(1,false)}},BS_GAP);
+  bsT=setTimeout(function(){var i=bsCard;bsT=null;bsCard=-1;if(CV&&CV.i===i&&CV.i<CV.q.length){scrWatch();rvRate(true)}},BS_GAP);
 }
 function rvRate(ok){
   if(!CV||CV.i>=CV.q.length)return;bsClear();
@@ -8299,7 +8304,7 @@ function xSave(){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-25n'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-25o'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;
