@@ -24,6 +24,8 @@ TEXT.forEach((t) => BGS.forEach((b) => P.push([t, b, 4.5])));
  ['tal', 'surface', 4.5], ['ccl', 'surface', 4.5], ['ink', 'ta', 4.5], ['ink', 'cc', 4.5], ['ink', 'mk-y', 4.5], ['ink', 'mk-g', 4.5], ['ink', 'mk-p', 4.5],
  ['ch0', 'surface', 3], ['ch1', 'surface', 3], ['ch2', 'surface', 3], ['ch3', 'surface', 3],
  ['line-2', 'surface', 3], ['nav-ink', 'nav', 4.5], ['ink', 'you-bg', 4.5], ['ink', 'track', 4.5]].forEach((p) => P.push(p));
+// colour family: readable as text on every plain background
+['sk-l', 'sk-r', 'sk-w', 'sk-s', 'sk-p', 'sk-y'].forEach((t) => ['bg', 'surface'].forEach((b) => P.push([t, b, 4.5])));
 let bad = 0;
 ['light', 'dark'].forEach((th) => P.forEach(([t, b, min]) => {
   const a = rgb(val(th, t)), c = rgb(val(th, b)); if (!a || !c) { console.log('SKIP ' + th + ' ' + t + ' on ' + b + ' (' + val(th, t) + ' / ' + val(th, b) + ')'); return; }

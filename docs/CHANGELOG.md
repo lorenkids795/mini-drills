@@ -653,3 +653,9 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - Nút Light/Dark mode gọi `themeFade()`: cả trang hòa màu trong 0,45 giây bằng View Transitions; trình duyệt cũ dùng class tạm `html.thfade` (transition màu). Bấm nhanh lần hai thì quay về chế độ cũ (`THNEXT`).
    - Thiết bị bật "giảm chuyển động" thì đổi ngay như trước. Mở trang không chạy hiệu ứng.
    - **Đã kiểm**: `tests/theme-fade.test.js`. **Chưa kiểm**: chưa xem trên trình duyệt.
+
+128. **Thêm màu cho giao diện, vẫn tối giản (25/12/2026)** (`APP_VERSION` `2026-12-25d`; không đổi server, rules).
+   - **Họ màu `--sk-l/r/w/s/p/y`** (xanh dương Listening, xanh lá Reading, tím Writing, cam Speaking, hồng, vàng nắng), khai báo đủ 3 chỗ. Chỉ dùng cho icon nhỏ, nền nhạt, thanh tiến độ, số thống kê; chữ và nút chính giữ `--ink`/`--accent`.
+   - **Ở đâu**: icon màu cho từng mục menu (`TABI`, `tabIco`); bài về nhà có icon kỹ năng (`.lrsk`), việc ngoài có ô ↗; icon Daily practice (`DICOC`); thẻ sách ở Home học sinh xen 6 màu; tab kỹ năng trong Library; ô số Flashcards, Error Notebook; vạch dưới header.
+   - Learning Materials (`--lm-w/l/r/s`) trỏ về `--sk-*`: một kỹ năng một màu ở mọi nơi (trước đây Reading là cam, Listening là xanh ngọc).
+   - **Đã kiểm**: `tests/color-family.test.js`, `tests/contrast.js` (thêm 6 màu, ≥ 4.5:1 sáng và tối). **Chưa kiểm**: chưa xem trên trình duyệt.

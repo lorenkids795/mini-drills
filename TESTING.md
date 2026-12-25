@@ -841,3 +841,8 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 ## Chuyển sáng/tối hòa màu — app 2026-12-25c (chưa xem trên trình duyệt)
 - [ ] Chrome/Edge/iPhone và một trình duyệt không có View Transitions (Firefox cũ): bấm Light/Dark thấy hòa màu ~0,45s, bấm lại (cả bấm nhanh, bằng chuột và Enter) về đúng màu; mở trang không có hiệu ứng; bật "giảm chuyển động" thì đổi ngay.
 - [ ] Đang mở menu 390px, đang phát audio, đang gõ Writing: đổi theme không mất focus, menu, audio, chữ.
+
+## Thêm màu theo kỹ năng — app 2026-12-25d (chưa xem trên trình duyệt; thử 390px và 1280px, sáng/tối)
+- [ ] Menu bên (HS, GV, Admin, Assistant): mỗi mục có icon màu, chữ dài ("Students to watch") không cắt; mục đang chọn (nền đậm) vẫn rõ icon và vạch trái.
+- [ ] Bài về nhà ở 390px: icon bên trái, thanh tiến độ/"Not sent" nằm dưới tên bài; mở task ngoài (↗) phần chi tiết, Upload vẫn đúng chỗ. Daily practice đã xong vẫn xanh lá.
+- [ ] Thẻ sách, tab kỹ năng, Flashcards/Error Notebook/Inventory, Learning Materials: màu nhạt, chữ đọc rõ; thẻ đang chọn và "Due today" (đỏ) vẫn nổi bật.

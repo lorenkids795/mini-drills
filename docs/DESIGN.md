@@ -20,6 +20,7 @@
 | `--ta/--tal`, `--cc/--ccl` | | | nhận xét Writing TA / CC |
 | `--mk-y/g/p/b` | | | bút tô Reading |
 | `--gold-* --silv-* --brz-*` | | | huy chương (màu riêng đã chốt) |
+| `--sk-l/r/w/s/p/y` | #2563eb #0b7a55 #7442c8 #b1500d #bf2670 #866000 | #82b1ff #5fd3a5 #b9a0ff #f5a766 #f58abc #f2d264 | họ màu: Listening, Reading, Writing, Speaking, hồng, vàng nắng. Chỉ cho icon nhỏ, nền nhạt (`color-mix` 6–15%), tiến độ, số thống kê; không dùng cho đoạn chữ hay nút chính. `--lm-w/l/r/s` trỏ về đây |
 | `--lm-w/l/r/s`, `--lm-amber`, `--you-bg`, `--track`, `--nav`, `--nav-ink` | | | Learning Materials, Leaderboard |
 | `--star`, `--done`, `--more` | | | sao chấm Speaking, nút Done / More time |
 
