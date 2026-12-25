@@ -671,3 +671,8 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
 131. **Menu bên trái gọn và mượt hơn (25/12/2026)** (`APP_VERSION` `2026-12-25g`). Bỏ khung bao, khối đen và vạch vàng của mục đang chọn (`--nav-mark` đã xóa); mục đang mở = nền nhạt cùng màu icon + icon tô đặc. `tabsDraw` không vẽ lại menu mỗi lần bấm nên màu chuyển mờ dần và giữ focus. Mở/đóng menu: trượt .24s kèm mờ dần. Nút Sign out cùng kiểu với các mục. Chữ không đổi độ đậm khi chọn. Test: `tests/color-family.test.js`. Chưa xem trên trình duyệt.
 
 132. **Menu bên không còn chiếm cột của trang (25/12/2026)** (`APP_VERSION` `2026-12-25h`). ≥ 1024px: `.side` là dải icon cố định 64px sát mép trái; rê chuột, focus bàn phím hoặc bấm ☰ thì mở rộng đè lên trang kèm tên mục; chọn mục, Esc hoặc bấm ra ngoài thì thu lại. Nội dung luôn giữ nguyên bề rộng, mở hay đóng. Bỏ lựa chọn lưu `md-sb`. < 1024px: ngăn kéo như cũ. Test: `tests/sidebar-rail.test.js`. Chưa xem trên trình duyệt.
+
+133. **Tải lại trang không còn hiện trang đăng nhập; Sign out tách khỏi menu (25/12/2026)** (`APP_VERSION` `2026-12-25i`).
+   - Nguyên nhân: `#v-login` là màn hiện sẵn trong HTML và chỉ đổi chữ khi script lớn chạy xong. Nay một script nhỏ đầu `#v-login` đặt `data-wait` (có `md-email`) và theme đã lưu trước khi vẽ; `#v-login[data-wait]` là màn "Loading…" phủ cả trang. Sau 10 giây vẫn có "Still loading…" + Reload; phiên hết hạn hoặc lỗi thì `waitOff()` mở lại trang đăng nhập như cũ.
+   - Sign out: máy tính chỉ còn ở góc phải trên cùng; ngăn kéo điện thoại có vạch ngăn với các mục.
+   - Test: `tests/boot-loading.test.js`. Chưa xem trên trình duyệt.

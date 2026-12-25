@@ -88,8 +88,9 @@ body.nav-on.sb-wide .side:has(:focus-visible){width:232px;z-index:45;box-shadow:
 @media (hover:hover){body.nav-on.sb-wide .side:hover{width:232px;z-index:45;box-shadow:var(--elev-shadow)}}
 body.nav-on.sb-wide.sb-open .side{width:232px;z-index:76;box-shadow:var(--elev-shadow)}
 body.nav-on.sb-wide .side .tabs{flex:none}
-body.nav-on.sb-wide .side .tabs button,body.nav-on.sb-wide .sbout{white-space:nowrap;overflow:hidden;padding-inline:9px}
-body.nav-on.sb-wide .sbout{flex:none;margin-top:auto}
+body.nav-on.sb-wide .side .tabs button{white-space:nowrap;overflow:hidden;padding-inline:9px}
+body.nav-on.sb-wide .sbout{display:none} /* Sign out is in the header; not one tap away from the tabs */
+body.nav-on:not(.sb-wide) .side .tabs{padding-bottom:var(--sp-4);margin-bottom:var(--sp-4);border-bottom:1px solid var(--line)}
 body.nav-on.sb-wide .sbbtn{position:fixed;left:11px;top:13px;z-index:46;background:var(--surface)}
 body.nav-on.sb-wide .sbbtn:hover{background:var(--line)}
 body.nav-on.sb-wide.sb-open .sbbtn{z-index:77}
@@ -98,7 +99,6 @@ body.nav-on:not(.sb-wide) .shell{margin-top:10px}
 body.nav-on:not(.sb-wide) .side{position:fixed;top:0;left:0;bottom:0;z-index:76;width:min(280px,84vw);overflow-y:auto;background:var(--surface);border-right:1px solid var(--line);padding:12px 12px calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-102%);visibility:hidden;box-shadow:0 0 28px rgba(10,15,30,.25)}
 body.nav-on.sb-open:not(.sb-wide) .side{transform:none;visibility:visible}
 body.nav-on:not(.sb-wide) .sbhead{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px)) 2px 8px 6px;font-weight:600;color:var(--muted);font-size:var(--fs-sm);text-transform:uppercase;letter-spacing:.06em}
-body.nav-on:not(.sb-wide) .side .tabs{border:0;background:none;padding:0}
 .sbout{display:flex;align-items:center;gap:var(--sp-3);width:100%;margin-top:var(--sp-2);text-align:left;border:0;background:transparent;color:var(--muted);border-radius:var(--r-md);padding:var(--sp-1) var(--sp-2);min-height:44px;font:inherit;font-weight:500;white-space:nowrap}
 .sbout>span{flex:none;width:30px;text-align:center}
 .sbout:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,transparent)}
@@ -1649,8 +1649,13 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .stform .field input[type=date]::-webkit-calendar-picker-indicator{opacity:.75;cursor:pointer}
 @media (max-width:640px){.stform{grid-template-columns:minmax(0,1fr)}}
 /* ---- admin ---- */
-#v-login[data-wait] .login>*{display:none}
-#v-login[data-wait] .login::before{content:'Signing you in…';color:var(--muted);font-size:var(--fs-md)}
+/* a signed-in person reloads: a plain loading screen over everything, never the sign-in page (data-wait is set by the small script inside #v-login) */
+#v-login[data-wait]{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--bg)}
+#v-login[data-wait] .lgart,#v-login[data-wait] .lgtheme,#v-login[data-wait] .login>*{display:none}
+#v-login[data-wait] .lgsplit{display:block;min-height:0}
+#v-login[data-wait] .lgform::before{content:"";flex:none;width:22px;height:22px;margin-right:var(--sp-3);border-radius:50%;border:3px solid var(--line-strong);border-top-color:var(--accent)}
+#v-login[data-wait] .login{width:auto}
+#v-login[data-wait] .login::before{content:'Loading…';color:var(--muted);font-size:var(--fs-md)}
 .adm .msg{min-height:1.4em;font-size:var(--fs-body);color:var(--bad);font-weight:500;margin:8px 0 0}
 .adm-demo{background:var(--hl-soft);border:1px solid var(--line);border-radius:var(--r-sm);padding:.5rem .8rem;font-size:var(--fs-sm);margin:0 0 6px}
 .pill.acc{border-color:var(--accent);color:var(--accent)}
@@ -1769,7 +1774,8 @@ p.empty::before{content:"";display:block;width:36px;height:36px;margin:0 auto va
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sk-l:#82b1ff;--sk-r:#5fd3a5;--sk-w:#b9a0ff;--sk-s:#f5a766;--sk-p:#f58abc;--sk-y:#f2d264}}
 :root[data-theme="dark"]{--sk-l:#82b1ff;--sk-r:#5fd3a5;--sk-w:#b9a0ff;--sk-s:#f5a766;--sk-p:#f58abc;--sk-y:#f2d264}
 /* sidebar: plain list on the page background; the open tab = a soft tint of its own colour + a filled icon. Same weight in every state, so no text moves. */
-body.nav-on .side .tabs{border:0;background:none;padding:0;gap:var(--sp-1)}
+body.nav-on .side .tabs{border-width:0;background:none;padding:0;gap:var(--sp-1);border-radius:0}
+body.nav-on:not(.sb-wide) .side .tabs{border-bottom-width:1px}
 body.nav-on .side .tabs button{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-1) var(--sp-2);min-height:44px;border-radius:var(--r-md);font-weight:500;color:var(--muted)}
 body.nav-on .side .tabs button:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,transparent)}
 body.nav-on .side .tabs button[aria-selected="true"]{color:var(--ink);background:color-mix(in srgb,var(--c,var(--accent)) 13%,transparent)}
@@ -1846,6 +1852,7 @@ body.nav-on .side .tabs button:focus-visible,.sbout:focus-visible{outline-offset
   .msheet{animation:uxSheet var(--t-slow) var(--ease) backwards}
   .toast{animation:uxToast var(--t-med) var(--ease) backwards}
   .result{animation:uxFade var(--t-slow) ease backwards}
+  #v-login[data-wait] .lgform::before{animation:uxSpin .8s linear infinite}
   .ux-load::before{animation:uxSpin .8s linear infinite}
 }
 @media (hover:hover){
@@ -1864,7 +1871,7 @@ body.nav-on .side .tabs button:focus-visible,.sbout:focus-visible{outline-offset
 .lrow .pc.wait{color:var(--ink)}.pc.wait svg{width:14px;height:14px;margin-right:var(--sp-1);vertical-align:-2px;color:var(--warn)}
 .recdel{margin-left:auto;color:var(--bad);min-height:44px;min-width:44px}
 #waitReload{display:none}
-#v-login[data-wait="slow"] .login::before{content:'Still signing in\2026'}
+#v-login[data-wait="slow"] .login::before{content:'Still loading\2026'}
 #v-login[data-wait="slow"] .login>#waitReload{display:inline-flex;margin-top:var(--sp-5)}
 .ux-skel i{display:block;height:12px;margin-top:var(--sp-3);border-radius:var(--r-pill);background:var(--line)}.ux-skel i:last-child{width:60%}
 @media (prefers-reduced-motion:no-preference){.ux-skel i{animation:uxPulse 1.2s ease-in-out infinite alternate}@keyframes uxPulse{from{opacity:.45}}}
@@ -1901,6 +1908,9 @@ body.nav-on .side .tabs button:focus-visible,.sbout:focus-visible{outline-offset
   <div class="sbbg" id="sbBg" data-act="sb-close" hidden></div>
   <main class="mainc">
   <section id="v-login">
+    <script>/* before the first paint: the saved theme, and the loading screen when someone is already signed in */
+      try{var bT=localStorage.getItem('md-theme');if(bT==='dark'||bT==='light')document.documentElement.setAttribute('data-theme',bT);
+      if(localStorage.getItem('md-email'))document.getElementById('v-login').setAttribute('data-wait','')}catch(e){}</script>
     <button class="lgtheme" type="button" data-act="theme" aria-label="Toggle dark mode"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
     <div class="lgsplit">
     <div class="lgart"><span class="lgshoot" aria-hidden="true"></span><span class="lgshoot s2" aria-hidden="true"></span>
@@ -8057,7 +8067,7 @@ function xSave(){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-25h'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-25i'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;
@@ -10083,7 +10093,7 @@ populateBookTest();
     var myEm=String((window.MD_USER&&window.MD_USER.email)||lsGet('md-email')||'').toLowerCase(),isT=DEMO||!!(window.MD_USER&&window.MD_USER.role==='teacher');
     var own=function(c){return isT?db.collection(c):db.collection(c).where('email','==',myEm)};
     DBON=true;var onErr=function(k){return function(){LIVE[k]=-1;netSettle();netDraw();refreshLive()}};
-    db.collection('roster').onSnapshot(SNAPOPT,snap('roster',function(s){rosterDocs=toDocs(s);dbReady=LIVE.roster===1||dbReady;if(!U&&lsGet('md-email')){if(findUser(lsGet('md-email')))signIn(lsGet('md-email'));}refreshLive()}),function(){dbReady=true;LIVE.roster=-1;netSettle();netDraw();if(!U&&window.MD_USER)signIn(window.MD_USER.email);refreshLive()});
+    db.collection('roster').onSnapshot(SNAPOPT,snap('roster',function(s){rosterDocs=toDocs(s);dbReady=LIVE.roster===1||dbReady;if(!U&&lsGet('md-email')){if(findUser(lsGet('md-email')))signIn(lsGet('md-email'));else if(LIVE.roster===1&&!signIn(lsGet('md-email'))){var am=$('#authMsg');if(am)am.textContent='This email is not on your class list. Ask your teacher.'}}refreshLive()}),function(){dbReady=true;LIVE.roster=-1;netSettle();netDraw();if(!U&&window.MD_USER)signIn(window.MD_USER.email);refreshLive()});
     db.collection('exercises').onSnapshot(SNAPOPT,snap('exercises',function(s){customDocs=toDocs(s);rebuildCustom();refreshLive()}),onErr('exercises'));
     db.collection('assignments').onSnapshot(SNAPOPT,snap('asg',function(s){asgDocs=toDocs(s);refreshLive()}),onErr('asg'));
     own('hwdone').onSnapshot(SNAPOPT,isT?snap('hwdone',function(s){hwdoneDocs=toDocs(s);refreshLive()}):pendSnap('hwdone',function(s){hwdoneDocs=toDocs(s);hwSeen=hwDocs(s)}),onErr('hwdone'));
