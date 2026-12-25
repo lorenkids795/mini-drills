@@ -853,3 +853,4 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 - [ ] Listening/Dictation/lesson ở 1920px: đáp án 2 cột thẳng hàng, dòng chữ không quá dài; Settings, Flashcards, Error Notebook, Marking, Admin không bị kéo giãn xấu; 390px như cũ.
 - [ ] Máy tính ≥ 1024px: bấm lần lượt mọi tab (trang dài như Home, trang ngắn như Inventory, Settings): menu bên trái không xê dịch.
 - [ ] Menu bên trái, sáng và tối, máy tính và ngăn kéo điện thoại: mục đang chọn có nền nhạt + icon đặc, đổi tab màu chuyển mượt, bấm ☰ đóng/mở không giật, đăng xuất rồi vào vai khác menu đúng mục.
+- [ ] Dải icon bên trái (≥ 1024px): rê chuột mở ra đè lên trang, nội dung không xê dịch; ☰ mở, chọn mục / Esc / bấm ra ngoài thì đóng; Tab bàn phím thấy tên mục; popup chấm bài và preview Create che được dải icon; máy tính bảng cảm ứng dùng ☰. Điện thoại: ngăn kéo như cũ.
