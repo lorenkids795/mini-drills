@@ -55,6 +55,17 @@ t('where the code tells the result: exercise, lesson stage, Reading dock, forms'
   ['asg-new', 'asg-edit', 'hwa-new', 'hwa-edit'].forEach((a) => assert.ok(new RegExp("a==='" + a + "'\\)\\{.*afReveal\\(\\)").test(html), a));
   assert.ok(html.indexOf('data-act="ad-close">Cancel</button><button class="btn\'+(m.danger') > 0, 'Cancel first, as in every other box');
 });
+t('Leaderboard: a student below the first three sees their own place at the top', async () => {
+  const { B, F } = await stu(), P = (n) => Array.from({ length: n }, (_, i) => ({ id: 's' + i + '@x.com', email: 's' + i + '@x.com', name: 'S' + i, cls: '7h30', role: 'student' }));
+  const go = async (n, mine) => { const R = P(n).concat([{ id: STU.email, email: STU.email, name: 'An', cls: '7h30', role: 'student' }]); F.L.roster.ok(R); F.L.profiles.ok(R.map((r, i) => ({ id: r.id, email: r.email, xp: r.email === STU.email ? mine : 500 + i, days: {}, inv: [] }))); await B.flush(); B.T.showTab('ranks'); return B.el('v-ranks').innerHTML; };
+  const h = await go(5, 40); assert.ok(/class="lbyou"><b>You<\/b><span>#6 of 6<\/span><span><b>40<\/b> XP</.test(h), h.slice(0, 900)); assert.ok(h.indexOf('lbyou') < h.indexOf('lbhero')); assert.ok(!/lbyou/.test(await go(5, 9000)));
+});
+t('Admin › Students: search by name (with or without accents), email or class', async () => {
+  const F = db(), B = boot({ hooks: HOOKS, db: F.db }); await B.flush();
+  F.L.roster.ok([['Nghĩa Đỗ', 'n@x.com', '7h30'], ['Lan <b>', 'lan@x.com', '9h']].map((r) => ({ id: r[1], email: r[1], name: r[0], cls: r[2], role: 'student' }))); await B.flush(); B.T.showTab('admin'); B.press({ act: 'ad-sub', v: 'students' });
+  assert.ok(/id="rstQ"/.test(B.el('rosterBody').innerHTML) && /2 students/.test(B.el('rosterBody').innerHTML)); const find = (v) => { B.input({ id: 'rstQ', value: v, dataset: {} }); return B.el('rstList').innerHTML; };
+  [['nghia do', 'n@x.com'], ['LAN@', 'lan@x.com'], ['9h', 'lan@x.com']].forEach(([q, em]) => { const h = find(q); assert.ok(h.includes(em) && /1 of 2 students/.test(h), q); }); assert.ok(find('9h').includes('Lan &lt;b&gt;')); assert.ok(/No one matches/.test(find('zzz'))); assert.ok(/>2 students</.test(find('')));
+});
 // the pressed button is redrawn by its own action: its copy gets the focus, unless something else took it
 t('focus stays on the pressed button after a redraw', () => {
   const code = html.slice(html.indexOf('function fcKeep('), html.indexOf('function actBtn(')); let on, frames = [];

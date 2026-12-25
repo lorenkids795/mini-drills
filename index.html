@@ -1047,7 +1047,8 @@ h4.tk.sect{font-size:1.3rem;font-weight:800;text-transform:none;letter-spacing:-
 .lbcv{margin-top:8px;white-space:nowrap}.lbcv span{display:inline-block;padding:4px 12px;border-radius:99px;background:var(--track);font-size:13px;color:var(--muted)}.lbcv b{color:var(--ink);font-weight:800}
 .lbcard.me,.lbrow.me{background:var(--you-bg);border-color:var(--accent)}
 /* rows from #4 */
-.lblist{list-style:none;margin:0;padding:0}
+.rstq{max-width:360px;margin:0 0 var(--sp-3)}.lblist{list-style:none;margin:0;padding:0}
+.lbyou{display:flex;flex-wrap:wrap;justify-content:center;gap:4px var(--sp-4);margin:0 0 var(--sp-4);padding:10px 14px;border:1px solid var(--accent);border-radius:var(--r-md);background:var(--you-bg)}
 .lbrow{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:8px}
 .lbn{width:26px;height:26px;border-radius:50%;background:var(--track);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none;color:var(--ink)}
 .lbrow .lbav{flex:none}
@@ -5621,9 +5622,9 @@ function renderMark(){
   if(MK.cls!=='all'&&!(MK.cls===MK_TST&&hasT)&&!classes.some(function(c){return c[0]===MK.cls}))MK.cls='all';
   var L=mkList(all,MK.cls,TE,M);
   var opts=selOpts(classes,MK.cls,'All')+(hasT?'<option value="'+MK_TST+'"'+(MK.cls===MK_TST?' selected':'')+'>Tester accounts</option>':'');
-  var todo=L.filter(function(x){return !gradeOf(x)}).length,show=MK.f==='todo'?L.filter(function(x){return !gradeOf(x)}):L;MK.list=L;
+  var todo=L.filter(function(x){return !gradeOf(x)}).length,old=MK.f==='todo',Q=old?L.slice().reverse():L,show=old?Q.filter(function(x){return !gradeOf(x)}):L;MK.list=Q; /* To mark: the longest wait first; "Next unmarked" follows the order on screen */
   var seg=function(v,label){return '<button type="button" data-act="mk-filter" data-v="'+v+'" aria-pressed="'+((MK.f==='todo')===(v==='todo'))+'">'+label+'</button>'};
-  var h=myClsNote()+'<div class="filters"><label class="field" for="mCls">Class<select id="mCls" data-m="cls">'+opts+'</select></label><div class="seg" role="group" aria-label="Show">'+seg('todo','To mark ('+todo+')')+seg('all','All')+'</div><span class="saved" style="padding-bottom:.6rem">'+L.length+' submitted · '+(L.length-todo)+' marked</span></div>';
+  var h=myClsNote()+'<div class="filters"><label class="field" for="mCls">Class<select id="mCls" data-m="cls">'+opts+'</select></label><div class="seg" role="group" aria-label="Show">'+seg('todo','To mark ('+todo+')')+seg('all','All')+'</div><span class="saved" style="padding-bottom:.6rem">'+L.length+' submitted · '+(L.length-todo)+' marked'+(old&&todo>1?' · longest wait first':'')+'</span></div>';
   h+=show.length?'<div class="mtiles">'+show.map(function(a){
     var e=exOf(a.ex),g=gradeOf(a);
     return '<button class="mtile" data-act="msel" data-id="'+esc(a.id)+'" type="button"><span class="av">'+esc(initials(a.student))+'</span><span><b>'+esc(acctOfA(a,M).name||a.student)+'</b><small>'+esc(mkIsTester(a,TE)?'Tester':classTitle(mkCls(a,M)))+'</small></span><span class="mt">'+esc(exName(a.ex))+'<small>'+(e?SNAME[e.skill]:'')+' · '+fmtD(a.ts)+'</small></span><span class="mst">'+(g?'<span class="pill ok">'+gLabel(g)+'</span>'+(safeImg(g.sticker)?'<img loading="lazy" class="stk-s" src="'+esc(safeImg(g.sticker))+'" alt="">':''):'<span class="pill pend" title="Waiting for the teacher to mark it">Submitted</span>')+'</span></button>';
@@ -5740,12 +5741,20 @@ function rosterStudents(){
   (AD.users||[]).forEach(function(u){if(u.role!=='student')staff[String(u.email).toLowerCase()]=1});
   return allRoster().filter(function(r){return r.role!=='teacher'&&r.tester!==true&&!staff[String(r.email||'').toLowerCase()]});
 }
-function renderRoster(){
-  var R=rosterStudents(),sh=cfgGet('sheet'),lk=!!(sh&&sh.linked);
-  $('#sheetNote').hidden=!lk;$('#csvBox').hidden=lk;$('#sheetNoteBtn').hidden=!(U&&U.adm);
-  $('#rosterBody').innerHTML='<p class="saved" style="margin:0 0 8px" role="status">'+plural(R.length,'student')+'</p>'+(R.length?'<div class="scroll"><table class="rstbl"><thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Class</th></tr></thead><tbody>'+R.map(function(r){
+var RSTQ='';
+function plainTx(s){s=String(s==null?'':s).toLowerCase();return (s.normalize?s.normalize('NFD').replace(/[\u0300-\u036f]/g,''):s).replace(/\u0111/g,'d')} /* "nghia" finds "Nghĩa" */
+function rstListHTML(){
+  var A=rosterStudents(),q=plainTx(RSTQ).trim(),R=q?A.filter(function(r){return plainTx(r.name+' '+r.email+' '+(r.cls?r.cls+' '+classTitle(r.cls):'')).indexOf(q)>=0}):A;
+  return '<p class="saved" style="margin:0 0 8px" role="status">'+(q?R.length+' of ':'')+plural(A.length,'student')+'</p>'+(R.length?'<div class="scroll"><table class="rstbl"><thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Class</th></tr></thead><tbody>'+R.map(function(r){
     return '<tr><td>'+esc(r.name)+(r.demo?' <small style="display:inline;color:var(--muted)">(demo)</small>':'')+'</td><td class="mono" style="font-size:var(--fs-sm)">'+esc(r.email)+'</td><td>'+(r.cls?esc(classTitle(r.cls)):'—')+'</td></tr>';
-  }).join('')+'</tbody></table></div>':'<p class="saved">No students yet.</p>');
+  }).join('')+'</tbody></table></div>':'<p class="saved">'+(q?'No one matches.':'No students yet.')+'</p>');
+}
+function rstDraw(){var l=$('#rstList');if(l)l.innerHTML=rstListHTML()}
+function renderRoster(){
+  var sh=cfgGet('sheet'),lk=!!(sh&&sh.linked);
+  $('#sheetNote').hidden=!lk;$('#csvBox').hidden=lk;$('#sheetNoteBtn').hidden=!(U&&U.adm);
+  var f=document.activeElement;if(f&&f.id==='rstQ')return rstDraw(); /* live data while someone is typing: the box stays */
+  $('#rosterBody').innerHTML='<label class="field rstq" for="rstQ">Search<input id="rstQ" type="search" value="'+esc(RSTQ)+'" placeholder="Name, email or class" autocomplete="off"></label><div id="rstList">'+rstListHTML()+'</div>';
 }
 
 /* ---------- Create (AI import) ---------- */
@@ -7034,6 +7043,7 @@ document.addEventListener('change',function(e){
 });
 document.addEventListener('input',function(e){
   if(e.target.id==='aRange'){var a=$('#aud');if(a)a.currentTime=+e.target.value}
+  if(e.target.id==='rstQ'){RSTQ=e.target.value;rstDraw()}
   if(e.target.id==='adQ'){AD.q=e.target.value;adListDraw()}
   if(e.target.dataset&&e.target.dataset.crit!==undefined){MK.wgt=true;updBand()}
   if(e.target.id==='fDd'){var nmI=$('#fNm'),dp=e.target.value.split('-');if(nmI&&dp.length===3)nmI.placeholder=asgName({due:new Date(+dp[0],+dp[1]-1,+dp[2]).getTime()})}
@@ -7920,6 +7930,7 @@ function renderRanks(){
   if(liveState(['roster','profiles'])!=='ok'){el.innerHTML=h+liveHTML(['roster','profiles'],'')+'</div></div>';return} /* half the data = everyone at 0 XP */
   if(!A.length){el.innerHTML=h+'<div class="lbempty"><b>No one on the leaderboard yet.</b><span>Finish an exercise or a daily task to be the first.</span></div></div></div>';return}
   var top=lbNum(A[0]),x0=A[0];
+  if(me>2)h+='<p class="lbyou"><b>You</b><span>#'+(me+1)+' of '+A.length+'</span><span>'+lbVal(A[me])+'</span></p>'; /* the first three see themselves at once */
   h+='<section class="lbhero" aria-label="1st place"><span class="lbshoot" aria-hidden="true"></span><span class="lbshoot s2" aria-hidden="true"></span>'+lbAvHTML(x0.s.email,260)+
     '<h3 class="lbhn">'+lbName(x0,me===0)+'</h3><div class="lbhv">'+lbNum(x0)+' '+(RKM==='streak'?(x0.st===1?'day':'days'):'XP')+'</div>'+
     '<small class="lbhl">'+esc(lvOf(x0.xp).name)+' · Top of the leaderboard</small><br><span class="lbchip">Champion</span></section>';
@@ -8352,7 +8363,7 @@ function xSave(){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-26a'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-26b'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;

@@ -895,3 +895,6 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 - [ ] Admin: Reset prize list / Reset XP values: hỏi trước; bấm Keep thì không đổi.
 - [ ] Assistant: Open missing report; Students to watch trên điện thoại.
 - [ ] Ngắt mạng rồi lưu mã lớp: thông báo lỗi đứng lại, đóng được bằng ×.
+- [ ] Leaderboard (app 2026-12-26b), học sinh hạng 4 trở xuống: dòng "You" ở trên đúng hạng; đổi My class / Everyone, XP / Streak. Hạng 1–3 không có dòng này.
+- [ ] Marking › To mark: bài cũ nhất đứng đầu; chấm xong bấm Next unmarked ra bài cũ kế tiếp.
+- [ ] Admin › Students: gõ tên không dấu, email, tên lớp; thử trên điện thoại.

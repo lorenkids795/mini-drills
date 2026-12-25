@@ -194,6 +194,12 @@ t('T7 "To mark" counts down and "Next unmarked" opens the next one without closi
     assert.ok(/data-act="mk-next"/.test(v())); B.press({ act: 'mk-next' }); assert.ok(x.isOpen() && seen.indexOf(B.T.MK.sel) < 0); seen.push(B.T.MK.sel);
   }
 });
+t('T7 To mark: longest wait first, and Next unmarked follows it; All: newest first', async () => {
+  const x = await app(); const { B, F } = x, now = Date.now(), D = (g) => [SUB('new', 'w1', { text: 'a b', ts: now - 1e6 }), SUB('old', 'ra1', { link: 'https://vocaroo.com/a', ts: now - 9e8, grade: g }), SUB('mid', 's1', { link: 'https://vocaroo.com/b', ts: now - 5e8 })];
+  const send = (g) => { F.L.attempts.ok(D(g)); if (F.L['attempts:subs']) F.L['attempts:subs'].ok(D(g)); }, ids = () => (B.el('v-mark').innerHTML.match(/data-act="msel" data-id="(\w+)"/g) || []).map((m) => m.match(/id="(\w+)"/)[1]).join();
+  send(); await B.flush(); B.T.showTab('mark'); B.press({ act: 'mk-filter', v: 'all' }); assert.strictEqual(ids(), 'new,mid,old'); B.press({ act: 'mk-filter', v: 'todo' }); assert.strictEqual(ids(), 'old,mid,new'); assert.ok(/longest wait first/.test(B.el('v-mark').innerHTML));
+  B.press({ act: 'msel', id: 'old' }); B.press({ act: 'save-grade' }); await answerAll(x, 'ok'); send({ overall: 6, scores: [6, 6, 6] }); B.press({ act: 'mk-filter', v: 'todo' }); B.press({ act: 'mk-next' }); assert.strictEqual(B.T.MK.sel, 'mid');
+});
 
 // ---- T8 / T9 / T13
 async function form() {

@@ -725,3 +725,9 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - **Giáo viên / admin / assistant**: Reset prize list và Reset XP values hỏi trước, đặt xa nút chính; sửa/tạo bài giao thì form hiện trước mắt, Cancel về đúng hàng (`afReveal`, `reveal`); Dashboard › Homework bấm tên bài để mở trong Classes (`dasg`); assistant `Open missing report` mở đúng báo cáo; Students to watch trên điện thoại cuộn tới chi tiết; hộp xác nhận Admin: Cancel bên trái như mọi hộp; bảng Missing homework giữ cột tên.
    - **Chung**: lỗi "không lưu được" đứng lại tới khi đóng (`toast(msg,true)`); focus về đúng nút vừa bấm sau khi vẽ lại (`fcKeep`, mọi màn); kết quả được đọc cho trình đọc màn hình (`srSay`, `#srSay`).
    - Test: `tests/ui-feedback.test.js` (mới), `tests/ui-staff.test.js`. Chưa xem trên trình duyệt.
+
+142. **Leaderboard "You", Marking bài chờ lâu nhất trước, tìm học sinh (26/12/2026)** (`APP_VERSION` `2026-12-26b`; chủ dự án duyệt; không đổi server, rules, dữ liệu).
+   - Leaderboard: học sinh từ hạng 4 thấy dòng "You · #17 of 30 · 240 XP" ngay dưới tab (`.lbyou`); theo đúng My class / Everyone và XP / Streak.
+   - Marking › To mark: bài chờ lâu nhất đứng đầu, có ghi "longest wait first"; `Next unmarked` theo thứ tự đó. All: vẫn mới nhất trước.
+   - Admin › Students: ô Search theo tên (không cần gõ dấu), email hoặc lớp (`rstListHTML`, `plainTx`).
+   - Test: `tests/ui-feedback.test.js`, `tests/ui-staff.test.js`. Chưa xem trên trình duyệt.
