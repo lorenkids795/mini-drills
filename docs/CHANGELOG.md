@@ -696,3 +696,9 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - **Tiến độ**: "x / y answered" cạnh nút Submit, dính ở đáy (`.exdock`, `exProgHTML`, `exProg`); nhả ra khi đang gõ trên điện thoại. Writing có thanh số từ tới mức tối thiểu (`#wBar`).
    - **Dark mode**: nền bớt xanh navy, 4 lớp nền tách rõ hơn, màu nhấn tươi hơn, quầng màu nhẹ ở đầu trang, nút chính chuyển màu xanh-tím. Token mới `--tn-1/-2/-b` = độ đậm của nền nhạt có màu (sáng 7/14/28%, tối 13/22/40%), dùng cho cả Home, Library, menu.
    - Test: `tests/exercise-ui.test.js`; `tests/contrast.js` kiểm thêm chữ trên nền nhạt của 6 màu. Chưa xem trên trình duyệt.
+
+137. **Bài ngắn lấp đầy màn hình (25/12/2026)** (`APP_VERSION` `2026-12-25m`; không đổi server, rules). Người dùng gửi ảnh: bài Daily "Pick the synonym" nhỏ, phần dưới màn hình bỏ trống.
+   - **Chung** (khối CSS "Fill the screen"): khung bài cao tối thiểu `--fill` = chiều cao cửa sổ trừ đầu trang, tối đa 820px; chỉ dùng `min-height` nên bài dài vẫn dài ra, không cắt; không áp dụng trong popup preview Create. Listening / Speaking / Dictation / Daily rộng tối đa 1240px; chữ và ô đáp án to hơn từ 1024px; nút Submit nằm ở đáy khung; ô viết Writing, Dictation cao theo màn hình.
+   - **Daily practice** (`.dyq`, `dyStepsHTML`, `dyQHTML`): đầu bài có icon màu và vạch từng câu; từ cần hỏi hiện lớn giữa màn hình; đáp án A/B/C là ô lớn, máy tính xếp nhiều cột, điện thoại 1 cột; chỗ cho nút Next chừa sẵn nên đáp án không xê dịch; màn kết quả to hơn.
+   - **Flashcards review, Error Notebook review**: thẻ rộng 960px, cao theo màn hình, từ và câu to hơn.
+   - Test: `tests/daily-ui.test.js`. Chưa xem trên trình duyệt.

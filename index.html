@@ -1821,7 +1821,7 @@ body.nav-on .side .tabs button:focus-visible,.sbout:focus-visible{outline-offset
 /* ---------- Exercise screens (12/2026): --ex = the colour of the skill, on the title band, question numbers, chosen answers and progress.
    Text stays --ink, right / wrong keep --good / --bad, the main button keeps --accent. No motion here (docs/DESIGN.md). */
 .exl,.ls,.dlw{--ex:var(--sk-l)}.player,.rm{--ex:var(--sk-r)}.wwide{--ex:var(--sk-w)}.exs{--ex:var(--sk-s)}
-.exl,.ls,.dlw,.player,.rm,.wwide,.exs{--exk:color-mix(in srgb,var(--ex) 75%,var(--ink))} /* the colour as small text on its own tint */
+.exl,.ls,.dlw,.player,.rm,.wwide,.exs,.dyq{--exk:color-mix(in srgb,var(--ex) 75%,var(--ink))} /* the colour as small text on its own tint */
 .exhd{flex-direction:row;align-items:center;gap:var(--sp-3) var(--sp-4);flex-wrap:wrap;padding:var(--sp-4);margin-bottom:var(--sp-4);border-radius:var(--r-lg);border:1px solid var(--line);border-color:color-mix(in srgb,var(--ex) var(--tn-b),var(--line));background:var(--surface-2);
   background:radial-gradient(circle at 100% 0,color-mix(in srgb,var(--ex) var(--tn-2),transparent),transparent 60%),color-mix(in srgb,var(--ex) var(--tn-1),var(--surface))}
 .exic{flex:none;width:52px;height:52px;border-radius:var(--r-lg);display:grid;place-items:center;background:var(--ex);color:var(--surface)}.exic svg{width:28px;height:28px}
@@ -1878,6 +1878,45 @@ body.nav-on .side .tabs button:focus-visible,.sbout:focus-visible{outline-offset
 .pane .result{border:1px solid var(--line);border-top:4px solid var(--ex,var(--accent));border-radius:var(--r-md);padding:var(--sp-4);background:var(--surface-2);background:color-mix(in srgb,var(--ex,var(--accent)) var(--tn-1),var(--surface))}
 .pane .result .score b{color:var(--ex,var(--accent));font-weight:600}
 @media (max-width:640px){.exhd{padding:var(--sp-3)}.exic{width:44px;height:44px;border-radius:var(--r-md)}.exic svg{width:24px;height:24px}.exl>.mq,.qpane>.mq,.exl>.qrow,.qpane>.qrow,.exl>.lines,.qpane>.lines,.wwide .wtsk{padding:var(--sp-3)}}
+/* ---------- Fill the screen (12/2026): a short exercise uses the height of the window and bigger text. Only min-heights, so long content just grows
+   and nothing is cut; 190px / 240px = page header + margins (+ the path above a Library exercise). Capped, so a very tall screen does not get a huge empty card. */
+.exl,.exs,.dlw,.ls,.wwide,.dyq,.player>.qpane{--fill:min(calc(100vh - 240px),820px);min-height:var(--fill)}.dyq{--fill:min(calc(100vh - 190px),820px)}
+@supports (height:1dvh){.exl,.exs,.dlw,.ls,.wwide,.dyq,.player>.qpane{--fill:min(calc(100dvh - 240px),820px)}.dyq{--fill:min(calc(100dvh - 190px),820px)}}
+.pvhost .pane,.cpPvBody .pane{min-height:0}
+.pane.single.exl,.pane.single.exs,.pane.single.dlw,.pane.single.dyq{max-width:1240px}
+.exl,.player>.qpane{display:flex;flex-direction:column}.exl>*,.player>.qpane>*{flex:none;min-width:0}.exl>.exdock,.player>.qpane>.exdock{margin-top:auto}
+.ls,.exs{display:flex;flex-direction:column}.ls>*,.exs>*{flex:none;min-width:0}.exs>.spph{align-self:flex-start}.ls>.actions,.exs>.actions:has(#submit){margin-top:auto;padding-top:var(--sp-3)}
+.exl .opt,.qpane .opt{min-height:48px}.dlw .dlta{min-height:clamp(240px,46vh,520px)}
+@media (max-width:1279px){.wwide .wbox{min-height:clamp(260px,46vh,520px)}}
+@media (min-width:1024px){.exl,.exs,.dlw,.player>.pane{font-size:1.07rem}.exl .opt,.qpane .opt{min-height:54px}}
+/* Daily practice */
+.dyq{display:flex;flex-direction:column}
+.dyhd{display:flex;align-items:center;gap:var(--sp-2) var(--sp-3);flex-wrap:wrap;margin-top:var(--sp-2);padding-bottom:var(--sp-3);border-bottom:1px solid var(--line);border-bottom-color:color-mix(in srgb,var(--ex) var(--tn-b),var(--line))}
+.dyhd h2{font-size:1.35rem;flex:1 1 auto;min-width:0}
+.dyhd .dico{color:var(--surface);background:var(--ex);border-color:transparent}
+.dyst{display:flex;align-items:center;gap:var(--sp-1);font-size:var(--fs-sm);font-weight:600}.dyst i{width:28px;height:8px;border-radius:var(--r-pill);background:var(--track)}.dyst i.cur{background:var(--ex)}.dyst i.ok{background:var(--good)}.dyst i.no{background:var(--bad)}.dyst span{margin-left:var(--sp-1)}
+.dybd{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:1040px;margin-inline:auto;padding-block:var(--sp-5);font-size:1.05rem}.dybd>*{min-width:0}
+.dyqt{margin:0 0 var(--sp-5);text-align:center;font-weight:600;font-size:clamp(1.15rem,2vw,1.5rem);line-height:1.45;text-wrap:balance;overflow-wrap:anywhere}
+.dyqt b{display:block;margin-top:var(--sp-2);font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.2;color:var(--exk)}
+.dyq .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--sp-3);counter-reset:dyo}
+.dyq .opt{counter-increment:dyo;min-height:64px;padding:var(--sp-3) var(--sp-4);border-radius:var(--r-md);background:var(--surface-2);font-size:1.1rem;font-weight:500;text-align:left;overflow-wrap:anywhere}
+.dyq .opt.good{background:var(--good-bg);font-weight:700}.dyq .opt.bad{background:var(--bad-bg)}
+.dyq .opt::before{content:counter(dyo,upper-alpha);flex:none;width:32px;height:32px;border-radius:var(--r-sm);display:grid;place-items:center;font-size:var(--fs-sm);font-weight:700;color:var(--exk);background:color-mix(in srgb,var(--ex) var(--tn-2),var(--surface))}
+.dyft{min-height:76px;display:flex;flex-wrap:wrap;gap:var(--sp-3);justify-content:center;align-items:flex-end}.dyft .btn{min-height:48px;min-width:160px}
+.dybd>.actions{justify-content:center}.dybd>.actions .btn{min-height:48px;min-width:140px}
+.dybd .essay{width:100%;max-width:none;font-size:1.15rem;padding:var(--sp-5);background:var(--surface-2)}
+.dybd .wbox{min-height:clamp(120px,24vh,220px);font-size:1.1rem}.dybd .lscl{font-size:clamp(1.1rem,1.7vw,1.35rem);text-align:center}
+.dybd .cue{padding:var(--sp-5);border:1px solid var(--line);border-left:4px solid var(--ex);border-radius:var(--r-md)}.dybd .cue>b{font-size:clamp(1.15rem,2vw,1.5rem);line-height:1.45}
+.dybd .dsum{padding:var(--sp-4) var(--sp-5)}.dybd .result{text-align:center;align-items:center;padding:var(--sp-6) var(--sp-4)}.dybd .result .score{justify-content:center}.dybd .result .score b{font-size:clamp(2.6rem,6vw,4rem)}
+@media (max-width:899px){.dyq .opts{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:900px){.dyq .opt{min-height:112px;font-size:1.2rem}}
+/* Flashcard review, Error Notebook review */
+.fcard{max-width:960px;min-height:min(calc(100vh - 300px),560px);display:flex;flex-direction:column;justify-content:center;padding:var(--sp-5);border-top:4px solid var(--sk-y)}
+.fcard .big{font-size:clamp(2rem,5.5vw,3.6rem);line-height:1.2;overflow-wrap:anywhere}.fcard .ipa{font-size:1.1rem}
+.fcard .back{width:100%;max-width:62ch;margin-inline:auto;font-size:1.1rem;line-height:1.6;gap:var(--sp-2)}.fbtns .btn{min-height:48px;min-width:min(160px,44%)}
+.enrvbox{min-height:min(calc(100vh - 360px),400px);display:flex;flex-direction:column;padding:var(--sp-5);border-top:4px solid var(--sk-p)}
+.enrvbox>.enp{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center}.enrvbox .enq{font-size:clamp(1.15rem,1.9vw,1.5rem)}.enrvbox .enact .btn{min-height:44px}
+@media (max-width:640px){.dybd{padding-block:var(--sp-4)}.dyhd .dico{width:40px;height:40px}.dybd .essay,.dybd .cue,.fcard,.enrvbox{padding:var(--sp-4)}.dyft{min-height:108px;align-content:flex-end}.dyft .btn{flex:1 1 100%}.dybd>.actions .btn{flex:1 1 auto}}
 /* Dark theme: a little colour in the page and the main button, so it is not one flat blue-grey */
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background-image:radial-gradient(720px 260px at 12% -60px,color-mix(in srgb,var(--sk-w) 11%,transparent),transparent),radial-gradient(720px 260px at 88% -60px,color-mix(in srgb,var(--sk-l) 9%,transparent),transparent);background-repeat:no-repeat}
   :root:not([data-theme="light"]) .btn.pri:not(:disabled){background-image:linear-gradient(100deg,var(--brand-a),var(--brand-b))}}
@@ -7657,6 +7696,11 @@ function dyPlayHTML(it){
   var sup=!!window.speechSynthesis;
   return '<div class="actions" style="margin:0 0 10px"><button class="btn pri sm" data-act="dy-play" type="button">▶ Play</button><span class="saved">Played '+it.plays+' time'+(it.plays===1?'':'s')+'</span></div>'+(sup?'':'<div class="banner">Audio is not available in this browser. Sentence: <b>'+esc(it.text)+'</b></div>');
 }
+// where the student is in a task with several questions: one bar per question (✓ / ✗ is also said next to the answer) + "1 / 4"
+function dyStepsHTML(){var n=DY.items.length;if(n<2||DY.stage==='end')return '';
+  return '<div class="dyst">'+DY.items.map(function(x,k){return '<i aria-hidden="true" class="'+(DY.res[k]===true?'ok':DY.res[k]===false?'no':k===DY.i?'cur':'')+'"></i>'}).join('')+'<span>'+(DY.i+1)+' / '+n+'</span></div>'}
+// the question; the word in "quotes" is shown large on its own line
+function dyQHTML(q){var p=String(q).split('"');return '<p class="dyqt">'+(p.length===3?esc(p[0])+'<b>'+esc(p[1])+'</b>'+(/[a-z]/i.test(p[2])?esc(p[2]):''):esc(q))+'</p>'}
 function renderDailyTask(){
   var ty=NAV.daily,meta=DTYPES[ty]||{t:'Daily practice'},h='';
   if(ty==='review'){
@@ -7666,11 +7710,11 @@ function renderDailyTask(){
   if(!DY||DY.type!==ty){DY=buildDaily(ty);clearInterval(dyTimer);dyTimer=null}
   var it=DY.items[DY.i];
   if(!it){NAV.daily=null;DY=null;return renderLib()} // an old task type that no longer exists
-  h+='<div class="pane single">'+dyBack()+'<div class="phead" style="margin-top:8px"><h2>'+esc(meta.t)+'</h2></div>';
+  h+='<div class="pane single dyq" style="--ex:var(--sk-'+(DICOC[meta.i]||'l')+')"><div>'+dyBack()+'</div><div class="dyhd">'+dicoHTML(meta.i)+'<h2>'+esc(meta.t)+'</h2>'+dyStepsHTML()+'</div><div class="dybd">';
   if(DY.stage==='end'){
     var ok=DY.res.filter(Boolean).length,tot=DY.items.length,xpm=DY.already?'You already finished this one today, so no extra XP.':'XP added. Your streak is counted for today.';
     var big=ty==='dict'?DY.pct+'%':ty==='dcl'?DY.ok+'/'+DY.gt:it.k==='speak'?'✓':ok+'/'+tot,lab=ty==='dict'?'words correct':it.k==='speak'?'practised':'correct';
-    h+='<div class="result" style="margin-top:6px"><div class="score"><b>'+big+'</b><span class="muted">'+lab+'</span></div><p style="margin:0">'+xpm+'</p><div class="actions"><button class="btn pri" data-act="dback" type="button">Back to Home</button></div></div></div>';
+    h+='<div class="result" style="margin-top:6px"><div class="score"><b>'+big+'</b><span class="muted">'+lab+'</span></div><p style="margin:0">'+xpm+'</p><div class="actions"><button class="btn pri" data-act="dback" type="button">Back to Home</button></div></div></div></div>';
     $('#libBody').innerHTML=h;return;
   }
   if(it.k==='speak'){
@@ -7679,38 +7723,39 @@ function renderDailyTask(){
     else h+='<div class="cue"><b>'+esc(it.q)+'</b>'+(it.guide&&it.guide.length?'<ul class="rmguide" aria-label="Guiding questions" style="margin:6px 0 0">'+it.guide.map(function(g){return '<li>'+esc(g)+'</li>'}).join('')+'</ul>':'')+'</div>'+(it.tip?'<p class="saved" style="margin:0 0 8px">'+esc(it.tip)+'</p>':'');
     h+=(can?recorderHTML(dyRid(),{max:it.max,kind:'speaking',local:true,onChange:dySpSync}):'<p class="banner">Recording is not available in this browser. Say your answer out loud, then press Finish.</p>')+
       '<p class="saved" style="margin:0 0 8px">The recording stays on this device. It is not sent to anyone.</p><div class="actions"><button class="btn pri" id="dyFin" data-act="dy-sfin" type="button"'+(can?' disabled':'')+'>Finish</button></div>';
-    $('#libBody').innerHTML=h+'</div>';dySpSync();return;
+    $('#libBody').innerHTML=h+'</div></div>';dySpSync();return;
   }
   if(it.k==='dict'){
     h+='<p class="muted" style="margin:0 0 10px">Listen to the sentence, then type exactly what you hear.</p>'+dyPlayHTML(it);
-    if(DY.stage==='q')h+='<textarea class="wbox" id="dyDict" aria-label="Type what you hear" style="min-height:90px" spellcheck="false" autocomplete="off">'+esc(DY.val)+'</textarea><div class="actions"><button class="btn pri" data-act="dy-dcheck" type="button">Check</button></div>';
+    if(DY.stage==='q')h+='<textarea class="wbox" id="dyDict" aria-label="Type what you hear" spellcheck="false" autocomplete="off">'+esc(DY.val)+'</textarea><div class="actions"><button class="btn pri" data-act="dy-dcheck" type="button">Check</button></div>';
     else{
       var rf=normW(it.text),ty2=normW(DY.val),df=lcsDiff(rf,ty2);
       h+='<h4 class="tk">Your answer</h4><div>'+(ty2.length?ty2.map(function(w,k){return '<span class="dword '+(df.tm[k]?'dw-ok':'dw-bad')+'">'+esc(w)+'</span> '}).join(''):'<span class="muted">(empty)</span>')+'</div><h4 class="tk">Correct text</h4><div>'+rf.map(function(w,k){return '<span class="dword '+(df.rm[k]?'dw-ok':'')+'">'+esc(w)+'</span> '}).join('')+'</div><div class="actions"><button class="btn pri" data-act="dy-fin" type="button">Finish</button></div>';
     }
-    return $('#libBody').innerHTML=h+'</div>';
+    return $('#libBody').innerHTML=h+'</div></div>';
   }
   if(it.k==='dcl'){
     var ws=String(it.text).split(/\s+/),fb=DY.stage==='fb';
-    h+='<p class="muted" style="margin:0 0 10px">Listen and fill in the missing words.</p>'+dyPlayHTML(it)+'<p class="lscl" style="font-size:1.05rem">'+ws.map(function(w,i){
+    h+='<p class="muted" style="margin:0 0 10px">Listen and fill in the missing words.</p>'+dyPlayHTML(it)+'<p class="lscl">'+ws.map(function(w,i){
       var g=it.gaps.indexOf(i);if(g<0)return esc(w);
       var m=/^([^A-Za-z0-9]*)(.*?)([^A-Za-z0-9]*)$/.exec(w),core=m[2],v=DY.vals[g]||'',good=fb&&normT(v)===normT(core);
       return esc(m[1])+'<input class="gap'+(fb?(good?' ok':' bad'):'')+'" data-dg="'+g+'" style="--w:'+Math.max(6,core.length+2)+'ch" value="'+esc(v)+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Missing word '+(g+1)+'"'+(fb?' readonly':'')+'>'+(fb&&!good?'<span class="fix">→ '+esc(core)+'</span>':'')+esc(m[3]);
     }).join(' ')+'</p>';
     h+=fb?'<div class="actions"><button class="btn pri" data-act="dy-fin" type="button">Finish</button></div>':'<div class="actions"><button class="btn pri" data-act="dy-gcheck" type="button">Check</button></div>';
-    return $('#libBody').innerHTML=h+'</div>';
+    return $('#libBody').innerHTML=h+'</div></div>';
   }
   if(ty==='wotd'&&it.learn){var e=it.learn;h+='<div class="dsum" style="margin:0 0 12px"><b style="font-size:var(--fs-lg)">'+esc(e.w)+'</b> <span class="mono muted">'+esc(e.ipa)+'</span> <button class="spk" data-act="dy-say" type="button" aria-label="Pronounce">'+ICO_SPK+'</button><br><span class="muted">'+esc(e.pos)+'</span> · '+esc(e.vi)+'<br><span class="ex">'+hlWord(e.ex,e.w)+'</span></div>'}
-  h+='<p style="margin:10px 0 8px"><b>'+(DY.items.length>1?(DY.i+1)+'/'+DY.items.length+' · ':'')+esc(it.q)+'</b></p>';
+  h+=dyQHTML(it.q);
   h+='<div class="opts">'+it.opts.map(function(o,k){
     var cls='opt',fb=DY.stage==='fb';if(fb){if(k===it.ans)cls+=' good';else if(k===DY.pick)cls+=' bad';else cls+=' dim'}
     return '<button class="'+cls+'" data-act="dpick" data-k="'+k+'" type="button"'+(fb?' disabled':'')+'><span>'+esc(o)+'</span></button>';
   }).join('')+'</div>';
+  h+='<div class="dyft">'; /* always there: the answers do not move when Next appears */
   if(DY.stage==='fb'){
-    if(ty==='wotd'&&!DY.res[0])h+='<div class="actions"><button class="btn sm" data-act="dy-save" type="button">Save this word anyway</button></div>';
-    h+='<div class="actions"><button class="btn pri" data-act="dnext" type="button">'+(DY.i+1>=DY.items.length?'Finish':'Next')+'</button></div>';
+    if(ty==='wotd'&&!DY.res[0])h+='<button class="btn" data-act="dy-save" type="button">Save this word anyway</button>';
+    h+='<button class="btn pri" data-act="dnext" type="button">'+(DY.i+1>=DY.items.length?'Finish':'Next')+'</button>';
   }
-  $('#libBody').innerHTML=h+'</div>';
+  $('#libBody').innerHTML=h+'</div></div></div>';
 }
 function finishDY(){
   if(!DY)return;clearInterval(dyTimer);dyTimer=null;
@@ -8211,7 +8256,7 @@ function xSave(){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-25l'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-25m'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;

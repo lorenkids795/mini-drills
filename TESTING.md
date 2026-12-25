@@ -872,3 +872,9 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 - [ ] Điện thoại 390px: gõ vào ô điền, thanh Submit không che ô; không cuộn ngang.
 - [ ] Reading lesson và Listening lesson: các bước, thanh trên/dưới vẫn dính đúng chỗ.
 - [ ] Dark mode: Home, Library, Dashboard, popup; đổi sáng/tối vẫn mờ dần.
+
+## Bài ngắn lấp đầy màn hình — app 2026-12-25m (chưa xem trên trình duyệt)
+- [ ] Home › Daily practice: làm đủ các loại (synonym, Word of the Day, Read aloud, Dictation, điền từ, Speaking) ở máy tính và điện thoại: khung gần đầy màn hình, không cuộn ngang, chữ không bị cắt.
+- [ ] Chọn đáp án: các ô không xê dịch, nút Next hiện phía dưới.
+- [ ] Flashcards › Review due cards và Error Notebook › Review all due: thẻ lớn, nút dễ bấm.
+- [ ] Bài Listening ngắn trong Library: nút Submit ở đáy khung; bài dài vẫn cuộn bình thường.
