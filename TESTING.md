@@ -855,3 +855,8 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 - [ ] Menu bên trái, sáng và tối, máy tính và ngăn kéo điện thoại: mục đang chọn có nền nhạt + icon đặc, đổi tab màu chuyển mượt, bấm ☰ đóng/mở không giật, đăng xuất rồi vào vai khác menu đúng mục.
 - [ ] Dải icon bên trái (≥ 1024px): rê chuột mở ra đè lên trang, nội dung không xê dịch; ☰ mở, chọn mục / Esc / bấm ra ngoài thì đóng; Tab bàn phím thấy tên mục; popup chấm bài và preview Create che được dải icon; máy tính bảng cảm ứng dùng ☰. Điện thoại: ngăn kéo như cũ.
 - [ ] Đã đăng nhập, tải lại trang (mạng thường và Slow 3G, sáng và tối): chỉ thấy "Loading…" rồi vào Home, không thoáng thấy trang đăng nhập, không chớp trắng ở Dark mode. Chưa đăng nhập hoặc vừa Sign out: hiện trang đăng nhập ngay. Sign out không còn trong dải icon; ngăn kéo điện thoại có vạch ngăn.
+
+## Dashboard — app 2026-12-25j (chưa xem trên trình duyệt)
+- [ ] Bấm Overview / Homework / Students / Mistakes: đổi tab ngay; bấm tên học sinh: chi tiết hiện bên phải (≥ 1280px) hoặc cuộn tới (điện thoại).
+- [ ] So 1 lớp với tab Classes: số done / missed khớp; bài giao hơn 60 ngày hiện "…", bấm Load older work thì ra ✓ / ✕.
+- [ ] Lọc Class, Student, Month, Year rồi Clear filters; tải trang lúc mạng chậm: thấy Loading, không thấy 0% hay missed.

@@ -1582,7 +1582,7 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .dring.xl{width:130px;height:130px}.dring.xl::before{inset:14px}.dring.xl b{font-size:1.8rem}
 .dchips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:12px}
 .dpl{display:inline-block;font-size:var(--fs-xs);padding:3px 10px;border-radius:var(--r-pill);background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent);font-weight:600;white-space:nowrap}
-.dpl.w{background:color-mix(in srgb,var(--warn) 15%,var(--surface));color:var(--warn)}.dpl.g{background:var(--good-bg);color:var(--good)}
+.dpl.r{background:var(--bad-bg);color:var(--bad)}.dpl.w{background:color-mix(in srgb,var(--warn) 15%,var(--surface));color:var(--warn)}.dpl.g{background:var(--good-bg);color:var(--good)}
 .dch{width:100%;height:auto;display:block;margin-top:8px}.dch text{font:11px var(--font);fill:var(--muted)}.dch text.v{fill:var(--ink);font-weight:600}
 .dch .gd{stroke:var(--line)}.dch .ar{fill:var(--accent);opacity:.1}.dch .ln{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round}.dch .pt{fill:var(--surface);stroke:var(--accent);stroke-width:2.5}
 .dtbl{min-width:0;font-size:var(--fs-body)}.dtbl td{padding:.6rem .5rem}.dtbl th{padding:.5rem}
@@ -1817,6 +1817,14 @@ body.nav-on .side .tabs button:focus-visible,.sbout:focus-visible{outline-offset
   .player .mq .opts:not(.h){grid-template-columns:minmax(0,1fr)}
 }
 @media (min-width:1500px){.rs-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.rs{aspect-ratio:auto;padding:var(--sp-4)}.rs-top>b{font-size:var(--fs-md)}}
+/* Dashboard (12/2026): chart keeps a readable size, details beside the table on wide screens */
+.dch{max-width:820px;margin-inline:auto}
+.filters .btn.sm{min-height:44px}
+.dnone{display:flex;flex-wrap:wrap;gap:var(--sp-2)}.dnone .dtag{white-space:normal}
+.dhb{grid-template-columns:minmax(6rem,220px) minmax(0,1fr) auto}
+#dDet{scroll-margin-top:calc(var(--dbh,150px) + var(--sp-2))}
+@media (max-width:720px){.dch text{font-size:16px}.dhb{grid-template-columns:minmax(5rem,110px) minmax(0,1fr) auto}#dDet{scroll-margin-top:var(--sp-3)}}
+@media (min-width:1280px){.dstu{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:var(--sp-3);align-items:start}#dDet{position:sticky;top:calc(var(--dbh,150px) + var(--sp-2));max-height:calc(100vh - var(--dbh,150px) - var(--sp-5));overflow:auto}}
 /* Light/dark switch: the whole page cross-fades (themeFade). html.thfade is only for browsers without View Transitions */
 @media (prefers-reduced-motion:no-preference){
   ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:ease-in-out}
@@ -2350,7 +2358,10 @@ function makeSample(){
 }
 
 /* ---------- Attempts and progress ---------- */
-function attemptsOf(email){var me=nEm(email),a=realAttempts().filter(function(x){return nEm(x.email)===me});if(isDemoStudent(email))a=a.concat(sampleData.filter(function(x){return x.email===email}));return a}
+/* DC = only while the Dashboard is being drawn (one synchronous call): attempts by email + the assignment list, so 200 students x 10
+   assignments do not each read every attempt again */
+var DC=null;
+function attemptsOf(email){var me=nEm(email),a=DC?(DC.m[me]||[]).slice():realAttempts().filter(function(x){return nEm(x.email)===me});if(isDemoStudent(email))a=a.concat(sampleData.filter(function(x){return x.email===email}));return a}
 function doneMap(email,since,until){var m={};attemptsOf(email).filter(received).forEach(function(a){if(since&&a.ts<since)return;if(until&&a.ts>until)return;var o=m[a.ex]||(m[a.ex]={best:0,total:a.total,n:0,band:null});o.best=Math.max(o.best,a.score);o.total=a.total;o.n++;var g=gradeOf(a);if(g)o.band=g.overall});return m}
 function prog(ids,dm){var d=ids.filter(function(i){return dm[i]}).length;return {d:d,t:ids.length,p:ids.length?Math.round(d/ids.length*100):0}}
 function allIdsBook(b){var o=[];testsOf(b).forEach(function(t){SKILLS.forEach(function(s){o=o.concat(exIds(b,t,s))})});return o}
@@ -2399,7 +2410,7 @@ function demoAsgs(){
   });
   return out;
 }
-function allAsgs(){return asgDocs.concat(localAsg).concat(demoAsgs()).map(normAsg)}
+function allAsgs(){return DC?DC.a.slice():asgDocs.concat(localAsg).concat(demoAsgs()).map(normAsg)}
 function currentAsg(cls){var n=Date.now();return allAsgs().filter(function(a){return a.cls===cls&&a.start<=n&&a.due>=n}).sort(function(a,b){return b.start-a.start})[0]||null}
 // the Library part was turned in ("I'm done!"): done flag, or an old record without screenshots (written by I'm done before 10/2026)
 function hwDone(email,id){return (hwSeen||hwdoneDocs).concat(localHwdone).some(function(d){return d.email===email&&d.asgId===id&&(d.done===true||(!d.shot&&!d.shots))})}
@@ -4671,7 +4682,7 @@ function dCard(t,s,b){return '<div class="dcard">'+(t?'<h3>'+t+'</h3>':'')+(s?'<
 function dBar(l,v,c,x){return '<div class="dhb"><span>'+esc(l)+'</span><span class="dtr"><i style="width:'+v+'%;background:'+c+'"></i></span><b>'+(x||v+'%')+'</b></div>'}
 function dRank(list){return list.map(function(x,i){return '<div class="drk"><em>'+(i+1)+'</em><span>'+esc(x.label)+'</span><b>'+x.wrong+'%</b></div>'}).join('')}
 function dAv(name){return '<span class="dav" aria-hidden="true" style="background:'+DRC[hashOf(String(name||''))%DRC.length]+'">'+esc(initials(name||'?'))+'</span>'}
-function dScore(p){return '<span class="dpl '+(p<75?'w':'g')+'">'+p+'%</span>'}
+function dScore(p){return '<span class="dpl '+(p<50?'r':p<70?'w':'g')+'">'+p+'%</span>'} // same limits as scoreColor: 70% = passed
 function dDots(n,t){var f=t?Math.round(Math.min(n,t)/t*6):0,s='<span class="ddots" aria-hidden="true">';for(var i=0;i<6;i++)s+='<i'+(i<f?' class="f"':'')+'></i>';return s+'</span>'}
 // average score per week (last 8 weeks); the y axis starts at 50% or lower when a week is lower
 function dLine(wks,wm){
@@ -4687,12 +4698,36 @@ function dLine(wks,wm){
   wks.forEach(function(k,j){var d=fromISO(k);s+='<text x="'+X(j)+'" y="'+(H-6)+'" text-anchor="middle">'+d.getDate()+'/'+(d.getMonth()+1)+'</text>'});
   return s+'</svg>'; // no points = an empty chart, no sentence
 }
+/* Homework of one class for the Dashboard: sent, has something to do, due inside the Month / Year filter; newest deadline first */
+function dashAsgs(c){return allAsgs().filter(function(a){if(a.cls!==c||a.start>Date.now())return false;
+  if((F.month!=='all'&&monthKey(a.due)!==F.month)||(F.year!=='all'&&String(new Date(a.due).getFullYear())!==F.year))return false;
+  var n=normAsg(a);return n.ex.filter(exOf).length+n.ext.length>0}).sort(function(x,y){return y.due-x.due})}
+/* one student, one assignment: 1 done · 0 missed · 3 blank answers · 4 older attempt, not checked · -1 not due · null = the Library work of
+   that time is not loaded, so "missed" cannot be said (screenshots of external tasks are always loaded) */
+function dashSt(r,a){return r.all?1:!r.over?-1:r.hasLib&&!attHas(a.start)?null:r.st==='incomplete'?3:r.st==='unverified'?4:0}
+/* redraw, but keep the focus and the sideways scroll of the tables (live data redraws this page at any time) */
 function renderDash(){
+  var v=$('#v-dash'),act=document.activeElement,key=null,sc=[];
+  if(act&&act.getAttribute&&act.closest&&act.closest('#v-dash'))key=act.id?'#'+act.id:act.getAttribute('data-act')?[act.tagName.toLowerCase(),act.getAttribute('data-act'),act.getAttribute('data-k'),act.getAttribute('data-t')]:null;
+  if(v.querySelectorAll)sc=[].map.call(v.querySelectorAll('.scroll,.dscr'),function(x){return x.scrollLeft});
+  var dm={};realAttempts().forEach(function(x){var e=nEm(x.email);(dm[e]||(dm[e]=[])).push(x)});
+  DC={m:dm,a:allAsgs()};
+  try{dashDraw()}finally{DC=null}
+  var bar=v.querySelector&&v.querySelector('.dbar');if(bar&&bar.offsetHeight&&v.style&&v.style.setProperty)v.style.setProperty('--dbh',bar.offsetHeight+'px'); /* the sticky details start below the sticky filters */
+  if(v.querySelectorAll)[].forEach.call(v.querySelectorAll('.scroll,.dscr'),function(x,i){if(sc[i])x.scrollLeft=sc[i]});
+  if(!key)return;
+  var b=typeof key==='string'?$(key):[].filter.call(v.querySelectorAll?v.querySelectorAll(key[0]+'[data-act="'+key[1]+'"]'):[],function(x){return x.getAttribute('data-k')===key[2]&&x.getAttribute('data-t')===key[3]})[0];
+  if(b&&b.focus)try{b.focus({preventScroll:true})}catch(e){}
+}
+function dashDraw(){
   DASHD=false;
+  var HWK=['roster','exercises','asg','hwdone','passes','att'],K=liveState(HWK)==='load'?HWK:['roster','att','exercises'],hwBad=liveState(HWK)!=='ok';
+  if(liveState(K)!=='ok'){$('#v-dash').innerHTML='<div class="dcard" style="margin-top:var(--sp-4)">'+liveHTML(K,'')+'</div>';return} /* never show 0% or "missed" for work that is still loading */
   var SS=students().filter(function(s){return clsOk(s.cls)});
   var AM=acctMap(),TS=F.cls===MK_TST,hasT=!!(U&&U.adm)&&Object.keys(AM).some(function(e){return AM[e].k==='tester'}); /* the Tester scope is for the admin */if(TS&&!hasT){F.cls='all';TS=false}
-  var P=realAttempts().concat(F.sample?sampleData:[]).map(function(x){var ac=acctOfA(x,AM);return ac.k===(TS?'tester':'student')?Object.assign({},x,{cls:ac.cls||x.cls,course:ac.course||x.course,student:ac.name||x.student}):null})
+  var P=realAttempts().concat(F.sample?sampleData:[]).map(function(x){var ac=acctOfA(x,AM);return ac.k===(TS?'tester':'student')?Object.assign({},x,{email:nEm(x.email),cls:ac.cls||x.cls,course:ac.course||x.course,student:ac.name||x.student}):null})
     .filter(function(x){return x&&x.total>0&&(TS||clsOk(x.cls))});
+  if(!TS){var okC=function(k,v){return v==='all'||SS.some(function(x){return (k==='email'?nEm(x[k]):x[k])===v})};if(!okC('course',F.course))F.course='all';if(!okC('cls',F.cls))F.cls='all';if(!okC('email',F.stu))F.stu='all'} /* a class or student that is gone must not leave a hidden filter */
   var A=P.filter(function(x){return (F.course==='all'||x.course===F.course)&&(F.cls==='all'||TS||x.cls===F.cls)&&(F.stu==='all'||x.email===F.stu)&&(F.month==='all'||monthKey(x.ts)===F.month)&&(F.year==='all'||String(new Date(x.ts).getFullYear())===F.year)});
   var stu={},tags={},qs={},byCls={};
   A.forEach(function(x){
@@ -4706,13 +4741,14 @@ function renderDash(){
   var tagList=Object.keys(tags).map(function(t){return {t:t,n:tags[t].n,w:tags[t].w,r:tags[t].w/tags[t].n}}).filter(function(x){return x.n>=4}).sort(function(a,b){return b.r-a.r});
   var exS={},tsS={},skS={};
   A.forEach(function(x){var l=locOf(x.ex);[[exS,x.ex],[tsS,l?l.book+'|'+l.test:'?'],[skS,l?l.skill:'?']].forEach(function(p){var o=p[0][p[1]]||(p[0][p[1]]={sc:0,tot:0,n:0});o.sc+=x.score;o.tot+=x.total;o.n++})});
-  var hard=function(m,lab,minN){return Object.keys(m).filter(function(k){return m[k].n>=minN&&m[k].tot}).map(function(k){var o=m[k];return {k:k,label:lab(k),wrong:Math.round((1-o.sc/o.tot)*100),n:o.n}}).sort(function(a,b){return b.wrong-a.wrong})};
+  var hard=function(m,lab,minN){return Object.keys(m).filter(function(k){return k.charAt(0)!=='?'&&m[k].n>=minN&&m[k].tot&&m[k].sc<m[k].tot}).map(function(k){var o=m[k];return {k:k,label:lab(k),wrong:Math.round((1-o.sc/o.tot)*100),n:o.n}}).sort(function(a,b){return b.wrong-a.wrong})};
+  Object.keys(exS).forEach(function(k){if(!exOf(k))delete exS[k]}); /* a removed exercise cannot be opened or assigned again */
   var hardEx=hard(exS,exName,3),hardTest=hard(tsS,function(k){var p=k.split('|'),b=BOOKS.filter(function(x){return x.id===p[0]})[0];return (b?b.short:p[0])+' · '+tName(p[1])},3),hardSk=hard(skS,function(k){return SNAME[k]||k},3);
   var tp=A.reduce(function(s,x){return s+x.score},0),tt=A.reduce(function(s,x){return s+x.total},0);
   var inF=function(x){return (F.course==='all'||x.course===F.course)&&(F.cls==='all'||x.cls===F.cls)};
   var courses=uniq(SS.map(function(x){return [x.course,x.course]})),classes=uniq(SS.filter(function(x){return F.course==='all'||x.course===F.course}).map(function(x){return [x.cls,classTitle(x.cls)]}));
-  var studs=uniq(SS.filter(inF).map(function(x){return [x.email,x.name]})).sort(function(a,b){return a[1]<b[1]?-1:1});
-  var months=uniq(P.map(function(x){return [monthKey(x.ts),monthLabel(monthKey(x.ts))]})).sort(function(a,b){return a[0]<b[0]?1:-1});
+  var studs=uniq(TS?P.map(function(x){return [x.email,x.student]}):SS.filter(inF).map(function(x){return [nEm(x.email),x.name]})).sort(function(a,b){return a[1]<b[1]?-1:1});
+  var months=uniq(P.filter(function(x){return F.year==='all'||String(new Date(x.ts).getFullYear())===F.year}).map(function(x){return [monthKey(x.ts),monthLabel(monthKey(x.ts))]})).sort(function(a,b){return a[0]<b[0]?1:-1});
   var years=uniq(P.map(function(x){var y=String(new Date(x.ts).getFullYear());return [y,y]}));
   var h=myClsNote()+'<div class="dbar"><div class="filters">'+
    '<label class="field" for="fCourse">Course<select id="fCourse" data-f="course">'+selOpts(courses,F.course,'All')+'</select></label>'+
@@ -4720,64 +4756,73 @@ function renderDash(){
    '<label class="field" for="fStu">Student<select id="fStu" data-f="stu">'+selOpts(studs,F.stu,'All')+'</select></label>'+
    '<label class="field" for="fMonth">Month<select id="fMonth" data-f="month">'+selOpts(months,F.month,'All')+'</select></label>'+
    '<label class="field" for="fYear">Year<select id="fYear" data-f="year">'+selOpts(years,F.year,'All')+'</select></label>'+
-   '</div>';
+   (['course','cls','stu','month','year'].some(function(k){return F[k]!=='all'})?'<button class="btn sm" type="button" data-act="dclr">Clear filters</button>':'')+'</div>';
   h+='<div class="subtabs" role="tablist">'+[['overview','Overview'],['hw','Homework'],['students','Students'],['mistakes','Mistakes']].map(function(t){return '<button role="tab" data-act="dtab" data-t="'+t[0]+'" aria-selected="'+(F.tab===t[0])+'">'+t[1]+'</button>'}).join('')+'</div>';
   h+='</div>'; // filters + tabs = one bar (sticky on wide screens)
+  var hwOld=false,DUNK='<span class="mk pd" aria-label="Not loaded" title="This work is older than what is loaded">…</span>';
   if(F.tab==='overview'){
-    var avg=tt?Math.round(tp/tt*100):0,wks=[],cur=thisWk(),i,wm={};
+    var avg=tt?Math.round(tp/tt*100):0,wks=[],past=F.month!=='all'||F.year!=='all',lastT=past?A.reduce(function(m,x){return Math.max(m,x.ts)},0):0,cur=lastT?iso(weekStartDate(new Date(lastT))):thisWk(),i,wm={}; /* an older month: the 8 weeks end there, not today */
     for(i=7;i>=0;i--){var k=shiftWk(cur,-i);wks.push(k);wm[k]={n:0,sc:0,tot:0}}
     A.forEach(function(x){var k=iso(weekStartDate(new Date(x.ts))),o=wm[k];if(o){o.n++;o.sc+=x.score;o.tot+=x.total}});
-    h+='<div class="dcard dhero"><div>'+dRing(A.length?avg:null,'xl')+'<div class="dchips"><span class="dpl">'+A.length+' attempt'+(A.length===1?'':'s')+'</span><span class="dpl">'+S.length+' student'+(S.length===1?'':'s')+' active</span></div></div>'+
+    h+='<div class="dcard dhero"><div>'+dRing(A.length?avg:null,'xl')+'<div class="dchips"><span class="dpl">'+A.length+' attempt'+(A.length===1?'':'s')+'</span><span class="dpl">'+(TS||F.stu!=='all'?S.length+' student'+(S.length===1?'':'s')+' active':S.length+' of '+studs.length+' students active')+'</span></div></div>'+
       '<div><h3>Average score per week</h3>'+dLine(wks,wm)+'</div></div>';
     var ct=Object.keys(byCls).sort();
-    var tbl=ct.length?'<div class="dscr"><table class="dtbl dtc"><thead><tr><th>Class</th><th>Attempts</th><th>Avg score</th></tr></thead><tbody>'+ct.map(function(c){var b=byCls[c],p=Math.round(b.sc/b.tot*100);return '<tr><td><b>'+esc(classTitle(c))+'</b></td><td class="mono">'+b.n+'</td><td>'+dScore(p)+'</td></tr>'}).join('')+'</tbody></table></div>':'';
+    var tbl=ct.length?'<div class="dscr"><table class="dtbl dtc"><thead><tr><th>Class</th><th>Attempts</th><th>Avg score</th></tr></thead><tbody>'+ct.map(function(c){var b=byCls[c],p=Math.round(b.sc/b.tot*100);return '<tr><td>'+(TS||!c?'<b>'+esc(classTitle(c))+'</b>':'<button class="linkish" type="button" data-act="dcls" data-k="'+esc(c)+'">'+esc(classTitle(c))+'</button>')+'</td><td class="mono">'+b.n+'</td><td>'+dScore(p)+'</td></tr>'}).join('')+'</tbody></table></div>':'';
     h+='<div class="dg2">'+dCard('Classes','Across the filtered attempts.',tbl)+dCard('Hardest exercises','Share of answers that were wrong.',dRank(hardEx.slice(0,5)))+'</div>';
-    var clo=uniq(SS.filter(inF).map(function(x){return [x.cls,x.cls]}));
-    var hw=clo.length?clo.map(function(c){
-      var as=allAsgs().filter(function(x){return x.cls===c[0]&&!x.tOnly&&x.start<=Date.now()}).sort(function(x,y){return y.start-x.start}),a=currentAsg(c[0])||as[0];
-      if(!a)return '<div class="dhw"><span><b>'+esc(classTitle(c[0]))+'</b></span><span class="muted">No assignment yet</span></div><div class="dseg"></div>';
-      var d=hwRows(a),n=d.rows.length||1,ok=d.rows.filter(function(r){return r.all}).length,no=d.rows.filter(function(r){return r.over&&!r.all}).length,wip=d.rows.length-ok-no;
-      return '<div class="dhw"><span><b>'+esc(classTitle(c[0]))+'</b> · '+esc(asgName(a))+'</span><span class="muted"><i class="dt" style="background:var(--good)"></i>'+ok+' done<i class="dt" style="background:var(--bad)"></i>'+no+' missed<i class="dt" style="background:var(--accent)"></i>'+wip+' in progress</span></div>'+
-        '<div class="dseg"><i style="width:'+ok/n*100+'%;background:var(--good)"></i><i style="width:'+no/n*100+'%;background:var(--bad)"></i><i style="width:'+wip/n*100+'%;background:var(--accent)"></i></div>';
-    }).join(''):'';
-    h+=dCard('Homework, current or latest per class','Open the Homework tab to see who did what.',hw);
+    var hwc=uniq(SS.filter(inF).filter(function(x){return F.stu==='all'||nEm(x.email)===F.stu}).map(function(x){return [x.cls,x.cls]}));
+    var hw=hwc.map(function(c){
+      var as=dashAsgs(c[0]).filter(function(x){return !x.tOnly}),now=Date.now(),a=as.filter(function(x){return x.due>=now}).sort(function(x,y){return y.start-x.start})[0]||as[0];
+      var nm='<button class="linkish" type="button" data-act="dcls" data-k="'+esc(c[0])+'" data-t="hw">'+esc(classTitle(c[0]))+'</button>';
+      if(!a)return '<div class="dhw"><span>'+nm+'</span><span class="muted">No homework'+(past?' in this period':' yet')+'</span></div><div class="dseg"></div>';
+      var L=hwRows(a,F.stu).rows.map(function(r){return dashSt(r,a)}),n=L.length||1,cnt=function(v){return L.filter(function(x){return x===v}).length},ok=cnt(1),no=cnt(0),wip=cnt(-1),unk=cnt(null),inc=cnt(3)+cnt(4);if(unk)hwOld=true;
+      return '<div class="dhw"><span>'+nm+' · '+esc(asgName(a))+' <small class="muted">'+(a.due>=now?'due ':'was due ')+esc(fmtShort(a.due))+'</small></span><span class="muted"><i class="dt" style="background:var(--good)"></i>'+ok+' done<i class="dt" style="background:var(--bad)"></i>'+no+' missed'+(inc?'<i class="dt" style="background:var(--more)"></i>'+inc+' incomplete':'')+'<i class="dt" style="background:var(--accent)"></i>'+wip+' not finished yet'+(unk?' · '+unk+' not loaded':'')+'</span></div>'+
+        '<div class="dseg"><i style="width:'+ok/n*100+'%;background:var(--good)"></i><i style="width:'+no/n*100+'%;background:var(--bad)"></i><i style="width:'+inc/n*100+'%;background:var(--more)"></i><i style="width:'+wip/n*100+'%;background:var(--accent)"></i></div>';
+    }).join('');
+    if(!TS)h+=dCard('Homework, current or latest per class','Choose a class to see who did what.',hwBad?liveHTML(HWK,''):hw);
+  }else if(F.tab==='hw'&&hwBad){
+    h+=dCard('Homework','',liveHTML(HWK,''));
   }else if(F.tab==='hw'){
-    var cl2=uniq(SS.filter(inF).map(function(x){return [x.cls,x.cls]}));
-    h+='<p class="muted" style="margin:0 0 14px;font-size:var(--fs-body)">'+MKI['1']+' finished everything &nbsp; '+MKI['0']+' missed &nbsp; '+MKI['-1']+' not due yet. Open an assignment in the Classes tab for the exercise-by-exercise view.</p>';
+    var cl2=uniq(SS.filter(inF).filter(function(x){return F.stu==='all'||nEm(x.email)===F.stu}).map(function(x){return [x.cls,x.cls]}));
+    h+='<p class="muted" style="margin:0 0 14px;font-size:var(--fs-body)">'+MKI['1']+' finished everything &nbsp; '+MKI['0']+' missed &nbsp; '+MKI['3']+' blank answers &nbsp; '+MKI['4']+' older attempt, not checked &nbsp; '+MKI['-1']+' not due yet &nbsp; '+DUNK+' not loaded. Open an assignment in the Classes tab for the exercise-by-exercise view.</p>';
     h+=cl2.length?cl2.map(function(c){
-      var as=allAsgs().filter(function(x){return x.cls===c[0]&&x.start<=Date.now()}).sort(function(x,y){return y.due-x.due}).slice(0,10);
-      if(!as.length)return '<div class="hwcard"><div class="sechead"><h3>'+esc(classTitle(c[0]))+'</h3></div>'+liveHTML(['asg'],'<p class="saved">No assignments yet.</p>')+'</div>';
+      var as=dashAsgs(c[0]).slice(0,10);
+      if(!as.length)return '<div class="hwcard"><div class="sechead"><h3>'+esc(classTitle(c[0]))+'</h3></div>'+'<p class="saved">No homework'+(F.month!=='all'||F.year!=='all'?' in this period.':' yet.')+'</p>'+'</div>';
       var per=as.map(function(a){return hwRows(a,F.stu)});
       if(!per[0].rows.length)return '';
-      return '<div class="hwcard"><div class="sechead"><h3>'+esc(classTitle(c[0]))+'</h3><span class="tsub">Latest '+as.length+' assignments, newest first</span></div><div class="scroll"><table class="hmx"><thead><tr><th>Student</th>'+as.map(function(a){return '<th class="c" title="'+esc(asgName(a))+'">'+esc(asgName(a))+'<small>Due '+fmtShort(a.due)+'</small></th>'}).join('')+'<th class="c">Done</th></tr></thead><tbody>'+per[0].rows.map(function(r0,i){
-        var ok=0,tot=0,cells=per.map(function(pr){var r=pr.rows[i],st=r.all?1:(r.over?0:-1);if(st!==-1)tot++;if(st===1)ok++;return '<td class="c">'+MKI[st]+'</td>'}).join('');
+      return '<div class="hwcard"><div class="sechead"><h3>'+esc(classTitle(c[0]))+'</h3><span class="tsub">'+(as.length===1?'1 assignment':'Latest '+as.length+' assignments, newest first')+'</span></div><div class="scroll"><table class="hmx"><thead><tr><th>Student</th>'+as.map(function(a){return '<th class="c" title="'+esc(asgName(a))+'">'+esc(asgName(a))+'<small>Due '+fmtShort(a.due)+'</small></th>'}).join('')+'<th class="c">Done</th></tr></thead><tbody>'+per[0].rows.map(function(r0,i){
+        var ok=0,tot=0,cells=per.map(function(pr,j){var st=dashSt(pr.rows[i],as[j]);if(st===null)hwOld=true;else if(st!==-1)tot++;if(st===1)ok++;return '<td class="c">'+(st===null?DUNK:MKI[st])+'</td>'}).join('');
         return '<tr><td>'+esc(r0.name)+'</td>'+cells+'<td class="c mono">'+ok+'/'+tot+'</td></tr>';
       }).join('')+'</tbody></table></div></div>';
-    }).join(''):liveHTML(['cls','roster'],'<p class="saved">No classes yet.</p>');
+    }).join(''):'<p class="saved">'+(TS?'Homework is shown for real classes only.':'No classes yet.')+'</p>';
   }else if(F.tab==='students'){
     var total=Object.keys(EXS).filter(function(k){return graded(EXS[k])}).length+customEx.filter(graded).length;
+    var nexs=function(s){return Object.keys(s.exs).filter(function(k){return graded(exOf(k))}).length};
+    var none=TS?[]:SS.filter(inF).filter(function(x){return (F.stu==='all'||nEm(x.email)===F.stu)&&!S.some(function(y){return nEm(y.key)===nEm(x.email)})});
     if(!S.length)h+=dCard('Students','','<p class="saved">No results match these filters.</p>');
     else{
-      h+=dCard('Students','Lowest scores first. Click a name for details.','<div class="dscr"><table class="dtbl"><thead><tr><th>Student</th><th>Exercises</th><th>Avg score</th><th class="dhide">Often missed</th><th class="dhide">Last</th></tr></thead><tbody>'+S.map(function(s){
-        var top=Object.keys(s.tags).map(function(t){return {t:t,w:s.tags[t].w,r:s.tags[t].w/s.tags[t].n}}).filter(function(x){return x.w>=2}).sort(function(a,b){return b.r-a.r})[0],nx=Object.keys(s.exs).length;
+      h+='<div class="dstu">'+dCard('Students','Lowest scores first. Choose a name for details.','<div class="dscr"><table class="dtbl"><thead><tr><th>Student</th><th>Exercises</th><th>Avg score</th><th class="dhide">Often missed</th><th class="dhide">Last</th></tr></thead><tbody>'+S.map(function(s){
+        var top=Object.keys(s.tags).map(function(t){return {t:t,w:s.tags[t].w,r:s.tags[t].w/s.tags[t].n}}).filter(function(x){return x.w>=2}).sort(function(a,b){return b.r-a.r})[0],nx=nexs(s);
         return '<tr data-act="stu" data-k="'+esc(s.key)+'"'+(s.key===F.sel?' class="sel"':'')+'><td><div class="dnm">'+dAv(s.name)+'<div><button class="linkish" type="button" data-act="stu" data-k="'+esc(s.key)+'">'+esc(s.name)+'</button><small>'+esc(classTitle(s.cls))+'</small></div></div></td>'+
           '<td class="nowrap">'+dDots(nx,total)+'<small style="display:inline">'+nx+'/'+total+'</small></td><td>'+dScore(s.pct)+'</td><td class="dhide">'+(top?'<span class="dtag">'+esc(top.t)+'</span>':'—')+'</td><td class="dhide mono">'+fmtD(s.last)+'</td></tr>';
       }).join('')+'</tbody></table></div>');
       var d=stu[F.sel];
       if(d){
         var dt=Object.keys(d.tags).map(function(t){return {t:t,n:d.tags[t].n,w:d.tags[t].w}}).filter(function(x){return x.w>0}).sort(function(a,b){return b.w/b.n-a.w/a.n}).slice(0,4);
-        h+='<div class="dcard"><div class="dnm">'+dAv(d.name)+'<div><h3>'+esc(d.name)+' · '+esc(classTitle(d.cls))+'</h3><p class="dsub">Avg '+d.pct+'% · '+Object.keys(d.exs).length+'/'+total+' exercises</p></div></div><div class="dbd">'+
+        h+='<div class="dcard" id="dDet"><div class="dnm">'+dAv(d.name)+'<div><h3>'+esc(d.name)+' · '+esc(classTitle(d.cls))+'</h3><p class="dsub">Avg '+d.pct+'% · '+nexs(d)+'/'+total+' exercises</p></div></div><div class="dbd">'+
           (dt.length?dt.map(function(x){var r=Math.round(x.w/x.n*100);return dBar(x.t,r,'var(--bad)',r+'% · '+x.w+'/'+x.n)}).join(''):'<p class="saved">No repeated mistakes.</p>')+
           '<div style="margin-top:10px">'+d.att.slice().sort(function(a,b){return b.ts-a.ts}).slice(0,5).map(function(a){var e=exOf(a.ex);return '<div class="drr"><span>'+esc(exName(a.ex))+(a.sample?' <small style="display:inline;color:var(--muted)">(sample)</small>':'')+'</span><span class="mono">'+a.score+'/'+a.total+' · '+fmtD(a.ts)+'</span></div>'+(a.output&&a.output.text?'<p class="drout"><b>'+esc(a.output.prompt||'Answer')+'</b><br>'+esc(a.output.text)+'</p>':'')}).join('')+'</div></div></div>';
       }
+      h+='</div>';
     }
+    if(none.length)h+=dCard('No results yet ('+none.length+')',F.month!=='all'||F.year!=='all'?'No graded exercise in this period.':'No graded exercise in the work loaded here.','<div class="dnone">'+none.sort(function(a,b){return a.name<b.name?-1:1}).map(function(x){return '<span class="dtag">'+esc(x.name)+' · '+esc(classTitle(x.cls))+'</span>'}).join('')+'</div>');
   }else{
     var kc=function(lab,x){return '<div class="dcard"><p class="dsub" style="margin:0">'+lab+'</p><div class="dbig">'+(x?esc(x.label):'—')+'</div><p class="dsub">'+(x?x.wrong+'% wrong':'Not enough data yet')+'</p></div>'};
     h+='<div class="dg3">'+kc('Hardest skill',hardSk[0])+kc('Hardest test',hardTest[0])+kc('Hardest exercise',hardEx[0])+'</div>';
     h+=dCard('By question type','Share of wrong answers. Darker means more mistakes.',tagList.length?'<div class="dg4">'+tagList.slice(0,12).map(function(x){var r=Math.round(x.r*100);return '<div class="dht" style="--x:'+Math.min(60,r*2)+'%"><b>'+r+'%</b><span>'+esc(x.t)+'</span></div>'}).join('')+'</div>':'<p class="saved">Not enough data yet (each type needs at least 4 answers).</p>');
     h+=dCard('Hardest exercises','Share of answers that were wrong.',hardEx.length?hardEx.slice(0,6).map(function(x){return dBar(x.label,x.wrong,'var(--bad)')}).join(''):'<p class="saved">Not enough data yet.</p>');
   }
-  $('#v-dash').innerHTML=h+attCapHTML();
+  if(hwOld)h+='<p class="muted attcap" role="note">'+(ATT.busy?'Loading older work…':'Homework sent before '+esc(fmtShort(ATT.lo))+' may be done: that work is not loaded yet.')+(ATT.err?' '+esc(ATT.err):'')+(ATT.busy?'':' <button type="button" class="btn sm" data-act="att-older">Load older work</button>')+'</p>';
+  $('#v-dash').innerHTML=h+(hwOld?'':attCapHTML());
 }
 
 /* ---------- Assignments (teacher) ---------- */
@@ -4862,7 +4907,7 @@ function formHTML(){
 }
 function hwRows(a,only){
   a=normAsg(a);var ids=a.ex.filter(exOf),now=Date.now();
-  return {ids:ids,ext:a.ext,rows:students().filter(function(s){return s.cls===a.cls&&(!only||only==='all'||s.email===only)}).map(function(s){
+  return {ids:ids,ext:a.ext,rows:students().filter(function(s){return s.cls===a.cls&&(!only||only==='all'||nEm(s.email)===nEm(only))}).map(function(s){
     var S=asgState(a,s.email,now),p=passFor(s.email,a.id);
     // 1 done · 2 late · 3 incomplete (blank answers) · 4 unverified (older attempt) · 0 missing · -1 not yet
     var cell=function(st){return st==='done'?1:st==='late'?2:st==='incomplete'?3:st==='unverified'?4:(S.over?0:-1)},inn=function(c){return c===1||c===2};
@@ -6652,7 +6697,9 @@ document.addEventListener('click',function(e){
   if(a==='sp-resend'){var rx=exOf(t.dataset.ex),rp=rx&&PENDSUB[subKey(rx.id)];if(rp&&!rp.busy){t.disabled=true;subMsg('<p style="margin:0" role="status">Sending…</p>');sendSpeaking(rx,subKey(rx.id),rp.rec,true)}return}
   if(a==='timer')return startTimer();
   if(a==='retry'){renderPlayer();pvTop();return}
-  if(a==='stu'){F.sel=t.dataset.k;return renderDash()}
+  if(a==='stu'){F.sel=t.dataset.k;renderDash();var dd=$('#dDet');if(dd&&dd.getBoundingClientRect&&dd.getBoundingClientRect().top>window.innerHeight-120&&dd.scrollIntoView)dd.scrollIntoView({block:'start',behavior:reducedMotion()?'auto':'smooth'});return}
+  if(a==='dcls'){F.cls=t.dataset.k;F.stu='all';if(t.dataset.t)F.tab=t.dataset.t;return renderDash()}
+  if(a==='dclr'){F.course=F.cls=F.stu=F.month=F.year='all';return renderDash()}
   if(a==='dtab'){F.tab=t.dataset.t;return renderDash()}
   if(a==='theme')return themeFade();
   if(a==='logout'){dropDrafts();U=null;VP=null;showPop();lsSet('md-email','');return showTab('library')}
@@ -6694,13 +6741,13 @@ document.addEventListener('click',function(e){
   if(a==='hw-xopen'){var hk=t.dataset.k;HWX[hk]=!HWX[hk];renderLib();return true}
   if(a==='hw-shot'){var hs=$('#hwShot_'+t.dataset.asg+'_'+(t.dataset.x||'x1'));if(hs){hs.value='';hs.click()}return true}
   // form sections: read the fields first, then change the content (live=false: the redraw must not read the old fields again)
-  if(a==='pk-toggle'||a==='ax-add'||a==='ax-rm'||a==='pk-clear'){var F=AG.form;if(!F)return true;agCollect();
+  if(a==='pk-toggle'||a==='ax-add'||a==='ax-rm'||a==='pk-clear'){var AF=AG.form;if(!AF)return true;agCollect();
     if(a==='pk-clear'){var nn=agSel().length;if(!nn||uiGate(t,{title:'Remove all '+nn+' selected exercises?',text:'External tasks stay. Nothing is saved until you press Save assignment.',ok:'Remove all',danger:true}))return true;AS.sel={}}
-    if(a==='pk-toggle')F.pick=!F.pick;
-    if(a==='ax-add')F.ext.push({id:'x'+(F.nid++),link:'',src:'',note:''});
-    if(a==='ax-rm'){var xi=+t.dataset.i,xx=F.ext[xi];if(!xx)return true;if((xx.link||xx.note||xx.src)&&uiGate(t,{title:'Remove external task '+(xi+1)+'?',text:'Nothing is saved until you press Save assignment.',ok:'Remove',danger:true}))return true;F.ext.splice(xi,1)}
-    F.live=false;renderAsg();
-    if(a==='ax-add'){var nl=$('#fXl'+(F.ext.length-1));if(nl&&nl.focus)try{nl.focus({preventScroll:false})}catch(x){}}
+    if(a==='pk-toggle')AF.pick=!AF.pick;
+    if(a==='ax-add')AF.ext.push({id:'x'+(AF.nid++),link:'',src:'',note:''});
+    if(a==='ax-rm'){var xi=+t.dataset.i,xx=AF.ext[xi];if(!xx)return true;if((xx.link||xx.note||xx.src)&&uiGate(t,{title:'Remove external task '+(xi+1)+'?',text:'Nothing is saved until you press Save assignment.',ok:'Remove',danger:true}))return true;AF.ext.splice(xi,1)}
+    AF.live=false;renderAsg();
+    if(a==='ax-add'){var nl=$('#fXl'+(AF.ext.length-1));if(nl&&nl.focus)try{nl.focus({preventScroll:false})}catch(x){}}
     return true}
   if(a==='pk-rm'){AS.sel[t.dataset.id]=0;renderAsg();return}
   if(a==='pk-all'||a==='pk-none'){pickIds().forEach(function(g){g.ids.forEach(function(i){AS.sel[i]=a==='pk-all'?1:0})});return renderAsg()}
@@ -6751,7 +6798,7 @@ document.addEventListener('click',function(e){
 document.addEventListener('change',function(e){
   var d=e.target.dataset||{};
   if(e.target.id==='wVer'){WVER={ex:NAV.ex,id:e.target.value};renderPlayer();var wv=$('#wVer');if(wv)wv.focus();return}
-  if(d.f){F[d.f]=d.f==='sample'?e.target.checked:e.target.value;if(d.f==='course'){F.cls='all';F.stu='all'}if(d.f==='cls')F.stu='all';renderDash()}
+  if(d.f){F[d.f]=d.f==='sample'?e.target.checked:e.target.value;if(d.f==='course'){F.cls='all';F.stu='all'}if(d.f==='cls')F.stu='all';if(d.f==='year'&&F.year!=='all'&&F.month.slice(0,4)!==F.year)F.month='all';renderDash()}
   if(d.img)imgFrom(d.img,e.target.files[0]);
   if(e.target.id==='avFile')avFrom(e.target.files[0]);
   if(e.target.id==='prType'){var pt=$('#prTier');if(pt)pt.value=DEFT[e.target.value]||1}
@@ -8067,7 +8114,7 @@ function xSave(){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-25i'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-25j'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;

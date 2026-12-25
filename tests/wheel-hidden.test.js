@@ -21,7 +21,7 @@ t('teacher and admin see a preview tab (no spin button)', () => {
 });
 t('older-work note: quiet line after the page content, no yellow banner', () => {
   const s = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  assert.ok(s.includes("$('#v-dash').innerHTML=h+attCapHTML();") && s.includes("$('#v-mark').innerHTML=h+attCapHTML();"));
+  assert.ok(s.includes("$('#v-dash').innerHTML=h+(hwOld?'':attCapHTML());") && s.includes("$('#v-mark').innerHTML=h+attCapHTML();"));
   assert.ok(s.includes('<p class="muted attcap" role="note">') && !s.includes('Showing work since'));
 });
 t('older-work note only when the Dashboard filter picks a month / year older than the loaded work; never on Marking', () => {
