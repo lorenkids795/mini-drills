@@ -648,3 +648,8 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - **Đã kiểm**: `tests/ui-staff.test.js`, `tests/ui-student.test.js` (đọc code và DOM giả, không chạy trình duyệt).
    - **Chưa kiểm**: chưa xem trên trình duyệt (390px, sáng/tối, bàn phím điện thoại); chưa deploy. Đã qua QA cả gói (S21–S24 và T1–T22, S1–S20): `node tests/check.js --all` 57/57.
    - **Việc người dùng phải làm**: không có (không dán rules, không biến môi trường). Sau khi deploy, thử theo TESTING.md: Import CSV có hộp hỏi, và rời bài Reading giữa chừng.
+
+127. **Đổi sáng/tối chuyển mờ dần (25/12/2026)** (`APP_VERSION` `2026-12-25c`; không đổi server, rules).
+   - Nút Light/Dark mode gọi `themeFade()`: cả trang hòa màu trong 0,45 giây bằng View Transitions; trình duyệt cũ dùng class tạm `html.thfade` (transition màu). Bấm nhanh lần hai thì quay về chế độ cũ (`THNEXT`).
+   - Thiết bị bật "giảm chuyển động" thì đổi ngay như trước. Mở trang không chạy hiệu ứng.
+   - **Đã kiểm**: `tests/theme-fade.test.js`. **Chưa kiểm**: chưa xem trên trình duyệt.

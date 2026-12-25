@@ -44,6 +44,7 @@ Quy tắc:
 1. Hiệu ứng vào màn hình chỉ chạy khi `showTab` đổi màn (`uxEnter`, 400 ms). Không chạy khi dữ liệu cập nhật (`refreshLive` gọi `uxStop`), không ở màn làm bài, không ở popup vẽ lại liên tục.
 2. Không animate nội dung ở màn làm bài (Reading, Listening, Writing, Dictation player).
 3. Mọi chuyển động nằm trong `@media (prefers-reduced-motion:no-preference)`; keyframe dùng `backwards`, không `forwards`/`both`, và không phần tử nào có `opacity:0` sẵn.
+4. Đổi sáng/tối: `themeFade()` hòa màu cả trang .45s (View Transitions, dự phòng `html.thfade`); không gọi thẳng `applyTheme` từ nút bấm.
 
 ## Component dùng chung
 Nhãn trạng thái (`#status`, `setStatus`): chỉ "Up to date" khi server xác nhận; "Not sent yet" ở Home cho bài đang chờ gửi; "Not synced" khi đọc từ cache; thanh `#netBar` (role=alert, nút Reload) sau 12 giây chưa có dữ liệu.

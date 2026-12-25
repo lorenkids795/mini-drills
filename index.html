@@ -1757,6 +1757,11 @@ body.nav-on .side .tabs button[aria-selected="true"]::before{content:"";position
 p.empty{text-align:center}
 p.empty::before{content:"";display:block;width:36px;height:36px;margin:0 auto var(--sp-2);border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--hl),var(--hl-soft) 70%)}
 .ux-load::before{content:"";display:inline-block;width:14px;height:14px;margin-right:var(--sp-2);vertical-align:-2px;border-radius:50%;border:2px solid var(--line-strong);border-top-color:var(--accent)}
+/* Light/dark switch: the whole page cross-fades (themeFade). html.thfade is only for browsers without View Transitions */
+@media (prefers-reduced-motion:no-preference){
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:ease-in-out}
+  html.thfade,html.thfade *,html.thfade *::before,html.thfade *::after{transition:background-color .45s ease-in-out,color .45s ease-in-out,border-color .45s ease-in-out,fill .45s ease-in-out,stroke .45s ease-in-out,box-shadow .45s ease-in-out!important}
+}
 @media (prefers-reduced-motion:no-preference){
   @keyframes uxRise{from{opacity:0;transform:translateY(8px)}}
   @keyframes uxFade{from{opacity:0}}
@@ -6432,6 +6437,21 @@ function sbSet(open,focus,save){
 function sbInit(){sbSet(sbWide()?sbPref():false)}
 (function(){var mq=window.matchMedia&&matchMedia('(min-width:1024px)');if(!mq)return;if(mq.addEventListener)mq.addEventListener('change',sbInit);else if(mq.addListener)mq.addListener(sbInit)})();
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&SB.open&&!sbWide()&&document.body.classList.contains('nav-on')){e.preventDefault();e.stopImmediatePropagation();sbSet(false,true)}},true);
+/* The theme button: fades to the other theme instead of a sudden flash. Instant when the device asks for less motion.
+   THNEXT = the theme already asked for but not drawn yet, so a quick second press goes back. */
+var THNEXT='',THTIMER=0;
+function themeFade(){
+  var t=(THNEXT?THNEXT==='dark':curDark())?'light':'dark',h=document.documentElement,v;
+  function draw(){THNEXT='';applyTheme(t)}
+  function quiet(){}
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return draw();
+  if(document.startViewTransition){
+    THNEXT=t;v=document.startViewTransition(draw);
+    if(v&&v.ready)v.ready.then(quiet,quiet); /* rejected when skipped (hidden tab, second press): the theme still changes */
+    return;
+  }
+  h.classList.add('thfade');draw();clearTimeout(THTIMER);THTIMER=setTimeout(function(){h.classList.remove('thfade')},500);
+}
 function curDark(){var t=document.documentElement.getAttribute('data-theme');if(t)return t==='dark';return !!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)}
 // Admin: everything (Students and XP live inside Admin). Teacher: only their classes (see myCls). Student: unchanged.
 var HWA_TABS={hwa:'overview','hwa-asg':'assign','hwa-miss':'missing','hwa-watch':'watch'};
@@ -6555,7 +6575,7 @@ document.addEventListener('click',function(e){
   if(a==='retry'){renderPlayer();pvTop();return}
   if(a==='stu'){F.sel=t.dataset.k;return renderDash()}
   if(a==='dtab'){F.tab=t.dataset.t;return renderDash()}
-  if(a==='theme')return applyTheme(curDark()?'light':'dark');
+  if(a==='theme')return themeFade();
   if(a==='logout'){dropDrafts();U=null;VP=null;showPop();lsSet('md-email','');return showTab('library')}
   if(a==='demo'){$('#lgEmail').value=t.dataset.email;return signIn(t.dataset.email)}
   if(a==='imdone')return imDone(t.dataset.asg);
@@ -7967,7 +7987,7 @@ function xSave(){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-25b'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-25c'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;

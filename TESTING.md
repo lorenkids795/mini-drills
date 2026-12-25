@@ -837,3 +837,7 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 - [ ] Đợt cuối, GV mất mạng/bị từ chối: sửa bài tập, xóa bài, XP, khung avatar, ảnh quà không báo xong, chữ còn; gõ tiếp lúc "Saving…" bài chấm thì chữ còn và đóng vẫn hỏi; dữ liệu chưa tải xong thì không có "Copy missing list".
 - [ ] HS: đổi quà khi mất mạng thì quà chưa bị đánh dấu dùng, bấm lại không ra 2 yêu cầu; bài quá hạn có "Back to Home", chỉ nhắc "I need more time" khi còn pass; bấm lại bài giao đang chọn không hỏi.
 - [ ] Điện thoại thật: Dictation đang gõ thì trình phát gọn, chạm Play/lùi không tắt bàn phím; Reading dock không che ô gõ. Đăng ký trúng tên vừa bị lấy: danh sách tự tải lại, email/mật khẩu còn. Admin › Users: app 2026-12-25b, server 2026-12-25a.
+
+## Chuyển sáng/tối hòa màu — app 2026-12-25c (chưa xem trên trình duyệt)
+- [ ] Chrome/Edge/iPhone và một trình duyệt không có View Transitions (Firefox cũ): bấm Light/Dark thấy hòa màu ~0,45s, bấm lại (cả bấm nhanh, bằng chuột và Enter) về đúng màu; mở trang không có hiệu ứng; bật "giảm chuyển động" thì đổi ngay.
+- [ ] Đang mở menu 390px, đang phát audio, đang gõ Writing: đổi theme không mất focus, menu, audio, chữ.
