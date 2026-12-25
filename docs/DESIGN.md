@@ -6,13 +6,13 @@
 
 | Biến | Sáng | Tối | Dùng cho |
 |---|---|---|---|
-| `--bg` | #f2f4f8 | #0f1420 | nền trang |
-| `--surface` / `--surface-2` | #fff / #fff | #171e2e / #1d2538 | thẻ / khối lồng trong khối |
-| `--elev` | #fff | #222c42 | popover, bottom sheet, menu |
-| `--ink` / `--muted` | #14213d / #535e74 | #e7ecf5 / #a6b0c5 | chữ / chữ phụ |
-| `--line` / `--line-2` / `--line-strong` | #d8dee8 / #858fa3 / #c5ccd9 | #2b3550 / #6b7899 / #5d6c95 | viền / viền ô nhập (3:1) / viền rõ |
-| `--accent` / `--accent-ink` | #2347d6 / #fff | #8fa8ff / #0f1420 | nút chính, focus |
-| `--hl` / `--hl-soft` | #ffe45c / #fff3b0 | #f2d264 / #3a3218 | highlight (logo dùng `#ffe928` cố định) |
+| `--bg` | #f2f4f8 | #11121b | nền trang |
+| `--surface` / `--surface-2` | #fff / #fff | #1b1d2a / #242738 | thẻ / khối lồng trong khối |
+| `--elev` | #fff | #2c3044 | popover, bottom sheet, menu |
+| `--ink` / `--muted` | #14213d / #535e74 | #eef0f8 / #b2b6ca | chữ / chữ phụ |
+| `--line` / `--line-2` / `--line-strong` | #d8dee8 / #858fa3 / #c5ccd9 | #353950 / #7b81a1 / #686f93 | viền / viền ô nhập (3:1) / viền rõ |
+| `--accent` / `--accent-ink` | #2347d6 / #fff | #a3b0ff / #11121b | nút chính, focus |
+| `--hl` / `--hl-soft` | #ffe45c / #fff3b0 | #ffd84d / #40361a | highlight (logo dùng `#ffe928` cố định) |
 | `--good` `--good-bg` `--bad` `--bad-bg` `--bad-ink` `--warn` | | | đúng / sai / cảnh báo |
 | `--fill-bg` `--fill-line` | hl-soft + ink | surface-2 + accent | ô điền chỗ trống (không nền vàng ở dark) |
 | `--dis-op` | .5 | .72 | nút disabled |
@@ -20,7 +20,9 @@
 | `--ta/--tal`, `--cc/--ccl` | | | nhận xét Writing TA / CC |
 | `--mk-y/g/p/b` | | | bút tô Reading |
 | `--gold-* --silv-* --brz-*` | | | huy chương (màu riêng đã chốt) |
-| `--sk-l/r/w/s/p/y` | #2563eb #0b7a55 #7442c8 #b1500d #bf2670 #866000 | #82b1ff #5fd3a5 #b9a0ff #f5a766 #f58abc #f2d264 | họ màu: Listening, Reading, Writing, Speaking, hồng, vàng nắng. Chỉ cho icon nhỏ, nền nhạt (`color-mix` 6–15%), tiến độ, số thống kê; không dùng cho đoạn chữ hay nút chính. `--lm-w/l/r/s` trỏ về đây |
+| `--sk-l/r/w/s/p/y` | #2563eb #0b7a55 #7442c8 #b1500d #bf2670 #866000 | #74b8ff #54dfa8 #c4a4ff #ffa866 #ff8fc0 #ffd84d | họ màu: Listening, Reading, Writing, Speaking, hồng, vàng nắng. Chỉ cho icon nhỏ, nền nhạt (`color-mix` 6–15%), tiến độ, số thống kê; không dùng cho đoạn chữ hay nút chính. `--lm-w/l/r/s` trỏ về đây |
+| `--tn-1` / `--tn-2` / `--tn-b` | 7% / 14% / 28% | 13% / 22% / 40% | độ đậm nền nhạt có màu: thẻ / icon, số câu / viền; dùng trong `color-mix`, không viết số % riêng |
+| `--ex` / `--exk` | | | màu kỹ năng của màn làm bài / cùng màu làm chữ nhỏ (CHANGELOG 136) |
 | `--lm-w/l/r/s`, `--lm-amber`, `--you-bg`, `--track`, `--nav`, `--nav-ink` | | | Learning Materials, Leaderboard |
 | `--star`, `--done`, `--more` | | | sao chấm Speaking, nút Done / More time |
 

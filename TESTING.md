@@ -865,3 +865,10 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 - [ ] Đăng nhập admin (hoặc nhập mật khẩu admin một lần) → đóng hẳn trình duyệt, mở lại → Admin › Users vào thẳng, không hỏi.
 - [ ] Mở thêm tab thứ hai → Admin không hỏi. Bấm Sign out → đăng nhập lại mới vào được.
 - [ ] Sau 12 giờ: mở Classes không bật hộp mật khẩu; bấm Admin › Users thì hỏi một lần.
+
+## Màn làm bài có màu + dark mode mới — app 2026-12-25l (chưa xem trên trình duyệt)
+- [ ] Mở một bài Listening, Reading, Writing, Speaking, Dictation ở sáng và tối: mỗi kỹ năng một màu, chữ dễ đọc.
+- [ ] Trả lời vài câu: "x / y answered" tăng, số câu tô đặc; xóa câu trả lời thì giảm. Submit xong: đúng/sai xanh/đỏ như cũ.
+- [ ] Điện thoại 390px: gõ vào ô điền, thanh Submit không che ô; không cuộn ngang.
+- [ ] Reading lesson và Listening lesson: các bước, thanh trên/dưới vẫn dính đúng chỗ.
+- [ ] Dark mode: Home, Library, Dashboard, popup; đổi sáng/tối vẫn mờ dần.

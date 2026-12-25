@@ -690,3 +690,9 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - Server: `admin/unlock` và `staff/unlock` trả cả hai khóa cho admin (nhập một lần).
    - Rà các tab bằng app thật + server thật trong bộ nhớ (5 vai trò, chế độ demo và chế độ thật): không nút nào báo lỗi. Sửa thêm: `demoAsgs()` chỉ có ở demo (lớp thật trùng tên "Class 6.0-A" từng thấy bài mẫu); ngày giao/hạn không đọc được thì không lưu; "Save note", "Add code", "Add materials" khi ô trống có báo.
    - Test: `tests/admin-key.test.js` (7). Chưa xem trên trình duyệt.
+
+136. **Màn làm bài có màu và thanh tiến độ; bảng màu dark mode mới (25/12/2026)** (`APP_VERSION` `2026-12-25l`; không đổi server, rules).
+   - **Màn làm bài**: biến `--ex` = màu kỹ năng của khung (`.exl/.ls/.dlw` Listening, `.player/.rm` Reading, `.wwide` Writing, `.exs` Speaking), `--exk` = cùng màu để làm chữ nhỏ. Đầu bài `exHeadHTML` (icon, tên, số câu / số từ / số bài thu); mỗi câu là một thẻ, số câu có màu và tô đặc khi đã trả lời; đáp án đang chọn, ô điền, bước bài, thanh audio, khung đề Writing, thẻ Speaking, khung kết quả theo màu kỹ năng. Đúng/sai vẫn `--good/--bad` + ✓/✗.
+   - **Tiến độ**: "x / y answered" cạnh nút Submit, dính ở đáy (`.exdock`, `exProgHTML`, `exProg`); nhả ra khi đang gõ trên điện thoại. Writing có thanh số từ tới mức tối thiểu (`#wBar`).
+   - **Dark mode**: nền bớt xanh navy, 4 lớp nền tách rõ hơn, màu nhấn tươi hơn, quầng màu nhẹ ở đầu trang, nút chính chuyển màu xanh-tím. Token mới `--tn-1/-2/-b` = độ đậm của nền nhạt có màu (sáng 7/14/28%, tối 13/22/40%), dùng cho cả Home, Library, menu.
+   - Test: `tests/exercise-ui.test.js`; `tests/contrast.js` kiểm thêm chữ trên nền nhạt của 6 màu. Chưa xem trên trình duyệt.

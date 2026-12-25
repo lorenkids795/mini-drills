@@ -32,5 +32,13 @@ let bad = 0;
   const r = ratio(a, c), ok = r >= min; if (!ok) bad++;
   if (!ok || process.argv.includes('--all')) console.log((ok ? 'ok   ' : 'FAIL ') + th.padEnd(5) + ' ' + ('--' + t).padEnd(14) + ' on ' + ('--' + b).padEnd(12) + ' ' + r.toFixed(2) + ' (need ' + min + ')');
 }));
+// colour tints (--tn-1 card, --tn-2 icon / number): text on the tint, the colour on its own tint, page colour on the solid colour
+const mix = (a, b, p) => a.map((x, i) => x * p + b[i] * (1 - p)), pc = (th, k) => parseFloat(val(th, k)) / 100;
+['light', 'dark'].forEach((th) => ['l', 'r', 'w', 's', 'p', 'y'].forEach((k) => {
+  const c = rgb(val(th, 'sk-' + k)), sf = rgb(val(th, 'surface')), t1 = mix(c, sf, pc(th, 'tn-1')), t2 = mix(c, sf, pc(th, 'tn-2')), t3 = mix(c, t1, pc(th, 'tn-2'));
+  [['ink on card', rgb(val(th, 'ink')), t1], ['ink on chosen', rgb(val(th, 'ink')), t2], ['muted on card', rgb(val(th, 'muted')), t1], ['ink on title band', rgb(val(th, 'ink')), t3], ['colour on card', c, t1], ['colour (--exk) on number', mix(c, rgb(val(th, 'ink')), 0.75), t2], ['surface on colour', sf, c]].forEach(([n, a, b]) => {
+    const x = ratio(a, b), ok = x >= 4.5; if (!ok) bad++; if (!ok || process.argv.includes('--all')) console.log((ok ? 'ok   ' : 'FAIL ') + th + ' --sk-' + k + ' ' + n + ' ' + x.toFixed(2)); });
+}));
+['brand-a', 'brand-b'].forEach((k) => { const x = ratio(rgb(val('dark', 'accent-ink')), rgb(val('dark', k))); if (x < 4.5) { bad++; console.log('FAIL dark button ' + k); } });
 console.log('---- ' + bad + ' failing pair(s)');
 process.exit(bad ? 1 : 0);
