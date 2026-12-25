@@ -41,12 +41,12 @@ function boot(opt) {
   const T = W.__T; T.setU(Object.assign({ cls: '' }, user));
   // press({act, ...}) = a click on a button with these data-*; btn.click() clicks it again (used by the app's confirm box, uiGate)
   const clickOn = (btn) => { const ev = { target: btn, preventDefault() {}, stopPropagation() {}, stopImmediatePropagation() { ev._stop = true; } }; (handlers.click || []).forEach((h) => { if (!ev._stop) h.f(ev); }); };
-  const press = (dataset) => { const btn = { tagName: 'BUTTON', id: '', dataset, disabled: false, attrs: {}, setAttribute(k, v) { this.attrs[k] = v; }, getAttribute(k) { return this.attrs[k] || null; }, closest(s) { return s === '[data-act]' || (dataset._in && String(s).split(',').some((x) => dataset._in.indexOf(x.trim()) >= 0)) ? this : null; } }; // dataset._in = selectors the button is inside (e.g. ['.adnav'])
+  const press = (dataset, attrs) => { const btn = { tagName: 'BUTTON', id: '', dataset, disabled: false, attrs: Object.assign({}, attrs), setAttribute(k, v) { this.attrs[k] = v; }, getAttribute(k) { return this.attrs[k] || null; }, getBoundingClientRect: () => ({ left: 0, top: 0, right: 0, bottom: 0, width: 0, height: 0 }), focus() {}, closest(s) { return s === '[data-act]' || (dataset._in && String(s).split(',').some((x) => dataset._in.indexOf(x.trim()) >= 0)) ? this : null; } }; // dataset._in = selectors the button is inside (e.g. ['.adnav'])
     btn.click = () => clickOn(btn); clickOn(btn); return btn; };
   const fire = (ty) => (target, extra) => { const ev = Object.assign({ target, preventDefault() {}, stopPropagation() {}, stopImmediatePropagation() {} }, extra); (handlers[ty] || []).forEach((h) => h.f(ev)); };
   const flush = async () => { for (let k = 0; k < 3; k++) { await new Promise((r) => setTimeout(r, 5)); for (let i = 0; i < 12; i++) await new Promise((r) => setImmediate(r)); } };
   // the app's confirm box (uiAsk / uiGate): asking() = the open question or '', ok() / cancel() answer it
   const asking = () => { const r = els.uiDlg; return r && r.parentNode && /data-act="ui-ok"/.test(r.innerHTML) ? (r.innerHTML.match(/<h3 id="uiDT">([^<]*)/) || [])[1] || '?' : ''; };
-  return { W, T, el, press, reseed: (n) => vm.runInContext('__rs=' + (n >>> 0) + ';', ctx), change: fire('change'), input: fire('input'), fire: (ty, target, extra) => fire(ty)(target, extra), flush, toast: () => el('toast').textContent, asking, ok: () => press({ act: 'ui-ok' }), cancel: () => press({ act: 'ui-cancel' }) };
+  return { W, T, el, store, press, reseed: (n) => vm.runInContext('__rs=' + (n >>> 0) + ';', ctx), change: fire('change'), input: fire('input'), fire: (ty, target, extra) => fire(ty)(target, extra), flush, toast: () => el('toast').textContent, asking, ok: () => press({ act: 'ui-ok' }), cancel: () => press({ act: 'ui-cancel' }) };
 }
 module.exports = { boot, html, ROOT };

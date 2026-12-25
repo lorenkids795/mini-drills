@@ -34,6 +34,7 @@ function boot(opt) {
   const doc = { readyState: 'complete', documentElement: el('html'), body, head: el('head'), getElementById: el,
     querySelector: (s) => (/^\[data-(pw|pzc|pzt)="([^"]+)"\]$/.test(s) ? el('attr:' + RegExp.$1 + ':' + RegExp.$2) : /^#[\w-]+$/.test(s) ? (exists(s.slice(1)) ? el(s.slice(1)) : null) : /^#adModal \[data-act="(ad-close|ad-ok)"\]$/.test(s) ? el('btn:' + RegExp.$1) : null), querySelectorAll: () => [],
     createElement: () => el('tmp' + Math.random()), addEventListener: (ty, f, c) => { (handlers[ty] = handlers[ty] || []).push({ f, c: !!c }); }, removeEventListener() {}, hidden: false, visibilityState: 'visible' };
+  store['md-akey'] = JSON.stringify({ k: 'admin-key-123', x: Date.now() + 1e6 });
   const W = { document: doc, console: { log() {}, error() {}, warn() {} }, setTimeout: (f, ms) => (ms === 250 || (ms === 150 && opt.check) ? setTimeout(f, 0) : 0), clearTimeout() {}, setInterval: () => 0, clearInterval() {}, requestAnimationFrame: () => 0,
     localStorage: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; }, key: () => null, length: 0 },
     sessionStorage: { getItem: () => 'admin-key-123', setItem() {}, removeItem() {} }, matchMedia: () => ({ matches: false, addEventListener() {}, addListener() {} }), addEventListener() {},

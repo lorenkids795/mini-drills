@@ -65,7 +65,7 @@ const tab = async (page, t) => { await page.click('#tabs [data-act="tab"][data-t
 async function api(page, p, body, admin) {
   return page.evaluate(async ([p, body, admin]) => {
     const h = { 'Content-Type': 'application/json' };
-    if (admin) h['X-Admin-Key'] = sessionStorage.getItem('md-akey') || '';
+    if (admin) h['X-Admin-Key'] = (JSON.parse(localStorage.getItem('md-akey') || 'null') || {}).k || '';
     else { const u = window.firebase && firebase.auth().currentUser; if (u) h.Authorization = 'Bearer ' + (await u.getIdToken()); }
     const r = await fetch('/api/' + p, { method: 'POST', headers: h, body: JSON.stringify(body || {}) });
     let d = {}; try { d = await r.json(); } catch (e) {}

@@ -860,3 +860,8 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 - [ ] Bấm Overview / Homework / Students / Mistakes: đổi tab ngay; bấm tên học sinh: chi tiết hiện bên phải (≥ 1280px) hoặc cuộn tới (điện thoại).
 - [ ] So 1 lớp với tab Classes: số done / missed khớp; bài giao hơn 60 ngày hiện "…", bấm Load older work thì ra ✓ / ✕.
 - [ ] Lọc Class, Student, Month, Year rồi Clear filters; tải trang lúc mạng chậm: thấy Loading, không thấy 0% hay missed.
+
+## Mật khẩu admin 12 giờ — app 2026-12-25k, server 2026-12-25b (chưa xem trên trình duyệt)
+- [ ] Đăng nhập admin (hoặc nhập mật khẩu admin một lần) → đóng hẳn trình duyệt, mở lại → Admin › Users vào thẳng, không hỏi.
+- [ ] Mở thêm tab thứ hai → Admin không hỏi. Bấm Sign out → đăng nhập lại mới vào được.
+- [ ] Sau 12 giờ: mở Classes không bật hộp mật khẩu; bấm Admin › Users thì hỏi một lần.

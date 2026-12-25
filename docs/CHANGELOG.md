@@ -683,3 +683,10 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - **Giao diện**: nút Clear filters; bấm tên lớp để lọc / mở Homework của lớp; "x of y students active"; danh sách "No results yet"; Students ≥ 1280px: bảng trái, chi tiết phải; biểu đồ không phình to trên màn rộng, chữ to hơn trên điện thoại; giữ focus và vị trí cuộn ngang khi dữ liệu tự cập nhật.
    - **Sau QA**: email viết hoa / thường là một người (`nEm`); Homework có đủ trạng thái như tab Classes ("!" còn ô trống, "?" bài cũ chưa kiểm được, Overview đếm "incomplete"); external task cũ không cần attempts nên vẫn kết luận được; `DC` = chỉ mục tạm trong một lần vẽ để tab Homework không quét lại mọi bài cho từng ô.
    - Test: `tests/dashboard.test.js` (10). Chưa xem trên trình duyệt.
+
+135. **Mật khẩu admin giữ đúng 12 giờ; rà mọi tab (25/12/2026)** (`APP_VERSION` `2026-12-25k`, `API_VERSION` `2026-12-25b`; không đổi rules).
+   - **Nguyên nhân**: server giữ `adm:<key>` đủ 12 giờ nhưng trình duyệt cất khóa ở `sessionStorage` (riêng từng tab): mở tab mới / đóng trình duyệt là mất. Giờ `md-akey`, `md-skey` = `{k, x}` trong `localStorage` (`keyGet/keyPut/keyDrop/keysTake`; `keyKeep/keysForget` ở `md-backend.js`), dùng chung mọi tab, xóa khi Sign out, khi bị kết thúc phiên và khi đăng nhập tài khoản khác. Đánh đổi: máy dùng chung phải bấm Sign out.
+   - Mở tab Classes khi khóa đã hết tự bật hộp mật khẩu (tải Google Sheet ngầm): `adminApi(path,body,true)` = không hỏi. Mở khóa ở tab khác thì tab này tự nhận. Hai yêu cầu cùng chờ hộp mật khẩu: trước đây cái đầu bị quên, nút kẹt; giờ chung một hộp (`STFQ.w`).
+   - Server: `admin/unlock` và `staff/unlock` trả cả hai khóa cho admin (nhập một lần).
+   - Rà các tab bằng app thật + server thật trong bộ nhớ (5 vai trò, chế độ demo và chế độ thật): không nút nào báo lỗi. Sửa thêm: `demoAsgs()` chỉ có ở demo (lớp thật trùng tên "Class 6.0-A" từng thấy bài mẫu); ngày giao/hạn không đọc được thì không lưu; "Save note", "Add code", "Add materials" khi ô trống có báo.
+   - Test: `tests/admin-key.test.js` (7). Chưa xem trên trình duyệt.

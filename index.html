@@ -2009,7 +2009,7 @@ body.nav-on .side .tabs button:focus-visible,.sbout:focus-visible{outline-offset
 </div>
 
 <script src="md-config.js?v=2026-11-04b"></script>
-<script src="md-backend.js?v=2026-12-25b"></script>
+<script src="md-backend.js?v=2026-12-25c"></script>
 <script src="md-chart.js?v=2026-11-04b"></script><script src="md-hw.js?v=2026-11-12a"></script>
 <script src="lm-content.js?v=2026-11-04b"></script>
 <script src="lm-engine.js?v=2026-11-04b"></script>
@@ -2031,6 +2031,13 @@ function authHdr(){return idTok().then(function(t){return t?{Authorization:'Bear
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var lsGet=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
 var lsSet=function(k,v){try{localStorage.setItem(k,v)}catch(e){}};
+/* md-akey (admin) / md-skey (staff): {k:key,x:end time}. localStorage, so the 12 hours count for every tab and after the browser was closed;
+   removed on sign-out and at the next sign-in (md-backend.js writes the same form). The server decides if a key is still good. */
+var KEY_MS=43200000,KEYMEM={};
+function keyGet(n){var o=null;try{o=JSON.parse(localStorage.getItem(n)||'null')}catch(e){}o=o||KEYMEM[n];return o&&o.k&&o.x>Date.now()?String(o.k):''}
+function keyPut(n,k){var o={k:k,x:Date.now()+KEY_MS};try{localStorage.setItem(n,JSON.stringify(o));delete KEYMEM[n]}catch(e){try{localStorage.removeItem(n)}catch(x){}KEYMEM[n]=o}} /* KEYMEM: only when storage is blocked, so a sign-out in another tab counts here too */
+function keyDrop(n,k){if(k&&keyGet(n)!==k)return;delete KEYMEM[n];try{localStorage.removeItem(n)}catch(e){}} /* k: only if it is still that key (another tab may have a new one) */
+function keysTake(d){if(d&&d.adminKey)keyPut('md-akey',d.adminKey);if(d&&d.staffKey)keyPut('md-skey',d.staffKey)}
 var pad=function(n){return n<10?'0'+n:''+n};
 var MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 var fmtD=function(ts){var d=new Date(ts);return pad(d.getDate())+'/'+pad(d.getMonth()+1)};
@@ -2400,6 +2407,7 @@ function hwRec(email,id,ok){var r=((ok&&hwSeen)||hwdoneDocs).concat(localHwdone)
 function hwShots(r){var o={};if(r&&r.shot&&r.shot.url)o.x1=r.shot;if(r&&r.shots&&typeof r.shots==='object')Object.keys(r.shots).forEach(function(k){var x=r.shots[k];if(x&&x.url)o[k]=x});return o}
 function hwImg(u){u=String(u||'');return safeImg(u)||(/^\/api\/image\/[A-Za-z0-9_-]{22}$/.test(u)||/^blob:/.test(u)?u:'')}
 function demoAsgs(){
+  if(!DEMO)return []; /* real site: a class that happens to be called "Class 6.0-A" must not get sample homework */
   var wk=thisWk(),pw=shiftWk(wk,-1),out=[];
   CLS.forEach(function(c,ci){
     out.push({id:'demo-'+ci+'-cur',cls:c[1],start:fromISO(wk).getTime(),due:dueOf(wk).getTime(),ex:DEMO_ASG.slice(),demo:true});
@@ -3799,8 +3807,8 @@ function audioUpload(blob,kind,prog){
   });
 }
 
-// Staff key (teachers + admin): sessionStorage md-skey, header X-Staff-Key. When it has ended: "Enter your password to continue".
-function stfKey(){try{return sessionStorage.getItem('md-skey')||''}catch(e){return ''}}
+// Staff key (teachers + admin): keyGet('md-skey'), header X-Staff-Key. When it has ended: "Enter your password to continue".
+function stfKey(){return keyGet('md-skey')}
 function staffApi(path,body){
   if(DEMO)return Promise.reject(new Error('This needs the live site (demo mode).'));
   var go=function(){return adPost(path,body,'',{'X-Staff-Key':stfKey()})};
@@ -3810,10 +3818,12 @@ function staffApi(path,body){
   });
 }
 function staffChk(d){if(!d._ok){var er=new Error(d.error||'Something went wrong. Try again.');er.code=d.code||'';er.status=d._status;throw er}return d}
-var STFQ=null; // the waiting callbacks of the password box
+var STFQ=null; // the open password box: {adm, w:[{ok,no}…]} (everything that waits for it)
+function stfEnd(ok){var q=STFQ,md=$('#stfModal');STFQ=null;if(md)md.remove();if(q)q.w.forEach(function(x){var f=ok?x.ok:x.no;if(f)f()})}
 function staffUnlock(onOk,onNo,adm){
-  STFQ={ok:onOk,no:onNo,adm:!!adm};var old=$('#stfModal');if(old)old.remove();
-  document.body.insertAdjacentHTML('beforeend','<div class="modal" id="stfModal" role="dialog" aria-modal="true" aria-labelledby="stfT"><div class="mbox" style="width:min(420px,100%)"><h3 id="stfT" style="font-size:var(--fs-lg);margin-bottom:8px">'+(adm?'Enter your admin password':'Enter your password to continue')+'</h3><p>'+(adm?'Admin actions need your admin password (it lasts 12 hours).':'Your teacher session has ended. This keeps uploads and the AI tools safe.')+'</p>'+
+  if(STFQ&&$('#stfModal')){STFQ.w.push({ok:onOk,no:onNo});return} /* one box for all of them; it used to forget the first one */
+  STFQ={w:[{ok:onOk,no:onNo}],adm:!!adm};var old=$('#stfModal');if(old)old.remove();
+  document.body.insertAdjacentHTML('beforeend','<div class="modal" id="stfModal" role="dialog" aria-modal="true" aria-labelledby="stfT"><div class="mbox" style="width:min(420px,100%)"><h3 id="stfT" style="font-size:var(--fs-lg);margin-bottom:8px">'+(adm?'Enter your admin password':'Enter your password to continue')+'</h3><p>'+(adm?'Admin actions need your admin password. This browser then remembers it for 12 hours, or until you sign out.':'Your teacher session has ended. This keeps uploads and the AI tools safe.')+'</p>'+
     '<label class="field" for="stfPw">'+(adm?'Admin password':'Password')+'<input id="stfPw" type="password" autocomplete="current-password"></label><p class="msg" id="stfMsg" aria-live="polite" style="color:var(--bad);min-height:1.3em;margin:8px 0 0"></p>'+
     '<div class="actions"><button class="btn pri" type="button" data-act="stf-ok">Continue</button><button class="btn" type="button" data-act="stf-cancel">Cancel</button></div></div></div>');
   var i=$('#stfPw');if(i)i.focus();
@@ -3823,20 +3833,19 @@ function staffUnlockRun(btn){
   if(btn){btn.disabled=true;btn.textContent='Checking…'}
   var adm=!!(STFQ&&STFQ.adm); /* admin unlock (adminApi outside the Admin tab) */
   (adm?adPost('admin/unlock',{password:pw},''):adPost('staff/unlock',{email:U.email,password:pw},'')).then(function(d){
-    if(adm&&d._ok&&d.adminKey){try{sessionStorage.setItem('md-akey',d.adminKey)}catch(e){}AD.locked=false;var q0=STFQ;STFQ=null;var md0=$('#stfModal');if(md0)md0.remove();toast('Admin tools unlocked.');if(q0&&q0.ok)q0.ok();return}
+    if(adm&&d._ok&&d.adminKey){keysTake(d);AD.locked=false;toast('Admin tools unlocked.');stfEnd(true);return}
     if(adm||!d._ok||!d.staffKey){if(btn){btn.disabled=false;btn.textContent='Continue'}if(m)m.textContent=d.error||'Something went wrong. Try again.';return}
-    try{sessionStorage.setItem('md-skey',d.staffKey)}catch(e){}
-    var q=STFQ;STFQ=null;var md=$('#stfModal');if(md)md.remove();toast('Unlocked.');if(q&&q.ok)q.ok();
+    keysTake(d);if(d.adminKey)AD.locked=false;toast('Unlocked.');stfEnd(true);
   },function(e){if(btn){btn.disabled=false;btn.textContent='Continue'}if(m)m.textContent=e.message});
 }
 function audAct(a,t){
   if(recAct(a,t))return true;
   if(a==='stf-ok'){staffUnlockRun(t);return true}
-  if(a==='stf-cancel'){var q=STFQ;STFQ=null;var md=$('#stfModal');if(md)md.remove();if(q&&q.no)q.no();return true}
+  if(a==='stf-cancel'){stfEnd(false);return true}
   return false;
 }
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='stfPw'){e.preventDefault();staffUnlockRun($('#stfModal [data-act="stf-ok"]'))}
-  else if(e.key==='Escape'&&$('#stfModal')){e.preventDefault();e.stopImmediatePropagation();var q=STFQ;STFQ=null;$('#stfModal').remove();if(q&&q.no)q.no()}});
+  else if(e.key==='Escape'&&$('#stfModal')){e.preventDefault();e.stopImmediatePropagation();stfEnd(false)}});
 
 /* ---------- Player ---------- */
 var normT=function(s){return String(s==null?'':s).toLowerCase().replace(/[’‘]/g,"'").replace(/£/g,'').trim().replace(/\s+/g,' ').replace(/\.$/,'')};
@@ -5098,6 +5107,7 @@ function clsDeleteRun(c,btn,L,title){
 }
 function renderAsg(){if(U&&U.role==='assistant')return renderHwa();
   agCollect();
+  if(AD.locked&&keyGet('md-akey'))AD.locked=false; /* unlocked in another tab */
   if(U&&U.adm&&!AD.sheet&&!AD.shErr&&!AD.locked&&!DEMO)adSheetLoad(); // pending classes come from the Sheet
   var cls=classListAll(),h='';
   if(AG.cur&&cls.indexOf(AG.cur)<0){AG.cur=null;AG.sub='list'}
@@ -5125,6 +5135,7 @@ function saveAsg(){
   if(!sd||!dd){msg.textContent='Pick a send date and a deadline.';return}
   var sp=sd.split('-'),dp=dd.split('-'),tp=dt.split(':');
   var start=new Date(+sp[0],+sp[1]-1,+sp[2],0,0).getTime(),due=new Date(+dp[0],+dp[1]-1,+dp[2],+tp[0],+tp[1]).getTime();
+  if(isNaN(start)||isNaN(due)){msg.textContent='Check the send date, the deadline and the time.';return}
   if(due<=start){msg.textContent='The deadline must be after the send date.';return}
   if(!f.id&&due<Date.now()){msg.textContent='This deadline has already passed. Pick a later date or time.';return}
   var X=[],bad=-1;
@@ -6702,7 +6713,7 @@ document.addEventListener('click',function(e){
   if(a==='dclr'){F.course=F.cls=F.stu=F.month=F.year='all';return renderDash()}
   if(a==='dtab'){F.tab=t.dataset.t;return renderDash()}
   if(a==='theme')return themeFade();
-  if(a==='logout'){dropDrafts();U=null;VP=null;showPop();lsSet('md-email','');return showTab('library')}
+  if(a==='logout'){keyDrop('md-akey');keyDrop('md-skey');dropDrafts();U=null;VP=null;showPop();lsSet('md-email','');return showTab('library')}
   if(a==='demo'){$('#lgEmail').value=t.dataset.email;return signIn(t.dataset.email)}
   if(a==='imdone')return imDone(t.dataset.asg);
   if(a==='needtime'){NEEDTIME={};NEEDTIME[t.dataset.asg]=true;PASSCONF=null;return renderLib()}
@@ -8114,7 +8125,7 @@ function xSave(){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-25j'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-25k'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;
@@ -8189,7 +8200,7 @@ function extAct(a,t){
   if(a==='wh-center'){if(!U||U.role!=='student'||!wheelOn())return true;/* staff preview / hidden wheel: no spin */var pc=myProf();doSpin(pc.spins<1);return true}
   if(a==='pr-mat'){
     var add=($('#prMat').value||'').split(/\n/).map(function(l){var i=l.lastIndexOf(',');return i>0?{id:'p'+Date.now()+Math.floor(Math.random()*999),kind:'mat',tier:2,label:l.slice(0,i).trim(),url:l.slice(i+1).trim()}:null}).filter(function(x){return x&&x.label&&/^https?:\/\//.test(x.url)});
-    if(add.length){t.disabled=true;savePrizes(prizeList().concat(add),function(){t.disabled=false})}return true;
+    if(add.length){t.disabled=true;savePrizes(prizeList().concat(add),function(){t.disabled=false})}else toast('Add one line per material: name, link');return true;
   }
   if(a==='pr-add'){
     var kind=$('#prType').value,tier=+$('#prTier').value,lb=($('#prName').value||'').trim(),url=($('#prLink').value||'').trim(),cu=(($('#prCustom')||{}).value||'').trim();
@@ -8206,7 +8217,7 @@ function extAct(a,t){
     savePrizes(L0.filter(function(x){return x.id!==t.dataset.id}));return true}
   if(a==='pr-reset'){savePrizes(PRIZE0.slice());return true}
   if(a==='pr-code'){
-    var code=($('#prCode').value||'').trim(),kind=$('#prKind').value;if(!code)return true;
+    var code=($('#prCode').value||'').trim(),kind=$('#prKind').value;if(!code){toast('Type the voucher code first.');return true}
     var rec={kind:kind,code:code,to:'',ts:Date.now()};
     t.disabled=true;saveDoc(function(){return dbh.collection('codes').add(rec)},function(){if(!dbh)localCodes.push(rec);toast('Code added.');renderPrize()},function(){t.disabled=false});
     return true;
@@ -9422,11 +9433,15 @@ function adPost(path,body,key,more){
     return r.json().catch(function(){return {_nojson:true}}).then(function(d){d._status=r.status;d._ok=r.ok;return d})
   },function(){throw new Error('No connection. Check your internet and try again.')});
 }
-// Every admin call goes through here. Demo: local fake data. Real site: X-Admin-Key from the admin login (sessionStorage).
+// Every admin call goes through here. Demo: local fake data. Real site: X-Admin-Key from the admin login (keyGet).
+// again = this is the retry, or a load in the background: never open the password box by itself
 function adminApi(path,body,again){
   if(DEMO)return new Promise(function(ok,no){setTimeout(function(){try{ok(demoAdminRun(path,body||{}))}catch(e){no(e)}},250)});
-  var key='';try{key=sessionStorage.getItem('md-akey')||''}catch(e){}
+  var key=keyGet('md-akey');
   return adPost(path,body,key).then(function(d){
+    if(d._status===401&&d.needUnlock){
+      if(key&&keyGet('md-akey')&&keyGet('md-akey')!==key)return adminApi(path,body,again); /* another tab was unlocked in the meantime */
+      if(key)keyDrop('md-akey',key)}
     /* outside the Admin tab (e.g. Create > Dictation): ask for the admin password here, then retry once */
     if(d._status===401&&d.needUnlock&&TAB!=='admin'&&!again){AD.locked=true;return new Promise(function(ok,no){staffUnlock(function(){adminApi(path,body,true).then(ok,no)},function(){no(new Error(d.error))},true)})}
     if(d._status===401&&d.needUnlock){AD.locked=true;AD.modal=null;if(TAB==='admin')renderAdmin();throw new Error(d.error)}
@@ -9440,7 +9455,7 @@ function adUnlock(btn){
   var pw=($('#adUnPw')||{}).value||'';if(!pw){adSay('Enter your admin password.');return}
   adBusy(btn,true);adSay('');
   var p=DEMO?adminApi('admin/unlock',{}):adPost('admin/unlock',{password:pw},'').then(function(d){if(!d._ok||!d.adminKey)throw new Error(d.error||'Something went wrong. Try again.');return d});
-  p.then(function(d){try{sessionStorage.setItem('md-akey',d.adminKey)}catch(e){}AD.locked=false;AD.users=null;AD.loadErr='';AD.err='';toast('Admin tools unlocked.');renderAdmin()},
+  p.then(function(d){keysTake(d);AD.locked=false;AD.users=null;AD.loadErr='';AD.err='';toast('Admin tools unlocked.');renderAdmin()},
     function(e){adBusy(btn,false);adSay(e.message)});
 }
 function adBusy(btn,on,lbl){if(!btn)return;if(on){btn.setAttribute('data-lbl',btn.textContent);btn.disabled=true;btn.textContent=lbl||'Saving…'}else{btn.disabled=false;if(btn.getAttribute('data-lbl'))btn.textContent=btn.getAttribute('data-lbl')}}
@@ -9450,7 +9465,7 @@ var adAgain=false;
 function adLoad(force){
   // a forced reload while another load runs: run once more afterwards (the running one may be older than the change)
   if(adLoading){if(force)adAgain=true;return adLoading}if(AD.users&&!force)return Promise.resolve();
-  adLoading=adminApi('admin/users',{}).then(function(d){AD.users=d.users||[];AD.me=d.me||U.email;AD.ver=d.ver||'';AD.loadErr=''},
+  adLoading=adminApi('admin/users',{},true).then(function(d){AD.users=d.users||[];AD.me=d.me||U.email;AD.ver=d.ver||'';AD.loadErr=''},
     function(e){if(!AD.locked)AD.loadErr=e.message||'Something went wrong.'}).then(function(){adLoading=null;if(adAgain){adAgain=false;adLoad(true);return}if(TAB==='admin')renderAdmin()});
   return adLoading;
 }
@@ -9541,6 +9556,7 @@ function adAiTestRun(){
 function renderAdmin(){
   adMenuClose(false);var el=$('#v-admin');if(!U||!U.adm){el.innerHTML='';return}
   var subs=[['guide','Guide'],['users','Users'],['teachers','Teachers'],['students','Students'],['sheet','Google Sheet'],['xp','XP'],['season','Season'],['aitest','AI test'],['rdcheck','Reading check'],['samples','Library samples'],['vouchers','Voucher check'],['assist','Assistants'],['me','My account']];
+  if(AD.locked&&keyGet('md-akey')){AD.locked=false;AD.loadErr='';AD.shErr=''} /* unlocked in another tab (a refused key is dropped by adminApi) */
   var needList=AD.sub==='users'||AD.sub==='teachers';
   if(needList&&!AD.locked&&!AD.users&&!AD.loadErr)adLoad();
   if(AD.sub==='sheet'&&!AD.locked&&!AD.sheet&&!AD.shErr)adSheetLoad();
@@ -9572,7 +9588,7 @@ function adWhen(ts){if(!ts)return '—';var d=new Date(ts);return pad(d.getHours
 var adShBusy=false;
 function adSheetLoad(){
   if(adShBusy)return;adShBusy=true;
-  adminApi('admin/sheet',{op:'get'}).then(function(d){AD.sheet=d;AD.shErr=''},function(e){if(!AD.locked)AD.shErr=e.message||'Something went wrong.'}).then(function(){adShBusy=false;if(TAB==='admin')renderAdmin();else if(TAB==='asg'&&!AG.cur)renderAsg()});
+  adminApi('admin/sheet',{op:'get'},true).then(function(d){AD.sheet=d;AD.shErr=''},function(e){if(!AD.locked)AD.shErr=e.message||'Something went wrong.'}).then(function(){adShBusy=false;if(TAB==='admin')renderAdmin();else if(TAB==='asg'&&!AG.cur)renderAsg()});
 }
 function adSheetHTML(){
   var s=AD.sheet,op=AD.shOpen||{};
@@ -9599,7 +9615,7 @@ function adSheetHTML(){
   return '<div class="admsheet"><div class="assplit">'+con+reg+'</div>'+det+'</div>';
 }
 function adUnlockHTML(){
-  return '<div class="sec" style="max-width:560px"><h3>Enter your admin password to continue</h3><p class="sub">The admin tools ask for your password again after 12 hours or in a new browser tab. You stay signed in to the app.</p>'+
+  return '<div class="sec" style="max-width:560px"><h3>Enter your admin password to continue</h3><p class="sub">This browser remembers it for 12 hours, in every tab, or until you sign out. You stay signed in to the app.</p>'+
     '<div class="form-row" style="padding-block:6px"><label class="field" for="adUnPw">Admin password<input id="adUnPw" type="password" autocomplete="current-password"></label><button class="btn pri" type="button" data-act="ad-unlock">Continue</button></div></div>';
 }
 function adListState(){
@@ -9829,7 +9845,7 @@ function hwaAct(a,t){if(a.indexOf('hwa-')!==0)return false;
   if(a==='hwa-copy'){var id=t.dataset.id,mode=HWA.rep.mode;HWA.msg='Refreshing…';renderHwa();
     hwaLoad(function(){var R=hwaReport(id,mode);if(!R||R.empty){HWA.msg='After refreshing, nobody is on this list any more. Nothing was copied.';renderHwa();return}hwaCopy(R.text)});return true}
   if(a==='hwa-stu'){HWA.stu=HWA.stu===t.dataset.k?null:t.dataset.k;renderHwa();return true}
-  if(a==='hwa-note'){var ta=$('#hwaNote'),k=t.dataset.k,raw=ta?ta.value:'',tx=raw.trim();if(!tx||HWA.busy[k])return true;
+  if(a==='hwa-note'){var ta=$('#hwaNote'),k=t.dataset.k,raw=ta?ta.value:'',tx=raw.trim();if(HWA.busy[k])return true;if(!tx){toast('Write the note first.');if(ta)ta.focus();return true}
     HWA.draft[k]=raw;HWA.busy[k]=true;t.disabled=true;t.textContent='Saving…';var box=HWA.draft;
     hwaApi('hwa/note',{key:k,text:tx}).then(function(d){delete HWA.busy[k];if(box[k]===raw){delete box[k];var f=$('#hwaNote');if(f&&f.value===raw)f.value=''}HWA.data.notes=HWA.data.notes||{};HWA.data.notes[k]={status:d.status,notes:d.notes};renderHwa();toast('Note saved.')},
       function(e){delete HWA.busy[k];HWA.err=e.message;renderHwa();toast(e.message)});return true}

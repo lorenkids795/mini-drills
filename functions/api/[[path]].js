@@ -515,7 +515,7 @@ async function staffEmail(env, request) {
   return who && who.role === 'teacher' ? em : '';
 }
 const staffLocked = () => json({ error: 'Your session ended. Enter your password to continue.', needUnlock: true }, 401);
-// POST /api/staff/unlock { email, password } -> { staffKey }
+// POST /api/staff/unlock { email, password } -> { staffKey, adminKey? } (the admin gets both: one password, one question)
 async function staffUnlock(env, body, ip) {
   const email = normEmail(body.email);
   if (!emailOk(email)) return fail('Enter a valid email.');
@@ -527,7 +527,9 @@ async function staffUnlock(env, body, ip) {
   if (off) return fail(OFF_MSG[off], 403);
   const who = await roleOf(env, email);
   if (!who || who.role !== 'teacher') return fail('Only teachers can do this.', 403);
-  return json({ staffKey: await newStaffKey(env, email) });
+  const res = { staffKey: await newStaffKey(env, email) };
+  if (who.adm) res.adminKey = await newAdminKey(env, email);
+  return json(res);
 }
 
 /* ---------- audio files (recordings, voice feedback, lesson audio) ---------- */
@@ -1115,7 +1117,7 @@ async function adminUnlock(env, body, ip) {
   const st = await checkPassword(env, ad, String(body.password || ''), ip);
   if (st === 'locked') return fail('Too many tries. Wait 15 minutes and try again.', 429);
   if (st !== 'ok') return fail('Wrong admin password.', 401);
-  return json({ adminKey: await newAdminKey(env, ad) });
+  return json({ adminKey: await newAdminKey(env, ad), staffKey: await newStaffKey(env, ad) });
 }
 
 // What the admin sees about the Sheet: columns found, 5 first rows, and per class who has not registered yet.
@@ -1228,7 +1230,7 @@ async function rosterRow(env, email) {
 }
 
 // Shown in Admin → Users, so the admin can see that the latest functions/ folder is deployed. Change it with each server update.
-const API_VERSION = '2026-12-25a';
+const API_VERSION = '2026-12-25b';
 
 async function adminKick(env, body) {
   const email = normEmail(body.email);

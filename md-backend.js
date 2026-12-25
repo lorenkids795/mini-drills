@@ -1,7 +1,7 @@
 // Adapter: gives the app the same window.claude.use('db') API, backed by Firebase.
 // Login is NOT Google. Everyone uses email + password through /api, which returns a Firebase custom token.
 // window.MD_USER = { name, email, role, adm } comes from the token claims (the app takes the role from here).
-// The admin also gets an adminKey at login, kept in sessionStorage 'md-akey' for /api/admin/* (see adminApi in index.html).
+// The admin also gets an adminKey at login, kept for its 12 hours in localStorage 'md-akey' {k, x} (same form as keyPut in index.html) for /api/admin/* (see adminApi in index.html).
 // Every 10 minutes (and at start) it asks /api/status whether the account was paused or its email changed.
 (function () {
   var C = window.MD_CONFIG || {};
@@ -86,10 +86,16 @@
       });
     }, function () { throw new Error('No connection. Check your internet and try again.'); });
   }
+  // k = '' : forget it (sign-out, or an account without this key). The sessionStorage copies of older versions are removed too.
+  function keyKeep(n, k) {
+    try { sessionStorage.removeItem(n); } catch (e) {}
+    try { if (k) localStorage.setItem(n, JSON.stringify({ k: k, x: Date.now() + 43200000 })); else localStorage.removeItem(n); } catch (e) {}
+  }
+  function keysForget() { keyKeep('md-akey', ''); keyKeep('md-skey', ''); }
   function enter(res) {
-    try { if (res.adminKey) sessionStorage.setItem('md-akey', res.adminKey); else sessionStorage.removeItem('md-akey'); } catch (e) {}
+    keyKeep('md-akey', res.adminKey);
     // teachers and admin: staffKey for /api/audio (feedback, lesson) and the staff AI tools (see staffApi in index.html)
-    try { if (res.staffKey) sessionStorage.setItem('md-skey', res.staffKey); else sessionStorage.removeItem('md-skey'); } catch (e) {}
+    keyKeep('md-skey', res.staffKey);
     return ready.then(function (fb) { return fb.auth().signInWithCustomToken(res.token); });
   }
 
@@ -317,7 +323,7 @@
     cu.getIdToken().then(function (tok) { return fetch(API + '/status', { headers: { Authorization: 'Bearer ' + tok } }); }).then(function (r) { return r.json(); }).then(function (d) {
       var why = d && d.moved ? 'moved' : d && d.off ? 'off' : d && d.kicked ? 'kicked' : '';
       if (!why) return;
-      try { sessionStorage.setItem('md-ended', why); sessionStorage.removeItem('md-akey'); sessionStorage.removeItem('md-skey'); localStorage.removeItem('md-email'); } catch (e) {}
+      try { keysForget(); sessionStorage.setItem('md-ended', why); localStorage.removeItem('md-email'); } catch (e) {}
       fb.auth().signOut().then(function () { location.reload(); });
     }, function () { /* offline: try again next time */ });
   }
@@ -339,7 +345,7 @@
             // the account) or an unknown role never starts the app as a student; it signs out and says why
             var cr = String(t.claims.role || ''), KNOWN = { teacher: 1, assistant: 1, student: 1 };
             var end = function (why) {
-              try { sessionStorage.setItem('md-ended', why); sessionStorage.removeItem('md-akey'); sessionStorage.removeItem('md-skey'); localStorage.removeItem('md-email'); } catch (e) {}
+              try { keysForget(); sessionStorage.setItem('md-ended', why); localStorage.removeItem('md-email'); } catch (e) {}
               fb.auth().signOut().then(function () { location.reload(); });
             };
             var go = function (tmpPw) {
@@ -376,7 +382,7 @@
       document.addEventListener('click', function (ev) {
         var t = ev.target.closest && ev.target.closest('[data-act="logout"],#btnLogout,.logout');
         if (t) {
-          try { localStorage.removeItem('md-email'); sessionStorage.removeItem('md-akey'); sessionStorage.removeItem('md-skey'); } catch (e) {}
+          try { keysForget(); localStorage.removeItem('md-email'); } catch (e) {}
           fb.auth().signOut().then(function () { location.reload(); });
         }
       }, true);
