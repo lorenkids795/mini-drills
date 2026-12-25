@@ -702,3 +702,9 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - **Daily practice** (`.dyq`, `dyStepsHTML`, `dyQHTML`): đầu bài có icon màu và vạch từng câu; từ cần hỏi hiện lớn giữa màn hình; đáp án A/B/C là ô lớn, máy tính xếp nhiều cột, điện thoại 1 cột; chỗ cho nút Next chừa sẵn nên đáp án không xê dịch; màn kết quả to hơn.
    - **Flashcards review, Error Notebook review**: thẻ rộng 960px, cao theo màn hình, từ và câu to hơn.
    - Test: `tests/daily-ui.test.js`. Chưa xem trên trình duyệt.
+
+138. **Hiệu ứng khi chuyển màn ở mọi nơi (25/12/2026)** (`APP_VERSION` `2026-12-25n`; không đổi server, rules).
+   - Trước đây chỉ đổi tab có hiệu ứng ngắn; mở bài, quay lại, câu / bước tiếp theo thì đổi tức thì. Nay mọi nút trong `SCR_ACT` (tab, mở/rời bài, Daily, Next, bước bài, Flashcards, Error Notebook, Library, Classes, Dashboard, Admin) đi qua `scrGo`: màn cũ mờ dần sang màn mới (View Transitions, .32s), nội dung mới trượt nhẹ; quay lại thì trượt ngược. Trình duyệt cũ: chỉ màn mới hiện dần.
+   - Cách làm: listener `click` ở `window` giữ lần bấm, trình duyệt chụp màn cũ, rồi gửi lại đúng lần bấm đó một lần; bấm đúp không chạy hai lần; nút vừa bị vẽ lại thì bấm vào bản mới của nó. Lần bấm do `uiGate` tạo ra không bị giữ.
+   - Thiết bị bật "giảm chuyển động": đổi ngay như trước.
+   - Test: `tests/screen-transition.test.js`. Chưa xem trên trình duyệt.

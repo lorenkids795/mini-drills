@@ -44,8 +44,8 @@ Thang `--sp-1 4px · --sp-2 8px · --sp-3 12px · --sp-4 16px · --sp-5 24px · 
 ## Chuyển động và bóng (12/2026, spec docs/specs/2026-12-24-ui-polish.md)
 Token: `--t-fast .12s · --t-med .18s · --t-slow .24s`, `--ease cubic-bezier(.2,.7,.2,1)`, `--sh-1` (thẻ đứng yên), `--sh-2` (hover, toast), `--edge` (viền sáng 1px ở tối), `--ring` (quầng ô nhập), `--brand-a/--brand-b` (chỉ trang trí). Khai báo ở `:root`, dark media và `:root[data-theme="dark"]`.
 Quy tắc:
-1. Hiệu ứng vào màn hình chỉ chạy khi `showTab` đổi màn (`uxEnter`, 400 ms). Không chạy khi dữ liệu cập nhật (`refreshLive` gọi `uxStop`), không ở màn làm bài, không ở popup vẽ lại liên tục.
-2. Không animate nội dung ở màn làm bài (Reading, Listening, Writing, Dictation player).
+1. **Mọi lần đổi màn đều có hiệu ứng** (yêu cầu người dùng, CHANGELOG 138): nút đổi màn phải có tên trong `SCR_ACT` (1 = đi tới, -1 = quay lại); `scrGo` hòa màn cũ sang màn mới .32s, nội dung mới trượt nhẹ 14–16px. Không gọi hiệu ứng khi dữ liệu tự cập nhật.
+2. Trong lúc làm bài, nội dung đứng yên: chọn đáp án, gõ, hiện đúng/sai không animate; chỉ sang câu / bước / bài khác mới có hiệu ứng.
 3. Mọi chuyển động nằm trong `@media (prefers-reduced-motion:no-preference)`; keyframe dùng `backwards`, không `forwards`/`both`, và không phần tử nào có `opacity:0` sẵn.
 4. Đổi sáng/tối: `themeFade()` hòa màu cả trang .45s (View Transitions, dự phòng `html.thfade`); không gọi thẳng `applyTheme` từ nút bấm.
 

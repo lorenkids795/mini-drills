@@ -1958,6 +1958,14 @@ body.nav-on .side .tabs button:focus-visible,.sbout:focus-visible{outline-offset
   .ux-in .hw:nth-child(n+5),.ux-in .rs:nth-child(n+4),.ux-in .tile:nth-child(n+4){animation-delay:120ms}
   .ux-in .prog i,.ux-in .bar i{transform-origin:left;animation:uxGrow .28s var(--ease) 60ms backwards}
   .ux-in .rs-bars .rb{transform-origin:bottom;animation:uxGrowY .28s var(--ease) 60ms backwards}
+  /* every change of screen (scrGo): the old screen fades out while the new one fades in and settles; back = it settles from above.
+     .scr-f = browsers without View Transitions: only the new screen fades in */
+  @keyframes scrIn{from{transform:translateY(16px)}}
+  @keyframes scrBack{from{transform:translateY(-14px)}}
+  .scr-in{animation:scrIn .38s var(--ease) backwards}.scr-in.scr-b{animation-name:scrBack}
+  .scr-in.scr-f{animation:scrIn .38s var(--ease) backwards,uxFade .3s ease backwards}.scr-in.scr-f.scr-b{animation-name:scrBack,uxFade}
+  html.scrvt::view-transition-old(root),html.scrvt::view-transition-new(root){animation-duration:.32s}
+  html.scrvt::view-transition{pointer-events:none}
   /* overlays drawn once (not redrawn by live data) */
   #uiDlg .modal,.msbg{animation:uxFade var(--t-med) ease backwards}
   #uiDlg .mbox,.fxpop{animation:uxRise var(--t-med) var(--ease) backwards}
@@ -6700,6 +6708,41 @@ function themeFade(){
   }
   h.classList.add('thfade');draw();clearTimeout(THTIMER);THTIMER=setTimeout(function(){h.classList.remove('thfade')},500);
 }
+/* Change of screen with a transition. A click on one of these buttons is held for a moment, the browser keeps a picture of the old screen,
+   then the same click is sent again and draws the new one (scrGo). Listens on window, so it runs before every other click handler.
+   A click made by the app itself (uiGate after "OK") is never held, only the new screen is animated. */
+var SCR_ACT={tab:1,nav:1,next:1,retry:1,dstart:1,dnext:1,dback:-1,'dy-sfin':1,'dy-fin':1,'en-home':1,'en-rv':1,'en-grp':1,'en-next':1,'en-rvend':-1,'lib-tab':1,'lm-open':1,'lm-back':-1,'lu-go':1,'u0-go':1,
+  'rv-start':1,'rv-flip':1,'rv-yes':1,'rv-no':1,'rv-end':-1,'ls-next':1,'rm-next':1,'w-new':1,'w-view':-1,'sp-new':1,dtab:1,'cls-open':1,'cls-back':-1,'cls-set':1,'ad-sub':1,
+  'asg-new':1,'asg-edit':1,'asg-cancel':-1,'hwa-new':1,'hwa-edit':1,'hwa-cancel':-1,dcls:1,'ls-retry':1,'rm-retry':1,'rm-restart':1};
+var SCRON=false,SCRT=0,SCREL=null;
+function scrStop(){clearTimeout(SCRT);if(SCREL)['scr-in','scr-f','scr-b'].forEach(function(c){SCREL.classList.remove(c)});SCREL=null}
+function scrPlay(dir,vt){
+  scrStop();if(PV||$('#uiDlg .modal'))return; /* a question was opened instead of a new screen, or the change is inside the Create preview */
+  var el=$$('section[id^="v-"]').filter(function(x){return !x.hidden})[0];if(!el)return;
+  void el.offsetWidth;el.classList.add('scr-in');if(!vt)el.classList.add('scr-f');if(dir<0)el.classList.add('scr-b');
+  SCREL=el;SCRT=setTimeout(scrStop,450);
+}
+/* the same button after a live redraw replaced it */
+function scrFind(t){if(document.contains(t))return t;var k=JSON.stringify(t.dataset);return $$('[data-act="'+t.dataset.act+'"]').filter(function(x){return JSON.stringify(x.dataset)===k})[0]||null}
+function scrGo(t,dir){
+  var h=document.documentElement,v,vt=!!document.startViewTransition&&t.dataset.act.indexOf('en-')!==0; /* Error Notebook: at once, or an iPhone does not open the keyboard for the answer box */
+  function run(){var b=scrFind(t);if(!b)return;SCRON=true;try{b.click()}finally{SCRON=false}scrPlay(dir,vt)}
+  function end(){if(SCRV===v)h.classList.remove('scrvt')}
+  function quiet(){}
+  if(!vt)return run();
+  h.classList.add('scrvt');v=SCRV=document.startViewTransition(run);
+  if(v&&v.ready)v.ready.then(quiet,quiet);if(v&&v.finished)v.finished.then(end,end);
+}
+var SCRV=null;
+if(window.addEventListener)window.addEventListener('click',function(e){
+  var t=e.target&&e.target.closest&&e.target.closest('[data-act]'),dir=t&&SCR_ACT[t.dataset.act];
+  if(!dir||SCRON||t.disabled||!U)return;
+  if(t.dataset.act==='nav'&&!t.dataset.ex)dir=-1;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(!e.isTrusted){Promise.resolve().then(function(){scrPlay(dir,false)});return}
+  if(e.button||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  e.preventDefault();e.stopImmediatePropagation();scrGo(t,dir);
+},true);
 function curDark(){var t=document.documentElement.getAttribute('data-theme');if(t)return t==='dark';return !!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)}
 // Admin: everything (Students and XP live inside Admin). Teacher: only their classes (see myCls). Student: unchanged.
 var HWA_TABS={hwa:'overview','hwa-asg':'assign','hwa-miss':'missing','hwa-watch':'watch'};
@@ -6974,7 +7017,7 @@ document.addEventListener('keydown',function(e){
   if(CV&&U&&CV.i<CV.q.length&&(e.key===' '||e.key==='Backspace')&&!/INPUT|TEXTAREA|SELECT/.test((e.target&&e.target.tagName)||'')&&((TAB==='cards'&&CV.where==='tab')||(TAB==='library'&&NAV.daily==='review'))){
     e.preventDefault();
     if(e.repeat)return;
-    if(e.key===' '){if(!CV.flip){CV.flip=true;rerenderReview()}return}
+    if(e.key===' '){if(!CV.flip){CV.flip=true;rerenderReview();scrPlay(1,false)}return}
     bsPress(); // works before and after the card is turned over
     return;
   }
@@ -7149,10 +7192,10 @@ function rerenderReview(){if(CV&&CV.where==='daily')renderLib();else renderCards
 var BS_GAP=300,bsT=null,bsCard=-1;
 function bsClear(){if(bsT){clearTimeout(bsT);bsT=null}bsCard=-1}
 function bsPress(){
-  if(bsT&&bsCard===CV.i){bsClear();rvRate(false);return}
+  if(bsT&&bsCard===CV.i){bsClear();rvRate(false);scrPlay(1,false);return}
   bsClear();bsCard=CV.i;
   var fb=$('.fcard .btn.good');if(fb)fb.classList.add('kpress');
-  bsT=setTimeout(function(){var i=bsCard;bsT=null;bsCard=-1;if(CV&&CV.i===i&&CV.i<CV.q.length)rvRate(true)},BS_GAP);
+  bsT=setTimeout(function(){var i=bsCard;bsT=null;bsCard=-1;if(CV&&CV.i===i&&CV.i<CV.q.length){rvRate(true);scrPlay(1,false)}},BS_GAP);
 }
 function rvRate(ok){
   if(!CV||CV.i>=CV.q.length)return;bsClear();
@@ -8256,7 +8299,7 @@ function xSave(){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-25m'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-25n'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;
