@@ -40,7 +40,7 @@ Thang `--sp-1 4px · --sp-2 8px · --sp-3 12px · --sp-4 16px · --sp-5 24px · 
 - Nút: tối đa 1 nút nền đặc (CTA) mỗi vùng; phụ = viền `.btn.sm`; xóa/gỡ = `.btn.bad`/link, đặt xa CTA.
 
 ## Chuyển động và bóng (12/2026, spec docs/specs/2026-12-24-ui-polish.md)
-Token: `--t-fast .12s · --t-med .18s · --t-slow .24s`, `--ease cubic-bezier(.2,.7,.2,1)`, `--sh-1` (thẻ đứng yên), `--sh-2` (hover, toast), `--edge` (viền sáng 1px ở tối), `--ring` (quầng ô nhập), `--brand-a/--brand-b` (chỉ trang trí), `--nav-mark` (vạch tab đang chọn: vàng sáng, xanh ở tối). Khai báo ở `:root`, dark media và `:root[data-theme="dark"]`.
+Token: `--t-fast .12s · --t-med .18s · --t-slow .24s`, `--ease cubic-bezier(.2,.7,.2,1)`, `--sh-1` (thẻ đứng yên), `--sh-2` (hover, toast), `--edge` (viền sáng 1px ở tối), `--ring` (quầng ô nhập), `--brand-a/--brand-b` (chỉ trang trí). Khai báo ở `:root`, dark media và `:root[data-theme="dark"]`.
 Quy tắc:
 1. Hiệu ứng vào màn hình chỉ chạy khi `showTab` đổi màn (`uxEnter`, 400 ms). Không chạy khi dữ liệu cập nhật (`refreshLive` gọi `uxStop`), không ở màn làm bài, không ở popup vẽ lại liên tục.
 2. Không animate nội dung ở màn làm bài (Reading, Listening, Writing, Dictation player).
@@ -48,6 +48,7 @@ Quy tắc:
 4. Đổi sáng/tối: `themeFade()` hòa màu cả trang .45s (View Transitions, dự phòng `html.thfade`); không gọi thẳng `applyTheme` từ nút bấm.
 
 ## Component dùng chung
+Menu bên (`.side`): không khung, không khối đen; mục đang mở = nền nhạt màu của chính nó (13%) + icon tô đặc; mọi trạng thái cùng độ đậm chữ để không xê dịch. `tabsDraw` chỉ đổi `aria-selected` khi danh sách tab không đổi.
 Nhãn trạng thái (`#status`, `setStatus`): chỉ "Up to date" khi server xác nhận; "Not sent yet" ở Home cho bài đang chờ gửi; "Not synced" khi đọc từ cache; thanh `#netBar` (role=alert, nút Reload) sau 12 giây chưa có dữ liệu.
 `.btn` (`.sm`, `.sec`, `.bad`, `.iconbtn`; cao ≥ 40px, cảm ứng ≥ 44px) · `.pill` (`.role`, `.tst`, `.pend`) · `.seg` (nút liền) · `.lucard` · `.essay` (bài viết) · `.modal`/`.mbox` (`#pwModal` = popup đổi mật khẩu học sinh, 420px, 390px toàn màn hình) · `.banner.pwnote` (lời nhắc đổi mật khẩu ở Home, nút `.btn.sm` không `.pri`, × `.iconbtn`) · `#uiDlg` (hộp xác nhận chung `uiAsk`/`uiGate`) · `.msheet` (bottom sheet) · `.fxpop` (popover) · icon SVG nét (`ICO_EDIT`, `ICO_DEL`, `ICO_SPK`, `ICO_GEAR`, `ICO_FLAME`, `SKSVG`, `DICO`, `LM_ICO`).
 

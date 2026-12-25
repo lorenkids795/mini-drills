@@ -16,4 +16,5 @@ assert.ok(/id="wText"/.test(src) && /class="wsplit"/.test(src));
 const w = Object.keys(B.T).length && ['w1', 'w2', 'w3'].map((id) => { try { return B.T.EXOF(id); } catch (e) { return null; } }).filter((e) => e && e.kind === 'writing')[0];
 if (w) { B.T.NAV(w.id); try { B.T.renderWriting(w, '', ''); } catch (e) { if (!/getElement|null/.test(String(e))) throw e; } h = B.el('libBody').innerHTML; balanced(h, 'Writing ' + w.id); assert.ok(h.includes('id="wText"')); console.log('checked', w.id, 'task 1 panel:', !!B.T.t1On(w)); }
 assert.ok(/\.app\{max-width:1600px/.test(html));
+assert.ok(/html:has\(body\.nav-on\)\{scrollbar-gutter:stable\}/.test(html), 'the sidebar does not move when a page has no scrollbar');
 console.log('wide-layout: OK');

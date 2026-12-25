@@ -851,3 +851,5 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 - [ ] Home HS ≥1280px: hai cột cân, không tràn (cả lúc còn bài và hết bài, có/không banner đổi mật khẩu); 4 ô Recent ở ≥1500px đọc đủ chữ.
 - [ ] Writing (viết, xem lại, Task 1 có overview, preview trong Create): đề dài cuộn được hết trong cột dính, biểu đồ đọc rõ, phần sửa lỗi AI không bị dòng quá dài.
 - [ ] Listening/Dictation/lesson ở 1920px: đáp án 2 cột thẳng hàng, dòng chữ không quá dài; Settings, Flashcards, Error Notebook, Marking, Admin không bị kéo giãn xấu; 390px như cũ.
+- [ ] Máy tính ≥ 1024px: bấm lần lượt mọi tab (trang dài như Home, trang ngắn như Inventory, Settings): menu bên trái không xê dịch.
+- [ ] Menu bên trái, sáng và tối, máy tính và ngăn kéo điện thoại: mục đang chọn có nền nhạt + icon đặc, đổi tab màu chuyển mượt, bấm ☰ đóng/mở không giật, đăng xuất rồi vào vai khác menu đúng mục.

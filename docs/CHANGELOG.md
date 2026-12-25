@@ -665,3 +665,7 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - **≥ 1280px**: Home chia 2 cột bài về nhà | Daily practice (`.hgrid`, có bài thì 3:2, hết bài thì 1:1); Writing chia đề bên trái (dính khi cuộn) | bài viết bên phải (`.wwide .wsplit .wtsk .wans`), cả lúc viết và lúc xem lại; Task 1 có bảng overview giữ 2 cột cũ; đáp án trắc nghiệm Listening xếp 2 cột. **≥ 1500px**: Recent results 4 ô một hàng.
    - Dưới 1280px không chia cột; điện thoại như cũ, máy tính bảng ngang chỉ có khung rộng hơn. Bài đọc vẫn ≤ 72ch, transcript Listening ≤ 80ch, phản hồi AI ≤ 1080px.
    - **Đã kiểm**: `tests/wide-layout.test.js`. **Chưa kiểm**: chưa xem trên trình duyệt.
+
+130. **Menu bên trái đứng yên khi đổi tab (25/12/2026)** (`APP_VERSION` `2026-12-25f`). Trang ngắn không có thanh cuộn nên cả khung căn giữa bị xê ngang vài px. Sửa: `html:has(body.nav-on){scrollbar-gutter:stable}` (≥ 1024px) luôn chừa chỗ cho thanh cuộn; không dùng `overflow-y:scroll` vì sẽ làm hỏng khóa cuộn của popup preview. Test: `tests/wide-layout.test.js`. Chưa xem trên trình duyệt.
+
+131. **Menu bên trái gọn và mượt hơn (25/12/2026)** (`APP_VERSION` `2026-12-25g`). Bỏ khung bao, khối đen và vạch vàng của mục đang chọn (`--nav-mark` đã xóa); mục đang mở = nền nhạt cùng màu icon + icon tô đặc. `tabsDraw` không vẽ lại menu mỗi lần bấm nên màu chuyển mờ dần và giữ focus. Mở/đóng menu: trượt .24s kèm mờ dần. Nút Sign out cùng kiểu với các mục. Chữ không đổi độ đậm khi chọn. Test: `tests/color-family.test.js`. Chưa xem trên trình duyệt.
