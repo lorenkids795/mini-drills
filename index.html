@@ -472,7 +472,7 @@ body.lg .shell{margin-top:0}
 .opts{display:flex;flex-direction:column;gap:6px}
 .opts.h{flex-direction:row;flex-wrap:wrap}
 .opt{display:flex;gap:10px;align-items:center;padding:.5rem .8rem;border:1px solid var(--line);border-radius:var(--r-sm);cursor:pointer;background:var(--surface)}
-.opt:hover{border-color:var(--muted)}
+.opt:hover:not(:disabled){border-color:var(--muted)}
 .opt:has(input:checked){border-color:var(--accent);background:var(--hl-soft)}
 .opt input{accent-color:var(--accent);margin:0}
 .opt.good{border-color:var(--good);background:var(--good-bg);color:var(--good);font-weight:600}
@@ -666,6 +666,10 @@ button.lsstep{background:none;font:inherit;font-size:var(--fs-sm);cursor:pointer
 .hwa-sideh{display:flex;align-items:center;justify-content:space-between;gap:8px}.hwa-sideh h3{margin:0;font-size:var(--fs-md)}.hwa-side .hwa-drill{border-top:0;margin-top:6px}
 .hwa-stu>li>button[aria-expanded="true"] b{color:var(--accent)}
 @media (max-width:899px){.hwa-wgrid{grid-template-columns:1fr}.hwa-side{position:static;order:-1}}
+.afform,.hwa-rep,.hwa-side{scroll-margin-top:var(--sp-4)}.alist{scroll-margin-top:var(--sp-6)}
+.hwa-t th:first-child,.hwa-t td:first-child{position:sticky;left:0;background:var(--surface);z-index:1;max-width:42vw}
+.hwa-acts{gap:var(--sp-4);align-items:center}.hwa-del,.rstb{color:var(--bad);min-height:40px}.rstb{margin-left:auto}.rstrow{margin-top:var(--sp-2)}
+.hmxa{display:block;max-width:100%;margin:0 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;text-transform:none;letter-spacing:0}
 .as-cls{display:flex;flex-wrap:wrap;gap:6px 14px}
 @media (max-width:720px){.hwa-sum{grid-template-columns:1fr 1fr}}
 .afh{margin:0;font-size:var(--fs-lg)}.afsec{display:flex;flex-direction:column;gap:10px}.afsec h4{margin:0;font-size:var(--fs-md);font-weight:700;color:var(--ink)}
@@ -989,7 +993,7 @@ h4.tk.sect{font-size:1.3rem;font-weight:800;text-transform:none;letter-spacing:-
 .dtask.dn{background:var(--good-bg);border-color:var(--good);color:var(--good)}
 .dtask.dn .dico{background:var(--good);border-color:var(--good);color:var(--surface)}
 .dtask.dn .dtx small,.dtask.dn .dgo{color:var(--good)}
-.opt.dim{opacity:.6}
+.opt.dim{color:var(--muted)}.dyq .opt.dim{background:var(--surface)}.dyq .opt.dim::before{color:var(--muted);background:color-mix(in srgb,var(--muted) var(--tn-1),var(--surface))}button.opt:disabled{cursor:default}
 .dsum{background:var(--hl-soft);border-radius:var(--r-sm);padding:.6rem .9rem;margin-top:12px;font-size:var(--fs-body)}
 .dword{font-family:var(--mono);font-size:var(--fs-md);padding:.1rem .3rem;border-radius:var(--r-xs)}
 .dw-ok{background:var(--good-bg);color:var(--good)}
@@ -1764,6 +1768,8 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 /* progress */
 .prog i{background-image:linear-gradient(90deg,transparent,rgba(255,255,255,.28))}
 /* overlays */
+.toast.err{align-items:center;gap:var(--sp-3);border:2px solid var(--bad);padding-right:var(--sp-2)}.toast.err:not([hidden]){display:flex}
+.toastx{flex:none;min-width:44px;min-height:44px;border:0;background:none;color:inherit;font-size:var(--fs-lg);cursor:pointer}.toastx::before{content:"\00d7"}
 .mbox,.toast{box-shadow:var(--elev-shadow)}
 /* empty + loading */
 p.empty{text-align:center}
@@ -1837,7 +1843,7 @@ body.nav-on .side .tabs button:focus-visible,.sbout:focus-visible{outline-offset
 .exl .qrow>.qn,.qpane .qrow>.qn{margin-top:.25em}.exl .mq legend>span:last-child,.qpane .mq legend>span:last-child{padding-top:.15em}
 .exl .an .qn,.qpane .an .qn{background:var(--ex);color:var(--surface)}
 .exl .line .w,.qpane .line .w{color:var(--ex)}
-.pane .opt:hover:not(.good):not(.bad){border-color:var(--ex,var(--accent))}
+.pane .opt:hover:not(.good):not(.bad):not(:disabled){border-color:var(--ex,var(--accent))}
 .pane .opt:has(input:checked):not(.good):not(.bad){border-color:var(--ex,var(--accent));background:color-mix(in srgb,var(--ex,var(--accent)) var(--tn-2),var(--surface))}
 .pane .opt input{accent-color:var(--ex,var(--accent))}
 .pane .gap:not(.ok):not(.bad),.pane .msel:not(.ok):not(.bad){border-bottom-color:var(--ex,var(--fill-line))}
@@ -1911,6 +1917,8 @@ body.nav-on .side .tabs button:focus-visible,.sbout:focus-visible{outline-offset
 @media (max-width:899px){.dyq .opts{grid-template-columns:minmax(0,1fr)}}
 @media (min-width:900px){.dyq .opt{min-height:112px;font-size:1.2rem}}
 .dybd>p.muted,.dybd>.saved{text-align:center}
+.pane .result{scroll-margin:96px 0 var(--sp-4)}
+.rmdock #rmMsg{flex:1 0 100%;margin:0;text-align:right}.rmdock #rmMsg:empty{display:none}.lbempty .btn{margin-top:var(--sp-3)}
 /* Flashcard review, Error Notebook review */
 .fcard{max-width:960px;min-height:min(calc(100vh - 300px),560px);display:flex;flex-direction:column;justify-content:center;padding:var(--sp-5);border-top:4px solid var(--sk-y)}
 .fcard .big{font-size:clamp(2rem,5.5vw,3.6rem);line-height:1.2;overflow-wrap:anywhere}.fcard .ipa{font-size:1.1rem}
@@ -2064,6 +2072,7 @@ body.nav-on .side .tabs button:focus-visible,.sbout:focus-visible{outline-offset
   <section id="v-prize" hidden></section>
   <section id="v-xps" hidden></section>
   <div class="toast" id="toast" role="status" hidden></div>
+  <div class="sr" id="srSay" role="status" aria-atomic="true"></div>
   <section id="v-dash" hidden></section>
   <section id="v-asg" hidden></section>
   <section id="v-mark" hidden></section>
@@ -3571,7 +3580,7 @@ function renderLib(){
   else h+='<div class="sechead"><h2>Library</h2></div>'+libTabsHTML(); // the tabs below already say Cambridge / Learning Materials
   if(LIBT==='lm'){h+=lmHTML();if(stu)h+=recentHTML();$('#libBody').innerHTML=h;return}
   if(LIBT==='xtra'){h+=xLibHTML(dm,stu);if(stu)h+=recentHTML();$('#libBody').innerHTML=h;return}
-  if(stu&&!BOOKS.some(function(b){return allIdsBook(b.id).length}))h+='<p class="lmempty"><b>No Cambridge books yet.</b><span>Books appear here when your teacher adds exercises to them.</span></p>';
+  if(stu&&!BOOKS.some(function(b){return allIdsBook(b.id).length}))h+=liveHTML(['exercises'],'<p class="lmempty"><b>No Cambridge books yet.</b><span>Books appear here when your teacher adds exercises to them.</span></p>');
   else if(stu)h+='<div class="tiles">'+BOOKS.filter(function(b){return allIdsBook(b.id).length}).map(function(b){
     var ids=allIdsBook(b.id),pr=prog(ids,dm);
     return '<button class="tile'+(LIBX.book===b.id?' sel':'')+'" data-act="lx" data-l="book" data-v="'+b.id+'" aria-expanded="'+(LIBX.book===b.id)+'"><div><b>'+b.short+'</b><small>'+ids.length+' exercises</small></div><div class="prog'+(pr.p===100?' done':'')+'"><i style="width:'+pr.p+'%"></i></div><small>'+pr.p+'% completed</small></button>';
@@ -4202,6 +4211,7 @@ function gradeNow(){
   (wk.length?'<div class="tags"><span>Review:</span>'+wk.map(function(t){return '<span class="tag">'+esc(t)+(wrong[t]>1?' ×'+wrong[t]:'')+'</span>'}).join('')+'</div>':'<p style="margin:0">No mistakes. Nice work.</p>')+nextBtns()+'</div>';
   $('#submit').disabled=true;
   var rb=$('#result .result');if(rb)rb.insertAdjacentHTML('afterbegin',resultStateHTML(score,res.length,answered,res.length));
+  showResult(rb);srSay(score+' of '+res.length+' correct. '+(passPct(score,res.length)?'Passed.':'Not passed.')+(gate?' The correct answers stay hidden until you pass.':''));
   if(PV||!U||U.role==='teacher')return; // Create preview: nothing is saved (also not for a student / tester)
   var ft=!attemptsOf(U.email).some(function(a){return a.ex===ex.id});$('#saveMsg').textContent='Saving…';
   saveAttempt({email:U.email,student:U.name,course:U.course,cls:U.cls,ex:ex.id,score:score,total:res.length,answered:answered,required:res.length,items:res.map(function(r){return {i:r.q.id,ok:r.ok?1:0}}),ts:Date.now()}).then(function(how){savedMsg(how)});onAttemptSaved(ex,score,res.length,ft);
@@ -4631,7 +4641,7 @@ function renderWriting(ex,head,ban){
   var t1=t1On(ex); /* Task 1 with its overview panel already has two columns */
   libHost().innerHTML='<div class="pane single wwide">'+head+ban+(lock?'<p class="banner lockmsg" id="wLock">Stay on this page until you submit. Switching to another app or tab 3 times deletes your text.'+(WL.n?' Left so far: '+WL.n+'/3.':'')+'</p>':'')+(t1?'<div>':'<div class="wsplit"><div class="wtsk">')+writingTask(ex)+(t1?'':'</div><div class="wans">')+
   (t1?'<div class="t1grid"><div><label class="lbl" for="wText">Your overview</label>':'<label class="lbl" for="wText">Your answer</label>')+'<textarea class="wbox" id="wText" spellcheck="true">'+esc(draft)+'</textarea>'+(t1?'</div>'+t1PanelHTML(ex)+'</div>':'')+(ex.minWords?'<div class="wgoal" aria-hidden="true"><span id="wBar"></span></div>':'')+'<div class="wmeta"><span id="wCount"></span><span id="wDraft">Drafts save automatically on this device.</span></div>'+
-  '<div class="actions"><button class="btn pri" data-act="sub-w" id="submit" type="button">Submit essay</button><span class="saved" id="saveMsg"></span></div>'+(t1?'</div>':'</div></div>')+'<div id="result"></div></div>';
+  '<div class="actions"><button class="btn pri" data-act="sub-w" id="submit" type="button">Submit essay</button><span class="saved" id="saveMsg" role="status"></span></div>'+(t1?'</div>':'</div></div>')+'<div id="result"></div></div>';
   updWords();
 }
 function updWords(){
@@ -4673,7 +4683,7 @@ function subRedraw(ex){if(TAB==='library'&&NAV.ex===ex.id&&!RECV)renderPlayer()}
 var WSHORT='';
 function submitWriting(btn){
   if(done)return;var ex=exOf(NAV.ex),t=$('#wText').value;
-  if(!wordCount(t)){$('#saveMsg').textContent='Write something before you submit.';return}
+  var wm=$('#saveMsg');if(!wordCount(t)){wm.className='err';wm.textContent='Write something before you submit.';uiFocus($('#wText'));return}wm.className='saved';
   var real=!PV&&U&&U.role!=='teacher',key=real?subKey(ex.id):'',dkey='md-draft-'+(U&&U.email)+'-'+ex.id;
   if(real&&PENDSUB[key]&&PENDSUB[key].busy){$('#saveMsg').textContent='Your last submission is still sending. Keep this tab open.';return}
   var wn=wordCount(t),sk=ex.id+':'+t;if(btn&&WSHORT!==sk&&!PV&&U&&U.role==='student'&&ex.minWords&&wn<ex.minWords&&uiGate(btn,{title:'Submit with '+wn+' word'+(wn>1?'s':'')+'?',text:'This task asks for at least '+ex.minWords+' words.',ok:'Submit anyway',cancel:'Keep writing'}))return;
@@ -4741,7 +4751,7 @@ function renderSpeaking(ex,head,ban){
   }
   var voc='<label class="lbl" for="spLink">Vocaroo link</label><p class="muted" style="margin:0 0 8px;font-size:var(--fs-sm)">Record at <a href="https://vocaroo.com" target="_blank" rel="noopener">vocaroo.com</a>, click Save &amp; Share, copy the link and paste it here.</p><input class="linkin" id="spLink" placeholder="https://vocaroo.com/..." autocomplete="off"><div id="spPrev"></div>';
   h+=(can?'<details class="vocalt"><summary>Recording does not work? Paste a Vocaroo link instead</summary>'+voc+'</details>':'<p class="banner">Recording is not available in this browser. Record on vocaroo.com and paste the link below.</p>'+voc)+
-    '<p class="saved" id="spHint" aria-live="polite"></p><p class="err" id="spErr"></p><div class="actions"><button class="btn pri" data-act="sub-s" id="submit" type="button" disabled>Submit recordings</button><span class="saved" id="saveMsg"></span></div><div id="result"></div></div>';
+    '<p class="saved" id="spHint" aria-live="polite"></p><p class="err" id="spErr" role="alert"></p><div class="actions"><button class="btn pri" data-act="sub-s" id="submit" type="button" disabled>Submit recordings</button><span class="saved" id="saveMsg"></span></div><div id="result"></div></div>';
   $('#libBody').innerHTML=h;spSync();keptShow(ex,false,true);
 }
 // recordings of a submission (new: attempt.audio; old: Vocaroo link)
@@ -4918,13 +4928,13 @@ function dashDraw(){
     h+=dCard('Homework','',liveHTML(HWK,''));
   }else if(F.tab==='hw'){
     var cl2=uniq(SS.filter(inF).filter(function(x){return F.stu==='all'||nEm(x.email)===F.stu}).map(function(x){return [x.cls,x.cls]}));
-    h+='<p class="muted" style="margin:0 0 14px;font-size:var(--fs-body)">'+MKI['1']+' finished everything &nbsp; '+MKI['0']+' missed &nbsp; '+MKI['3']+' blank answers &nbsp; '+MKI['4']+' older attempt, not checked &nbsp; '+MKI['-1']+' not due yet &nbsp; '+DUNK+' not loaded. Open an assignment in the Classes tab for the exercise-by-exercise view.</p>';
+    h+='<p class="muted" style="margin:0 0 14px;font-size:var(--fs-body)">'+MKI['1']+' finished everything &nbsp; '+MKI['0']+' missed &nbsp; '+MKI['3']+' blank answers &nbsp; '+MKI['4']+' older attempt, not checked &nbsp; '+MKI['-1']+' not due yet &nbsp; '+DUNK+' not loaded. Choose an assignment name for the exercise-by-exercise view.</p>';
     h+=cl2.length?cl2.map(function(c){
       var as=dashAsgs(c[0]).slice(0,10);
       if(!as.length)return '<div class="hwcard"><div class="sechead"><h3>'+esc(classTitle(c[0]))+'</h3></div>'+'<p class="saved">No homework'+(F.month!=='all'||F.year!=='all'?' in this period.':' yet.')+'</p>'+'</div>';
       var per=as.map(function(a){return hwRows(a,F.stu)});
       if(!per[0].rows.length)return '';
-      return '<div class="hwcard"><div class="sechead"><h3>'+esc(classTitle(c[0]))+'</h3><span class="tsub">'+(as.length===1?'1 assignment':'Latest '+as.length+' assignments, newest first')+'</span></div><div class="scroll"><table class="hmx"><thead><tr><th>Student</th>'+as.map(function(a){return '<th class="c" title="'+esc(asgName(a))+'">'+esc(asgName(a))+'<small>Due '+fmtShort(a.due)+'</small></th>'}).join('')+'<th class="c">Done</th></tr></thead><tbody>'+per[0].rows.map(function(r0,i){
+      return '<div class="hwcard"><div class="sechead"><h3>'+esc(classTitle(c[0]))+'</h3><span class="tsub">'+(as.length===1?'1 assignment':'Latest '+as.length+' assignments, newest first')+'</span></div><div class="scroll"><table class="hmx"><thead><tr><th>Student</th>'+as.map(function(a){return '<th class="c" title="'+esc(asgName(a))+'"><button type="button" class="linkish hmxa" data-act="dasg" data-k="'+esc(c[0])+'" data-id="'+esc(a.id)+'">'+esc(asgName(a))+'</button><small>Due '+fmtShort(a.due)+'</small></th>'}).join('')+'<th class="c">Done</th></tr></thead><tbody>'+per[0].rows.map(function(r0,i){
         var ok=0,tot=0,cells=per.map(function(pr,j){var st=dashSt(pr.rows[i],as[j]);if(st===null)hwOld=true;else if(st!==-1)tot++;if(st===1)ok++;return '<td class="c">'+(st===null?DUNK:MKI[st])+'</td>'}).join('');
         return '<tr><td>'+esc(r0.name)+'</td>'+cells+'<td class="c mono">'+ok+'/'+tot+'</td></tr>';
       }).join('')+'</tbody></table></div></div>';
@@ -5020,7 +5030,7 @@ function agDrop(t){if(!AG.form)return false;agCollect();return agSig()!==AG.form
 function asgStatus(a){var n=Date.now();return n<a.start?'Upcoming':(n>a.due?'Closed':'Active')}
 function formHTML(){
   var f=AG.form,X=f.ext,n=agSel().length,dn=/^\d{4}-\d{2}-\d{2}$/.test(f.dd||'')?asgName({due:(function(){var p=f.dd.split('-');return new Date(+p[0],+p[1]-1,+p[2]).getTime()})()}):''; // an empty deadline field must not break the form
-  var h='<section class="afform" aria-labelledby="afH"><h3 id="afH" class="afh">'+(f.id?'Edit assignment':'New assignment')+' <span class="muted">· '+esc(classTitle(f.cls))+'</span></h3>'+
+  var h='<section class="afform" aria-labelledby="afH"><h3 id="afH" class="afh" tabindex="-1">'+(f.id?'Edit assignment':'New assignment')+' <span class="muted">· '+esc(classTitle(f.cls))+'</span></h3>'+
     '<div class="afsec"><h4>Assignment details</h4><div class="afgrid"><label class="field afnm" for="fNm">Name<input type="text" id="fNm" value="'+esc(f.nm)+'" placeholder="'+esc(dn)+'"></label>'+
     '<label class="field" for="fSd">Send date<input type="date" id="fSd" value="'+f.sd+'"></label>'+
     '<label class="field" for="fDd">Deadline<input type="date" id="fDd" value="'+f.dd+'"></label>'+
@@ -5145,8 +5155,8 @@ function classCard(c,bare){
 var SAVE_FAIL='Could not save. Check your internet and try again.';
 /* success is told only after the write; the demo (no database) keeps the change in this tab */
 function saveDoc(write,ok,fail){
-  if(dbh)write().then(ok,function(){toast(SAVE_FAIL);if(fail)fail()});
-  else if(DBON){toast(SAVE_FAIL);if(fail)fail()}
+  if(dbh)write().then(ok,function(){toast(SAVE_FAIL,true);if(fail)fail()});
+  else if(DBON){toast(SAVE_FAIL,true);if(fail)fail()}
   else ok();
 }
 function saveClass(c,patch,okMsg){
@@ -5210,7 +5220,7 @@ function settingsHTML(c){
 function setStuLevel(em,lv){
   var r=allRoster().filter(function(x){return x.email===em})[0];if(!r||(lv&&!SLV[lv]))return;
   r.level=lv;(DEMO?DEMO_ROSTER:[]).forEach(function(x){if(x.email===em)x.level=lv});
-  if(dbh)dbh.doc('roster/'+(r.docId||r.id||em)).set({level:lv},{merge:true}).then(function(){toast('Level saved: '+(SLV_NAME[lv]||'not set')+'.')},function(){toast('Could not save the level. Check your connection.')});
+  if(dbh)dbh.doc('roster/'+(r.docId||r.id||em)).set({level:lv},{merge:true}).then(function(){toast('Level saved: '+(SLV_NAME[lv]||'not set')+'.')},function(){toast('Could not save the level. Check your connection.',true)});
   else toast('Level saved: '+(SLV_NAME[lv]||'not set')+' (this session).');
 }
 function clsDelete(c,btn){
@@ -5646,7 +5656,7 @@ function updBand(){
   var o=$('#mkOverall');if(o&&r.length)o.textContent=fmtS(roundFor(sum/r.length,e));
 }
 // the database refused the grade: keep the box, its text and the unsaved mark
-function gradeFail(a){var c=curSub(),m=$('#mkMsg');if(m&&c&&c.id===a.id)m.textContent='Could not save. Try again.';else toast('Could not save the grade. Open the submission and try again.')}
+function gradeFail(a){var c=curSub(),m=$('#mkMsg');if(m&&c&&c.id===a.id)m.textContent='Could not save. Try again.';else toast('Could not save the grade. Open the submission and try again.',true)}
 function saveGrade(){
   var a=curSub();if(!a)return;var e=exOf(a.ex),msg=$('#mkMsg'),link=($('#mkLink').value||'').trim();
   if(link&&!VOCRE.test(link)){if(msg)msg.textContent='The link must be a Vocaroo link, for example https://vocaroo.com/abc123.';return}
@@ -6512,7 +6522,7 @@ function addExercise(gate){ // gate = the Add button (the replace question is as
     if(old){[customDocs,localCustom].forEach(function(l){for(var i=0;i<l.length;i++)if('c_'+l[i].id===old.id)l[i]=Object.assign({id:l[i].id,docId:l[i].docId},rec)})}
     else localCustom.push(Object.assign({id:'l'+rec.ts},rec));fin()};
   CP.adding=true;CP.msg='';cpWarnUpdate();
-  var addFail=function(){CP.adding=false;cpWarnUpdate();toast('Could not save. Check the connection and try again.')};
+  var addFail=function(){CP.adding=false;cpWarnUpdate();toast('Could not save. Check the connection and try again.',true)};
   if(!dbh)return DBON?addFail():loc();
   // replace = overwrite the same document (same exercise id, so the Library keeps one entry); add = new document
   if(old&&old.docId)dbh.doc('exercises/'+old.docId).set(rec).then(fin,addFail);
@@ -6551,6 +6561,8 @@ document.addEventListener('keydown',function(e){if(!UIA)return;var r=UIR;
   if(e.key==='Enter'&&e.target&&e.target.id==='uiIn'){e.preventDefault();uiAct('ui-ok');return}
   if(e.key==='Tab'&&r&&r.querySelectorAll){var F=[].slice.call(r.querySelectorAll('button,input')),i=F.indexOf(document.activeElement);if(!F.length)return;
     if(e.shiftKey&&i<=0){e.preventDefault();F[F.length-1].focus()}else if(!e.shiftKey&&i===F.length-1){e.preventDefault();F[0].focus()}}},true);
+/* Enter held down on an answer must not also press the Next button that gets the focus after it */
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.repeat&&e.target&&e.target.tagName==='BUTTON')e.preventDefault()},true);
 /* ---------- Focus for the app's own dialogs (same rules as uiDraw) ----------
    dlgSync() compares what is on screen with DLG: a box that appeared takes the focus (unless its own code already did), a box that
    went away gives it back; a box that is only redrawn is left alone. It runs from a MutationObserver, so no open / close path can
@@ -6701,12 +6713,30 @@ function themeFade(){
   }
   h.classList.add('thfade');draw();clearTimeout(THTIMER);THTIMER=setTimeout(function(){h.classList.remove('thfade')},500);
 }
+/* The button that was pressed is often redrawn by its own action: the keyboard focus goes to its new copy, not back to the top of the page.
+   Only when nothing else took the focus (a dialog, a form). */
+function fcKeep(t){
+  requestAnimationFrame(function(){var a=document.activeElement;if(document.contains(t)||(a&&a!==document.body))return;
+    var k=JSON.stringify(t.dataset),b=$$('[data-act="'+t.dataset.act+'"]').filter(function(x){return !x.disabled&&x.offsetParent&&JSON.stringify(x.dataset)===k})[0];if(b)b.focus({preventScroll:true})});
+}
+if(window.addEventListener)window.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('button[data-act]');if(t&&window.requestAnimationFrame)fcKeep(t)},true);
+function actBtn(act,k,v){return $$('[data-act="'+act+'"]').filter(function(x){return x.dataset[k]===v})[0]||null}
+/* something opened outside the visible part of the page: bring it into view and give it the focus; near = move only as far as needed */
+function reveal(el,foc,near){
+  if(foc)foc.focus({preventScroll:true});
+  if(el)el.scrollIntoView({block:near?'nearest':'start',behavior:reducedMotion()?'auto':'smooth'});
+}
+function afReveal(){reveal($('.afform'),$('#afH'))}
+/* read out by screen readers; #srSay is outside every part that is redrawn */
+function srSay(t){var el=$('#srSay');if(!el)return;el.textContent='';setTimeout(function(){el.textContent=t},60)}
+function uiFocus(el){if(el&&el.focus)try{el.focus({preventScroll:true})}catch(x){}}
+function showResult(box){if(!box)return;box.setAttribute('tabindex','-1');reveal(box,box,true)}
 /* Change of screen: only the NEW content fades in (SCR_MS). What was already there stays still: a part with the same HTML as before, and the bars of
    tabs / steps (SCR_BAR), where only the colours of the buttons glide from "not chosen" to "chosen". Nothing is held back and no picture of the old
    screen is kept. scrWatch() looks at the screen before the change; the rest runs in the same frame, before the browser paints the new screen. */
 var SCR_ACT={tab:1,nav:1,next:1,retry:1,dstart:1,dnext:1,dback:1,'dy-sfin':1,'dy-fin':1,'en-home':1,'en-rv':1,'en-grp':1,'en-next':1,'en-rvend':1,'lib-tab':1,'lm-open':1,'lm-back':1,'lu-go':1,'u0-go':1,
   'rv-start':1,'rv-flip':1,'rv-yes':1,'rv-no':1,'rv-end':1,'ls-next':1,'rm-next':1,'w-new':1,'w-view':1,'sp-new':1,dtab:1,'cls-open':1,'cls-back':1,'cls-set':1,'ad-sub':1,
-  'asg-new':1,'asg-edit':1,'asg-cancel':1,'hwa-new':1,'hwa-edit':1,'hwa-cancel':1,dcls:1,'ls-retry':1,'rm-retry':1,'rm-restart':1};
+  'asg-new':1,'asg-edit':1,'asg-cancel':1,'hwa-new':1,'hwa-edit':1,'hwa-cancel':1,dcls:1,dasg:1,'ls-retry':1,'rm-retry':1,'rm-restart':1};
 var SCR_BAR='.subtabs,.dbar,.adnav,.lsbar,.rmtop,.dyhd,.lusteps,.lulang,.ptabs,.csnav,.crumbs',SCR_COL=['backgroundColor','color','borderTopColor','borderBottomColor'],SCR_ONE='button,p,li,tr,table,label,summary,h1,h2,h3,h4,svg',SCR_MS=170,SCRW=null;
 function scrSecs(){return $$('section[id^="v-"]').filter(function(x){return !x.hidden})}
 function scrKids(el){return [].slice.call(el.children||[])}
@@ -6884,7 +6914,9 @@ document.addEventListener('click',function(e){
   if(a==='stu'){F.sel=t.dataset.k;renderDash();var dd=$('#dDet');if(dd&&dd.getBoundingClientRect&&dd.getBoundingClientRect().top>window.innerHeight-120&&dd.scrollIntoView)dd.scrollIntoView({block:'start',behavior:reducedMotion()?'auto':'smooth'});return}
   if(a==='dcls'){F.cls=t.dataset.k;F.stu='all';if(t.dataset.t)F.tab=t.dataset.t;return renderDash()}
   if(a==='dclr'){F.course=F.cls=F.stu=F.month=F.year='all';return renderDash()}
+  if(a==='dasg'){if(agDrop(t))return;AG.cur=t.dataset.k;AG.sub='list';AG.form=null;AG.open=t.dataset.id;showTab('asg');var da=actBtn('asg-open','id',t.dataset.id);return reveal(da,da)}
   if(a==='dtab'){F.tab=t.dataset.t;return renderDash()}
+  if(a==='toast-x'){$('#toast').hidden=true;return}
   if(a==='theme')return themeFade();
   if(a==='logout'){keyDrop('md-akey');keyDrop('md-skey');dropDrafts();U=null;VP=null;showPop();lsSet('md-email','');return showTab('library')}
   if(a==='demo'){$('#lgEmail').value=t.dataset.email;return signIn(t.dataset.email)}
@@ -6917,11 +6949,11 @@ document.addEventListener('click',function(e){
   if(a==='cs-rm'){var c1=classCfg(AG.cur).removed.slice();c1.push(t.dataset.email);return saveClass(AG.cur,{removed:c1})}
   if(a==='cs-restore'){return saveClass(AG.cur,{removed:classCfg(AG.cur).removed.filter(function(e){return e!==t.dataset.email})})}
   if(a==='cs-copy'){var v=t.dataset.v,ok=function(){var m=$('#csMsg');if(m)m.textContent='Copied.'};try{navigator.clipboard.writeText(v).then(ok,function(){})}catch(x){}return}
-  if(a==='asg-new'){if(agDrop(t))return;AG.cur=t.dataset.cls;openForm(t.dataset.cls);return renderAsg()}
-  if(a==='asg-edit'){if(AG.form&&AG.form.id===t.dataset.id)return renderAsg();if(agDrop(t))return;var ea=allAsgs().filter(function(x){return x.id===t.dataset.id})[0];if(ea)openForm(ea.cls,ea);return renderAsg()}
+  if(a==='asg-new'){if(agDrop(t))return;AG.cur=t.dataset.cls;openForm(t.dataset.cls);renderAsg();return afReveal()}
+  if(a==='asg-edit'){if(AG.form&&AG.form.id===t.dataset.id)return renderAsg();if(agDrop(t))return;var ea=allAsgs().filter(function(x){return x.id===t.dataset.id})[0];if(ea)openForm(ea.cls,ea);renderAsg();return afReveal()}
   if(a==='asg-copy')return asgCopy(t.dataset.id);
   if(a==='asg-open'){AG.open=AG.open===t.dataset.id?null:t.dataset.id;return renderAsg()}
-  if(a==='asg-cancel'){if(agDrop(t))return;AG.form=null;return renderAsg()}
+  if(a==='asg-cancel'){if(agDrop(t))return;var fid=AG.form&&AG.form.id;AG.form=null;renderAsg();var fb=fid?actBtn('asg-open','id',fid)||actBtn('hwa-edit','id',fid):$('[data-act="asg-new"],[data-act="hwa-new"]');return reveal(fb,fb,true)}
   if(a==='hw-xopen'){var hk=t.dataset.k;HWX[hk]=!HWX[hk];renderLib();return true}
   if(a==='hw-shot'){var hs=$('#hwShot_'+t.dataset.asg+'_'+(t.dataset.x||'x1'));if(hs){hs.value='';hs.click()}return true}
   // form sections: read the fields first, then change the content (live=false: the redraw must not read the old fields again)
@@ -7077,7 +7109,10 @@ function lookupWord(raw){
 function hlWord(ex,w){var r=w.length>5?w.slice(0,w.length-2):w.slice(0,Math.max(3,w.length-1));return esc(ex).replace(new RegExp('\\b('+r.replace(/[^a-z]/g,'')+'[a-z]*)','ig'),'<b>$1</b>')}
 function speak(t){try{var s=window.speechSynthesis;if(!s)return false;s.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.9;s.speak(u);return true}catch(e){return false}}
 var toastT=null;
-function toast(msg){var el=$('#toast');if(!el)return;el.textContent=msg;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){el.hidden=true},3200)}
+/* isErr = something was NOT saved: stays until it is closed (or the next message), with a close button */
+function toast(msg,isErr){var el=$('#toast');if(!el)return;clearTimeout(toastT);el.setAttribute('role',isErr?'alert':'status');el.classList.toggle('err',!!isErr);el.textContent=msg;el.hidden=false;
+  if(isErr)el.insertAdjacentHTML('beforeend','<button type="button" class="toastx" data-act="toast-x" aria-label="Dismiss message"></button>');
+  else toastT=setTimeout(function(){el.hidden=true},3200)}
 
 /* flashcard store */
 var cardDocs=[],localCards=[],sampleCards=[],INTV=[1,3,7],DAYMS=864e5;
@@ -7188,10 +7223,11 @@ function reviewHTML(){
   var e=c.data||{w:c.word};
   var h='<div class="fcard"><span class="muted" style="font-size:var(--fs-sm)">Card '+(CV.i+1)+' of '+CV.q.length+'</span><div class="big">'+esc(c.word)+'</div><div class="ipa muted mono">'+esc(e.ipa||'')+' <button class="spk" data-act="rv-say" type="button" aria-label="Pronounce">'+ICO_SPK+'</button></div>';
   if(!CV.flip)return h+'<div class="fbtns"><button class="btn pri" data-act="rv-flip" type="button">Show answer</button></div><div class="kh">Space: show answer · Backspace: got it · Backspace ×2 (quick): forgot</div></div>';
-  h+='<div class="back"><span><b>EN</b> · '+esc(e.en||'')+'</span><span><b>VI</b> · '+esc(e.vi||'')+'</span>'+(e.ex?'<span class="ex">'+hlWord(e.ex,c.word)+'</span>':'')+'</div>';
+  h+='<div class="back" tabindex="-1"><span><b>EN</b> · '+esc(e.en||'')+'</span><span><b>VI</b> · '+esc(e.vi||'')+'</span>'+(e.ex?'<span class="ex">'+hlWord(e.ex,c.word)+'</span>':'')+'</div>';
   return h+'<div class="fbtns"><button class="btn bad" data-act="rv-no" type="button">Forgot</button><button class="btn good" data-act="rv-yes" type="button">Got it</button></div><div class="kh">Backspace: got it · Backspace ×2 (quick): forgot</div></div>';
 }
-function rerenderReview(){if(CV&&CV.where==='daily')renderLib();else renderCards()}
+function rerenderReview(){if(CV&&CV.where==='daily')renderLib();else renderCards();
+  var b=$('.fcard .back');if(b){uiFocus(b);srSay(b.textContent)}else uiFocus($('.fcard [data-act="rv-flip"]')||$('.fcard [data-act="rv-end"]'))} /* never on "Got it": a held Enter would rate the card */
 /* Backspace x1 = Got it, Backspace x2 within BS_GAP ms = Forgot.
    The first press waits BS_GAP ms for a second one before rating, so a double press never rates "Got it" first. */
 var BS_GAP=300,bsT=null,bsCard=-1;
@@ -7213,13 +7249,14 @@ function renderCards(){
   var el=$('#v-cards');if(!U||U.role!=='student'){el.innerHTML='<p class="saved pad">Flashcards belong to students.</p>';return}
   if(CV&&CV.where==='tab'){el.innerHTML='<div class="pad"><button class="linkish" data-act="rv-end" type="button">← Back to my cards</button>'+reviewHTML()+'</div>';return}
   var L=cardList(U.email),due=dueCards(U.email).length,mast=L.filter(function(c){return c.box>=3}).length;
+  if(!L.length){el.innerHTML='<div class="pad"><div class="sechead"><h2>Flashcards</h2></div>'+liveHTML(['cards'],'<div class="lbempty"><b>No cards yet.</b><span>Double-click (or long-press) a word in an exercise to save it.</span><button class="btn pri" data-act="tab" data-tab="library" type="button">Go to Home</button></div>')+'</div>';return}
   var h='<div class="pad"><div class="sechead"><h2>Flashcards</h2><span class="meta">Double-click (or long-press) any word in an exercise to save it</span></div>'+
   '<div class="cstats"><div><b>'+L.length+'</b><span>Saved words</span></div><div><b>'+due+'</b><span>Due today</span></div><div><b>'+mast+'</b><span>Well known</span></div></div>'+
   '<div class="actions" style="margin:0 0 14px"><button class="btn pri" data-act="rv-start" type="button"'+(due?'':' disabled')+'>Review due cards ('+due+')</button><span class="saved">Reviews come back after 1 day, 3 days, then every week.</span></div>';
-  h+=L.length?'<div class="scroll"><table class="cardt"><thead><tr><th>Word</th><th>Meaning</th><th>Level</th><th>Next review</th><th></th></tr></thead><tbody>'+L.map(function(c){
+  h+='<div class="scroll"><table class="cardt"><thead><tr><th>Word</th><th>Meaning</th><th>Level</th><th>Next review</th><th></th></tr></thead><tbody>'+L.map(function(c){
     var e=c.data||{},d=Math.ceil((c.due-Date.now())/DAYMS),nx=c.due<=Date.now()?'<b style="color:var(--warn)">Due now</b>':(d<=1?'Tomorrow':'In '+d+' days');
     return '<tr><td><b>'+esc(c.word)+'</b><small class="mono">'+esc(e.ipa||'')+'</small></td><td>'+esc(e.vi||e.en||'')+'<small>'+esc(e.en||'')+'</small></td><td><span class="cdots">'+[0,1,2].map(function(k){return '<i class="'+(c.box>k?'on':'')+'"></i>'}).join('')+'</span></td><td>'+nx+'</td><td><button class="linkish" data-act="card-del" data-id="'+esc(c.id)+'" type="button">Remove</button></td></tr>';
-  }).join('')+'</tbody></table></div>':'<p class="saved">No cards yet. Double-click a word while you read to save it.</p>';
+  }).join('')+'</tbody></table></div>';
   el.innerHTML=h+'</div>';
 }
 function delCard(id){
@@ -7415,6 +7452,7 @@ function renderErrors(){
   var el=$('#v-errors');if(!el)return;
   if(!U||U.role!=='student'){el.innerHTML='<p class="saved pad">The Error Notebook belongs to students.</p>';return}
   var L=errList(U.email),due=L.filter(errDue),mast=L.filter(function(e){return e.mastered});
+  if(!L.length&&liveState(['errors'])!=='ok'){el.innerHTML='<div class="pad"><div class="sechead enhead"><div><h2>Error Notebook</h2></div></div>'+liveHTML(['errors'],'')+'</div>';return}
   var st=function(k,lbl,n,c){return '<button type="button" class="ens'+c+(EN.f===k?' on':'')+'" data-act="en-f" data-f="'+k+'" aria-pressed="'+(EN.f===k)+'"><b>'+n+'</b><span>'+lbl+'</span></button>'};
   var h='<div class="pad"><div class="sechead enhead"><div><h2>Error Notebook</h2><span class="meta">Practise each mistake until you remember it</span></div></div>'+
     '<div class="enstats">'+st('all','Total errors',L.length,'')+st('due','Due today',due.length,' due')+st('mastered','Mastered',mast.length,' mast')+'</div>';
@@ -7588,9 +7626,11 @@ function myProf(){
 // Saves the whole profile, but never over a newer season: after Admin › Season the server doc has another p.season,
 // so the old copy kept here is dropped (its last change is lost) instead of writing last season's XP back.
 // The check runs inside a transaction, so a reset that lands between reading and writing is also caught.
-function putProf(p){
+/* done(ok), optional: told when the server has answered */
+function putProf(p,done){
+  done=done||function(){};
   var e=p.email,srv=profDocs.filter(function(d){return d.email===e})[0];
-  if(srv&&(srv.season||'')!==(p.season||'')){delete localProf[e];return}
+  if(srv&&(srv.season||'')!==(p.season||'')){delete localProf[e];done(false);return}
   p._dirty=true;localProf[e]=p;
   if(dbh){var c=JSON.parse(JSON.stringify(p)),ref=dbh.doc('profiles/'+slug(e));delete c._dirty;
     dbh.runTransaction(function(tx){return tx.get(ref).then(function(d){var o=d.exists?d.data():null,r='ok';if(o&&(o.season||'')!==(c.season||''))return 'season';
@@ -7599,8 +7639,8 @@ function putProf(p){
           c.spins=+o.spins||0;c.freezes=+o.freezes||0;c.spinTs=o.spinTs;c.spinUsed=o.spinUsed||'';if(o.spinUsed==='xp'){c.xp=Math.min(+c.xp||0,+o.xp||0);if(o.xpAt)c.xpAt=o.xpAt}
           var ids={};(c.inv||[]).forEach(function(x){if(x&&x.id)ids[x.id]=1});(o.inv||[]).forEach(function(x){if(x&&x.id&&!ids[x.id])(c.inv=c.inv||[]).push(x)});r='merged'}}
       tx.set(ref,c);return r})})
-      .then(function(r){if(r==='season'||r==='merged'){delete localProf[e];refreshLive()}},function(){}); // failed: stays _dirty here, the next save sends the whole profile again
-  }
+      .then(function(r){if(r==='season'||r==='merged'){delete localProf[e];refreshLive()}done(r!=='season',r)},function(){done(false)}); // failed: stays _dirty here, the next save sends the whole profile again
+  }else done(!DBON);
 }
 function rollStreak(p){
   var t=todayKey();if(!p.last||p.last===t||!p.streak)return p;
@@ -7800,7 +7840,7 @@ function renderDailyTask(){
   }).join('')+'</div>';
   h+='<div class="dyft">'; /* always there: the answers do not move when Next appears */
   if(DY.stage==='fb'){
-    if(ty==='wotd'&&!DY.res[0])h+='<button class="btn" data-act="dy-save" type="button">Save this word anyway</button>';
+    if(ty==='wotd'&&!DY.res[0]&&it.learn)h+=cardList(U.email).some(function(c){return c.word===it.learn.w})?'<button class="btn" type="button" disabled>Saved ✓</button>':'<button class="btn" data-act="dy-save" type="button">Save to flashcards</button>';
     h+='<button class="btn pri" data-act="dnext" type="button">'+(DY.i+1>=DY.items.length?'Finish':'Next')+'</button>';
   }
   $('#libBody').innerHTML=h+'</div></div></div>';
@@ -7811,6 +7851,7 @@ function finishDY(){
   DY.stage='end';
   DY.already=(myProf().days[todayKey()]||[]).indexOf(DY.type)>=0;
   markDaily(DY.type,xpv('d_'+DY.type));renderLib();
+  uiFocus($('#libBody .result [data-act="dback"]'));var dr=$('#libBody .result .score')||$('#libBody .result');if(dr)srSay('Finished. '+dr.textContent);
 }
 function dyAnswer(ok){
   DY.res[DY.i]=ok;DY.stage='fb';
@@ -7821,20 +7862,20 @@ function dyAct(a,t){
   if(a==='dstart'){if(!NAV.daily&&!NAV.ex)HOMEY=window.pageYOffset||0;NAV.daily=t.dataset.t;DY=null;CV=null;renderLib();window.scrollTo&&window.scrollTo(0,0);return true}
   if(a==='dback'){NAV.daily=null;DY=null;CV=null;clearInterval(dyTimer);dyTimer=null;renderLib();window.scrollTo&&window.scrollTo(0,HOMEY);return true}
   if(!DY)return false;
-  if(a==='dpick'){if(DY.stage!=='q')return true;var k=+t.dataset.k;DY.pick=k;dyAnswer(k===DY.items[DY.i].ans);return true}
-  if(a==='dnext'){DY.i++;DY.stage='q';DY.pick=-1;DY.val='';if(DY.i>=DY.items.length){DY.i=DY.items.length-1;finishDY()}else renderLib();return true}
+  if(a==='dpick'){if(DY.stage!=='q')return true;var k=+t.dataset.k;DY.pick=k;var pi=DY.items[DY.i];dyAnswer(k===pi.ans);uiFocus($('#libBody [data-act="dnext"]'));srSay(k===pi.ans?'Correct.':'Not correct. The answer is '+pi.opts[pi.ans]+'.');return true}
+  if(a==='dnext'){DY.i++;DY.stage='q';DY.pick=-1;DY.val='';if(DY.i>=DY.items.length){DY.i=DY.items.length-1;finishDY()}else{renderLib();var dq=$('#libBody .dyqt');if(dq){dq.setAttribute('tabindex','-1');uiFocus(dq)}}return true}
   if(a==='dy-say'){speak(DY.items[0].learn.w);return true}
-  if(a==='dy-save'){saveCard(DY.items[0].learn);renderLib();return true}
+  if(a==='dy-save'){saveCard(DY.items[0].learn);renderLib();uiFocus($('#libBody [data-act="dnext"]'));return true}
   if(a==='dy-play'){var d0=DY.items[0];d0.plays++;speak(d0.text);var cnt=t.parentNode&&t.parentNode.querySelector('.saved');if(cnt)cnt.textContent='Played '+d0.plays+' time'+(d0.plays===1?'':'s');return true}
   if(a==='dy-dcheck'){
     var val=($('#dyDict')||{}).value||'',d1=DY.items[0],rf=normW(d1.text),df=lcsDiff(rf,normW(val));
-    DY.val=val;DY.pct=rf.length?Math.round(df.ok/rf.length*100):0;DY.res[0]=DY.pct>=80;DY.stage='fb';renderLib();return true;
+    DY.val=val;DY.pct=rf.length?Math.round(df.ok/rf.length*100):0;DY.res[0]=DY.pct>=80;DY.stage='fb';renderLib();uiFocus($('#libBody [data-act="dy-fin"]'));srSay(DY.pct+'% of words correct.');return true;
   }
   if(a==='dy-gcheck'){
     var g=DY.items[0],ws=String(g.text).split(/\s+/),n=0;
     $$('#libBody [data-dg]').forEach(function(i){DY.vals[+i.getAttribute('data-dg')]=i.value});
     g.gaps.forEach(function(wi,j){if(normT(DY.vals[j]||'')===normT(ws[wi].replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g,'')))n++});
-    DY.ok=n;DY.gt=g.gaps.length;DY.res[0]=n===g.gaps.length;DY.stage='fb';renderLib();return true;
+    DY.ok=n;DY.gt=g.gaps.length;DY.res[0]=n===g.gaps.length;DY.stage='fb';renderLib();uiFocus($('#libBody [data-act="dy-fin"]'));srSay(n+' of '+g.gaps.length+' gaps correct.');return true;
   }
   if(a==='dy-sfin'){DY.res[0]=true;finishDY();return true}
   if(a==='dy-fin'){finishDY();return true}
@@ -7876,6 +7917,7 @@ function renderRanks(){
   var seg=function(v,l){return '<button type="button" data-act="rk-mode" data-v="'+v+'" aria-pressed="'+(RKM===v)+'">'+l+'</button>'};
   var h='<div class="pad"><div class="lb"><div class="lbtop"><h2>Leaderboard</h2><span class="lbby">Ranked by '+(RKM==='streak'?'streak':'XP')+'</span></div>'+
     '<div class="rkbar"><div class="subtabs" role="tablist">'+tab('class','My class')+tab('all','Everyone')+'</div><div class="seg lbseg" role="group" aria-label="Rank by">'+seg('xp','XP')+seg('streak','Streak')+'</div></div>';
+  if(liveState(['roster','profiles'])!=='ok'){el.innerHTML=h+liveHTML(['roster','profiles'],'')+'</div></div>';return} /* half the data = everyone at 0 XP */
   if(!A.length){el.innerHTML=h+'<div class="lbempty"><b>No one on the leaderboard yet.</b><span>Finish an exercise or a daily task to be the first.</span></div></div></div>';return}
   var top=lbNum(A[0]),x0=A[0];
   h+='<section class="lbhero" aria-label="1st place"><span class="lbshoot" aria-hidden="true"></span><span class="lbshoot s2" aria-hidden="true"></span>'+lbAvHTML(x0.s.email,260)+
@@ -8144,7 +8186,7 @@ function renderPrize(){
   h+='<div class="sec"><h3>Prize list</h3><p class="sub">The server picks the tier (Common 50%, Materials 30%, Teacher perk 15%, Real-life 5%, raised by pity), then a prize by weight. Chances below = a student with no pity yet.'+(P.length>WSLOTS?' Only the first '+WSLOTS+' prizes fit on the wheel; the others can still be won.':'')+'</p>'+
   '<div class="scroll"><table class="pzt"><thead><tr><th>Prize</th><th>Tier</th><th>Type</th><th>Weight</th><th>Chance</th><th></th></tr></thead><tbody>'+[1,2,3,4].map(function(t){var L=P.filter(function(x){return x.tier===t});if(!L.length)return '';
     return '<tr class="pzh"><td colspan="6"><span class="tb t'+t+'" style="margin:0">'+TIERNAME[t]+'</span> <span class="muted" data-pzt="'+t+'">tier '+fmtP(OD.tier[t]||0)+' · total weight '+OD.tw[t]+'</span></td></tr>'+L.map(function(x){return '<tr><td>'+esc(x.label)+(x.url?'<small>'+esc(x.url)+'</small>':'')+(x.rnd?'<small>One random file from the study materials</small>':'')+'</td><td>'+TIERNAME[x.tier]+'</td><td>'+esc(x.kind==='custom'?'Custom'+(x.text?': '+x.text:''):(PZ[x.kind]?PZ[x.kind].n:x.kind))+'</td><td><input type="number" class="pzw" min="1" max="1000" step="1" data-pw="'+esc(x.id)+'" value="'+pW(x)+'" aria-label="Weight of '+esc(x.label)+'"></td><td class="mono" data-pzc="'+esc(x.id)+'">'+fmtP(OD.odds[x.id]||0)+'</td><td><button class="linkish" data-act="pr-rm" data-id="'+esc(x.id)+'" type="button">Remove</button></td></tr>'}).join('')}).join('')+'</tbody></table></div>'+
-  '<h4 class="tk">Add a prize</h4><div class="form-row" style="padding-block:4px 6px"><label class="field" for="prType">Type<select id="prType">'+Object.keys(DEFT).map(function(k){return '<option value="'+k+'">'+esc(k==='custom'?'Custom / Other…':PZ[k].n)+'</option>'}).join('')+'</select></label><label class="field" for="prCustom" id="prCustomL" hidden>Custom prize<input type="text" id="prCustom" maxlength="60" placeholder="e.g. Mini Drills T-shirt"></label><label class="field" for="prTier">Tier<select id="prTier">'+[1,2,3,4].map(function(t){return '<option value="'+t+'"'+(t===1?' selected':'')+'>'+TIERNAME[t]+'</option>'}).join('')+'</select></label><label class="field" for="prName">Name on the wheel<input type="text" id="prName" maxlength="40" placeholder="e.g. Cam 15 audio pack"></label><label class="field" for="prLink">Link (materials, optional)<input type="text" id="prLink" placeholder="https://..."></label><label class="field" for="prW">Weight<input type="number" id="prW" min="1" max="1000" step="1" placeholder="e.g. 20" style="max-width:100px"></label><button class="btn pri sm" data-act="pr-add" type="button">Add prize</button><button class="btn sm" data-act="pr-reset" type="button">Reset to default</button></div>'+
+  '<div class="actions rstrow"><button class="linkish rstb" data-act="pr-reset" type="button">Reset prize list</button></div><h4 class="tk">Add a prize</h4><div class="form-row" style="padding-block:4px 6px"><label class="field" for="prType">Type<select id="prType">'+Object.keys(DEFT).map(function(k){return '<option value="'+k+'">'+esc(k==='custom'?'Custom / Other…':PZ[k].n)+'</option>'}).join('')+'</select></label><label class="field" for="prCustom" id="prCustomL" hidden>Custom prize<input type="text" id="prCustom" maxlength="60" placeholder="e.g. Mini Drills T-shirt"></label><label class="field" for="prTier">Tier<select id="prTier">'+[1,2,3,4].map(function(t){return '<option value="'+t+'"'+(t===1?' selected':'')+'>'+TIERNAME[t]+'</option>'}).join('')+'</select></label><label class="field" for="prName">Name on the wheel<input type="text" id="prName" maxlength="40" placeholder="e.g. Cam 15 audio pack"></label><label class="field" for="prLink">Link (materials, optional)<input type="text" id="prLink" placeholder="https://..."></label><label class="field" for="prW">Weight<input type="number" id="prW" min="1" max="1000" step="1" placeholder="e.g. 20" style="max-width:100px"></label><button class="btn pri sm" data-act="pr-add" type="button">Add prize</button></div>'+
   '<h4 class="tk">Add many study materials from CSV</h4><textarea class="csv" id="prMat" spellcheck="false" aria-label="Materials CSV" placeholder="Title,https://link" style="min-height:70px"></textarea><div class="actions"><button class="btn sm" data-act="pr-mat" type="button">Add materials</button><span class="saved">On the live site this reads your published Google Sheet automatically.</span></div></div>';
   h+='<div class="sec"><h3>Codes and vouchers</h3><p class="sub">Each win hands out one unused code of its kind. Keep vouchers within 40k VND.</p><div class="form-row" style="padding-block:4px 10px"><label class="field" for="prKind">Kind<select id="prKind"><option value="tea">Bubble tea / coffee voucher</option><option value="mock20">Mock Speaking 20% off</option><option value="mock25">Mock Speaking 25% off</option></select></label><label class="field" for="prCode">Code<input type="text" id="prCode" placeholder="e.g. TEA-1234"></label><button class="btn pri sm" data-act="pr-code" type="button">Add code</button></div>'+
   '<div class="scroll"><table><thead><tr><th>Kind</th><th>Code</th><th>Status</th></tr></thead><tbody>'+C.map(function(c){return '<tr><td>'+esc(PZ[c.kind].n)+'</td><td class="mono">'+esc(c.code)+'</td><td>'+(c.to?'<span class="pill ok">Won by '+esc(nameOf(c.to))+'</span>':'<span class="pill">Available</span>')+'</td></tr>'}).join('')+'</tbody></table></div></div>';
@@ -8233,7 +8275,13 @@ function seasonBadgesHTML(p){
 function saveSettings(){
   var p=myProf(),nm=($('#stName').value||'').trim().slice(0,30);
   p.dname=nm&&nm!==U.name?nm:'';p.phone=($('#stPhone').value||'').trim();p.target=$('#stTarget').value;p.exam=$('#stExam').value;
-  putProf(p);toast('Saved.');showTab('set');
+  var read=function(){return ['stName','stPhone','stTarget','stExam'].map(function(i){var x=$('#'+i);return x?x.value:''}).join('|')},sent=read(),
+    say=function(t,bad){var m=$('#stMsg');if(!m)return;m.className=bad?'err':'saved';if(bad)m.setAttribute('role','alert');else m.removeAttribute('role');m.textContent=t},
+    lock=function(on){var b=$('[data-act="st-save"]');if(b)b.disabled=on};
+  say('Saving…');lock(true);
+  putProf(p,function(ok,how){lock(false);
+    if(!ok){say('Not saved. Check your internet and press Save again.',true);return}
+    say('');toast('Saved.');if(how!=='merged'&&TAB==='set'&&read()===sent)showTab('set')}); /* merged: the new copy is still on its way, the form already shows what was typed */ /* typing that went on meanwhile stays */
 }
 
 /* click routing for the new features */
@@ -8246,7 +8294,7 @@ function xpsHTML(){
   var h='<div class="sec xpset"><p class="sub">Exercises: each pass in the same week earns less (e.g. 25, 18, 13, 8); under 70% earns the small amount once per exercise per week. Weeks start on Monday. Empty = default.</p>';
   XPROWS.forEach(function(g){h+='<h4 class="tk">'+esc(g[0])+'</h4>'+g[1].map(function(r){var ls=typeof XPD[r[0]]==='string';
     return '<div class="xprow'+(ls?' xl':'')+'"><label for="xp_'+r[0]+'">'+esc(r[1])+'</label><input type="'+(ls?'text':'number')+'"'+(ls?' spellcheck="false" autocomplete="off"':' min="0" max="1000"')+' inputmode="'+(ls?'text':'numeric')+'" id="xp_'+r[0]+'" value="'+esc(xpv(r[0]))+'"><small>XP · default '+esc(String(XPD[r[0]]).replace(/,/g,', '))+'</small></div>'}).join('')});
-  return h+'<div class="actions"><button class="btn pri" data-act="xp-save" type="button">Save XP values</button><button class="btn" data-act="xp-reset" type="button">Reset to defaults</button><span class="saved" id="xpMsg" aria-live="polite"></span></div></div>';
+  return h+'<div class="actions"><button class="btn pri" data-act="xp-save" type="button">Save XP values</button><span class="saved" id="xpMsg" aria-live="polite"></span><button class="linkish rstb" data-act="xp-reset" type="button">Reset XP values</button></div></div>';
 }
 function renderXps(){if(TAB==='admin'&&AD.sub==='xp')renderAdmin()}
 function xpSave(reset){
@@ -8304,7 +8352,7 @@ function xSave(){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-25o'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-26a'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;
@@ -8347,7 +8395,7 @@ function extAct(a,t){
   if(a==='img-pick'){var fi=document.getElementById(t.dataset.for);if(fi)fi.click();return true}
   if(a==='rf-lv'){RFV=+t.dataset.i||0;var rfb=$('#rfPrev');if(rfb)rfb.outerHTML=rfPreviewHTML();var rfk=$('#rfPrev [data-act="rf-lv"][data-i="'+RFV+'"]');if(rfk){try{rfk.focus({preventScroll:true})}catch(x){}}return true}
   if(a==='xp-save'){xpSave(false);return true}
-  if(a==='xp-reset'){xpSave(true);return true}
+  if(a==='xp-reset'){if(uiGate(t,{title:'Reset all XP values?',text:'Every box goes back to its default. This cannot be undone.',ok:'Reset values',danger:true,cancel:'Keep my values'}))return true;xpSave(true);return true}
   if(a.indexOf('ls-')===0)return lsAct(a,t);
   if(a.indexOf('rm-')===0)return rmAct(a,t);
   if(a==='vp-close'){VP=null;showPop();return true}
@@ -8394,7 +8442,7 @@ function extAct(a,t){
   if(a==='pr-rm'){var L0=prizeList();if(L0.length<=3){toast('Keep at least 3 prizes on the wheel.');return true}var gone=L0.filter(function(x){return x.id===t.dataset.id})[0];if(!gone)return true;
     if(uiGate(t,{title:'Remove the prize “'+gone.label+'”?',text:'It leaves the wheel for everyone. This cannot be undone.',ok:'Remove prize',danger:true}))return true;
     savePrizes(L0.filter(function(x){return x.id!==t.dataset.id}));return true}
-  if(a==='pr-reset'){savePrizes(PRIZE0.slice());return true}
+  if(a==='pr-reset'){if(uiGate(t,{title:'Reset the prize list?',text:'Your prizes, weights and links are replaced by the starting list. This cannot be undone.',ok:'Reset prizes',danger:true,cancel:'Keep my prizes'}))return true;savePrizes(PRIZE0.slice());return true}
   if(a==='pr-code'){
     var code=($('#prCode').value||'').trim(),kind=$('#prKind').value;if(!code){toast('Type the voucher code first.');return true}
     var rec={kind:kind,code:code,to:'',ts:Date.now()};
@@ -8624,10 +8672,13 @@ function lsCheck(){
   $$('#lsBody input.gap').forEach(function(i){LS.ans[i.dataset.id]=i.value});
   lsIds(st).forEach(function(id){LS.res[id]=!!lsGrade(id)});
   var ids=lsIds(st),sc=ids.filter(function(x){return LS.res[x]}).length;
-  if(!PV&&!passPct(sc,ids.length)){LS.fail=st;lsDraw();return} // preview: no 70% gate (author shortcut)
+  var say='Stage '+(st+1)+': '+sc+' of '+ids.length+' correct.',next=function(){uiFocus($('.ls>.actions [data-act="ls-next"],.ls>.actions [data-act="ls-retry"]'))};
+  if(!PV&&!passPct(sc,ids.length)){LS.fail=st;lsDraw();next();srSay(say+' You need at least 70% to move on.');return} // preview: no 70% gate (author shortcut)
   LS.fail=-1;LS.chk[st]=1;
   if(st===4)lsFinish();
   lsDraw();
+  if(st===4){showResult($('#result .result'));var tot=$('#result .score b');srSay(tot?'Lesson finished. '+tot.textContent+' correct.':say)}
+  else{next();srSay(say)}
 }
 function lsFinish(){
   var all=[];for(var s=0;s<5;s++)all=all.concat(lsIds(s));
@@ -8993,6 +9044,7 @@ function rmDockHTML(act){var L=rmIds(RM.D,RM.st),n=L.filter(rmIdAns).length,t=L.
 function rmDockSync(){var d=document.getElementById('rmDock');if(!d||!RM)return;var L=rmIds(RM.D,RM.st),n=L.filter(rmIdAns).length,t=L.length;
   var c=document.getElementById('rmDCnt');if(c)c.textContent=n+' / '+t+' answered';var f=document.getElementById('rmDFill');if(f)f.style.width=(t?Math.round(n/t*100):0)+'%';
   var tr=d.querySelector('.rmdtrack');if(tr)tr.setAttribute('aria-valuenow',String(n));
+  var ms=$('#rmMsg');if(ms&&ms.textContent&&t&&n===t)ms.textContent='';
   $$('#rmDock .rmqn').forEach(function(b){var a=rmIdAns(b.dataset.q),cu=RM.qcur===b.dataset.q;b.classList.toggle('a',a);b.classList.toggle('cur',cu);if(cu)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');b.setAttribute('aria-label','Question '+rmNo(b.dataset.q)+(a?', answered':', not answered')+(cu?', current':''))})}
 document.addEventListener('focusin',function(e){if(!RM)return;var q=e.target&&e.target.closest&&e.target.closest('.rm #rmBody [data-rmq]');if(q&&RM.qcur!==q.getAttribute('data-rmq')){RM.qcur=q.getAttribute('data-rmq');rmDockSync()}});
 ['input','change','click'].forEach(function(ev){document.addEventListener(ev,function(){if(RM&&document.getElementById('rmDock'))setTimeout(rmDockSync,0)})});
@@ -9300,7 +9352,7 @@ function rmDraw(){
   var chip='<span class="pill lsscore">Stage '+(st+1)+': '+rmScore(st)+'</span> ',act;
   if(RM.fin)act='';
   else if(RM.fail===st)act='<div class="actions">'+chip+'<button class="btn" data-act="rm-retry" type="button">Try again</button></div><p class="muted" style="margin:6px 0 0">You need at least 70% to move on. The correct answers stay hidden until you reach it, so read again and retry.</p>';
-  else if(!chk)act=rmDockHTML('<div class="actions rmdact">'+(pv&&st<3?'<button class="btn" data-act="rm-next" type="button">Next: '+RST[st+1]+' →</button>':'')+'<button class="btn pri" data-act="rm-check" type="button">Check answers</button></div>')+'<p class="err" id="rmMsg" aria-live="polite"></p>';
+  else if(!chk)act=rmDockHTML('<div class="actions rmdact">'+(pv&&st<3?'<button class="btn" data-act="rm-next" type="button">Next: '+RST[st+1]+' →</button>':'')+'<button class="btn pri" data-act="rm-check" type="button">Check answers</button></div><p class="err" id="rmMsg" role="alert"></p>');
   else if(st<3)act='<div class="actions">'+chip+'<button class="btn pri" data-act="rm-next" type="button">Next: '+RST[st+1]+' →</button>'+(pv?'<button class="btn" data-act="rm-retry" type="button">Try this stage again</button>':'')+'</div>';
   else{var s=rmOutOk();act='<div class="actions">'+chip+'<button class="btn pri" id="rmFin" data-act="rm-finish" type="button"'+(s.ok?'':' disabled')+'>Finish lesson</button></div><p class="muted" id="rmWhy" aria-live="polite">'+esc(s.why)+'</p>'}
   var host=RM.root?document.getElementById(RM.root):$('#libBody');if(!host)return;
@@ -9337,13 +9389,21 @@ function rmCollect(){
   RM.D.words.forEach(function(x,i){var c=$('input[name="rmg'+i+'"]:checked');if(c)RM.g[i]=+c.value});
   RM.D.pairs.forEach(function(x,i){var c=$('input[name="rmc'+i+'"]:checked');if(c)RM.c[i]=RM.cOrd[i][+c.value]});
 }
+function rmTold(st,sc,n,fail){uiFocus($('.rm [data-act="rm-next"],.rm [data-act="rm-retry"],#rmFin:not([disabled])'));srSay('Stage '+(st+1)+': '+sc+' of '+n+' correct.'+(fail?' You need at least 70% to move on.':''))}
+/* go to one question of the stage: scroll to it and put the focus in it */
+/* told = there is a message in the bottom bar: on a phone a focused text box opens the keyboard and unsticks that bar, so the question itself gets the focus */
+function rmGoQ(q,told){
+  if(RM.st===1&&/^n\d+$/.test(q||'')){rmPnPick(+q.slice(1),true);return}
+  RM.qcur=q;var qe=document.querySelector('.rm [data-rmq="'+q+'"]');if(qe){if(qe.scrollIntoView)qe.scrollIntoView({block:'center',behavior:reducedMotion()?'auto':'smooth'});
+      var fo=qe.matches&&qe.matches('button,input,select')?qe:qe.querySelector('input,select,button');if(told&&fo&&fo.type==='text'&&window.matchMedia&&matchMedia('(max-width:640px)').matches){qe.setAttribute('tabindex','-1');uiFocus(qe)}else if(fo&&fo.focus)fo.focus({preventScroll:true})}
+}
 function rmCheck(){
   var st=RM.st;rmCollect();
-  if(!RM.root&&!rmAnswered(st)){var m=$('#rmMsg');if(m)m.textContent='Answer every item first.';return} // preview: unanswered = wrong, answers shown
+  if(!RM.root&&!rmAnswered(st)){var miss=rmIds(RM.D,st).filter(function(id){return !rmIdAns(id)}),m;if(miss.length)rmGoQ(miss[0],true);m=$('#rmMsg');if(m)m.textContent=!miss.length?'Answer every item first.':miss.length===1?'Question '+rmNo(miss[0])+' is not answered yet.':miss.length+' questions are not answered yet. Start with question '+rmNo(miss[0])+'.';return} // preview: unanswered = wrong, answers shown
   rmIds(RM.D,st).forEach(function(id){RM.res[id]=!!rmGrade(id)});
   var a=rmIds(RM.D,st),sc=a.filter(function(x){return RM.res[x]}).length;
-  if(!RM.root&&!passPct(sc,a.length)){RM.fail=st;rmKeep(rmDraw);return}
-  RM.fail=-1;RM.chk[st]=1;rmKeep(rmDraw);
+  if(!RM.root&&!passPct(sc,a.length)){RM.fail=st;rmKeep(rmDraw);rmTold(st,sc,a.length,true);return}
+  RM.fail=-1;RM.chk[st]=1;rmKeep(rmDraw);rmTold(st,sc,a.length,false);
 }
 function rmFinish(){
   var s=rmOutOk();if(!s.ok){var w=$('#rmWhy');if(w)w.textContent=s.why;var tx=$('#rmWt');if(tx)tx.focus();return}
@@ -9452,9 +9512,7 @@ function rmAct(a,t){
   if(a==='rm-full'){RM.full=!RM.full;rmDraw();return true}
   if(a==='rm-finish'){rmFinish();return true}
   if(a==='rm-saveall'){var n2=0;D.words.forEach(function(x){if(saveCard({w:x.w,ipa:'',pos:x.pos||x.fam||'',en:x.en,vi:x.vi||'',ex:x.ex||rmSentOf(x.p,x.w,D),syn:[],ant:[]}))n2++});if(n2)toast(n2+' word'+(n2>1?'s':'')+' saved to Flashcards.');return true}
-  if(a==='rm-qn'&&RM.st===1&&/^n\d+$/.test(t.dataset.q||'')){rmPnPick(+t.dataset.q.slice(1),true);return true}
-  if(a==='rm-qn'){RM.qcur=t.dataset.q;var qe=document.querySelector('.rm [data-rmq="'+t.dataset.q+'"]');if(qe){if(qe.scrollIntoView)qe.scrollIntoView({block:'center',behavior:reducedMotion()?'auto':'smooth'});
-      var fo=qe.matches&&qe.matches('button,input,select')?qe:qe.querySelector('input,select,button');if(fo&&fo.focus)fo.focus({preventScroll:true})}return true}
+  if(a==='rm-qn'){rmGoQ(t.dataset.q);return true}
   if(a==='rm-fs'){RM.fsOpen=!RM.fsOpen;rmToolsDraw();var fm=RM.fsOpen?$('.rm .rmsetp .rmsetx'):$('.rm .rmgear');if(fm)fm.focus();return true}
   if(a==='rm-fsv'){var fi=Math.max(0,Math.min(RFS.length-1,+t.dataset.i));lsSet('md-rmfs',String(fi));var pn=$('.pane.rm');if(pn)pn.style.setProperty('--rmfs',RFS[fi][1]);rmToolsDraw();rmFit();var fb2=$('.rm .rmfst [aria-label="'+(t.getAttribute&&t.getAttribute('aria-label')||'')+'"]:not([disabled])')||$('.rm .rmfst button:not([disabled])');if(fb2)fb2.focus();return true}
   if(a==='rm-hl'){hlApply(RHL,t.dataset.c);return true}
@@ -9638,7 +9696,7 @@ function adUnlock(btn){
     function(e){adBusy(btn,false);adSay(e.message)});
 }
 function adBusy(btn,on,lbl){if(!btn)return;if(on){btn.setAttribute('data-lbl',btn.textContent);btn.disabled=true;btn.textContent=lbl||'Saving…'}else{btn.disabled=false;if(btn.getAttribute('data-lbl'))btn.textContent=btn.getAttribute('data-lbl')}}
-function adSay(m){AD.err=m||'';var el=$('#adMsg');if(el)el.textContent=AD.err;if(m)toast(m)} /* #adMsg is at the bottom of a long page */
+function adSay(m){AD.err=m||'';var el=$('#adMsg');if(el)el.textContent=AD.err;var to=$('#toast');if(m)toast(m,true);else if(to&&to.classList.contains('err'))to.hidden=true} /* #adMsg is at the bottom of a long page */
 var adLoading=null;
 var adAgain=false;
 function adLoad(force){
@@ -9964,7 +10022,7 @@ function hwaOverviewHTML(){var D=HWA.data,now=D.now,cs=hwaSel(HWA.cls),stu=D.stu
   var card=function(n,l,d){return '<div class="hwa-num"><b>'+n+'</b><span>'+l+'</span><small>'+d+'</small></div>'};
   var up=A.filter(function(a){return a.start<=now&&a.due>now}).sort(function(x,y){return x.due-y.due}),rec=A.filter(function(a){return a.due<=now}).sort(function(x,y){return y.due-x.due}).slice(0,8),soon=A.filter(function(a){return a.start>now});
   var row=function(a){var c=hwaCnt(a);return '<li><span><b>'+esc(asgName(a))+'</b> <span class="muted">· '+esc(a.cls)+' · '+esc(asgSummary(a))+'</span></span><span class="muted">Due '+esc(hwaDue(new Date(a.due)))+'</span><span>'+(c.done+c.late)+' / '+c.n+' submitted'+(c.partly?' · '+c.partly+' partly done':'')+(c.missing?' · <b class="hwa-bad">'+c.missing+' missing</b>':'')+'</span>'+
-    (a.due<=now&&c.missing?'<button type="button" class="btn sm" data-act="hwa-rep" data-id="'+esc(a.id)+'">Copy missing list</button>':'')+'</li>'};
+    (a.due<=now&&c.missing?'<button type="button" class="btn sm" data-act="hwa-rep" data-id="'+esc(a.id)+'">Open missing report</button>':'')+'</li>'};
   return '<div class="hwa-sum">'+card(stu.length,'Students','in '+(HWA.cls==='all'?'your classes':esc(HWA.cls)))+card(pairs.sub,'Homework handed in','pieces of homework')+card(pairs.miss,'Homework missing','pieces, deadline passed')+card(fu,'Students to follow up','Needs attention or Watch')+'</div>'+
     '<p class="muted hwa-def">Homework due since '+esc(hwaDay(D.from))+' and upcoming. One piece = one student’s homework.</p>'+
     '<section class="hwa-sec"><h3>Upcoming deadlines</h3>'+(up.length?'<ul class="hwa-list">'+up.map(row).join('')+'</ul>':'<p class="muted">No open assignment.</p>')+(soon.length?'<p class="muted">'+soon.length+' scheduled (not sent yet).</p>':'')+'</section>'+
@@ -9974,7 +10032,7 @@ function hwaAssignHTML(){var D=HWA.data,now=D.now,A=D.assignments.filter(hwaSel(
   if(AG.form)h+=formHTML();
   return h+(A.length?'<ul class="hwa-list hwa-asgs">'+A.map(function(a){var c=hwaCnt(a),st=now<a.start?'Upcoming':now>a.due?'Closed':'Active';
     return '<li><span><b>'+esc(asgName(a))+'</b> <span class="muted">· '+esc(a.cls)+' · '+esc(asgSummary(a))+'</span><small class="muted">Sent '+esc(hwaDay(a.start))+' · Due '+esc(hwaDue(new Date(a.due)))+'</small></span><span>'+(c.done+c.late)+' / '+c.n+' submitted</span><span class="pill'+(st==='Active'?' ok':'')+'">'+st+'</span>'+
-      '<span class="hwa-acts"><button type="button" class="iconbtn aedit" data-act="hwa-edit" data-id="'+esc(a.id)+'" aria-label="Edit assignment: '+esc(asgName(a))+'" title="Edit assignment">'+ICO_EDIT+'</button><button type="button" class="btn sm bad" data-act="hwa-cancel" data-id="'+esc(a.id)+'">Cancel</button></span></li>'}).join('')+'</ul>':'<p class="muted">No assignments in this period.</p>')}
+      '<span class="hwa-acts"><button type="button" class="iconbtn aedit" data-act="hwa-edit" data-id="'+esc(a.id)+'" aria-label="Edit assignment: '+esc(asgName(a))+'" title="Edit assignment">'+ICO_EDIT+'</button><button type="button" class="linkish hwa-del" data-act="hwa-cancel" data-id="'+esc(a.id)+'">Cancel assignment</button></span></li>'}).join('')+'</ul>':'<p class="muted">No assignments in this period.</p>')}
 function hwaMissingHTML(){var D=HWA.data,cs=hwaSel(HWA.cls),A=D.assignments.filter(cs).filter(function(a){return !HWA.asg||a.id===HWA.asg}).sort(function(x,y){return y.due-x.due}),rows=[];
   A.forEach(function(a){var m=(D.status||{})[a.id]||{};D.students.filter(function(s){return s.cls===a.cls}).forEach(function(s){var r=m[s.key];if(!r||r.st==='upcoming'||r.st==='none')return;if(HWA.st!=='all'&&r.st!==HWA.st)return;rows.push({s:s,a:a,r:r})})});
   var aopts=D.assignments.filter(cs).sort(function(x,y){return y.due-x.due});
@@ -9985,7 +10043,7 @@ function hwaMissingHTML(){var D=HWA.data,cs=hwaSel(HWA.cls),A=D.assignments.filt
       (r.shots||(r.shot?[r.shot]:[])).map(function(u,j,L){return ' <a href="'+esc(u)+'" target="_blank" rel="noopener">screenshot'+(L.length>1?' '+(j+1):'')+'</a>'}).join('')+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="muted">Nothing matches these filters.</p>';
   // group report (copy, never sent)
   var rp=HWA.rep,due=aopts.filter(function(a){return a.start<=D.now}),cur=rp.asg||(due[0]&&due[0].id)||'',R=cur?hwaReport(cur,rp.mode):null;
-  h+='<section class="hwa-sec hwa-rep" aria-labelledby="hwaRepH"><h3 id="hwaRepH">Copy report for the class group</h3><div class="hwa-bar"><label class="field" for="hwaRepAsg">Homework<select id="hwaRepAsg">'+due.map(function(a){return '<option value="'+esc(a.id)+'"'+(a.id===cur?' selected':'')+'>'+esc(asgName(a)+' · '+a.cls)+'</option>'}).join('')+'</select></label>'+
+  h+='<section class="hwa-sec hwa-rep" aria-labelledby="hwaRepH"><h3 id="hwaRepH" tabindex="-1">Copy report for the class group</h3><div class="hwa-bar"><label class="field" for="hwaRepAsg">Homework<select id="hwaRepAsg">'+due.map(function(a){return '<option value="'+esc(a.id)+'"'+(a.id===cur?' selected':'')+'>'+esc(asgName(a)+' · '+a.cls)+'</option>'}).join('')+'</select></label>'+
     '<div class="seg" role="group" aria-label="Report type"><button type="button" data-act="hwa-mode" data-v="overdue" aria-pressed="'+(rp.mode!=='reminder')+'">Missing after deadline</button><button type="button" data-act="hwa-mode" data-v="reminder" aria-pressed="'+(rp.mode==='reminder')+'">Reminder before deadline</button></div></div>'+
     (!R?'<p class="muted">No sent homework in this period.</p>':R.empty?'<p class="muted" role="status">'+(rp.mode==='reminder'?'Everybody has submitted or the deadline has passed.':'Nobody is missing this homework.')+'</p>':
       '<label class="sr" for="hwaRepTxt">Report text</label><textarea id="hwaRepTxt" class="hwa-txt" rows="'+(R.n+6)+'" readonly>'+esc(R.text)+'</textarea><div class="actions"><button type="button" class="btn pri" data-act="hwa-copy" data-id="'+esc(cur)+'">Refresh and copy</button></div>')+
@@ -9997,7 +10055,7 @@ function hwaWatchHTML(){var D=HWA.data,S=D.students.filter(hwaSel(HWA.cls)).map(
   h+=S.length?'<ul class="hwa-list hwa-stu">'+S.map(function(x){var L=HWA_LAB[x.w.lab],fu=((D.notes||{})[x.s.key]||{}).status||'none';
     return '<li><button type="button" class="linkish" data-act="hwa-stu" data-k="'+esc(x.s.key)+'" aria-expanded="'+(HWA.stu===x.s.key)+'"><b>'+esc(x.s.name)+'</b></button> <span class="muted">· '+esc(x.s.cls)+'</span><span class="pill '+L[0]+'">'+L[1]+'</span><span class="muted">'+esc(x.w.why)+'</span><span class="muted">'+esc((HWA_FU.filter(function(f){return f[0]===fu})[0]||HWA_FU[0])[1])+'</span></li>'}).join('')+'</ul>':'<p class="muted">No students in your classes.</p>';
   var sel=HWA.stu&&S.filter(function(x){return x.s.key===HWA.stu})[0];
-  return sel?'<div class="hwa-wgrid"><div class="hwa-wl">'+h+'</div><aside class="hwa-side" aria-label="'+esc(sel.s.name)+'"><div class="hwa-sideh"><h3>'+esc(sel.s.name)+' <span class="muted">· '+esc(sel.s.cls)+'</span></h3><button type="button" class="iconbtn" data-act="hwa-stu" data-k="'+esc(sel.s.key)+'" aria-label="Close '+esc(sel.s.name)+'">Close</button></div>'+hwaStuHTML(sel.s,sel.w)+'</aside></div>':h}
+  return sel?'<div class="hwa-wgrid"><div class="hwa-wl">'+h+'</div><aside class="hwa-side" aria-label="'+esc(sel.s.name)+'"><div class="hwa-sideh"><h3 tabindex="-1">'+esc(sel.s.name)+' <span class="muted">· '+esc(sel.s.cls)+'</span></h3><button type="button" class="iconbtn" data-act="hwa-stu" data-k="'+esc(sel.s.key)+'" aria-label="Close '+esc(sel.s.name)+'">Close</button></div>'+hwaStuHTML(sel.s,sel.w)+'</aside></div>':h}
 function hwaStuHTML(s,w){var D=HWA.data,n=(D.notes||{})[s.key]||{status:'none',notes:[]},H=D.assignments.filter(function(a){return a.cls===s.cls}).map(function(a){return {a:a,r:((D.status||{})[a.id]||{})[s.key]}}).filter(function(x){return x.r&&x.r.st!=='upcoming'}).sort(function(x,y){return y.a.due-x.a.due});
   return '<div class="hwa-drill"><div class="scroll"><table class="hwa-t"><thead><tr><th scope="col">Homework</th><th scope="col">Due</th><th scope="col">Status</th><th scope="col">Submitted</th></tr></thead><tbody>'+H.map(function(x){return '<tr><td>'+esc(asgName(x.a))+'</td><td class="mono">'+esc(hwaDue(new Date(x.r.due)))+'</td><td>'+esc(HWA_ST[x.r.st])+'</td><td class="mono">'+(x.r.at?esc(hwaDue(new Date(x.r.at))):'—')+'</td></tr>'}).join('')+'</tbody></table></div>'+
     '<div class="hwa-bar"><label class="field" for="hwaFu">Follow-up<select id="hwaFu" data-k="'+esc(s.key)+'">'+HWA_FU.map(function(f){return '<option value="'+f[0]+'"'+(f[0]===n.status?' selected':'')+'>'+f[1]+'</option>'}).join('')+'</select></label></div>'+
@@ -10015,15 +10073,16 @@ function renderHwa(){var el=$('#v-hwa');if(!el)return;if(!U||U.role!=='assistant
   el.innerHTML=h+'</div>';if(AG.form){AG.form.live=true;syncTree()}}
 function hwaAct(a,t){if(a.indexOf('hwa-')!==0)return false;
   if(a==='hwa-ref'){HWA.msg='';hwaLoad();return true}
-  if(a==='hwa-new'){var nc=$('#hwaNewCls'),cl=nc?nc.value:'';if(!cl||agDrop(t))return true;HWA.newCls=cl;openForm(cl);renderHwa();return true}
-  if(a==='hwa-edit'){var ea=hwaA(t.dataset.id);if(ea&&!(AG.form&&AG.form.id===ea.id)&&!agDrop(t)){openForm(ea.cls,ea);renderHwa()}return true}
+  if(a==='hwa-new'){var nc=$('#hwaNewCls'),cl=nc?nc.value:'';if(!cl||agDrop(t))return true;HWA.newCls=cl;openForm(cl);renderHwa();afReveal();return true}
+  if(a==='hwa-edit'){var ea=hwaA(t.dataset.id);if(ea&&!(AG.form&&AG.form.id===ea.id)&&!agDrop(t)){openForm(ea.cls,ea);renderHwa();afReveal()}return true}
   if(a==='hwa-cancel'){var ca=hwaA(t.dataset.id);if(!ca||uiGate(t,{title:'Cancel “'+asgName(ca)+'” for '+ca.cls+'?',text:'Students will no longer see it. This cannot be undone.',ok:'Cancel assignment',danger:true,cancel:'Keep it'}))return true;
     hwaApi('hwa/asg',{op:'cancel',id:ca.id}).then(function(){toast('Assignment cancelled.');hwaLoad()},function(e){HWA.err=e.message;renderHwa()});return true}
-  if(a==='hwa-rep'){HWA.rep.asg=t.dataset.id;showTab('hwa-miss');return true}
+  if(a==='hwa-rep'){HWA.rep.asg=HWA.asg=t.dataset.id;HWA.rep.mode='overdue';HWA.st='all';HWA.msg='';showTab('hwa-miss');reveal($('.hwa-rep'),$('[data-act="hwa-copy"]')||$('#hwaRepH'));return true}
   if(a==='hwa-mode'){HWA.rep.mode=t.dataset.v==='reminder'?'reminder':'overdue';HWA.msg='';renderHwa();return true}
   if(a==='hwa-copy'){var id=t.dataset.id,mode=HWA.rep.mode;HWA.msg='Refreshing…';renderHwa();
     hwaLoad(function(){var R=hwaReport(id,mode);if(!R||R.empty){HWA.msg='After refreshing, nobody is on this list any more. Nothing was copied.';renderHwa();return}hwaCopy(R.text)});return true}
-  if(a==='hwa-stu'){HWA.stu=HWA.stu===t.dataset.k?null:t.dataset.k;renderHwa();return true}
+  if(a==='hwa-stu'){var hk=t.dataset.k;HWA.stu=HWA.stu===hk?null:hk;renderHwa();
+    if(HWA.stu)reveal(matchMedia('(max-width:899px)').matches?$('.hwa-side'):null,$('.hwa-sideh h3'));else{var hb=actBtn('hwa-stu','k',hk);reveal(hb,hb,true)}return true}
   if(a==='hwa-note'){var ta=$('#hwaNote'),k=t.dataset.k,raw=ta?ta.value:'',tx=raw.trim();if(HWA.busy[k])return true;if(!tx){toast('Write the note first.');if(ta)ta.focus();return true}
     HWA.draft[k]=raw;HWA.busy[k]=true;t.disabled=true;t.textContent='Saving…';var box=HWA.draft;
     hwaApi('hwa/note',{key:k,text:tx}).then(function(d){delete HWA.busy[k];if(box[k]===raw){delete box[k];var f=$('#hwaNote');if(f&&f.value===raw)f.value=''}HWA.data.notes=HWA.data.notes||{};HWA.data.notes[k]={status:d.status,notes:d.notes};renderHwa();toast('Note saved.')},
@@ -10127,7 +10186,7 @@ document.addEventListener('keydown',function(e){var b=e.target&&e.target.closest
 function adModalHTML(){
   var m=AD.modal;if(!m)return '';
   return '<div class="modal" id="adModal" role="dialog" aria-modal="true" aria-labelledby="adMT"><div class="mbox" style="width:min(520px,100%)"><h3 id="adMT" style="font-size:var(--fs-lg);margin-bottom:10px">'+esc(m.title)+'</h3><p>'+esc(m.text)+'</p>'+(m.body||'')+
-    '<p class="msg" id="adMMsg" aria-live="polite"></p><div class="actions"><button class="btn'+(m.danger?' bad':' pri')+'" type="button" data-act="ad-ok">'+esc(m.ok)+'</button><button class="btn" type="button" data-act="ad-close">Cancel</button></div></div></div>';
+    '<p class="msg" id="adMMsg" aria-live="polite"></p><div class="actions uidact"><button class="btn" type="button" data-act="ad-close">Cancel</button><button class="btn'+(m.danger?' bad':' pri')+'" type="button" data-act="ad-ok">'+esc(m.ok)+'</button></div></div></div>';
 }
 // the admin confirm box is drawn in #adModalRoot, a direct child of <body>: no layout of the Admin page can hide or clip it
 function adModalRoot(){var r=document.getElementById('adModalRoot');if(!r||!r.parentNode){r=document.createElement('div');r.id='adModalRoot';r.className='adm';document.body.appendChild(r);dlgWatch(r)}return r} // class adm: keeps .adm .msg (red error line)

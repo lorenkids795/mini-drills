@@ -884,3 +884,14 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 - [ ] Dashboard và Admin: đổi tab con, thanh lọc / menu đứng yên.
 - [ ] Daily: Start, Next, Finish, Back: đầu bài đứng yên khi Next, không còn bóng của nút vừa bấm, cảm giác nhanh.
 - [ ] Reading / Listening lesson: Next bước: thanh bước đứng yên, đổi màu dần. Bài dở vẫn hỏi "Leave this exercise?".
+
+## Cải tiến UI/UX — app 2026-12-26a (chưa xem trên trình duyệt)
+- [ ] Học sinh, Reading/Listening: cuộn giữa bài rồi Submit: thấy điểm ngay, thanh trên không che. Thử cả khi dưới 70% và trên điện thoại.
+- [ ] Reading 4 stage: bỏ 2 câu rồi Check answers: nhảy tới câu bỏ trống, có dòng báo trong thanh dưới.
+- [ ] Daily: chọn đáp án, đọc rõ các đáp án còn lại ở nền sáng và tối; bàn phím: Enter sang câu sau. Word of the Day sai: Save to flashcards → Saved ✓.
+- [ ] Mạng chậm, mở thẳng Flashcards / Error Notebook / Leaderboard: thấy Loading…, không thấy "No … yet".
+- [ ] Settings: ngắt mạng rồi Save: báo Not saved, chữ còn nguyên.
+- [ ] Giáo viên: sửa một bài giao ở cuối danh sách: form hiện trước mắt; Cancel về đúng hàng. Dashboard › Homework: bấm tên bài.
+- [ ] Admin: Reset prize list / Reset XP values: hỏi trước; bấm Keep thì không đổi.
+- [ ] Assistant: Open missing report; Students to watch trên điện thoại.
+- [ ] Ngắt mạng rồi lưu mã lớp: thông báo lỗi đứng lại, đóng được bằng ×.

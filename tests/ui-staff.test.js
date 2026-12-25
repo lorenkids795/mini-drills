@@ -121,7 +121,8 @@ t('T4 class status, join code, name / colour: told only after the write', async 
 });
 t('T4 prizes, codes: told only after the write', async () => {
   const x = await app(); const { B } = x; B.T.showTab('prize');
-  await refusedThenOk(x, () => B.press({ act: 'pr-reset' }), 'Prizes saved.');
+  await refusedThenOk(x, () => { B.press({ act: 'pr-reset' }); assert.strictEqual(B.asking(), 'Reset the prize list?'); B.ok(); }, 'Prizes saved.');
+  const n = x.W.length; B.press({ act: 'pr-reset' }); B.cancel(); B.press({ act: 'xp-reset' }); assert.strictEqual(B.asking(), 'Reset all XP values?'); B.cancel(); await B.flush(); assert.strictEqual(x.W.length, n, 'Keep = nothing is written');
   B.el('prCode').value = 'ABC'; B.el('prKind').value = 'mat'; await refusedThenOk(x, () => B.press({ act: 'pr-code' }), 'Code added.');
 });
 
