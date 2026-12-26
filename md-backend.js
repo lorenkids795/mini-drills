@@ -156,6 +156,7 @@
     [formIn, formReg, formT, msg, toReg, toIn, toTeach, toStu].forEach(function (x) { root.appendChild(x); });
     var host = document.querySelector('#loginForm');
     card.insertBefore(root, host || null);
+    var vl = document.getElementById('v-login'); if (vl && vl.setAttribute) vl.setAttribute('data-ready', ''); // the box is complete: show it
 
     function normCode(v) { return String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
     function resetNames(txt) {
@@ -375,7 +376,7 @@
           // no saved session: forget a stale local email once, then show the login page
           var had = '';
           try { had = localStorage.getItem('md-email') || ''; localStorage.removeItem('md-email'); } catch (e) {}
-          if (had) location.reload();
+          if (had) waitOff(); // the sign-in page is already there, under the loading screen
         }
         first = false;
       });
@@ -383,7 +384,8 @@
         var t = ev.target.closest && ev.target.closest('[data-act="logout"],#btnLogout,.logout');
         if (t) {
           try { keysForget(); localStorage.removeItem('md-email'); } catch (e) {}
-          fb.auth().signOut().then(function () { location.reload(); });
+          var again = function () { location.reload(); };
+          fb.auth().signOut().then(again, again);
         }
       }, true);
     }).catch(function () {
@@ -392,5 +394,6 @@
       if (m) m.textContent = 'Could not start sign-in. Check your internet and reload the page.';
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  // the form is built at once (the page above this script is parsed), not after the large app script: no half-drawn sign-in page
+  if (document.readyState === 'loading') { ui(); document.addEventListener('DOMContentLoaded', start); } else start();
 })();

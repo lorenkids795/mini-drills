@@ -10,7 +10,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mini Drills">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#who[hidden]~#logoutBtn{display:none}
-</style></head><body>
+</style></head><body class="lg">
 <title>Mini Drills IELTS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1995,6 +1995,10 @@ body.nav-on .side .tabs button:focus-visible,.sbout:focus-visible{outline-offset
 .recdel{margin-left:auto;color:var(--bad);min-height:44px;min-width:44px}
 #waitReload{display:none}
 #v-login[data-wait="slow"] .login::before{content:'Still loading\2026'}
+#v-login[data-wait="out"] .login::before{content:'Signing out\2026'}
+/* the sign-in box appears once, complete (data-ready: md-backend.js built the form, or the app started) */
+#v-login:not([data-wait]):not([data-ready]) .login{visibility:hidden}
+body.bye .app{pointer-events:none}
 #v-login[data-wait="slow"] .login>#waitReload{display:inline-flex;margin-top:var(--sp-5)}
 .ux-skel i{display:block;height:12px;margin-top:var(--sp-3);border-radius:var(--r-pill);background:var(--line)}.ux-skel i:last-child{width:60%}
 @media (prefers-reduced-motion:no-preference){.ux-skel i{animation:uxPulse 1.2s ease-in-out infinite alternate}@keyframes uxPulse{from{opacity:.45}}}
@@ -2044,12 +2048,12 @@ body.nav-on .side .tabs button:focus-visible,.sbout:focus-visible{outline-offset
     <div class="login">
       <h1>Sign in</h1>
       <button class="btn" type="button" id="waitReload" data-act="ux-reload">Reload</button>
-      <form id="loginForm">
+      <form id="loginForm" hidden>
         <label class="field" for="lgEmail">Email<input id="lgEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
         <button class="btn pri" type="submit">Continue</button>
         <p class="msg" id="lgMsg" aria-live="polite"></p>
       </form>
-      <div class="demo-ids"><span>Demo accounts:</span>
+      <div class="demo-ids" hidden><span>Demo accounts:</span>
         <button class="btn sm" type="button" data-act="demo" data-email="teacher@demo.vn">Teacher</button>
         <button class="btn sm" type="button" data-act="demo" data-email="minhanh@demo.vn">Student · Minh Anh</button>
         <button class="btn sm" type="button" data-act="demo" data-email="admin@demo.vn">Admin</button>
@@ -2125,7 +2129,7 @@ body.nav-on .side .tabs button:focus-visible,.sbout:focus-visible{outline-offset
 </div>
 
 <script src="md-config.js?v=2026-11-04b"></script>
-<script src="md-backend.js?v=2026-12-25c"></script>
+<script src="md-backend.js?v=2026-12-26c"></script>
 <script src="md-chart.js?v=2026-11-04b"></script><script src="md-hw.js?v=2026-11-12a"></script>
 <script src="lm-content.js?v=2026-11-04b"></script>
 <script src="lm-engine.js?v=2026-11-04b"></script>
@@ -2447,11 +2451,11 @@ var SNAPK=[],SLOW=false,SLOWT=0,NETHTML='';
 function netWaiting(){return (!dbReady&&!!(window.MD_USER||lsGet('md-email')))||SNAPK.some(function(k){return !LIVE[k]})}
 function netWatch(){SLOW=false;clearTimeout(SLOWT);SLOWT=setTimeout(function(){SLOWT=0;SLOW=true;netDraw()},12000)}
 function netSettle(){if(netWaiting())return;if(SLOWT){clearTimeout(SLOWT);SLOWT=0}if(SLOW){SLOW=false;netDraw()}}
-function netDraw(){var el=$('#netBar');if(!el)return;var bad=Object.keys(LIVE).some(function(k){return LIVE[k]===-1}),lg=$('#v-login'),slow=SLOW&&netWaiting()&&!(lg&&lg.getAttribute('data-wait')!=null),btn='<button type="button" class="btn sm" data-act="ux-reload">Reload</button>';el.hidden=!(NETOFF||bad||slow);
+function netDraw(){var el=$('#netBar');if(!el||OUT)return;var bad=Object.keys(LIVE).some(function(k){return LIVE[k]===-1}),lg=$('#v-login'),slow=SLOW&&netWaiting()&&!(lg&&lg.getAttribute('data-wait')!=null),btn='<button type="button" class="btn sm" data-act="ux-reload">Reload</button>';el.hidden=!(NETOFF||bad||slow);
   var h=NETOFF?'<div class="banner netbar bad" role="alert"><span><b>Offline.</b> New work stays in this window only and is not saved. Check your internet, then reload.</span>'+btn+'</div>':bad?'<div class="banner netbar" role="alert"><span>Some information could not be loaded.</span>'+btn+'</div>':slow?'<div class="banner netbar" role="alert"><span>Still loading. Check your internet.</span>'+btn+'</div>':'';
   if(h!==NETHTML){el.innerHTML=h;NETHTML=h}} /* rewritten only when it changes: no repeated announcement, focus stays on Reload */
 var STTXT={saved:'Up to date. Your work is saved on the server.',send:'Sending your work. Keep this tab open.',unsent:'No connection. Keep this tab open until your work is sent.',cache:'Showing the last data received. It may be out of date.',local:'Not connected. New work is not saved.',wait:'Connecting…'};
-function setStatus(s){
+function setStatus(s){if(OUT)return;
   var el=$('#status'),prev=el.getAttribute('data-s');s=s==='saved'?syncState():s==='local'?'local':'wait';el.setAttribute('data-s',s);
   var sp=$('span',el);if(sp)sp.textContent='';
   el.title=STTXT[s];
@@ -3810,7 +3814,7 @@ function recAct(a,t){
 document.addEventListener('change',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('recfile')){recFile(t.getAttribute('data-rid'),t.files&&t.files[0]);t.value=''}});
 // leaving the page or the browser tab: stop recording (the microphone turns off); warn about recordings not saved yet
 document.addEventListener('visibilitychange',function(){if(document.hidden)recStopAll()});
-window.addEventListener('beforeunload',function(e){if(recUnsaved()){e.preventDefault();e.returnValue=''}});
+window.addEventListener('beforeunload',function(e){if(!OUT&&recUnsaved()){e.preventDefault();e.returnValue=''}});
 var REC_LEAVE='You have a recording that is not saved yet. Leave without it?';
 
 /* ---------- Speaking recordings kept on this device (IndexedDB) until the server has the submission ----------
@@ -4233,7 +4237,7 @@ function workDraft(){
     return rmDone()>0||!!String(RM.wtext||'').trim()||RST.some(function(n,st){return rmIds(RM.D,st).some(rmIdAns)})}
   if(!ex.qs||done)return false;var c=blankCount();return c.t>c.n;
 }
-if(window.addEventListener)window.addEventListener('beforeunload',function(e){if(workDraft()){e.preventDefault();e.returnValue=''}});
+if(window.addEventListener)window.addEventListener('beforeunload',function(e){if(!OUT&&workDraft()){e.preventDefault();e.returnValue=''}});
 /* after homework: the next exercise of the SAME assignment that is still to do (not done, not waiting to be sent), else Home */
 function hwNextHTML(){
   var asg=allAsgs().filter(function(a){return a.id===PCTX})[0],home='<button class="btn pri" data-act="nav" type="button">Back to Home</button>';
@@ -5590,7 +5594,7 @@ var MKASK={title:'Close without saving your marking?',text:'Your changes in this
 function mkShut(){MK.open=false;MK.sp=null;MK.wc=null;MK.dirty=false;wcTbHide();renderMark()}
 function mkTryClose(){if(mkDirty())uiAsk(Object.assign({onOk:mkShut},MKASK));else mkShut()}
 document.addEventListener('input',function(e){var t=e.target;if(MK.open&&t&&(t.id==='mkFb'||t.id==='mkLink'||(t.dataset&&t.dataset.crit!==undefined)))MK.dirty=true});
-if(window.addEventListener)window.addEventListener('beforeunload',function(e){if(MK.open&&mkDirty()){e.preventDefault();e.returnValue=''}});
+if(window.addEventListener)window.addEventListener('beforeunload',function(e){if(!OUT&&MK.open&&mkDirty()){e.preventDefault();e.returnValue=''}});
 function modalHTML(a){
   if(isSpk(exOf(a.ex)))return spModalHTML(a);
   if(exOf(a.ex).skill==='writing')return wModalHTML(a);
@@ -6814,7 +6818,7 @@ function showTab(t){
   TAB=t;stopAudio();clearTimer();MK.open=false;recClearAll();if(t!=='create')cpPvClose();
   if(t!=='admin'){AD.made=null;AD.modal=null;var amr=document.getElementById('adModalRoot');if(amr)amr.innerHTML=''} // leaving Admin closes its confirm box
   ['login','lib','cards','errors','ranks','wheel','bag','set','prize','xps','dash','asg','mark','roster','create','admin','hwa'].forEach(function(n){$('#v-'+n).hidden=true});
-  if(!U){var lv=$('#v-login');lv.hidden=false;if(!DEMO&&lsGet('md-email')&&!window.MD_USER){lv.setAttribute('data-wait','');setTimeout(function(){if(lv.getAttribute('data-wait')==='')lv.setAttribute('data-wait','slow')},10000)}else lv.removeAttribute('data-wait');$('#tabs').hidden=true;$('#who').hidden=true;$('#sbBtn').hidden=true;document.body.classList.remove('nav-on');document.body.classList.add('lg');sbInit();uxStop();UXK='';return}
+  if(!U){var lv=$('#v-login');lv.hidden=false;lv.setAttribute('data-ready','');if(!DEMO&&lsGet('md-email')&&!window.MD_USER){lv.setAttribute('data-wait','');setTimeout(function(){if(lv.getAttribute('data-wait')==='')lv.setAttribute('data-wait','slow')},10000)}else lv.removeAttribute('data-wait');$('#tabs').hidden=true;$('#who').hidden=true;$('#sbBtn').hidden=true;document.body.classList.remove('nav-on');document.body.classList.add('lg');sbInit();uxStop();UXK='';return}
   $('#v-login').removeAttribute('data-wait');document.body.classList.remove('lg');
   if(t!=='library'&&!tabsFor().some(function(x){return x[0]===t})){t=tabsFor()[0][0];TAB=t} // a tab this role does not have
   $('#tabs').hidden=tabsFor().length<2;document.body.classList.toggle('nav-on',!$('#tabs').hidden);$('#sbBtn').hidden=$('#tabs').hidden;sbSet(SB.open);/* keeps the open / closed state */$('#who').hidden=false;$('#whoName').innerHTML=(U.role==='student'?avatarHTML(U.email,28,true)+' ':'')+'<b>'+esc(U.role==='student'?nameOf(U.email):U.name)+'</b>'+(lmTester()?' <span class="pill tst" title="Tester account: hidden from class lists, Dashboard and Leaderboard. Work is still saved.">Tester mode</span>':'')+(U.adm||U.role==='student'?'':'<span class="rl"> · '+(U.role==='assistant'?'Homework Assistant':U.role)+'</span>');
@@ -6836,7 +6840,17 @@ function joinCheck(){var c=joinCode();if(!c||!U)return;joinClear();if(DEMO)retur
     var t=d.title||d.cls,msg=U.role!=='student'?'This link lets new students join '+t+'. You are signed in as staff, so nothing changes.':
       nEm(U.cls)===nEm(d.cls)?'You are already in '+t+'. Your homework is on Home.':'This link is for '+t+', but your account is in '+(U.cls?classTitle(U.cls):'no class')+'. Ask your teacher to move you.';
     uiAsk({title:t,text:msg,ok:'OK'})},function(){})}
+/* Sign out on the real site: md-backend.js signs out and reloads. The screen stays as it is until the sign-in page is there: one change,
+   not three. OUT also stops a late Firestore refusal from signing the person in again. Slow: "Signing out…", then a Reload button. */
+var OUT=false;
+function outGo(){
+  OUT=true;window.MD_USER=null;stopAudio();clearTimer();recClearAll();document.body.classList.add('bye');
+  var ap=document.querySelector('.app');if(ap)ap.setAttribute('inert','');
+  setTimeout(function(){var lv=$('#v-login');showTab('library');lv.setAttribute('data-wait','out');document.body.classList.remove('bye');if(ap)ap.removeAttribute('inert');
+    setTimeout(function(){lv.setAttribute('data-wait','slow')},8000)},700);
+}
 function signIn(email){
+  if(OUT)return false;
   var u=findUser(email),m=$('#lgMsg');
   if(!u){$('#v-login').removeAttribute('data-wait');m.textContent=(dbh&&!dbReady)?'Still loading the class list. Try again in a moment.':'This email is not on your class list.';return false}
   m.textContent='';dropDrafts();U=u;DONEMSG={};lsSet('md-email',u.email);AD.sub='users';AD.users=null;AD.loadErr='';AD.err='';AD.modal=null;AD.locked=false;AD.sheet=null;AD.shErr='';NAV={book:null,test:null,skill:null,ex:null};PANE='q';
@@ -6927,7 +6941,7 @@ document.addEventListener('click',function(e){
   if(a==='dtab'){F.tab=t.dataset.t;return renderDash()}
   if(a==='toast-x'){$('#toast').hidden=true;return}
   if(a==='theme')return themeFade();
-  if(a==='logout'){keyDrop('md-akey');keyDrop('md-skey');dropDrafts();U=null;VP=null;showPop();lsSet('md-email','');return showTab('library')}
+  if(a==='logout'){keyDrop('md-akey');keyDrop('md-skey');dropDrafts();U=null;VP=null;showPop();lsSet('md-email','');return DEMO?showTab('library'):outGo()}
   if(a==='demo'){$('#lgEmail').value=t.dataset.email;return signIn(t.dataset.email)}
   if(a==='imdone')return imDone(t.dataset.asg);
   if(a==='needtime'){NEEDTIME={};NEEDTIME[t.dataset.asg]=true;PASSCONF=null;return renderLib()}
@@ -7057,7 +7071,7 @@ document.addEventListener('paste',function(e){
   var it=Array.prototype.slice.call(e.clipboardData.items||[]).filter(function(x){return /^image\//.test(x.type)})[0];
   if(it){e.preventDefault();stickerFrom(it.getAsFile())}
 });
-if(window.addEventListener){window.addEventListener('blur',leaveEvt);window.addEventListener('beforeunload',function(e){if(WL.on&&!done){e.preventDefault();e.returnValue=''}})}
+if(window.addEventListener){window.addEventListener('blur',leaveEvt);window.addEventListener('beforeunload',function(e){if(!OUT&&WL.on&&!done){e.preventDefault();e.returnValue=''}})}
 document.addEventListener('visibilitychange',function(){if(document.hidden)leaveEvt()});
 document.addEventListener('submit',function(e){if(e.target.id==='loginForm'){e.preventDefault();signIn($('#lgEmail').value)}});
 document.addEventListener('keydown',function(e){
@@ -8363,7 +8377,7 @@ function xSave(){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-26b'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-26c'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;
@@ -10387,7 +10401,7 @@ document.addEventListener('input',function(e){var t=e.target;if(t&&t.id==='pvW')
 var th=lsGet('md-theme');if(th==='dark'||th==='light')applyTheme(th);else setThemeLbl(curDark());
 rebuildCustom();
 sbInit(); // before the first showTab: closed on phones / tablets, closed (icon rail) on laptops
-if(!DEMO){var dd=document.querySelector('.demo-ids'),lf=$('#loginForm'),nf=document.querySelector('.note-foot');if(dd)dd.hidden=true;if(lf)lf.hidden=true;if(nf)nf.hidden=true}
+(function(){var dd=document.querySelector('.demo-ids'),lf=$('#loginForm'),nf=document.querySelector('.note-foot');if(dd)dd.hidden=!DEMO;if(lf)lf.hidden=!DEMO;if(nf&&!DEMO)nf.hidden=true})(); /* hidden in the HTML too, so the real site never shows the demo form for a moment */
 var prev=lsGet('md-email');
 // real site: wait for the login token (md-backend.js) so the role is right; the roster snapshot below signs in
 if(prev&&(DEMO||window.MD_USER)&&findUser(prev)){signIn(prev)}else showTab('library');

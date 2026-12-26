@@ -41,7 +41,7 @@ t('S2 with an answer on screen, Home / another tab / the back arrow ask once; St
 t('S2 teachers and submitted work are never asked; sign out and closing the page count it too', () => {
   const x = app(TEA); x.open('r1'); x.answer(); assert.ok(!x.B.T.workDraft()); x.B.press({ act: 'nav' }); assert.strictEqual(x.B.asking(), '');
   const y = app(); y.open('r1'); y.answer(); y.B.press({ act: 'submit' }); if (y.B.asking()) assert.ok(/blank/.test(y.B.asking()));
-  assert.ok(/busy=recUnsaved\(\)\|\|workDraft\(\)/.test(html)); assert.ok(/beforeunload',function\(e\)\{if\(workDraft\(\)\)/.test(html));
+  assert.ok(/busy=recUnsaved\(\)\|\|workDraft\(\)/.test(html)); assert.ok(/beforeunload',function\(e\)\{if\(!OUT&&workDraft\(\)\)/.test(html));
   assert.ok(/ex\.kind==='lesson'\)return !!LS&&LS\.ex\.id===NAV\.ex&&!LS\.final/.test(html) && /RM\.ex\.id!==NAV\.ex\|\|RM\.fin\|\|RM\.root/.test(html));
 });
 

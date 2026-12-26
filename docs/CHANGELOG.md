@@ -731,3 +731,9 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - Marking › To mark: bài chờ lâu nhất đứng đầu, có ghi "longest wait first"; `Next unmarked` theo thứ tự đó. All: vẫn mới nhất trước.
    - Admin › Students: ô Search theo tên (không cần gõ dấu), email hoặc lớp (`rstListHTML`, `plainTx`).
    - Test: `tests/ui-feedback.test.js`, `tests/ui-staff.test.js`. Chưa xem trên trình duyệt.
+
+143. **Đăng xuất không còn giật (26/12/2026)** (`APP_VERSION` `2026-12-26c`; không đổi server, rules, dữ liệu).
+   - Nguyên nhân: bấm Sign out thì app tự vẽ trang đăng nhập, rồi trang tải lại và vẽ lần nữa; lúc tải lại, thanh trên cùng và form demo hiện thoáng qua trước khi form thật có; Firestore từ chối muộn còn có thể gọi `signIn` lại.
+   - `outGo` (`index.html`): màn đang xem đứng yên và khóa bấm tới khi trang đăng nhập mới có; quá 0,7 giây thì hiện "Signing out…", chậm hơn nữa có nút Reload. Cờ `OUT` chặn tự đăng nhập lại, thanh báo lỗi mạng, thông báo "Connection lost" và hộp "Leave site?" (đã xác nhận trước đó).
+   - Trang đăng nhập hiện một lần, đủ form: `<body class="lg">`, form demo ẩn sẵn trong HTML, khung chỉ hiện khi có `data-ready`; `md-backend.js` dựng form ngay, không chờ hết script; email cũ còn sót không gây tải lại lần hai.
+   - Test: `tests/sign-out.test.js` (mới). Chưa xem trên trình duyệt.

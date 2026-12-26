@@ -63,7 +63,7 @@ t('T1 marked words and link count as changes; a saved grade is clean again', asy
   x.open('r'); assert.ok(!x.B.T.mkDirty()); x.type('mkLink', 'https://vocaroo.com/zz'); assert.ok(x.B.T.mkDirty());
   x.B.el('mkLink').value = ''; x.B.press({ act: 'save-grade' }); assert.ok(x.B.T.mkDirty(), 'still unsaved while waiting');
   await answerAll(x, 'ok'); assert.ok(!x.B.T.mkDirty());
-  assert.ok(/beforeunload',function\(e\)\{if\(MK\.open&&mkDirty\(\)\)/.test(html));
+  assert.ok(/beforeunload',function\(e\)\{if\(!OUT&&MK\.open&&mkDirty\(\)\)/.test(html));
 });
 
 t('T1 a slow save that returns after another box was opened leaves that box (and its dirty state) alone', async () => {

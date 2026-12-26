@@ -898,3 +898,9 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 - [ ] Leaderboard (app 2026-12-26b), học sinh hạng 4 trở xuống: dòng "You" ở trên đúng hạng; đổi My class / Everyone, XP / Streak. Hạng 1–3 không có dòng này.
 - [ ] Marking › To mark: bài cũ nhất đứng đầu; chấm xong bấm Next unmarked ra bài cũ kế tiếp.
 - [ ] Admin › Students: gõ tên không dấu, email, tên lớp; thử trên điện thoại.
+
+## Đăng xuất — app 2026-12-26c (chưa xem trên trình duyệt)
+- [ ] Bấm Sign out (thanh trên và trong menu; học sinh và giáo viên): màn đang xem chuyển thẳng sang trang đăng nhập một lần, không thấy thanh trên, form "Continue" hay "Demo accounts" thoáng qua. Thử nền sáng, nền tối, điện thoại.
+- [ ] Mạng chậm (DevTools › Slow 3G): thấy "Signing out…" rồi trang đăng nhập.
+- [ ] Đang viết Writing dở, bấm Sign out: hỏi một lần; Cancel thì ở lại, OK thì ra luôn, không hỏi lần hai.
+- [ ] Đăng nhập lại ngay sau đó, và tải lại trang khi đang đăng nhập: chạy như trước.
