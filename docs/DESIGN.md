@@ -31,7 +31,9 @@
 **Màu viết cứng có chủ đích** (không đổi nếu không được yêu cầu): logo/nền `--hl` với chữ `#14213d`, nền `#ffe928` của logo đăng nhập, gradient tím hero Leaderboard + trang đăng nhập, chữ trắng trên ô kỹ năng L/R/W/S, tier quà, bìa sách `hsl(số sách × 47)`, avatar chữ.
 
 ## Token cỡ chữ / bo góc
-`--fs-xs .78 · --fs-sm .84 · --fs-body .9 · --fs-md 1 · --fs-lg 1.15rem`; `--r-xs 4 · --r-sm 8 · --r-md 12 · --r-lg 16px · --r-pill`. Không thêm cỡ lẻ (trừ chữ bài đọc, biểu đồ, Leaderboard, trang đăng nhập). Font: `--font` Be Vietnam Pro, `--mono` IBM Plex Mono.
+Thang chữ (31/12/2026, CHANGELOG 147; khai báo trong `:root`): `--fs-xs .75rem · --fs-sm .875rem · --fs-md 1rem · --fs-lg 1.25rem · --fs-xl 1.5rem · --fs-2xl 2rem · --fs-body = --fs-sm`. Dòng: `--lh-tight 1.25` (tiêu đề h1–h4) · `--lh-ui 1.45` (nút, ô nhập, bảng, pill) · `--lh-read 1.65` (body, đoạn văn). Body 16px (`--fs-md`).
+`--r-xs 4 · --r-sm 8 · --r-md 12 · --r-lg 16px · --r-pill`. Không thêm cỡ lẻ.
+**Ngoại lệ, không đổi theo thang**: `.fcard .big` `clamp(2rem,5.5vw,3.6rem)`; `.dyqt` và `.dyqt b` giữ clamp; `.rm #rmBody` `calc(1rem*var(--rmfs,1))`; số điểm lớn; trang đăng nhập; Leaderboard; chữ bài đọc, biểu đồ. Font: `--font` Be Vietnam Pro, `--mono` IBM Plex Mono (wght 400/500/600; không dùng 800, dùng 700).
 
 ## Spacing (12/2026)
 Thang `--sp-1 4px · --sp-2 8px · --sp-3 12px · --sp-4 16px · --sp-5 24px · --sp-6 32px` (khai báo trong `:root` index.html; `dictation/ui.js` dùng `var(--sp-*, <px>)` có dự phòng). Quy tắc:
@@ -73,6 +75,17 @@ Nhãn trạng thái (`#status`, `setStatus`): chỉ "Up to date" khi server xác
 Thêm (31/12/2026): `.btn.hold` = nút giữ để xác nhận (thêm `.bad` cho việc xóa, tức `.btn.bad.hold`; cũng có nút giữ trong trang: late pass, bag-extgo, bag-vipgo). Mọi hộp xác nhận qua `uiGate`/`uiAsk`: giữ 0,9s (biến `--hold`); giữ 2s cho việc lớn không hoàn tác được (xóa lớp, category, Dictation, season, MOVE, RETIRE, Kick, xóa dữ liệu, gỡ giáo viên). Hộp chỉ thông báo và form (Edit class, Change password) bấm thường; nhả sớm thì hiện câu nhắc, không thực hiện. · `.upb` = thanh tiến độ upload (`upBarHTML(id,p)`; `.new` chỉ khi p=0 để chữ hiện dần, không đổi chiều cao; min-height 40px, 34px trong `.rec`, 44px cảm ứng) · `.ux-skel` = khung chờ shimmer, vẽ bằng `skHTML(text)` và bọc bằng `skHand(draw)` (chỉ phần mới hiện, thanh tab giữ nguyên; màu shimmer `--shim`) · `heartHTML(id,on)` = tim lưu từ (đã lưu: tim đầy + "✓", nút khóa) · `.thsw` = công tắc sáng/tối (`#themeBtn`) · `.sxw` = ô tìm có icon, nở ra từ 641px.
 
 ⚠ Tên class đã bị CSS điện thoại dùng: **không dùng lại `.lt`, `.rl`, `.ic`**. `.rmhl` chỉ dùng trong `.rmhd2`.
+
+## Bộ chuẩn component (31/12/2026, CHANGELOG 147)
+- `.btn`: viền `--line-2`, padding `--sp-2 --sp-4`, min-height 40px (44px cảm ứng). `.btn.sm`: padding `--sp-1 --sp-3`, min-height 34px. Nút phụ viền xám; chỉ CTA chính là nút đặc. Không viết hoa chữ nút.
+- Thẻ `.hw`, `.daily`, `.lpanel`, `.rs`: nền `--surface`, viền `--line`, bo `--r-md`, padding `--sp-4` (≥ 1024px `--sp-5`), bóng `--sh-1,--edge`. `.hw`/`.daily` cách dưới `--sp-5`.
+- Tiêu đề: `.sechead h2` = `--fs-lg`; trang: `.pagehd` (flex wrap, cách dưới `--sp-4`) chứa `h1` = `--fs-xl`, 700, không vạch xanh trái (`.lock` cùng kiểu). Tiêu đề mục không dùng chữ HOA.
+- `.subtabs`: thanh tab cuộn ngang khi hẹp (`overflow-x:auto`, thanh cuộn ẩn), nút `flex:none; white-space:nowrap`, gạch chân 3px `--accent` cho mục chọn.
+- `.state` (trạng thái trống/lỗi): khung nét đứt `--line-strong`, căn giữa, `h3` `--fs-md` màu `--ink`, `p` tối đa 44ch, màu `--muted`. Tạo bằng `stateHTML(title, line, btn)` (`esc` cả hai chữ), dùng lại cho các màn đợt sau.
+- Nhãn `.field` và `.chip`: không HOA, không giãn chữ; `.field` chữ `--fs-sm`, ô nhập `--fs-md`, cao ≥ 44px.
+- `.rmtip` ≤ 640px: ghim đáy màn (`position:fixed`, cách mép `--sp-4`), không tràn phải.
+- Điểm chưa đạt không tô xanh (W19); mục homework đang làm dở tô sọc nhạt (F17).
+- Ngoài bộ chuẩn, để đợt sau: cỡ chữ viết cứng theo màn, khoảng cách/bo/bóng viết tay, `.iconbtn` và SVG, 8 kiểu tab, 12 class bảng, `style=""`, thẻ màn làm bài và màn nhân viên.
 
 ## Responsive
 Điện thoại `@media (max-width:640px)`, thử 390px; máy tính ≥ 1280px. Sidebar ≥ 1024px cột 208px, < 1024px drawer. Sticky ở đáy điện thoại không được che ô nhập (`:has(…:focus)`).

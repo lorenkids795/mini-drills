@@ -750,3 +750,18 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - Reduced motion: tắt mọi chuyển động; nút giữ vẫn đậm dần bằng màu theo thời gian giữ (`--hold`: 0,9 giây hoặc 2 giây).
    - Sửa kèm theo: `.upb` không đổi chiều cao khi nộp ảnh/ghi âm; `skHand` không làm mờ thanh tab; `ls-saveall`/`rm-saveall` khi mọi từ đã có trong bộ thẻ thì khóa nút, hiện "Saved ✓" (tim không đầy giả); nút `ai-card` đổi thành "Add flashcard".
    - Test: `tests/transitions.test.js` (mới). QA đạt (đọc code, 70/70 file test); chưa xem trên trình duyệt thật.
+
+146. **Thiết kế lại đợt 1: Writing, Listening, chấm bài, Speaking (31/12/2026)** (`APP_VERSION` `2026-12-31b`; không đổi server, rules, schema). Spec: `docs/specs/2026-12-31-redesign-*.md`.
+   - Writing: cảnh báo `#wWarn` trên ô viết và toast; luật 3 lần rời trang giữ nguyên.
+   - Listening: `lsGate` hỏi khi còn câu trống; nút Preview không hỏi. Luật 70% và XP không đổi.
+   - Chấm bài: bỏ band mặc định 6 (`rubHTML`, `bandPick`). Không chọn band = lưu nhận xét, không kèm điểm; chọn thiếu = không lưu. Điểm cũ giữ nguyên.
+   - Speaking: điểm cũ có số lẻ (vd. 6.5) giữ nguyên khi chỉ sửa nhận xét (`spKept`).
+   - Test: `tests/redesign-1.test.js` (mới); `tests/shots.js` chụp bản demo cục bộ bằng Chrome headless, ảnh để ngoài repo.
+   - QA: 71/71 file test; kiểm Chrome headless ở 390px (cảm ứng giả lập) và 1280px. Chưa thử trên máy thật.
+
+147. **Thiết kế lại đợt 2: bộ chuẩn chung (31/12/2026)** (`APP_VERSION` `2026-12-31c`; không đổi server, rules, dữ liệu). Spec: `docs/specs/2026-12-31-redesign-lat2-3.md`. Kết quả QA: đạt (72/72 file test; 80 ảnh Chrome headless 390 và 1280, 0 lỗi console, 0 tràn ngang; chưa thử máy thật, Safari).
+   - Token: thang chữ `--fs-*` mới (md 1rem, lg 1.25rem, xl 1.5rem), `--lh-tight/ui/read`; body 16px; bỏ chữ HOA ở nhãn, chip, tiêu đề cột (`.field`, `.chip`, `th`, `.lbl`); font 800 đổi 700.
+   - Component gốc: `.btn` viền xám, `.card`/`.hw`/`.daily`/`.lpanel`/`.rs` dùng cùng padding và bóng; `.pagehd` cho tiêu đề trang (24px, không vạch xanh); `stateHTML(title,line,btn)` và `.state` cho trạng thái trống/lỗi, để đợt sau dùng lại.
+   - Màn hình: `.subtabs` cuộn ngang (Dashboard 390); `.rmtip` ghim đáy ở 390 (`rmtip`); nút cài đặt Reading không ra ngoài màn (W18); tên bước Reading đứng riêng hàng ở 390; tab Library đủ chữ; header học sinh 390 một hàng (ẩn tên, còn avatar, `#whoName`).
+   - Điểm chưa đạt không tô xanh (W19); thanh homework Dashboard đoạn chưa xong sọc nhạt (F17).
+   - Test: `tests/redesign-2.test.js` (mới); `tests/ui-pass.test.js` đổi giá trị theo thang mới.

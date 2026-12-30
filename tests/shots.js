@@ -113,7 +113,8 @@ async function chrome() {
   const SCREENS = [
     ['01-signin', '', async () => {}, '#v-login'],
     ['02-home', STUDENT, async () => {}, '#v-lib'],
-    ['03-library', STUDENT, async () => { await act('nav', { book: 'cam14' }); }, '#v-lib'],
+    /* the book list, not an exercise: the Library tab when the menu has one, then the Cam 14 card opens its panel */
+    ['03-library', STUDENT, async () => { await first('[data-tab="books"]'); await sleep(200); await first('[data-act="lx"][data-l="book"][data-v="cam14"]'); await sleep(400); await js('window.scrollTo(0,0)'); }, '[data-act="lx"][data-l="book"][data-v="cam14"][aria-expanded="true"]'],
     ['04-reading', STUDENT, () => nav('reading', 'r1'), '#submit'],
     ['05-reading-lesson', STUDENT, () => nav('reading', 'rm1'), '.pane.rm,.rmtools'],
     ['06-listening-lesson', STUDENT, () => nav('listening', 'lsx'), '.lsbar,.lsw'],

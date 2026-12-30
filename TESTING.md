@@ -922,3 +922,9 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 - [ ] Chấm bài mới: bốn thanh hiện "–"; chỉ ghi chú thì học sinh không thấy điểm; chọn thiếu thanh thì không lưu.
 - [ ] Điện thoại thật: chạm đúng vạch 6 chọn được band 6; bấm vào tên tiêu chí không tự chọn điểm; cuộn qua thanh không chọn.
 - [ ] Mở bài đã chấm cũ (6.5, Speaking cũ), chỉ sửa ghi chú rồi lưu: điểm giữ nguyên; điểm trung bình không tính bài không điểm.
+
+## Thiết kế lại đợt 2 (cỡ chữ, component gốc) — app 2026-12-31c
+- [ ] Điện thoại, học sinh: header một hàng (chỉ avatar); Home/Flashcards/Error Notebook/Settings không nhãn VIẾT HOA, tiêu đề trang to hơn logo; nút phụ viền xám, sáng + tối.
+- [ ] Library: ba tab đọc đủ chữ ở 390px. Bài Reading: đọc được "Step 1/4 · Deep reading", hộp tip nằm trọn trong màn, bấm Got it thì tắt.
+- [ ] Mặt flashcard và câu hỏi Daily to như trước; kết quả bài: điểm màu chữ thường, đạt/chưa đạt nhìn ở nhãn.
+- [ ] Giáo viên, 390px: thấy đủ bốn tab Dashboard (tới "Mistakes"); thanh "not finished yet" là sọc xám; Admin, Create, Marking không vỡ.
