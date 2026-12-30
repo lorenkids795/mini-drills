@@ -30,7 +30,7 @@ const gen = async (A) => { A.T.rdGen(); await settle(A); const J = A.T.RD.job, I
     const A = app(); await gen(A); assert.ok(A.T.CP.last && !A.T.CP.last.errs.length && A.T.rdStage(A.T.RD.job) === 'review');
     A.B.press({ act: 'cp-pv-open' }); const pv = A.B.el('pvHost').innerHTML, box = A.B.el('createPrev').innerHTML;
     assert.ok(box.includes('id="pvHost"') && !/class="pvsum|Summary of the lesson/.test(box) && !/data-act="cp-view"/.test(A.B.el('cpPv').innerHTML + box));
-    assert.ok(/class="rmtop"/.test(pv) && /id="rmStepSel"/.test(pv) && /class="rmpsg"/.test(pv) && /class="rmqs"/.test(pv) && /class="rmdock"/.test(pv) && /class="gap rmk/.test(pv), 'real student screen');
+    assert.ok(/class="rmtop"/.test(pv) && /class="stepbar rmsteps"/.test(pv) && /data-act="rm-step" data-i="1"/.test(pv) && /class="rmpsg"/.test(pv) && /class="rmqs"/.test(pv) && /class="rmdock"/.test(pv) && /class="gap rmk/.test(pv), 'real student screen');
     assert.ok(A.T.RM.root === 'pvHost' && A.T.PV, 'drawn as a preview (PV set: nothing is saved)');
     A.B.press({ act: 'cp-pv-close' }); assert.ok(!A.T.PV && A.B.el('pvHost').innerHTML === '' && A.T.CP.slot === 1 && A.T.RD.job, 'closed: draft and slot kept');
   });

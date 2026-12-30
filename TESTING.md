@@ -944,3 +944,10 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 - [ ] Đăng nhập tài khoản Homework Assistant thật: thẻ Missing / To follow up, Open reminder, copy báo cáo (mới chỉ thử bằng dữ liệu giả).
 - [ ] Bài chưa chấm, để trống, bấm Save (Writing, Speaking, Read aloud): không lưu, báo "Add a band or a comment first."; bài đã chấm vẫn sửa được.
 - [ ] Library học sinh / tester / giáo viên chỉ thấy bìa sách có bài (Admin thấy cả bìa trống); học sinh thấy "% done"; mở cuốn, vào bài rồi quay lại đúng test.
+
+## Thiết kế lại đợt 5a (khung làm bài), app 2026-12-31g
+- [ ] Mỗi loại bài có một nút "← ..." quay lại; Writing: bấm "←" rồi mở lại còn nháp, số lần rời trang không tăng.
+- [ ] Bấm đúp / giữ Enter ở Submit, Check: chỉ chấm một lần, không nhảy sang Try again hay Next.
+- [ ] Đỗ còn câu sai: "Review mistakes (N)" đưa tới đúng câu; trượt thì không có nút và không lộ đáp án.
+- [ ] Reading lesson trên điện thoại, lần đầu (chưa bấm Got it): tip không che Check, Next, Review mistakes.
+- [ ] Điện thoại thật: mở bàn phím, ô đang gõ không bị thanh dưới che; audio Listening không mất khi Check.

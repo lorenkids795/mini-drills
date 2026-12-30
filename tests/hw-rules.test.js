@@ -65,7 +65,7 @@ const CASES = [
   });
   await t('Completed is not Passed: 8/10 with 2 blanks = incomplete but passed; 6/10 all answered = complete, not passed', () => {
     const B = boot({ hooks: HOOKS });
-    let h = B.T.resultStateHTML(8, 10, 8, 10); assert.ok(/Submitted · Incomplete \(8\/10 answered\)/.test(h) && />Passed</.test(h) && /at least 70% correct to pass/.test(h));
+    let h = B.T.resultStateHTML(8, 10, 8, 10); assert.ok(/Submitted · Incomplete \(8\/10 answered\)/.test(h) && />Passed</.test(h) && /Pass mark: 70%\./.test(h));
     h = B.T.resultStateHTML(6, 10, 10, 10); assert.ok(/>Completed</.test(h) && />Not passed</.test(h));
     h = B.T.resultStateHTML(7, 10, 10, 10); assert.ok(/>Completed</.test(h) && />Passed</.test(h), '70% exactly passes');
   });

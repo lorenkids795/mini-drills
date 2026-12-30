@@ -67,7 +67,7 @@ Hàm thêm ở đợt 122 (xem CHANGELOG 122):
 | Prizes / wheel / inventory | 6989 | invCode, spinRates, pickTier, prizeOdds, wheelSVG, renderWheel, doSpin, spinApply, renderBag, giveExtPass, renderPrize | PZ, WH, PRIZE0 | wh-*, bag-*, pr-*, notif-toggle |
 | Avatars / frames / settings / editor + **extAct** | 7254 | avatarHTML, rfPreviewHTML, rfSave, renderSettings, renderXps, renderEditor, xSave, **extAct** (~7394), actFail, APP_VERSION | RFV, FRD, XED | img-pick, rf-*, st-*, xp-*, xed-* |
 | Listening lesson | 7489 | parseLesson, lsFix, lsGrade, renderLesson, lsCheck, lsFinish, lsAct | LPROMPT, LS, STG | ls-* |
-| Reading lesson | 7772–8578 | parseReading, rlPick, renderRLesson, rmStage1–4, rmDraw, rmKeep, rmCheck, rmFinish, hlHTML/hlFix (tô màu), rmSplitSet, rmPnPick, rmAct | RM, RMH, RMT, RFS | rm-* |
+| Reading lesson | 7772–8578 | parseReading, rlPick, renderRLesson, rmStage1–4, rmStepsHTML (thanh bước chung, 150), rmDraw, rmKeep, rmCheck, rmFinish, hlHTML/hlFix (tô màu), rmSplitSet, rmPnPick, rmAct | RM, RMH, RMT, RFS | rm-* |
 | Admin | 8579 | adminApi, adPost, adLoad, renderAdmin, adSheetHTML, adListHTML, adMenuOpen, adMenuItems, adAiTestRun, rdcScan, demoAdminRun | AD, ADM, AD_GROUPS | ad-* |
 | Homework Assistant | 9017 | hwaApi, hwaLoad, hwaWatch, hwaReport, renderHwa, hwaAct | HWA | hwa-* |
 | Admin › Assistants / Season / nav | 9135 | adAssistHTML, adAsAct, adSeasonHTML, adSeasonStart, adMeHTML, adNavHTML | | ad-as-*, ad-sea-*, ad-nav |

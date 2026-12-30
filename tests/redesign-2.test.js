@@ -46,9 +46,9 @@ t('sub tabs scroll sideways instead of widening the page',function(){
   has('.subtabs button{padding-inline:var(--sp-1)}.libtabs button{flex:1 1 0;white-space:normal}');
 });
 t('reading tools fit at 390 and the tip sits at the bottom of the screen',function(){
-  has('.rmtools{width:100%;flex-wrap:wrap}.rmstepsel{flex:1 1 100%;min-width:0}'); /* the step name gets its own row, so it reads in full */
-  has('.rmtip{position:fixed;left:var(--sp-4);right:var(--sp-4);width:auto;top:auto;bottom:calc(var(--sp-4) + env(safe-area-inset-bottom))}');
-  assert.ok(CSS.indexOf('.rmtip{position:absolute')<CSS.indexOf('.rmtip{position:fixed'),'the phone rule must come after the base rule');
+  has('.rmhd2>.stepbar{order:9;flex:1 1 100%}'); /* the steps get their own row, so the current name reads in full */
+  has('.rmtip{position:static;width:auto;margin:0 0 var(--sp-3)}'); /* 5a: in the page on a phone, never over the answers */
+  assert.ok(CSS.indexOf('.rmtip{position:absolute')<CSS.indexOf('.rmtip{position:static'),'the phone rule must come after the base rule');
 });
 t('a score is not coloured as right or wrong',function(){
   has('.pane .result .score b{color:var(--ink);');

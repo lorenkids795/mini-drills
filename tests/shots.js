@@ -1,5 +1,7 @@
 // Screenshots of the DEMO app in a private headless Chrome (DevTools protocol, no packages). Not part of check.js.
-// Run:  node tests/shots.js --src <folder with the site> --out <folder for pictures> [--only screens|effects|extra] [--extra checks.js]
+// Run:  node tests/shots.js --src <folder with the site> --out <folder for pictures> [--only screens|effects|extra] [--extra checks.js] [--stable]
+//       node tests/shots.js --compare <folder A> <folder B>   (differing pixels per picture; exit code 1 if any picture differs)
+// --stable fixes the clock and seeds Math.random so two runs of the same code give the same pictures (use it for both sides).
 // The site is copied into <out>/site and switched to demo:true THERE; the repository is never touched.
 // Only localhost and Google Fonts can be reached (host-resolver rules), so nothing talks to Firebase or the live site.
 'use strict';
@@ -14,6 +16,7 @@ const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application
 const SITE = path.join(OUT, 'site');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const REPO = path.join(__dirname, '..');
+const COMPARE = process.argv.indexOf('--compare'), STABLE = process.argv.includes('--stable');
 if (OUT === REPO || OUT.startsWith(REPO + path.sep)) throw new Error('--out must be outside the repository');
 
 function copySite() {
@@ -62,7 +65,24 @@ async function chrome() {
   return { send, on, close, pid: proc.pid };
 }
 
-(async () => {
+/* two folders of pictures, counted pixel by pixel on a canvas in the same private Chrome */
+async function compare(A, B) {
+  const C = await chrome();
+  const png = (d, f) => 'data:image/png;base64,' + fs.readFileSync(path.join(d, f)).toString('base64');
+  const list = (d) => fs.readdirSync(d).filter((f) => f.endsWith('.png'));
+  const fa = list(A), fb = list(B); let bad = 0;
+  for (const f of Array.from(new Set(fa.concat(fb))).sort()) {
+    if (!fa.includes(f) || !fb.includes(f)) { bad++; console.log(f + ' : only in ' + (fa.includes(f) ? 'A' : 'B')); continue; }
+    const r = await C.send('Runtime.evaluate', { awaitPromise: true, returnByValue: true, expression: '(async function(a,b){var load=function(u){return new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i)};i.onerror=no;i.src=u})},x=await load(a),y=await load(b);if(x.width!==y.width||x.height!==y.height)return "size "+x.width+"x"+x.height+" -> "+y.width+"x"+y.height;var data=function(i){var c=document.createElement("canvas");c.width=i.width;c.height=i.height;var g=c.getContext("2d");g.drawImage(i,0,0);return g.getImageData(0,0,i.width,i.height).data},p=data(x),q=data(y),n=0;for(var k=0;k<p.length;k+=4)if(p[k]!==q[k]||p[k+1]!==q[k+1]||p[k+2]!==q[k+2]||p[k+3]!==q[k+3])n++;return n})(' + JSON.stringify(png(A, f)) + ',' + JSON.stringify(png(B, f)) + ')' });
+    const v = r.result.value; if (v !== 0) { bad++; console.log(f + ' : ' + (typeof v === 'number' ? v + ' pixels differ' : v)); }
+  }
+  console.log('compared ' + fa.length + ' / ' + fb.length + ' pictures, ' + bad + ' differ');
+  await C.close(); process.exit(bad ? 1 : 0);
+}
+const FIXED = '(function(){var R=Date,t0=R.now(),base=new R(2026,11,31,9,0,0).getTime(),now=function(){return base+(R.now()-t0)},D=function(a,b,c,d,e,f,g){if(!(this instanceof D))return new R(now()).toString();var n=arguments.length;return n===0?new R(now()):n===1?new R(a):new R(a,b,n>2?c:1,d||0,e||0,f||0,g||0)};D.prototype=R.prototype;D.now=now;D.parse=R.parse;D.UTC=R.UTC;window.Date=D;var s=12345;Math.random=function(){s=(s*16807)%2147483647;return (s-1)/2147483646}})()';
+
+if (COMPARE > 0) compare(path.resolve(process.argv[COMPARE + 1]), path.resolve(process.argv[COMPARE + 2])).catch((e) => { console.error(e); process.exit(1); });
+else (async () => {
   copySite();
   const srv = await serve(), url = 'http://127.0.0.1:' + srv.address().port + '/';
   const C = await chrome(), log = { errors: [], overflow: [], missing: [], shots: 0, effects: [] };
@@ -72,6 +92,7 @@ async function chrome() {
   C.on['Runtime.consoleAPICalled'] = (p) => { if (p.type === 'error') err('console ' + p.args.map((a) => a.value || a.description || '').join(' ')); };
   C.on['Page.javascriptDialogOpening'] = () => { C.send('Page.handleJavaScriptDialog', { accept: true }).catch(() => {}); };
   await C.send('Page.enable'); await C.send('Runtime.enable'); await C.send('Emulation.setFocusEmulationEnabled', { enabled: true }); /* without it :focus never matches in headless */
+  if (STABLE) await C.send('Page.addScriptToEvaluateOnNewDocument', { source: FIXED });
   const js = async (expression) => { const r = await C.send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception.description); return r.result.value; };
   // press a data-act button that exists, or a stand-in with the same data (the app listens for clicks on the whole page)
   const act = (name, data) => js('(function(){var d=' + JSON.stringify(data || {}) + ',q=\'[data-act="' + name + '"]\';for(var k in d)q+=\'[data-\'+k+\'="\'+d[k]+\'"]\';var b=document.querySelector(q),own=!b;if(own){b=document.createElement("button");b.dataset.act="' + name + '";for(var k in d)b.dataset[k]=d[k];document.body.appendChild(b)}b.click();if(own)b.remove();window.scrollTo(0,0)})()');
@@ -132,6 +153,7 @@ async function chrome() {
     ['18-marking-box', TEACHER, async () => { await tab('mark'); await sleep(200); await js('(function(){var L=[].slice.call(document.querySelectorAll(\'[data-act="msel"]\')),w=L.filter(function(b){return /Task 1|internet|visitors/i.test(b.textContent)})[0]||L[0];if(w)w.click()})()'); }, '#mkModal'],
     ['19-create', ADMIN, () => tab('create'), '#v-create'],
     ['20-admin-users', ADMIN, () => tab('admin'), '#v-admin'],
+    ['21-admin-prizes', ADMIN, () => tab('prize'), '#v-prize'],
   ];
 
   if (ONLY !== 'effects' && ONLY !== 'extra') for (const width of [390, 1280]) for (const theme of ['light', 'dark']) {

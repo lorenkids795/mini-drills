@@ -477,9 +477,10 @@ body.lg .shell{margin-top:0}
 .opt.good{border-color:var(--good);background:var(--good-bg);color:var(--good);font-weight:600}
 .opt.bad{border-color:var(--bad);background:var(--bad-bg);color:var(--bad);text-decoration:line-through}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
-.result{margin-top:22px;border-top:2px solid var(--ink);padding-top:16px;display:flex;flex-direction:column;gap:12px}
+.result{margin-top:var(--sp-5);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-3)}
+.result>.btn{align-self:flex-start}
 .score{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.score b{font-family:var(--mono);font-size:2.1rem;font-weight:500;line-height:1}
+.score b{font-family:var(--mono);font-size:var(--fs-2xl);font-weight:500;line-height:1}
 .tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .tag{font-size:var(--fs-sm);border:1px solid var(--bad);color:var(--bad);border-radius:var(--r-pill);padding:.1rem .6rem;white-space:nowrap}
 .saved{font-size:var(--fs-sm);color:var(--muted)}
@@ -597,7 +598,7 @@ body.cppvlock{overflow:hidden}
 .rmsetg .seg{display:grid;grid-template-columns:repeat(3,1fr)}.rmsetg .seg button{min-width:0}
 .rmsetp .lsdemo{margin:0}
 .rmpsgt{margin:0 0 6px}
-@media (max-width:640px){.rmhd2 .rmtools{width:100%;justify-content:flex-start}.rmtools{width:100%;flex-wrap:wrap}.rmstepsel{flex:1 1 100%;min-width:0}}
+@media (max-width:640px){.rmhd2 .rmtools{flex:none}.rmhd2{gap:var(--sp-2)}.rmhd2>.rmhl{flex:1 1 0}.rmhd2>.stepbar{order:9;flex:1 1 100%}.rm .rmht h2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
 .cpok{margin-top:8px}
 .create h3{font-size:1.05rem;margin-bottom:6px}
 .create .step{margin-bottom:22px}
@@ -1105,8 +1106,12 @@ h4.tk.sect{font-size:1.3rem;font-weight:700;text-transform:none;letter-spacing:-
 .marq span{display:inline-block;padding:.45rem 0;padding-left:100%;animation:mq 10s linear 1 forwards}
 @keyframes mq{to{transform:translateX(-100%)}}
 @media (prefers-reduced-motion:reduce){.marq span{animation:none;padding-left:12px}}
-.lsbar{display:flex;gap:6px;overflow-x:auto;margin:6px 0 14px;scrollbar-width:none}.lsbar::-webkit-scrollbar{display:none}
-.lsstep{flex:none;border:1px solid var(--line);border-radius:var(--r-pill);padding:.25rem .75rem;font-size:var(--fs-sm);color:var(--muted)}
+.stepbar{display:flex;gap:var(--sp-1)}.lsbar{margin:var(--sp-2) 0 var(--sp-3);overflow-x:auto;scrollbar-width:none}.lsbar::-webkit-scrollbar{display:none}
+.stepbtn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-1);min-height:40px;padding:0 var(--sp-3);border:1px solid var(--line);border-radius:var(--r-sm);font-size:var(--fs-sm);white-space:nowrap}
+button.stepbtn{min-height:44px}.stepbtn[aria-current="step"]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.stepwhy{margin:0 0 var(--sp-3);font-size:var(--fs-sm)}
+@media (max-width:640px){.stepbtn:not([aria-current]){font-size:0;flex:1;padding:0}.stepbtn .mono{font-size:var(--fs-sm)}.stepbtn[aria-current]{flex:none;padding:0 var(--sp-2)}.lusteps.stepbar{flex-wrap:nowrap}}
+.lsstep{color:var(--muted)}.rm .stepbtn{color:var(--muted)}
 .lsstep.cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}.lsstep.dn{background:var(--line);color:var(--muted)}
 .lsc{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:var(--r-md);padding:12px 14px;margin:10px 0}
 .lsc .ex{margin:6px 0;font-style:italic}.lsc .ex b{background:var(--hl-soft);padding:0 .15em;border-radius:var(--r-xs)}
@@ -1142,10 +1147,8 @@ h4.tk.sect{font-size:1.3rem;font-weight:700;text-transform:none;letter-spacing:-
 .lsdemo{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;font-size:var(--fs-sm);color:var(--muted)}
 /* ---- Lesson layout shared by Listening (.ls) and Reading (.rm): one type scale (passage 1.06rem / 1.8–1.9, questions 1rem,
    small text >= .82rem), touch targets >= 44px with 8px gaps, sticky stage bar, full-width sticky actions on phones ---- */
-.ls .lsbar,.rm .lsbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);margin:6px 0 14px;padding:8px 0;box-shadow:0 1px 0 var(--line)}
-.ls .lsstep,.rm .lsstep{font-size:var(--fs-sm);padding:.35rem .8rem}
-.ls .lsstep.cur,.rm .lsstep.cur{font-weight:700}
-.ls .abar{top:calc(env(safe-area-inset-top,0px) + 52px)}
+.ls .lsbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);margin:var(--sp-2) 0 var(--sp-3);padding:var(--sp-2) 0;box-shadow:0 1px 0 var(--line)}
+.ls .abar{top:calc(env(safe-area-inset-top,0px) + 56px)}
 .ls .lsseg{font-size:1.06rem;line-height:1.9;overflow-wrap:anywhere}.ls .lsseg.lscl{line-height:2.8}
 .ls .lsc .ex,.rm .lsc .ex{font-size:1.06rem;line-height:1.8}
 .ls .lsq,.rm .lsq{font-size:var(--fs-md)}
@@ -1166,9 +1169,7 @@ h4.tk.sect{font-size:1.3rem;font-weight:700;text-transform:none;letter-spacing:-
 @media (max-width:640px){
   .pane.single.ls,.pane.single.rm{padding:14px 14px 0;border-radius:var(--r-md)}
   .ls>#result,.rm>#result{padding-bottom:14px}
-  .ls .lsbar,.rm .lsbar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;overflow:visible;margin:4px 0 12px;padding:6px 0}
-  .ls .lsstep,.rm .lsstep{padding:.45rem .2rem;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-sm);border-radius:var(--r-sm)}
-  .ls .abar{top:calc(env(safe-area-inset-top,0px) + 48px)}
+  .ls .abar{top:calc(env(safe-area-inset-top,0px) + 56px)}
   .ls .lsc,.rm .lsc{padding:12px}
   .ls>.actions,.rm>.actions{position:sticky;bottom:0;z-index:4;background:var(--surface);margin:16px -14px 0;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);box-shadow:0 -6px 12px -10px rgba(0,0,0,.35)}
   .ls>.actions .btn,.rm>.actions .btn{flex:1 1 100%;width:100%;text-align:center}
@@ -1187,7 +1188,7 @@ h4.tk.sect{font-size:1.3rem;font-weight:700;text-transform:none;letter-spacing:-
 .pane.single.rm.rmwide{max-width:none}
 /* sticky top of a Reading lesson: stage bar | timer, Demo helper under them (always visible while scrolling) */
 .rm .rmtop{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;margin:0 0 12px;padding:8px 0}
-.rm .rmtop .lsbar{position:static;margin:0;box-shadow:none}
+.rm .rmtop .stepbar{margin:0}.ls>.exdock>.btn.pri,.rm>.exdock>.btn.pri{margin-left:auto}.ls>.exdock,.rm>.exdock{justify-content:flex-start}.exdock[hidden]{display:none}
 .rm .rmtop .lsdemo{grid-column:1/-1;margin:0 0 8px}
 /* question groups of Deep reading = separate cards */
 /* text size (Aa menu, --rmfs on the lesson frame) and highlighter */
@@ -1421,7 +1422,7 @@ mark.wch.act,mark.wch:focus-visible{outline:2px solid var(--accent);outline-offs
 .rmhlm button[aria-checked="true"]{border:2px solid var(--accent);font-weight:700}
 .rmhlhelp{margin:6px 0 4px;font-size:var(--fs-sm)}
 .rmfsw{position:relative}
-.rmtip{position:absolute;right:0;top:calc(100% + 8px);width:min(300px,calc(100vw - 32px));z-index:30;background:var(--elev);border:1px solid var(--line-strong);box-shadow:var(--elev-shadow,0 8px 24px rgba(0,0,0,.15));border-radius:var(--r-md);padding:14px 16px;text-align:left}
+.rmtipw{position:relative;height:0;z-index:30}.rmtip{position:absolute;right:0;top:0;width:min(300px,calc(100vw - 32px));z-index:30;background:var(--elev);border:1px solid var(--line-strong);box-shadow:var(--elev-shadow,0 8px 24px rgba(0,0,0,.15));border-radius:var(--r-md);padding:14px 16px;text-align:left}
 .rmtip h4{margin:0 0 6px;font-size:var(--fs-md)}.rmtip p{margin:0 0 10px;font-size:var(--fs-body);line-height:1.6;color:var(--ink)}
 @media (max-width:640px){.rmpal{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}.rmqn{flex:none}}
 .hwst{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-size:var(--fs-sm);color:var(--muted)}.hwst.ok{color:var(--good)}.hwst.no{color:var(--bad)}.hwst.warn{color:var(--warn);font-weight:700}
@@ -1444,7 +1445,7 @@ mark.wch.act,mark.wch:focus-visible{outline:2px solid var(--accent);outline-offs
 .rmfsm .rmhlclr{color:var(--bad);align-self:flex-start;padding:6px 0;min-height:0}
 .rmfsm .linkish{text-align:left;padding:6px 0;min-height:0}
 .rmlook{margin-left:4px}
-@media (max-width:640px){.rmtip{position:fixed;left:var(--sp-4);right:var(--sp-4);width:auto;top:auto;bottom:calc(var(--sp-4) + env(safe-area-inset-bottom))}.rmsetp{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-width:none;max-height:75dvh;border-radius:var(--r-lg) var(--r-lg) 0 0;padding-bottom:calc(12px + env(safe-area-inset-bottom))}}
+@media (max-width:640px){.rmtipw{height:auto}.rmtip{position:static;width:auto;margin:0 0 var(--sp-3)}.rmsetp{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-width:none;max-height:75dvh;border-radius:var(--r-lg) var(--r-lg) 0 0;padding-bottom:calc(12px + env(safe-area-inset-bottom))}}
 /* Admin navigation (11/2026): one row of four group menus */
 .adnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0 0 10px;border-bottom:1px solid var(--line)}
 .adng{position:relative}
@@ -1853,12 +1854,12 @@ body.nav-on .side .tabs button:focus-visible,.sbout:focus-visible{outline-offset
    Text stays --ink, right / wrong keep --good / --bad, the main button keeps --accent. No motion here (docs/DESIGN.md). */
 .exl,.ls,.dlw{--ex:var(--sk-l)}.player,.rm{--ex:var(--sk-r)}.wwide{--ex:var(--sk-w)}.exs{--ex:var(--sk-s)}
 .exl,.ls,.dlw,.player,.rm,.wwide,.exs,.dyq{--exk:color-mix(in srgb,var(--ex) 75%,var(--ink))} /* the colour as small text on its own tint */
-.exhd{flex-direction:row;align-items:center;gap:var(--sp-3) var(--sp-4);flex-wrap:wrap;padding:var(--sp-4);margin-bottom:var(--sp-4);border-radius:var(--r-lg);border:1px solid var(--line);border-color:color-mix(in srgb,var(--ex) var(--tn-b),var(--line));background:var(--surface-2);
-  background:radial-gradient(circle at 100% 0,color-mix(in srgb,var(--ex) var(--tn-2),transparent),transparent 60%),color-mix(in srgb,var(--ex) var(--tn-1),var(--surface))}
-.exic{flex:none;width:52px;height:52px;border-radius:var(--r-lg);display:grid;place-items:center;background:var(--ex);color:var(--surface)}.exic svg{width:28px;height:28px}
-.exht{flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:var(--sp-1)}.exht h2{overflow-wrap:anywhere}
-.exhd .chip{background:var(--ex);color:var(--surface)}.exhd .exht p{color:var(--ink)}
-.exmeta{flex:none;font-size:var(--fs-sm);font-weight:600;padding:var(--sp-1) var(--sp-3);border-radius:var(--r-pill);background:var(--surface);border:1px solid var(--line);border-color:color-mix(in srgb,var(--ex) var(--tn-b),var(--line))}
+.exhd{flex-direction:row;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3);background:none;border:0;border-radius:0;padding:0;margin:0 0 var(--sp-4)}
+.pgback{flex:1 1 100%;text-align:left;min-height:44px}
+.exic{flex:none;width:32px;height:32px;border-radius:var(--r-sm);display:grid;place-items:center;background:var(--ex);color:var(--surface)}.exic svg{width:20px;height:20px}
+.exht{flex:1 1 0;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-3)}.exht h2{overflow-wrap:anywhere;font-size:var(--fs-lg)}
+.exhd .exhint{flex:1 1 100%;margin:0;color:var(--ink)}
+.exmeta{font-size:var(--fs-sm);color:var(--muted)}
 /* questions */
 .exl>.mq,.qpane>.mq,.exl>.qrow,.qpane>.qrow,.exl>.lines,.qpane>.lines{border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-3) var(--sp-4);margin-bottom:var(--sp-3);background:var(--surface-2)}
 .exl>.mq,.qpane>.mq{padding:var(--sp-4)}.exl>.mq>legend,.qpane>.mq>legend{float:left;width:100%;margin-bottom:var(--sp-3)}.exl>.mq>.opts,.qpane>.mq>.opts{clear:both}
@@ -1885,8 +1886,8 @@ body.nav-on .side .tabs button:focus-visible,.sbout:focus-visible{outline-offset
 .pane .rmdtrack span,.wgoal span{background:var(--ex,var(--accent))}
 @media (max-width:640px){.exdock .btn{flex:1 1 auto}.pane:has(input.gap:focus,select:focus)>.exdock{position:static}}
 /* lessons in stages (Listening, Reading) */
-.ls .lsstep.cur,.rm .lsstep.cur{background:var(--ex);border-color:var(--ex);color:var(--surface)}
-.ls .lsstep.dn,.rm .lsstep.dn{background:color-mix(in srgb,var(--ex) var(--tn-2),var(--surface));border-color:transparent;color:var(--ink)}
+.ls .lsstep.cur,.rm .stepbtn[aria-current="step"]{background:var(--ex);border-color:var(--ex);color:var(--surface)}
+.ls .lsstep.dn,.rm .stepbtn.dn{background:color-mix(in srgb,var(--ex) var(--tn-2),var(--surface));border-color:transparent;color:var(--ink)}
 .ls .lsc,.rm .lsc{border-left-color:var(--ex)}.ls .lsh,.rm .lsh{color:var(--ex)}
 .rm .rmtop{border-bottom:2px solid var(--line);border-bottom-color:color-mix(in srgb,var(--ex) var(--tn-b),var(--line))}
 .rmdeep>.rmpsg{border-top:4px solid var(--ex)}.rmdeep>.rmqs{border-top:4px solid var(--accent)}
@@ -1906,9 +1907,9 @@ body.nav-on .side .tabs button:focus-visible,.sbout:focus-visible{outline-offset
 .exs .sp-q li::before{content:counter(spq);flex:none;min-width:28px;height:28px;border-radius:var(--r-sm);display:grid;place-items:center;font-family:var(--mono);font-size:var(--fs-sm);font-weight:600;color:var(--exk);background:color-mix(in srgb,var(--ex) var(--tn-2),var(--surface))}
 .exs .cue{border:1px solid var(--line);border-left:4px solid var(--ex);border-radius:var(--r-md);background:color-mix(in srgb,var(--ex) var(--tn-1),var(--surface))!important} /* !important: the dark theme rule for .cue / .abar above is more specific */
 /* result */
-.pane .result{border:1px solid var(--line);border-top:4px solid var(--ex,var(--accent));border-radius:var(--r-md);padding:var(--sp-4);background:var(--surface-2);background:color-mix(in srgb,var(--ex,var(--accent)) var(--tn-1),var(--surface))}
+
 .pane .result .score b{color:var(--ink);font-weight:600}
-@media (max-width:640px){.exhd{padding:var(--sp-3)}.exic{width:44px;height:44px;border-radius:var(--r-md)}.exic svg{width:24px;height:24px}.exl>.mq,.qpane>.mq,.exl>.qrow,.qpane>.qrow,.exl>.lines,.qpane>.lines,.wwide .wtsk{padding:var(--sp-3)}}
+@media (max-width:640px){.exl>.mq,.qpane>.mq,.exl>.qrow,.qpane>.qrow,.exl>.lines,.qpane>.lines,.wwide .wtsk{padding:var(--sp-3)}}
 /* ---------- Fill the screen (12/2026): a short exercise uses the height of the window and bigger text. Only min-heights, so long content just grows
    and nothing is cut; 190px / 240px = page header + margins (+ the path above a Library exercise). Capped, so a very tall screen does not get a huge empty card. */
 .exl,.exs,.dlw,.ls,.wwide,.dyq,.player>.qpane{--fill:min(calc(100vh - 240px),820px);min-height:var(--fill)}.dyq{--fill:min(calc(100vh - 190px),820px)}
@@ -3316,14 +3317,16 @@ function luAutoFill(u){
 }
 // the Demo helper button of both units (same words, same place)
 function lmDemoBtn(on,act){return lmDemoOk()?'<span class="lsdemo ludemo" role="group" aria-label="Demo helper">Demo helper <button type="button" class="btn sm luaf" data-act="'+act+'" aria-pressed="'+!!on+'" title="Tester and admin only: fills every answer with the right one and every writing box with a sample. Nothing is saved or submitted.">'+(on?'Undo demo answers':'Fill correct answers')+'</button></span>':''} // same strip and look as demoBarHTML
+/* why a step is greyed out, in words on the page (not only in title) */
+function luWhy(steps,open,why){var f=steps.filter(function(x){return !open(x)})[0];return f?'<p class="stepwhy muted">'+esc(why(f))+'</p>':''}
 function luHTML(l,u){
   var c=luCtx(u),bad=c.errs.filter(function(e){return !/pending/.test(e)}),rv=!!(luGet(u,'indep')||{}).rv;
   if(bad.length)return '<div class="lutop">'+lmCrumbHTML(l)+'</div><div class="lmshell"><h3>'+esc(l.title)+'</h3><p class="luwarn" role="alert">This lesson cannot be shown: its content check failed ('+bad.length+' problem'+(bad.length>1?'s':'')+').</p>'+(U&&U.adm?'<ul class="saved">'+bad.slice(0,8).map(function(e){return '<li>'+esc(e)+'</li>'}).join('')+'</ul>':'')+'</div>';
   if(!luUnlocked(u,LU.stage))LU.stage='learn';
-  var bar='<nav class="lusteps" aria-label="'+esc(luU(u,'ui.st.nav'))+'">'+LU_ST.map(function(s,i){var lock=!luUnlocked(u,s[0]);return '<button type="button" class="lustep'+(LU.stage===s[0]?' on':'')+'" data-act="lu-go" data-s="'+s[0]+'"'+(LU.stage===s[0]?' aria-current="step"':'')+(lock?' disabled title="'+esc(luU(u,s[0]==='review'?'ui.st.locked':'ui.st.lockedPrev'))+'"':'')+'><span class="mono">'+(i+1)+'</span> '+esc(luU(u,'ui.st.'+s[0]))+'</button>'}).join('')+'</nav>';
+  var bar='<nav class="lusteps stepbar" aria-label="'+esc(luU(u,'ui.st.nav'))+'">'+LU_ST.map(function(s,i){var lock=!luUnlocked(u,s[0]);return '<button type="button" class="lustep'+(LU.stage===s[0]?' on':'')+' stepbtn" data-act="lu-go" data-s="'+s[0]+'"'+(LU.stage===s[0]?' aria-current="step"':'')+(lock?' disabled title="'+esc(luU(u,s[0]==='review'?'ui.st.locked':'ui.st.lockedPrev'))+'"':'')+'><span class="mono">'+(i+1)+'</span> '+esc(luU(u,'ui.st.'+s[0]))+'</button>'}).join('')+'</nav>';
   var lg='<div class="lulang"><div class="seg" role="group" aria-label="Explanation language / Ngôn ngữ giải thích"><button type="button" data-act="lu-lang" data-v="en" aria-pressed="'+(luL()==='en')+'" lang="en">ENG</button><button type="button" data-act="lu-lang" data-v="vi" aria-pressed="'+(luL()==='vi')+'" lang="vi">VI</button></div>'+
     lmDemoBtn(LU.af,'lu-af')+'</div>';
-  return '<div class="lutop">'+lmCrumbHTML(l)+lg+'</div><div class="lmshell lu"><h3>'+esc(l.title)+'</h3>'+(U&&U.adm?'<p class="luadm" role="note">'+esc(luU(u,'ui.adm.preview'))+'</p>':'')+bar+'<div class="lubody" id="luBody">'+luStageHTML(u,LU.stage)+'</div></div>';
+  return '<div class="lutop">'+lmCrumbHTML(l)+lg+'</div><div class="lmshell lu"><h3>'+esc(l.title)+'</h3>'+(U&&U.adm?'<p class="luadm" role="note">'+esc(luU(u,'ui.adm.preview'))+'</p>':'')+bar+luWhy(LU_ST.map(function(x){return x[0]}),function(x){return luUnlocked(u,x)},function(x){return luU(u,x==='review'?'ui.st.locked':'ui.st.lockedPrev')})+'<div class="lubody" id="luBody">'+luStageHTML(u,LU.stage)+'</div></div>';
 }
 function luAct(a,t){
   var l=LMV&&lmLesson(LMV),u=l&&luUnit(l.id);if(!u)return false;luCtx(u);
@@ -3612,10 +3615,10 @@ function u0HTML(l,u){
   var c=luCtx(u),bad=c.errs.filter(function(e){return !/pending/.test(e)});u0State(u);
   if(bad.length)return '<div class="lutop">'+lmCrumbHTML(l)+'</div><div class="lmshell"><h3>'+esc(l.title)+'</h3><p class="luwarn" role="alert">This lesson cannot be shown: its content check failed ('+bad.length+' problem'+(bad.length>1?'s':'')+').</p>'+(U&&U.adm?'<ul class="saved">'+bad.slice(0,8).map(function(e){return '<li>'+esc(e)+'</li>'}).join('')+'</ul>':'')+'</div>';
   if(!u0Unlocked(u,U0S.stage))U0S.stage='learn';
-  var bar='<nav class="lusteps" aria-label="'+esc(luU(u,'u0.st.nav'))+'">'+U0_ST.map(function(s,i){var lock=!u0Unlocked(u,s);return '<button type="button" class="lustep'+(U0S.stage===s?' on':'')+'" data-act="u0-go" data-s="'+s+'"'+(U0S.stage===s?' aria-current="step"':'')+(lock?' disabled title="'+esc(luU(u,s==='review'?'u0.st.lockedRv':'u0.st.lockedPrev'))+'"':'')+'><span class="mono">'+(i+1)+'</span> '+esc(luU(u,'u0.st.'+s))+'</button>'}).join('')+'</nav>';
+  var bar='<nav class="lusteps stepbar" aria-label="'+esc(luU(u,'u0.st.nav'))+'">'+U0_ST.map(function(s,i){var lock=!u0Unlocked(u,s);return '<button type="button" class="lustep'+(U0S.stage===s?' on':'')+' stepbtn" data-act="u0-go" data-s="'+s+'"'+(U0S.stage===s?' aria-current="step"':'')+(lock?' disabled title="'+esc(luU(u,s==='review'?'u0.st.lockedRv':'u0.st.lockedPrev'))+'"':'')+'><span class="mono">'+(i+1)+'</span> '+esc(luU(u,'u0.st.'+s))+'</button>'}).join('')+'</nav>';
   var lg='<div class="lulang"><div class="seg" role="group" aria-label="Explanation language / Ngôn ngữ giải thích"><button type="button" data-act="u0-lang" data-v="en" aria-pressed="'+(luL()==='en')+'" lang="en">ENG</button><button type="button" data-act="u0-lang" data-v="vi" aria-pressed="'+(luL()==='vi')+'" lang="vi">VI</button></div>'+
     lmDemoBtn(U0S.af,'u0-af')+'</div>';
-  return '<div class="lutop">'+lmCrumbHTML(l)+lg+'</div><div class="lmshell lu u0"><h3>'+esc(l.title)+'</h3>'+(U&&U.adm?'<p class="luadm" role="note">'+esc(luU(u,'u0.adm.preview'))+'</p>':'')+bar+'<div class="lubody" id="u0Body">'+u0StageHTML(u,U0S.stage)+'</div>'+u0DraftHTML(u)+'</div>';
+  return '<div class="lutop">'+lmCrumbHTML(l)+lg+'</div><div class="lmshell lu u0"><h3>'+esc(l.title)+'</h3>'+(U&&U.adm?'<p class="luadm" role="note">'+esc(luU(u,'u0.adm.preview'))+'</p>':'')+bar+luWhy(U0_ST,function(x){return u0Unlocked(u,x)},function(x){return luU(u,x==='review'?'u0.st.lockedRv':'u0.st.lockedPrev')})+'<div class="lubody" id="u0Body">'+u0StageHTML(u,U0S.stage)+'</div>'+u0DraftHTML(u)+'</div>';
 }
 function u0Act(a,t){
   var l=LMV&&lmLesson(LMV),u=l&&u0Unit(l.id);if(!u)return false;luCtx(u);u0State(u);
@@ -3662,7 +3665,7 @@ document.addEventListener('input',function(e){var t=e.target,k=t&&t.getAttribute
 /* one Cambridge book as a cover, the same for every role; students also get their progress on a dark plate (readable on any cover colour) */
 function bookCoverHTML(b,dm,stu){var ids=allIdsBook(b.id),n=ids.length,num=b.id.replace(/\D/g,''),on=LIBX.book===b.id,p=stu?prog(ids,dm).p:0,cnt=n?n+' exercise'+(n>1?'s':''):'no exercises yet',h=num*47%360,l=h<40?39:h<=190?29:h<=215?39:46; // l: light hues darkened so the white text reads
   return '<button class="bk'+(n?'':' e')+(on?' sel':'')+(stu?' pg':'')+'" type="button" data-act="lx" data-l="book" data-v="'+b.id+'" aria-expanded="'+on+'" aria-label="'+esc(b.title)+', '+cnt+(stu?', '+p+'% completed':'')+'" style="--h:'+h+';--l:'+l+'%"><small>CAMBRIDGE IELTS</small><b>'+num+'</b><span class="bkn">'+(n?cnt:'Empty')+'</span>'+
-    (stu?'<span class="bkp" aria-hidden="true"><span class="bkbar"><i style="width:'+p+'%"></i></span><span>'+(p===100?'✓ ':'')+p+'% done</span></span>':'')+'</button>'}
+    (stu?'<span class="bkp" aria-hidden="true"><span class="bkbar"><i style="width:'+p+'%"></i></span><span>'+(p===100?'✓ Done':p+'% done')+'</span></span>':'')+'</button>'}
 function renderLib(){
   stopAudio();clearTimer();WL.on=false;setLock(false);crumbs();
   if(!NAV.ex&&!NAV.daily){recClearAll();REC_EX=null} // left the exercise: drop its recorders (microphone off)
@@ -4233,7 +4236,7 @@ function renderPlayer(){
     return;
   }
   var teacher=U.role==='teacher',ban=lk||PV?'':ctxBarHTML(C,ex.id); // teachers preview: nothing is saved (saveAttempt is skipped for teachers), no banner
-  var head=exHeadHTML(ex);
+  var head=exHeadHTML(ex),crm=!PV&&$('#crumbs');if(crm)crm.hidden=true; // the header has its own way back
   var tail='<div class="actions exdock">'+exProgHTML(ex)+'<button class="btn pri" data-act="submit" id="submit" type="button">Submit answers</button></div><span class="saved" id="saveMsg"></span><div id="result"></div>';
   if(ex.kind==='writing')return renderWriting(ex,head,ban);
   if(ex.kind==='speaking'||ex.kind==='readaloud')return renderSpeaking(ex,head,ban);
@@ -4252,9 +4255,26 @@ function renderPlayer(){
 function exHeadHTML(ex){
   var n=ex.qs&&ex.kind!=='lesson'&&ex.kind!=='reading-ms'?ex.qs.length:0,sp=ex.kind==='speaking'||ex.kind==='readaloud'?spParts(ex).length:0,
     m=ex.kind==='writing'?(ex.minWords?'At least '+(+ex.minWords)+' words':''):sp?sp+' recording'+(sp>1?'s':''):ex.kind==='lesson'?STG.length+' stages':n?n+' question'+(n>1?'s':''):'';
-  return '<div class="phead exhd"><span class="exic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(SKSVG[ex.skill]||'')+'</svg></span>'+
-    '<div class="exht"><span class="chip">'+SNAME[ex.skill]+'</span><h2>'+esc(ex.title)+'</h2>'+(ex.hint?'<p>'+esc(ex.hint)+'</p>':'')+'</div>'+(m?'<span class="exmeta">'+m+'</span>':'')+'</div>';
+  return '<div class="phead exhd pagehd">'+exBackHTML(ex)+'<span class="exic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(SKSVG[ex.skill]||'')+'</svg></span>'+
+    '<div class="exht"><h2>'+esc(ex.title)+'</h2>'+(m?'<span class="exmeta">'+m+'</span>':'')+'</div>'+(ex.hint?'<p class="exhint">'+esc(ex.hint)+'</p>':'')+'</div>';
 }
+/* the one way back from an open exercise (the breadcrumbs are hidden there); Writing keeps its draft, leaving inside the app is not "leaving the page" */
+function exBackHTML(ex){
+  if(PV)return '';var l=!onHome()&&locOf(ex.id);
+  return '<button type="button" class="linkish pgback" data-act="nav"'+(l?' data-book="'+esc(l.book)+'" data-test="'+esc(l.test)+'" data-skill="'+esc(l.skill)+'">← '+esc(tName(l.test)+' · '+SNAME[l.skill]):'>← '+(U&&U.role==='student'?'Home':'Library'))+'</button>';
+}
+function reviewBtnHTML(n){return n>0?'<button type="button" class="btn sm" data-act="ex-review">Review mistakes ('+n+')</button>':''}
+/* jump to the first wrong answer on screen; a locked control cannot take focus, so its question block does */
+function exReview(t){
+  var box=t.closest&&t.closest('.pane'),el=box&&box.querySelector('.opt.bad,.gap.bad,.msel.bad,.lsc .bad,.lsc.no,.rmal.no,.rmslot.no,.rmblank.no,.rmpn.no,.opt.good input:not(:checked)');if(!el)return; // the last one: a choice left blank has no red option
+  if(el.disabled||el.tagName==='LABEL')el=el.closest('[data-rmq],.qrow,.mq,.lsc')||el.parentNode;
+  el.setAttribute('tabindex','-1');if(el.scrollIntoView)el.scrollIntoView({block:'center',behavior:reducedMotion()?'auto':'smooth'});uiFocus(el);
+}
+/* answers were just judged: a second press (double click, held Enter) must not reach the button that replaced Submit / Check */
+var JUDGED=0;
+document.addEventListener('click',function(e){if(!e.isTrusted||!(Date.now()-JUDGED<500||e.detail>1))return;
+  if(e.target.closest&&e.target.closest('[data-act="ls-next"],[data-act="ls-retry"],[data-act="rm-next"],[data-act="rm-retry"],[data-act="rm-finish"],[data-act="retry"],[data-act="next"],[data-act="ex-review"]')){e.preventDefault();e.stopImmediatePropagation()}},true);
+document.addEventListener('keydown',function(e){if(e.repeat&&(e.key==='Enter'||e.key===' ')&&e.target&&e.target.closest&&e.target.closest('.pane button'))e.preventDefault()},true);
 /* "x / y answered" beside Submit; exProg() keeps it and the coloured question numbers up to date */
 function exProgHTML(ex){var t=(ex.qs||[]).length;if(!t)return '';
   return '<div class="rmdprog"><b id="exCnt">0 / '+t+' answered</b><div class="rmdtrack" id="exBar" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="'+t+'" aria-valuenow="0"><span id="exFill" style="width:0"></span></div></div>'}
@@ -4270,7 +4290,7 @@ document.addEventListener('change',function(e){if(e.target&&$('#exFill'))exProg(
 // questions of the open auto-graded exercise that have no answer yet (same fields gradeNow reads)
 // result line (D3 + PASS 70%): Completed (every question answered + submitted) and Passed (score >= 70%) are shown apart
 function resultStateHTML(score,total,answered,required){var full=answered>=required,ps=passPct(score,total);
-  return '<p class="rstate"><span class="pill'+(full?' ok':' pend')+'">'+(full?'Completed':'Submitted · Incomplete ('+answered+'/'+required+' answered)')+'</span> <span class="pill'+(ps?' ok':' bad')+'">'+(ps?'Passed':'Not passed')+'</span> <span class="muted">You need at least '+PASS_PCT+'% correct to pass.</span></p>'}
+  return '<p class="rstate"><span class="pill'+(full?' ok':' pend')+'">'+(full?'Completed':'Submitted · Incomplete ('+answered+'/'+required+' answered)')+'</span> <span class="pill'+(ps?' ok':' bad')+'">'+(ps?'Passed':'Not passed')+'</span> <span class="muted">Pass mark: '+PASS_PCT+'%.</span></p>'}
 function blankCount(){var ex=NAV.ex&&exOf(NAV.ex),n=0;if(!ex||!ex.qs)return {n:0,t:0};
   ex.qs.forEach(function(q){var el;if(q.type==='gap'){el=$('[data-id="'+q.id+'"]');if(!el||!String(el.value||'').trim())n++}
     else if(q.type==='match'){el=$('[data-id="'+q.id+'"]');if(!el||el.value===''||el.value==='-1')n++}
@@ -4286,7 +4306,7 @@ function gradeNow(){
     else{var c=$('input[name="'+q.id+'"]:checked');given=c?+c.value:-1;ok=given===q.ans}
     if(ok)score++;return {q:q,ok:ok,given:given};
   });
-  done=true;var dmb=$('#dmBar');if(dmb)dmb.remove();
+  done=true;JUDGED=Date.now();var dmb=$('#dmBar');if(dmb)dmb.remove();
   var gate=!PV&&U.role==='student'&&!passPct(score,res.length)&&!peekUse(); // preview (author): answers are always shown, Answer Peek is never used
   (gate?[]:res).forEach(function(r){
     var q=r.q;
@@ -4296,10 +4316,11 @@ function gradeNow(){
   var wrong={};res.forEach(function(r){if(!r.ok)wrong[r.q.tag]=(wrong[r.q.tag]||0)+1});
   var pct=Math.round(score/res.length*100),wk=Object.keys(wrong);
   if(gate){res.forEach(function(r){var q=r.q;$$('[data-id="'+q.id+'"]').forEach(function(i){i.disabled=true});$$('input[name="'+q.id+'"]').forEach(function(i){i.disabled=true})});
-    $('#result').innerHTML='<div class="result"><div class="score"><b>'+score+'/'+res.length+'</b><span class="muted">'+pct+'%</span></div><p style="margin:8px 0 0">The correct answers stay hidden until you pass. Review the material and try again.</p><div class="actions"><button class="btn pri" data-act="retry" type="button">Try again</button></div></div>'}
+    $('#result').innerHTML='<div class="result"><div class="score"><b>'+score+'/'+res.length+'</b><span class="muted">'+pct+'%</span></div><p style="margin:8px 0 0">Answers stay hidden until you pass. Review and try again.</p><div class="actions"><button class="btn pri" data-act="retry" type="button">Try again</button></div></div>'}
   else $('#result').innerHTML='<div class="result"><div class="score"><b>'+score+'/'+res.length+'</b><span class="muted">'+pct+'%</span></div>'+
-  (wk.length?'<div class="tags"><span>Review:</span>'+wk.map(function(t){return '<span class="tag">'+esc(t)+(wrong[t]>1?' ×'+wrong[t]:'')+'</span>'}).join('')+'</div>':'<p style="margin:0">No mistakes. Nice work.</p>')+nextBtns()+'</div>';
+  (wk.length?'<div class="tags"><span>Review:</span>'+wk.map(function(t){return '<span class="tag">'+esc(t)+(wrong[t]>1?' ×'+wrong[t]:'')+'</span>'}).join('')+'</div>':'<p style="margin:0">No mistakes. Nice work.</p>')+reviewBtnHTML(res.length-score)+nextBtns()+'</div>';
   $('#submit').disabled=true;
+  var dock=$('#submit').closest&&$('#submit').closest('.exdock');if(dock)dock.hidden=true;
   var rb=$('#result .result');if(rb)rb.insertAdjacentHTML('afterbegin',resultStateHTML(score,res.length,answered,res.length));
   showResult(rb);srSay(score+' of '+res.length+' correct. '+(passPct(score,res.length)?'Passed.':'Not passed.')+(gate?' The correct answers stay hidden until you pass.':''));
   if(PV||!U||U.role==='teacher')return; // Create preview: nothing is saved (also not for a student / tester)
@@ -7190,6 +7211,7 @@ document.addEventListener('click',function(e){
   if(a==='sp-resend'){var rx=exOf(t.dataset.ex),rp=rx&&PENDSUB[subKey(rx.id)];if(rp&&!rp.busy){t.disabled=true;subMsg('<p style="margin:0" role="status">Sending…</p>');sendSpeaking(rx,subKey(rx.id),rp.rec,true)}return}
   if(a==='timer')return startTimer();
   if(a==='retry'){renderPlayer();pvTop();return}
+  if(a==='ex-review')return exReview(t);
   if(a==='stu'){F.sel=t.dataset.k;renderDash();var dd=$('#dDet');if(dd&&dd.getBoundingClientRect&&dd.getBoundingClientRect().top>window.innerHeight-120&&dd.scrollIntoView)dd.scrollIntoView({block:'start',behavior:reducedMotion()?'auto':'smooth'});return}
   if(a==='dcls'){F.cls=t.dataset.k;F.stu='all';if(t.dataset.t)F.tab=t.dataset.t;return renderDash()}
   if(a==='dclr'){F.course=F.cls=F.stu=F.month=F.year='all';return renderDash()}
@@ -8643,7 +8665,7 @@ function xSave(){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-31f'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-31g'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;
@@ -8747,7 +8769,7 @@ function extAct(a,t){
 /* ---------- Listening lesson (5 stages) ---------- */
 var LPROMPT="You are an expert IELTS curriculum designer and a strict JSON formatter. I will give you an IELTS Listening transcript along with its original questions and answers.\n\nOutput ONLY one raw JSON object. No markdown fences, no greetings, no explanations outside the JSON.\n\nRules:\n- All CCQs must be written in English.\n- Everything (vocabulary, paraphrase, trap, dictation blanks) must follow the EXACT order the information appears in the transcript.\n- \"transcript_segment\" fields must be copied verbatim from the transcript, including speaker labels if present.\n- Do not invent facts not in the transcript.\n- For stage_3_dictation: NEVER blank a word that is an answer to one of the original test questions (the student already practised those). Blank other useful words from the transcript instead: vocabulary, collocations, connectors, reduced or hard-to-hear words that the original test did not check. Spread the blanks through the WHOLE transcript: never leave 4 or more consecutive sentences without a blank, so students never listen to a long stretch with nothing to fill in. Before choosing blanks, list the original answers and make sure none of them is blanked.\n\nFollow this EXACT schema:\n\n{\n  \"title\": \"Short descriptive title\",\n  \"skill\": \"listening\",\n  \"material\": \"Full transcript. Separate turns with \\n\\n. Include speaker names in CAPS followed by a colon, e.g. AMBER: text\",\n\n  \"stage_1_vocabulary\": [\n    {\n      \"target_word\": \"exact word/phrase from transcript\",\n      \"context_sentence\": \"exact sentence containing it\",\n      \"image_search_keyword\": \"short keyword for teacher to search an image\",\n      \"guessing_options\": [\"meaning A\", \"meaning B\", \"meaning C\", \"meaning D\"],\n      \"correct_option_index\": 0,\n      \"flashcard\": {\n        \"meaning_en\": \"English definition\",\n        \"synonyms\": \"1 or 2 simple synonyms, comma-separated\",\n        \"meaning_vi\": \"Vietnamese translation\",\n        \"word_family\": \"related forms, e.g. noun/verb/adj\",\n        \"collocations\": \"2 common collocations\",\n        \"new_example\": \"a brand new natural example sentence\"\n      },\n      \"ccq\": {\n        \"question\": \"Concept Checking Question in English (Yes/No or A/B)\",\n        \"options\": [\"Option A\", \"Option B\"],\n        \"correct_index\": 0\n      }\n    }\n  ],\n  // exactly 5 items, pick genuinely teachable vocabulary, not proper nouns/numbers\n\n  \"stage_2_autopsy\": {\n    \"paraphrase_highlight\": [\n      {\n        \"question_text\": \"the exact test question/note sentence, with the already-known correct answer filled into the blank\",\n        \"transcript_segment\": \"verbatim excerpt from the transcript (can be multiple lines/speakers) that contains the proof\",\n        \"highlight_target\": \"the exact substring inside transcript_segment the student must highlight, copied character for character (same punctuation, spacing and case; no speaker label)\",\n        \"question_phrase\": \"the key words of the question that are paraphrased\",\n        \"transcript_phrase\": \"the words in the transcript that say the same thing\",\n        \"explanation\": \"short note on how the highlighted part confirms the answer\"\n      }\n    ],\n    // exactly 3 items, in transcript order\n\n    \"trap_alert\": [\n      {\n        \"transcript_segment\": \"verbatim excerpt containing the trap\",\n        \"question\": \"short question about the detail\",\n        \"options\": [\"wrong but tempting answer\", \"correct answer\"],\n        \"correct_index\": 1,\n        \"explanation\": \"why the other option is a trap (signpost word, correction, change of mind, etc.)\"\n      }\n    ]\n    // exactly 2 items, in transcript order\n  },\n\n  \"stage_3_dictation\": {\n    \"cloze_material\": \"full transcript, same speaker format as material, but replace each target word/phrase with __________ (10 underscores) in the order they appear. Choose 15-25 targets (at least one blank in every 3 consecutive sentences), none of them an original test answer\",\n    \"answers\": [\"answer for blank 1\", \"answer for blank 2\", \"...\"]\n  },\n\n  \"stage_4_summary\": {\n    \"guided_summary_text\": \"a natural 80-120 word summary of the transcript, with exactly 5 blanks written as __________ (10 underscores each)\",\n    \"summary_answers\": [\"word1\", \"word2\", \"word3\", \"word4\", \"word5\"]\n  },\n\n  \"stage_5_retest\": {\n    \"title\": \"short title matching the original test's style, e.g. a company/place/topic name\",\n    \"instructions\": \"Write ONE WORD AND/OR A NUMBER for each answer.\",\n    \"questions\": [\n      \"1. short gapped sentence or note line, IELTS-style, concise\",\n      \"2. ...\",\n      \"... up to 10\"\n    ],\n    \"answers\": [\"answer1\", \"answer2\", \"... up to 10\"]\n  }\n}\n\nImportant for stage_5_retest: write 10 NEW questions testing comprehension of details NOT already directly tested by the original 10 questions provided, but still about information present in the transcript. Keep each question short and in genuine IELTS note-completion style (not long academic sentences). Keep them in the order the relevant information appears in the transcript.";
 var EXAMPLE_L="{\n \"title\": \"Bankside Recruitment Agency\",\n \"skill\": \"listening\",\n \"material\": \"AMBER: Hello William. This is Amber, you said to phone if I wanted to get more information about the job agency you mentioned. Is now a good time?\\n\\nWILLIAM: Oh, hi Amber. Yes. Fine. So the agency I was talking about is called Bankside, they\u2019re based in Docklands, I can tell you the address now, 497 Eastside.\\n\\nAMBER: OK, thanks. So is there anyone in particular I should speak to there?\\n\\nWILLIAM: The agent I always deal with is called Becky Jamieson.\\n\\nAMBER: Let me write that down, Becky...\\n\\nWILLIAM: Jamieson, J-A-M-I-E-S-O-N.\\n\\nAMBER: Do you have her direct line?\\n\\nWILLIAM: Yes, it\u2019s in my contacts somewhere, right, here we are: 078 double 6, 510 triple 3. I wouldn\u2019t call her until the afternoon if I were you, she\u2019s always really busy in the morning trying to fill last-minute vacancies. She\u2019s really helpful and friendly so I\u2019m sure it would be worth getting in touch with her for an informal chat.\\n\\nAMBER: It\u2019s mainly clerical and admin jobs they deal with, isn\u2019t it?\\n\\nWILLIAM: That\u2019s right. I know you\u2019re hoping to find a full-time job in the media eventually, but Becky mostly recruits temporary staff for the finance sector, which will look good on your CV, and generally pays better too.\\n\\nAMBER: Yeah, I\u2019m just a bit worried because I don\u2019t have much office experience.\\n\\nWILLIAM: I wouldn\u2019t worry. They\u2019ll probably start you as a receptionist, or something like that. So what\u2019s important for that kind of job isn\u2019t so much having business skills or knowing lots of different computer systems, it\u2019s communication that really matters, so you\u2019d be fine there. And you\u2019ll pick up office skills really quickly on the job. It\u2019s not that complicated.\\n\\nAMBER: OK good. So how long do people generally need temporary staff for? It would be great if I could get something lasting at least a month.\\n\\nWILLIAM: That shouldn\u2019t be too difficult. But you\u2019re more likely to be offered something for a week at first, which might get extended. It\u2019s unusual to be sent somewhere for just a day or two.\\n\\nAMBER: Right. I\u2019ve heard the pay isn\u2019t too bad, better than working in a shop or a restaurant.\\n\\nWILLIAM: Oh yes, definitely. The hourly rate is about \u00a310, 11 if you\u2019re lucky.\\n\\nAMBER: That\u2019s pretty good. I was only expecting to get eight or nine pounds an hour.\\n\\nWILLIAM: Do you want me to tell you anything about the registration process?\\n\\nAMBER: Yes, please. I know you have to have an interview.\\n\\nWILLIAM: The interview usually takes about an hour and you should arrange that about a week in advance.\\n\\nAMBER: I suppose I should dress smartly if it\u2019s for office work, I can probably borrow a suit from Mum.\\n\\nWILLIAM: Good idea. It\u2019s better to look too smart than too casual.\\n\\nAMBER: Will I need to bring copies of my exam certificates or anything like that?\\n\\nWILLIAM: No, they don\u2019t need to see those, I don\u2019t think.\\n\\nAMBER: What about my passport?\\n\\nWILLIAM: Oh yes, they will ask to see that.\\n\\nAMBER: OK.\\n\\nWILLIAM: I wouldn\u2019t get stressed about the interview though. It\u2019s just a chance for them to build a relationship with you, so they can try and match you to a job which you\u2019ll like. So there are questions about personality that they always ask candidates, fairly basic ones. And they probably won\u2019t ask anything too difficult like what your plans are for the future.\\n\\nAMBER: Hope not.\\n\\nWILLIAM: Anyway, there are lots of benefits to using an agency, for example, the interview will be useful because they\u2019ll give you feedback on your performance so you can improve next time.\\n\\nAMBER: And they\u2019ll have access to jobs which aren\u2019t advertised.\\n\\nWILLIAM: Exactly, most temporary jobs aren\u2019t advertised.\\n\\nAMBER: And I expect finding a temporary job this way takes a lot less time, it\u2019s much easier than ringing up individual companies.\\n\\nWILLIAM: Yes indeed. Well I think...\",\n \"stage_1_vocabulary\": [\n  {\n   \"target_word\": \"temporary\",\n   \"context_sentence\": \"Becky mostly recruits temporary staff for the finance sector\",\n   \"image_search_keyword\": \"temporary job sign\",\n   \"guessing_options\": [\n    \"lasting only a short time\",\n    \"highly skilled\",\n    \"very well paid\",\n    \"full-time permanent\"\n   ],\n   \"correct_option_index\": 0,\n   \"flashcard\": {\n    \"meaning_en\": \"lasting only for a limited time\",\n    \"meaning_vi\": \"t\u1ea1m th\u1eddi\",\n    \"word_family\": \"temporary (adj), temporarily (adv)\",\n    \"collocations\": \"temporary staff, temporary contract\",\n    \"new_example\": \"She took a temporary job at the supermarket over the summer.\"\n   },\n   \"ccq\": {\n    \"question\": \"Does a temporary job usually last forever?\",\n    \"options\": [\n     \"Yes\",\n     \"No\"\n    ],\n    \"correct_index\": 1\n   }\n  },\n  {\n   \"target_word\": \"feedback\",\n   \"context_sentence\": \"they'll give you feedback on your performance so you can improve next time\",\n   \"image_search_keyword\": \"teacher giving feedback\",\n   \"guessing_options\": [\n    \"a type of payment\",\n    \"comments on how you did, to help you improve\",\n    \"a written contract\",\n    \"a job interview question\"\n   ],\n   \"correct_option_index\": 1,\n   \"flashcard\": {\n    \"meaning_en\": \"comments about how well someone did something\",\n    \"meaning_vi\": \"ph\u1ea3n h\u1ed3i, nh\u1eadn x\u00e9t\",\n    \"word_family\": \"feedback (n)\",\n    \"collocations\": \"give feedback, positive feedback\",\n    \"new_example\": \"My teacher gave me useful feedback on my essay.\"\n   },\n   \"ccq\": {\n    \"question\": \"If you get feedback after an interview, can it help you do better next time?\",\n    \"options\": [\n     \"Yes\",\n     \"No\"\n    ],\n    \"correct_index\": 0\n   }\n  },\n  {\n   \"target_word\": \"personality\",\n   \"context_sentence\": \"there are questions about personality that they always ask candidates\",\n   \"image_search_keyword\": \"personality traits\",\n   \"guessing_options\": [\n    \"your work experience\",\n    \"your character and the way you behave\",\n    \"your salary expectation\",\n    \"your educational qualifications\"\n   ],\n   \"correct_option_index\": 1,\n   \"flashcard\": {\n    \"meaning_en\": \"the qualities that make up a person's character\",\n    \"meaning_vi\": \"t\u00ednh c\u00e1ch\",\n    \"word_family\": \"personal (adj), personally (adv), personality (n)\",\n    \"collocations\": \"a strong personality, personality traits\",\n    \"new_example\": \"He has a very outgoing personality.\"\n   },\n   \"ccq\": {\n    \"question\": \"Is personality about how someone behaves and thinks?\",\n    \"options\": [\n     \"Yes\",\n     \"No\"\n    ],\n    \"correct_index\": 0\n   }\n  },\n  {\n   \"target_word\": \"registration\",\n   \"context_sentence\": \"Do you want me to tell you anything about the registration process?\",\n   \"image_search_keyword\": \"registration form\",\n   \"guessing_options\": [\n    \"the process of officially signing up for something\",\n    \"a type of payment\",\n    \"a job interview\",\n    \"a certificate\"\n   ],\n   \"correct_option_index\": 0,\n   \"flashcard\": {\n    \"meaning_en\": \"the process of officially putting your name on a list\",\n    \"meaning_vi\": \"qu\u00e1 tr\u00ecnh \u0111\u0103ng k\u00fd\",\n    \"word_family\": \"register (v), registered (adj), registration (n)\",\n    \"collocations\": \"registration process, registration form\",\n    \"new_example\": \"You need to complete the registration process before you can start the course.\"\n   },\n   \"ccq\": {\n    \"question\": \"Do you usually complete registration before or after joining something?\",\n    \"options\": [\n     \"Before\",\n     \"After\"\n    ],\n    \"correct_index\": 0\n   }\n  },\n  {\n   \"target_word\": \"advertised\",\n   \"context_sentence\": \"most temporary jobs aren't advertised\",\n   \"image_search_keyword\": \"job advertisement\",\n   \"guessing_options\": [\n    \"made publicly known to attract applicants\",\n    \"given a pay rise\",\n    \"interviewed twice\",\n    \"rejected\"\n   ],\n   \"correct_option_index\": 0,\n   \"flashcard\": {\n    \"meaning_en\": \"made known to the public, for example to attract applicants\",\n    \"meaning_vi\": \"\u0111\u01b0\u1ee3c qu\u1ea3ng c\u00e1o / \u0111\u0103ng tin\",\n    \"word_family\": \"advertise (v), advertisement (n), advertising (n)\",\n    \"collocations\": \"heavily advertised, advertised position\",\n    \"new_example\": \"The vacancy wasn't advertised online, so few people knew about it.\"\n   },\n   \"ccq\": {\n    \"question\": \"If a job is not advertised, is it easy for most people to find out about it?\",\n    \"options\": [\n     \"Yes\",\n     \"No\"\n    ],\n    \"correct_index\": 1\n   }\n  }\n ],\n \"stage_2_autopsy\": {\n  \"paraphrase_highlight\": [\n   {\n    \"question_text\": \"Jobs are usually for at least one week.\",\n    \"transcript_segment\": \"But you're more likely to be offered something for a week at first, which might get extended. It's unusual to be sent somewhere for just a day or two.\",\n    \"highlight_target\": \"more likely to be offered something for a week at first\",\n    \"explanation\": \"'More likely' + 'a week at first' shows one week is the usual minimum.\"\n   },\n   {\n    \"question_text\": \"Must bring your passport to the interview.\",\n    \"transcript_segment\": \"AMBER: What about my passport?\\nWILLIAM: Oh yes, they will ask to see that.\",\n    \"highlight_target\": \"they will ask to see that\",\n    \"explanation\": \"'They will ask to see that' confirms the passport is required.\"\n   },\n   {\n    \"question_text\": \"The feedback you receive at interview will benefit you.\",\n    \"transcript_segment\": \"Anyway, there are lots of benefits to using an agency, for example, the interview will be useful because they'll give you feedback on your performance so you can improve next time.\",\n    \"highlight_target\": \"they'll give you feedback on your performance so you can improve next time\",\n    \"explanation\": \"'Feedback ... so you can improve' is the benefit.\"\n   }\n  ],\n  \"trap_alert\": [\n   {\n    \"transcript_segment\": \"Oh yes, definitely. The hourly rate is about \u00a310, 11 if you're lucky.\",\n    \"question\": \"What is the typical hourly pay rate?\",\n    \"options\": [\n     \"\u00a311\",\n     \"\u00a310\"\n    ],\n    \"correct_index\": 1,\n    \"explanation\": \"'11 if you're lucky' means \u00a311 is the exception; the usual rate is about \u00a310.\"\n   },\n   {\n    \"transcript_segment\": \"AMBER: Will I need to bring copies of my exam certificates?\\nWILLIAM: No, they don't need to see those.\\nAMBER: What about my passport?\\nWILLIAM: Oh yes, they will ask to see that.\",\n    \"question\": \"Which document is actually needed for the interview?\",\n    \"options\": [\n     \"Exam certificates\",\n     \"Passport\"\n    ],\n    \"correct_index\": 1,\n    \"explanation\": \"Certificates are rejected ('No'); only the passport is confirmed.\"\n   }\n  ]\n },\n \"stage_3_dictation\": {\n  \"cloze_material\": \"AMBER: Hello William. This is Amber, you said to phone if I wanted to get more information about the job agency you __________. Is now a __________ time?\\n\\nWILLIAM: Oh, hi Amber. Yes. Fine. So the agency I was __________ about is called Bankside, they\u2019re based in Docklands, I can tell you the address now, 497 Eastside.\\n\\nAMBER: OK, thanks. So is there anyone in __________ I should speak to there?\\n\\nWILLIAM: The agent I always __________ with is called Becky Jamieson.\\n\\nAMBER: Let me write that down, Becky...\\n\\nWILLIAM: Jamieson, J-A-M-I-E-S-O-N.\\n\\nAMBER: Do you have her direct line?\\n\\nWILLIAM: Yes, it\u2019s in my __________ somewhere, right, here we are: 078 double 6, 510 triple 3. I wouldn\u2019t call her until the afternoon if I were you, she\u2019s always really busy in the morning trying to fill __________ vacancies. She\u2019s really helpful and friendly so I\u2019m sure it would be worth getting in touch with her for an __________ chat.\\n\\nAMBER: It\u2019s mainly __________ and admin jobs they deal with, isn\u2019t it?\\n\\nWILLIAM: That\u2019s right. I know you\u2019re hoping to find a full-time job in the media __________, but Becky mostly recruits temporary staff for the finance sector, which will look good on your CV, and generally pays better too.\\n\\nAMBER: Yeah, I\u2019m just a bit worried because I don\u2019t have much office experience.\\n\\nWILLIAM: I wouldn\u2019t worry. They\u2019ll probably start you as a __________, or something like that. So what\u2019s important for that kind of job isn\u2019t so much having business skills or knowing lots of different computer systems, it\u2019s communication that really matters, so you\u2019d be fine there. And you\u2019ll pick up office skills really quickly on the job. It\u2019s not that __________.\\n\\nAMBER: OK good. So how long do people generally need temporary staff for? It would be great if I could get something __________ at least a month.\\n\\nWILLIAM: That shouldn\u2019t be too difficult. But you\u2019re more likely to be offered something for a week at first, which might get __________. It\u2019s unusual to be sent somewhere for just a day or two.\\n\\nAMBER: Right. I\u2019ve heard the pay isn\u2019t too bad, better than working in a __________ or a restaurant.\\n\\nWILLIAM: Oh yes, definitely. The __________ rate is about \u00a310, 11 if you\u2019re lucky.\\n\\nAMBER: That\u2019s pretty good. I was only __________ to get eight or nine pounds an hour.\\n\\nWILLIAM: Do you want me to tell you anything about the registration process?\\n\\nAMBER: Yes, please. I know you have to have an interview.\\n\\nWILLIAM: The interview usually takes about an hour and you should __________ that about a week in advance.\\n\\nAMBER: I suppose I should dress __________ if it\u2019s for office work, I can probably borrow a suit from Mum.\\n\\nWILLIAM: Good idea. It\u2019s better to look too smart than too casual.\\n\\nAMBER: Will I need to bring copies of my exam __________ or anything like that?\\n\\nWILLIAM: No, they don\u2019t __________ to see those, I don\u2019t think.\\n\\nAMBER: What about my passport?\\n\\nWILLIAM: Oh yes, they will ask to see that.\\n\\nAMBER: OK.\\n\\nWILLIAM: I wouldn\u2019t get __________ about the interview though. It\u2019s just a chance for them to build a relationship with you, so they can try and __________ you to a job which you\u2019ll like. So there are questions about personality that they always ask candidates, fairly basic ones. And they probably won\u2019t ask anything too difficult like what your plans are for the future.\\n\\nAMBER: Hope not.\\n\\nWILLIAM: Anyway, there are lots of benefits to using an agency, for example, the interview will be useful because they\u2019ll give you feedback on your performance so you can __________ next time.\\n\\nAMBER: And they\u2019ll have access to jobs which aren\u2019t __________.\\n\\nWILLIAM: Exactly, most temporary jobs aren\u2019t advertised.\\n\\nAMBER: And I expect finding a temporary job this way takes a lot __________ time, it\u2019s much easier than ringing up individual companies.\\n\\nWILLIAM: Yes indeed. Well I think...\",\n  \"answers\": [\n   \"mentioned\",\n   \"good\",\n   \"talking\",\n   \"particular\",\n   \"deal\",\n   \"contacts\",\n   \"last-minute\",\n   \"informal\",\n   \"clerical\",\n   \"eventually\",\n   \"receptionist\",\n   \"complicated\",\n   \"lasting\",\n   \"extended\",\n   \"shop\",\n   \"hourly\",\n   \"expecting\",\n   \"arrange\",\n   \"smartly\",\n   \"certificates\",\n   \"need\",\n   \"stressed\",\n   \"match\",\n   \"improve\",\n   \"advertised\",\n   \"less\"\n  ]\n },\n \"stage_4_summary\": {\n  \"guided_summary_text\": \"Amber calls William to ask about a recruitment __________ called Bankside, based in Docklands. He recommends contacting Becky Jamieson, but not too early since she is busy filling last-minute __________ in the mornings. The agency mainly places candidates in __________ and admin roles, with jobs usually lasting at least a __________. Pay is around \u00a310 an hour. Before the interview, Amber should dress smartly and bring her __________, since certificates are not required.\",\n  \"summary_answers\": [\n   \"agency\",\n   \"vacancies\",\n   \"clerical\",\n   \"week\",\n   \"passport\"\n  ]\n },\n \"stage_5_retest\": {\n  \"title\": \"BANKSIDE RECRUITMENT AGENCY\",\n  \"instructions\": \"Write ONE WORD AND/OR A NUMBER for each answer.\",\n  \"questions\": [\n   \"1. Office address number: 497 ______\",\n   \"2. Area where the agency is based: ______\",\n   \"3. Becky's phone number: ______\",\n   \"4. Amber's long-term career goal: a job in the ______\",\n   \"5. Main type of staff Becky recruits: ______ staff\",\n   \"6. Starting role for someone with little office experience: ______\",\n   \"7. Pay is better than a shop or a ______\",\n   \"8. Length of a typical interview: about an ______\",\n   \"9. Purpose of interview, according to William: to build a ______\",\n   \"10. Easier than ringing up individual ______\"\n  ],\n  \"answers\": [\n   \"Eastside\",\n   \"Docklands\",\n   \"07866510333\",\n   \"media\",\n   \"temporary\",\n   \"receptionist\",\n   \"restaurant\",\n   \"hour\",\n   \"relationship\",\n   \"companies\"\n  ]\n }\n}";
-var STG=['Vocabulary','Autopsy','Dictation','Summary','Re-test'];
+var STG=['Vocabulary','Traps','Dictation','Summary','Re-test'];
 var LS=null;
 var isArr=Array.isArray;
 var nz=function(s){return typeof s==='string'&&s.trim()!==''};
@@ -8940,13 +8962,13 @@ function lsBody(){
   return h;
 }
 function lsDraw(){
-  var st=LS.st,bar='<div class="lsbar">'+STG.map(function(n,i){var lb=(LS.chk[i]&&i!==st?'✓ ':(i+1)+'. ')+n; /* preview (author shortcut): every stage can be opened */
-    return PV?'<button type="button" class="lsstep'+(i===st?' cur':(LS.chk[i]?' dn':''))+'" data-act="ls-goto" data-i="'+i+'"'+(i===st?' aria-current="step"':'')+' title="'+n+'">'+lb+'</button>':'<span class="lsstep'+(i===st?' cur':(LS.chk[i]?' dn':''))+'"'+(i===st?' aria-current="step"':'')+' title="'+n+'">'+lb+'</span>'}).join('')+'</div>';
+  var st=LS.st,bar='<div class="stepbar lsbar">'+STG.map(function(n,i){var lb='<span class="mono">'+(LS.chk[i]&&i!==st?'✓':i+1)+'</span> '+n; /* preview (author shortcut): every stage can be opened */
+    return PV?'<button type="button" class="stepbtn lsstep'+(i===st?' cur':(LS.chk[i]?' dn':''))+'" data-act="ls-goto" data-i="'+i+'"'+(i===st?' aria-current="step"':'')+' title="'+n+'">'+lb+'</button>':'<span class="stepbtn lsstep'+(i===st?' cur':(LS.chk[i]?' dn':''))+'"'+(i===st?' aria-current="step"':'')+' title="'+n+'">'+lb+'</span>'}).join('')+'</div>';
   var ids=lsIds(st),sc=ids.filter(function(x){return LS.res[x]}).length,chk=LS.chk[st],act;
-  var chip='<span class="pill lsscore">Stage '+(st+1)+': '+sc+'/'+ids.length+'</span> ',demo=!chk?demoBarHTML('ls'):'';
-  if(LS.fail===st)act='<div class="actions">'+chip+'<button class="btn" data-act="ls-retry" type="button">Try again</button></div><p class="muted" style="margin:6px 0 0">You need at least 70% to move on. The correct answers stay hidden until you reach it, so listen again and retry.</p>';
-  else if(!chk)act='<div class="actions">'+(PV&&st<4?'<button class="btn" data-act="ls-goto" data-i="'+(st+1)+'" type="button">Next: '+STG[st+1]+' →</button>':'')+'<button class="btn pri" data-act="ls-check" type="button">Check answers</button></div>';
-  else act='<div class="actions">'+chip+(st<4?'<button class="btn pri" data-act="ls-next" type="button">Next: '+STG[st+1]+' →</button>':'')+'</div>';
+  var rv=chk&&!LS.final?reviewBtnHTML(ids.length-sc):'',chip='<span class="pill lsscore">Stage '+(st+1)+': '+sc+'/'+ids.length+'</span> ',demo=!chk?demoBarHTML('ls'):'';
+  if(LS.fail===st)act='<div class="actions exdock">'+chip+'<button class="btn" data-act="ls-retry" type="button">Try again</button></div><p class="muted" style="margin:6px 0 0">You need at least 70% to move on. The correct answers stay hidden until you reach it, so listen again and retry.</p>';
+  else if(!chk)act='<div class="actions exdock">'+(PV&&st<4?'<button class="btn" data-act="ls-goto" data-i="'+(st+1)+'" type="button">Next: '+STG[st+1]+' →</button>':'')+'<button class="btn pri" data-act="ls-check" type="button">Check answers</button></div>';
+  else act='<div class="actions exdock">'+chip+rv+(st<4?'<button class="btn pri" data-act="ls-next" type="button">Next: '+STG[st+1]+' →</button>':'')+'</div>';
   libHost().innerHTML='<div class="pane single ls">'+LS.head+LS.ban+bar+'<div id="lsBody">'+(chk?'':demo)+lsBody()+'</div>'+act+'<div id="result">'+(LS.final||'')+'</div></div>';
   if(st>=2)initAudio();
 }
@@ -8977,7 +8999,7 @@ function lsGate(t){
   return !!n&&uiGate(t,{title:'Check with '+n+' blank answer'+(n>1?'s':'')+'?',text:'Blank answers are marked wrong.',ok:'Check answers',cancel:'Keep answering',to:function(){return lsBlankEl(B[0])}});
 }
 function lsCheck(){
-  var st=LS.st;
+  var st=LS.st;JUDGED=Date.now();
   lsRead();
   lsIds(st).forEach(function(id){LS.res[id]=!!lsGrade(id)});
   var ids=lsIds(st),sc=ids.filter(function(x){return LS.res[x]}).length;
@@ -8994,8 +9016,8 @@ function lsFinish(){
   var score=all.filter(function(x){return LS.res[x]}).length,total=all.length,pct=Math.round(score/total*100),ex=LS.ex;
   var per=STG.map(function(n,s){var ids=lsIds(s);return n+' '+ids.filter(function(x){return LS.res[x]}).length+'/'+ids.length}).join(' · ');
   var wrong={};ex.qs.forEach(function(q){if(!LS.res[q.id])wrong[q.tag]=(wrong[q.tag]||0)+1});var wk=Object.keys(wrong);
-  LS.final='<div class="result"><div class="score"><b>'+score+'/'+total+'</b><span class="muted">'+pct+'%</span></div><p class="muted" style="margin:6px 0">'+esc(per)+'</p>'+
-  (wk.length?'<div class="tags"><span>Review:</span>'+wk.map(function(t){return '<span class="tag">'+esc(t)+(wrong[t]>1?' ×'+wrong[t]:'')+'</span>'}).join('')+'</div>':'<p style="margin:0">No mistakes. Nice work.</p>')+'<span class="saved" id="saveMsg"></span>'+nextBtns()+'</div>';
+  LS.final='<div class="result"><div class="score"><b>'+score+'/'+total+'</b><span class="muted">'+pct+'%</span></div>'+resultStateHTML(score,total,total,total)+'<p class="muted" style="margin:6px 0">'+esc(per)+'</p>'+
+  (wk.length?'<div class="tags"><span>Review:</span>'+wk.map(function(t){return '<span class="tag">'+esc(t)+(wrong[t]>1?' ×'+wrong[t]:'')+'</span>'}).join('')+'</div>':'<p style="margin:0">No mistakes. Nice work.</p>')+reviewBtnHTML(lsIds(4).filter(function(x){return !LS.res[x]}).length)+'<span class="saved" id="saveMsg"></span>'+nextBtns()+'</div>';
   if(PV||!U||U.role==='teacher')return; // Create preview: nothing is saved
   var ft=!attemptsOf(U.email).some(function(a){return a.ex===ex.id});
   var ansd=all.filter(function(x){var v=LS.ans[x];return v!=null&&v!==-1&&String(v).trim()!==''}).length;
@@ -9444,11 +9466,10 @@ function rmSubText(){var l=RM.ex&&locOf(RM.ex.id);if(l)return bookShort(l.book)+
 function rmDone(){return RM.fin?RST.length:RM.chk.filter(Boolean).length}
 function rmHeadHTML(){var l=!RM.root&&RM.ex&&locOf(RM.ex.id),pct=Math.round(rmDone()/RST.length*100),title=(RM.ex&&RM.ex.title)||RM.D.title||'Reading';
   return '<div class="rmhd2"><div class="rmhl">'+(l?'<button type="button" class="rmback" data-act="nav"'+(onHome()?' aria-label="Back to Home"':' data-book="'+esc(l.book)+'" data-test="'+esc(l.test)+'" data-skill="'+esc(l.skill)+'" aria-label="Back to '+esc(bookShort(l.book)+' · '+tName(l.test))+'"')+' title="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 18l-6-6 6-6"/></svg></button>':'')+
-    '<div class="rmht"><h2>'+esc(title)+'</h2><p>'+esc(rmSubText())+'</p></div></div>'+rmToolsHTML()+'</div>'}
-// step menu: the preview can open any step (as before); a student only sees where they are (steps open in order, as before)
-function rmStepSelHTML(){var pv=!!RM.root;
-  return '<label class="sr" for="rmStepSel">Lesson step</label><select class="rmstepsel" id="rmStepSel">'+RST.map(function(n,i){var ok=pv||i===RM.st;return '<option value="'+i+'"'+(i===RM.st?' selected':'')+(ok?'':' disabled')+'>Step '+(i+1)+'/'+RST.length+' · '+n+(RM.chk[i]?' ✓':'')+'</option>'}).join('')+'</select>'}
-document.addEventListener('change',function(e){var t=e.target;if(!t||t.id!=='rmStepSel'||!RM)return;var i=+t.value;if(!RM.root&&i!==RM.st){t.value=RM.st;return}if(i===RM.st)return;RM.st=i;RM.fail=-1;RM.fin=false;rmSheetClose();rmDraw();rmTop()});
+    '<div class="rmht"><h2>'+esc(title)+'</h2><p>'+esc(rmSubText())+'</p></div></div>'+rmStepsHTML()+rmToolsHTML()+'</div>'}
+// step bar: the preview can open any step; a student only sees where they are (steps open in order, as before)
+function rmStepsHTML(){var pv=!!RM.root;
+  return '<div class="stepbar rmsteps">'+RST.map(function(n,i){var cur=i===RM.st,tag=pv?'button':'span';return '<'+tag+(pv?' type="button" data-act="rm-step" data-i="'+i+'"':'')+' class="stepbtn'+(!cur&&RM.chk[i]?' dn':'')+'"'+(cur?' aria-current="step"':'')+' title="'+esc(n)+'"><span class="mono">'+(!cur&&RM.chk[i]?'✓':i+1)+'</span> '+esc(n)+'</'+tag+'>'}).join('')+'</div>'}
 function rmToolsHTML(){
   var k=rmFsIdx(),v=RM.ex&&RM.ex.rlv,hasLv=v&&(v.easy||v.hard);
   var lvh=!hasLv||RM.student?'':
@@ -9465,10 +9486,12 @@ function rmToolsHTML(){
         '<p class="muted rmhlhelp" aria-live="polite">'+({off:'Selecting text does nothing.',quick:'Select words to highlight them. Select them again to remove.',choose:'Select words, then pick a colour.'})[hm]+'</p>'+
         '<button type="button" class="linkish rmhlclr" data-act="rm-hlclr">Remove all my highlights</button></section>'+
       (tools?'<section class="rmsetg"><h4>Tools</h4>'+(lmDemoOk()?'<button type="button" class="linkish" data-act="rm-tipshow">Show the highlighting tip</button>':'')+(demo||'')+'</section>':'')+'</div>':'';
-  var tip=RM.tipOpen&&rdPref().hl!=='off'?'<div class="rmtip'+(RM.pop==='tip'?' new':'')+'" role="dialog" aria-labelledby="rmTipH" aria-describedby="rmTipT"><h4 id="rmTipH">Highlight while reading</h4><p id="rmTipT">Select words or sentences to highlight them. You can change highlight modes or turn highlighting off anytime in Settings.</p><button type="button" class="btn sm pri" data-act="rm-tipok">Got it!</button></div>':'';
-  return '<div class="rmtools">'+rmStepSelHTML()+rmTimerHTML()+'<div class="rmfsw"><button type="button" class="rmfsb rmgear" data-act="rm-fs" aria-haspopup="dialog" aria-expanded="'+!!RM.fsOpen+'" aria-label="Reading settings" title="Reading settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button>'+panel+tip+'</div></div>';
+  return '<div class="rmtools">'+rmTimerHTML()+'<div class="rmfsw"><button type="button" class="rmfsb rmgear" data-act="rm-fs" aria-haspopup="dialog" aria-expanded="'+!!RM.fsOpen+'" aria-label="Reading settings" title="Reading settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button>'+panel+'</div></div>';
 }
-function rmToolsDraw(){var t=$('.rm .rmtools');if(t)t.outerHTML=rmToolsHTML()}
+/* first-time tip: on a phone it sits in the page above the passage, so it can never cover an answer or a button */
+function rmTipHTML(){
+  return RM.tipOpen&&!RM.fin&&rdPref().hl!=='off'?'<div class="rmtip'+(RM.pop==='tip'?' new':'')+'" role="dialog" aria-labelledby="rmTipH" aria-describedby="rmTipT"><h4 id="rmTipH">Highlight while reading</h4><p id="rmTipT">Select words or sentences to highlight them. You can change highlight modes or turn highlighting off anytime in Settings.</p><button type="button" class="btn sm pri" data-act="rm-tipok">Got it!</button></div>':''}
+function rmToolsDraw(){var t=$('.rm .rmtools');if(t)t.outerHTML=rmToolsHTML();var w=$('#rmTipW');if(w)w.innerHTML=rmTipHTML()}
 /* ---- highlights: Off · Quick (yellow at once; select highlighted words again to remove) · Choose colors (yellow green pink blue, remove).
    Any element with data-hl="<key>" can be highlighted: passage paragraphs, instructions, question text, answer labels. Its text = its
    text nodes outside [data-hlx] (question numbers, inputs, buttons that are not text). A highlight = {s, e, c, q} on that text; q = the
@@ -9650,23 +9673,23 @@ function rmFinal(){
   var D=RM.D,tot=0,sc=0,per=[],wrong={};
   for(var st=0;st<4;st++){var a=rmIds(D,st),c=a.filter(function(x){return RM.res[x]}).length;tot+=a.length;sc+=c;per.push(RST[st]+' '+c+'/'+a.length);a.forEach(function(x){if(!RM.res[x])wrong[RTAGS[x.charAt(0)]]=(wrong[RTAGS[x.charAt(0)]]||0)+1})}
   var wk=Object.keys(wrong),rs=RM.t,wc=wordCount(D.paras.map(rmClean).join(' ')),rt=rs>=5?'<p class="muted" style="margin:0 0 6px">Reading time '+fmtT(rs)+' · ~'+Math.round(wc/(rs/60))+' words/min</p>':'';
-  return '<div class="result"><div class="score"><b>'+sc+'/'+tot+'</b><span class="muted">'+Math.round(sc/tot*100)+'%</span></div><p class="muted" style="margin:6px 0">'+esc(per.join(' · '))+'</p>'+rt+
+  return '<div class="result"><div class="score"><b>'+sc+'/'+tot+'</b><span class="muted">'+Math.round(sc/tot*100)+'%</span></div>'+resultStateHTML(sc,tot,tot,tot)+'<p class="muted" style="margin:6px 0">'+esc(per.join(' · '))+'</p>'+rt+
     (wk.length?'<div class="tags"><span>Review:</span>'+wk.map(function(k){return '<span class="tag">'+esc(k)+(wrong[k]>1?' ×'+wrong[k]:'')+'</span>'}).join('')+'</div>':'<p style="margin:0">No mistakes. Nice work.</p>')+
-    '<span class="saved" id="saveMsg"></span>'+(RM.root?'<div class="actions"><button class="btn" data-act="rm-restart" type="button">Start the preview again</button></div>':nextBtns())+'</div>';
+    reviewBtnHTML(rmIds(D,3).filter(function(x){return !RM.res[x]}).length)+'<span class="saved" id="saveMsg"></span>'+(RM.root?'<div class="actions"><button class="btn" data-act="rm-restart" type="button">Start the preview again</button></div>':nextBtns())+'</div>';
 }
 function rmDraw(){
   var st=RM.st,chk=RM.chk[st],D=RM.D,cr=!RM.root&&$('#crumbs');if(cr)cr.hidden=true; // the header has its own back arrow
   // preview (RM.root, like the Listening preview): the stage bar is clickable, every stage can be opened and checked, no 70% gate
   var pv=!!RM.root;
-  var chip='<span class="pill lsscore">Stage '+(st+1)+': '+rmScore(st)+'</span> ',act;
+  var chip='<span class="pill lsscore">Stage '+(st+1)+': '+rmScore(st)+'</span> ',act,rv=chk?reviewBtnHTML(rmIds(D,st).filter(function(x){return !RM.res[x]}).length):'';
   if(RM.fin)act='';
-  else if(RM.fail===st)act='<div class="actions">'+chip+'<button class="btn" data-act="rm-retry" type="button">Try again</button></div><p class="muted" style="margin:6px 0 0">You need at least 70% to move on. The correct answers stay hidden until you reach it, so read again and retry.</p>';
+  else if(RM.fail===st)act='<div class="actions exdock">'+chip+'<button class="btn" data-act="rm-retry" type="button">Try again</button></div><p class="muted" style="margin:6px 0 0">You need at least 70% to move on. The correct answers stay hidden until you reach it, so read again and retry.</p>';
   else if(!chk)act=rmDockHTML('<div class="actions rmdact">'+(pv&&st<3?'<button class="btn" data-act="rm-next" type="button">Next: '+RST[st+1]+' →</button>':'')+'<button class="btn pri" data-act="rm-check" type="button">Check answers</button></div><p class="err" id="rmMsg" role="alert"></p>');
-  else if(st<3)act='<div class="actions">'+chip+'<button class="btn pri" data-act="rm-next" type="button">Next: '+RST[st+1]+' →</button>'+(pv?'<button class="btn" data-act="rm-retry" type="button">Try this stage again</button>':'')+'</div>';
-  else{var s=rmOutOk();act='<div class="actions">'+chip+'<button class="btn pri" id="rmFin" data-act="rm-finish" type="button"'+(s.ok?'':' disabled')+'>Finish lesson</button></div><p class="muted" id="rmWhy" aria-live="polite">'+esc(s.why)+'</p>'}
+  else if(st<3)act='<div class="actions exdock">'+chip+rv+'<button class="btn pri" data-act="rm-next" type="button">Next: '+RST[st+1]+' →</button>'+(pv?'<button class="btn" data-act="rm-retry" type="button">Try this stage again</button>':'')+'</div>';
+  else{var s=rmOutOk();act='<div class="actions exdock">'+chip+rv+'<button class="btn pri" id="rmFin" data-act="rm-finish" type="button"'+(s.ok?'':' disabled')+'>Finish lesson</button></div><p class="muted" id="rmWhy" aria-live="polite">'+esc(s.why)+'</p>'}
   var host=RM.root?document.getElementById(RM.root):$('#libBody');if(!host)return;
   rmHlHide();
-  host.innerHTML='<div class="pane single rm'+(st<2&&!RM.fin?' rmwide':'')+'" style="--rmfs:'+RFS[rmFsIdx()][1]+'">'+RM.ban+'<div class="rmtop">'+rmHeadHTML()+'</div>'+'<div id="rmBody">'+[rmStage1,rmStage2,rmStage3,rmStage4][st]()+'</div>'+act+'<div id="result">'+(RM.fin?rmFinal():'')+'</div></div>';
+  host.innerHTML='<div class="pane single rm'+(st<2&&!RM.fin?' rmwide':'')+'" style="--rmfs:'+RFS[rmFsIdx()][1]+'">'+RM.ban+'<div class="rmtop">'+rmHeadHTML()+'</div><div class="rmtipw" id="rmTipW">'+rmTipHTML()+'</div><div id="rmBody">'+[rmStage1,rmStage2,rmStage3,rmStage4][st]()+'</div>'+act+'<div id="result">'+(RM.fin?rmFinal():'')+'</div></div>';
   rmFit();
 }
 // Create › Preview: the same student screen is drawn in #pvHost by renderRLesson (root 'pvHost'); nothing is saved (PV guards)
@@ -9709,14 +9732,14 @@ function rmGoQ(q,told){
 function rmCheck(){
   var st=RM.st;rmCollect();
   if(!RM.root&&!rmAnswered(st)){var miss=rmIds(RM.D,st).filter(function(id){return !rmIdAns(id)}),m;if(miss.length)rmGoQ(miss[0],true);m=$('#rmMsg');if(m)m.textContent=!miss.length?'Answer every item first.':miss.length===1?'Question '+rmNo(miss[0])+' is not answered yet.':miss.length+' questions are not answered yet. Start with question '+rmNo(miss[0])+'.';return} // preview: unanswered = wrong, answers shown
-  rmIds(RM.D,st).forEach(function(id){RM.res[id]=!!rmGrade(id)});
+  JUDGED=Date.now();rmIds(RM.D,st).forEach(function(id){RM.res[id]=!!rmGrade(id)});
   var a=rmIds(RM.D,st),sc=a.filter(function(x){return RM.res[x]}).length;
   if(!RM.root&&!passPct(sc,a.length)){RM.fail=st;rmKeep(rmDraw);rmTold(st,sc,a.length,true);return}
   RM.fail=-1;RM.chk[st]=1;rmKeep(rmDraw);rmTold(st,sc,a.length,false);
 }
 function rmFinish(){
   var s=rmOutOk();if(!s.ok){var w=$('#rmWhy');if(w)w.textContent=s.why;var tx=$('#rmWt');if(tx)tx.focus();return}
-  rmTStop();RM.fin=true;delete RMT[RM.ex.id];rmDraw();var r=$('#result');if(r&&r.scrollIntoView)r.scrollIntoView({block:'start',behavior:reducedMotion()?'auto':'smooth'});
+  JUDGED=Date.now();rmTStop();RM.fin=true;delete RMT[RM.ex.id];rmDraw();var r=$('#result');if(r&&r.scrollIntoView)r.scrollIntoView({block:'start',behavior:reducedMotion()?'auto':'smooth'});
   var ex=RM.ex,D=RM.D,all=[],stages=[],tags={};
   for(var st=0;st<4;st++){var a=rmIds(D,st);all=all.concat(a);stages.push({name:RST[st],score:a.filter(function(x){return RM.res[x]}).length,total:a.length})}
   all.forEach(function(x){if(!RM.res[x]){var k=RTAGS[x.charAt(0)];tags[k]=(tags[k]||0)+1}});
@@ -9812,6 +9835,7 @@ function rmAct(a,t){
     return true}
   if(a==='rm-x'){var nx=+t.dataset.n;delete RM.w[nx];RM.sel=null;rmDrawCloze('#rmCloze .rmblank[data-n="'+nx+'"]');return true}
   if(a==='rm-check'){rmCheck();return true}
+  if(a==='rm-step'){var si=+t.dataset.i;if(!RM.root||si===RM.st||!(si>=0&&si<RST.length))return true;RM.st=si;RM.fail=-1;RM.fin=false;rmSheetClose();rmDraw();rmTop();return true}
   if(a==='rm-retry'){rmIds(D,RM.st).forEach(function(id){delete RM.res[id]});
     if(RM.st===0){RM.o={};RM.k={};RM.tf={};RM.h={};RM.mi={}}else if(RM.st===1)RM.pr={};else if(RM.st===2){RM.g={};RM.c={}}else{RM.w={};RM.sel=null}
     RM.fail=-1;RM.chk[RM.st]=0;rmDraw();rmTop();return true}
@@ -9830,7 +9854,7 @@ function rmAct(a,t){
   if(a==='rm-hlm'){rdPrefSet({hl:t.dataset.v});if(t.dataset.v==='off')rmHlHide();rmToolsDraw();var hb=$('.rm .rmhlm [data-v="'+t.dataset.v+'"]');if(hb)hb.focus();return true}
   if(a==='rm-hlclr'){if(uiGate(t,{title:'Remove every highlight in this lesson?',text:'Only your highlights change. Your answers stay.',ok:'Remove highlights',danger:true}))return true;RM.hl={};var hk2=RM.root?'pv:'+RM.ex.id+':'+RM.lv:RM.ex.id+':'+RM.lv;RMH[hk2]=RM.hl;rmHlSave();rmKeep(rmDraw);toast('Highlights removed.');return true}
   if(a==='rm-tipok'){rdPrefSet({tip:true});RM.tipOpen=false;rmToolsDraw();var gb=$('.rm .rmgear');if(gb)gb.focus();return true}
-  if(a==='rm-tipshow'){RM.tipOpen=true;RM.fsOpen=false;RM.pop='tip';rmToolsDraw();RM.pop='';return true}
+  if(a==='rm-tipshow'){RM.tipOpen=true;RM.fsOpen=false;RM.pop='tip';rmToolsDraw();RM.pop='';var tp=$('#rmTipW');if(tp&&tp.scrollIntoView)tp.scrollIntoView({block:'nearest'});return true} /* asked for by name: bring it into view */
   if(a==='rm-tmr'){if(RM.trun)rmTStop();else rmTStart();var tm=$('#rmTimer');if(tm){tm.outerHTML=rmTimerHTML();var tb=$('#rmTimer .rmtp');if(tb){try{tb.focus({preventScroll:true})}catch(x){}}}return true}
   return true;
 }

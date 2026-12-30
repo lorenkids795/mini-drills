@@ -779,3 +779,11 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - Dashboard (`renderDash`) và Homework Assistant (`hwaReport`): báo cáo mặc định mở ở bài còn người thiếu.
    - Library (`bookCoverHTML`): mọi vai dùng bìa sách; học sinh và giáo viên chỉ thấy cuốn có bài, Admin vẫn thấy cuốn trống; tiến độ học sinh hiện trên bìa.
    - Test: `tests/redesign-4.test.js` (mới).
+
+150. **Thiết kế lại đợt 5a: khung chung màn làm bài (31/12/2026)** (`APP_VERSION` `2026-12-31g`; không đổi chấm điểm, XP, dữ liệu, server). Spec: `docs/specs/2026-12-31-redesign-lat5.md` (phần 5a). Kết quả QA: đạt (75/75 file test; điểm và XP bằng bản trước ở r1, l1, lsx, rm1, w2; Chrome headless 390 và 1280; chưa kiểm Dictation, audio đang phát khi Check, máy thật).
+   - Đầu bài: nút quay lại một hàng riêng (`exBackHTML`), tiêu đề chung (`exHeadHTML`), bỏ chip và nền khối đầu bài.
+   - Thanh bước `.stepbar` dùng chung cho Listening, Reading và Learning Materials; Reading bỏ ô chọn bước. Nhãn "Autopsy" đổi thành "Traps" (chỉ nhãn).
+   - Thanh hành động `.exdock` và nút "Review mistakes (N)" (`exReview`) khi bài có câu sai. Khối kết quả chung (`resultStateHTML`); hộp tip không che nút Check; Submit và Check chống bấm liên tiếp.
+   - Bìa sách: 100% ghi "✓ Done".
+   - Lưu ý: rời Writing bằng nút quay lại trong app rồi đổi tab ở Home không bị tính là rời trang (menu bên trước đây cũng vậy). Nháp và bộ đếm giữ nguyên.
+   - Test: `tests/redesign-5a.test.js` (mới). `tests/shots.js` có thêm `--stable` và `--compare`.

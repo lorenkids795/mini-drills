@@ -26,7 +26,7 @@ t('focused lesson view: an open unit fills the page (no Today, homework, Library
   const B = mk(TES); B.T.showTab('library'); B.press({ act: 'lm-open', id: U0 }); let h = B.el('libBody').innerHTML;
   assert.ok(h.includes('class="lmfocus"') && h.includes('lusteps') && h.includes('data-act="lm-back"'));
   assert.ok(!h.includes('role="tab"') && !/Recent results|class="hw|class="dlist|Daily practice/.test(h), 'nothing else from Home');
-  assert.strictEqual((h.match(/class="lusteps"/g) || []).length, 1, 'one lesson only');
+  assert.strictEqual((h.match(/class="lusteps stepbar"/g) || []).length, 1, 'one lesson only');
   B.press({ act: 'lm-back' }); h = B.el('libBody').innerHTML; assert.ok(!h.includes('lmfocus') && h.includes('lmtree') && h.includes('role="tab"'));
 });
 t('ordinary student cannot open a Writing unit by any route (action, state, even a published one)', () => {

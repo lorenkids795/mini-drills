@@ -62,7 +62,7 @@ t('highlight mode: Quick highlight by default; Off / Choose colors saved for thi
 });
 t('first-time tip: shown once to a student ("Highlight while reading" … "Got it!"); Got it saves it; teachers do not get it automatically', () => {
   const S = lesson({ name: 'Minh', email: 'stu@x.com', role: 'student' });
-  assert.ok(S.B.T.RM.tipOpen); const h = S.B.T.rmToolsHTML();
+  assert.ok(S.B.T.RM.tipOpen); const h = S.B.el('libBody').innerHTML;
   assert.ok(/Highlight while reading/.test(h) && /Select words or sentences to highlight them\. You can change highlight modes or turn highlighting off anytime in Settings\./.test(h) && /data-act="rm-tipok">Got it!/.test(h));
   S.B.press({ act: 'rm-tipok' }); assert.ok(!S.B.T.RM.tipOpen && S.B.T.rdPref().tip);
   const A = lesson(); assert.ok(!A.B.T.RM.tipOpen); A.B.T.RM.fsOpen = true; assert.ok(/data-act="rm-tipshow"/.test(A.B.T.rmToolsHTML()), 'admin can replay it');

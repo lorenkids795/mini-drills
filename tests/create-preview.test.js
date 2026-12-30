@@ -67,12 +67,15 @@ async function work(B, name, T) {
       B.T.setNav({ book: 'cam14', test: 't1', skill: sk, ex: id, asg: null }); B.reseed(5); B.T.renderPlayer(); const lib = B.el('libBody').innerHTML;
       assert.ok(pv.length > 200 && lib.length > 200, name + ': both drawn');
       if (name === 'Listening lesson') {
-        const keep = (h) => norm(h.slice(0, h.indexOf('<div class="lsbar">')) + cut(h, '<div id="lsBody">', '<div class="actions">'), ['c_pv', id]);
+        const keep = (h) => norm(h.slice(0, h.indexOf('<div class="stepbar lsbar">')).replace(/<button type="button" class="linkish pgback"[^>]*>[^<]*<\/button>/, '') + cut(h, '<div id="lsBody">', '<div class="actions exdock">'), ['c_pv', id]);
         assert.strictEqual(keep(pv), keep(lib), name); assert.ok(/data-act="ls-goto"/.test(pv) && !/data-act="ls-goto"/.test(lib), 'D1: the author can open every stage');
       } else if (name === 'Reading lesson') {
         const keep = (h) => norm(cut(h, '<div id="rmBody">', '<div class="rmdock"'), ['c_pv', id]);
         assert.strictEqual(keep(pv), keep(lib), name); assert.ok(B.T.RM.root === null && /Reading · preview/.test(pv) && !/Reading · preview/.test(lib), 'D1: preview header, no back arrow');
-      } else assert.strictEqual(norm(pv, ['c_pv', id]), norm(lib, ['c_pv', id]), name + ': identical HTML');
+      } else {
+        const back = /<button type="button" class="linkish pgback"[^>]*>[^<]*<\/button>/; assert.ok(!back.test(pv) && back.test(lib), name + ': only the real screen has the way back');
+        assert.strictEqual(norm(pv, ['c_pv', id]), norm(lib.replace(back, ''), ['c_pv', id]), name + ': identical HTML');
+      }
     }
   });
 

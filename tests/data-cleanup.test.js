@@ -146,7 +146,7 @@ const world = () => ({
     const HR = 'parseReading:parseReading,EXAMPLE_R:EXAMPLE_R,renderRLesson:renderRLesson,get RM(){return RM},rmHeadHTML:rmHeadHTML,rmToolsHTML:rmToolsHTML,rmDockHTML:rmDockHTML';
     const B = boot({ hooks: HR }), r = B.T.parseReading(JSON.parse(B.T.EXAMPLE_R)); B.T.renderRLesson({ id: 'r1', skill: 'reading', title: 'Cycling in the City', kind: 'reading-ms', rl: r.data.rlesson, qs: r.data.qs }, '', '', null);
     let h = B.el('libBody').innerHTML; assert.ok(/<div class="rmhd2">[\s\S]*<h2>Cycling in the City<\/h2><p>Cam 14 · Test 1 · Reading<\/p>/.test(h) && h.includes('data-act="nav" data-book="cam14"'));
-    assert.ok(/<select class="rmstepsel" id="rmStepSel"><option value="0" selected>Step 1\/4 · Deep reading<\/option><option value="1" disabled>/.test(h) && h.includes('id="rmTimer"') && h.includes('aria-label="Reading settings"'));
+    assert.ok(/<div class="stepbar rmsteps"><span class="stepbtn" aria-current="step" title="Deep reading"><span class="mono">1<\/span> Deep reading<\/span><span class="stepbtn" title=/.test(h) && !/data-act="rm-step"/.test(h) && h.includes('id="rmTimer"') && h.includes('aria-label="Reading settings"'));
     assert.ok(!/class="rmprog"/.test(h) && !/Selected excerpts|lsbar/.test(h) && !/<div id="rmBody"><div class="lsdemo"/.test(h), 'no long bar under the title; the demo helper is inside Settings (Reading workspace, 11/2026)');
     // Option A: two cards + dock built from the real questions of this step
     const ids = h.match(/data-rmq="[a-z]\d+"/g) || [], qn = h.match(/class="rmqn[^"]*" data-act="rm-qn" data-q="[a-z]\d+"/g) || [];
