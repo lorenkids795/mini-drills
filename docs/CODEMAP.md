@@ -48,7 +48,7 @@ Hàm thêm ở đợt 122 (xem CHANGELOG 122):
 | Player | 3496 | gapInput, passageHTML, qHTML, exCtx, lockInfo, ctxBarHTML | PCTX | ctx-pick |
 | Dictation + renderPlayer + saveAttempt | 3552 | dlLoad, dlUserApi, renderDictation, dlDraw, dlResultHTML, dlSubmit, dlRawLoad, **renderDlBox** (gắn `MD_DL.mountAuthor`), **renderPlayer**, gradeNow, blankCount, **saveAttempt** | DLW, DLB | dl-submit, dl-again |
 | Demo helper | 3728 | demoOk, demoBarHTML, demoFill | DFILL | demo-fill |
-| Writing/Speaking + biểu đồ T1 | 3763–4197 | chartHTML, chLineHTML, writingTask, marksHTML, correctedHTML, fxPopOpen, aiHTML, aiRun, renderWriting, submitWriting, renderSpeaking, submitSpeaking, renderSubmittedWriting | AIR, WNEW, WVER, CH_EXAMPLE | fx-tip, cx-copy, ai-card, ai-retry, w-new, w-view, sub-w, sub-s, sp-new |
+| Writing/Speaking + biểu đồ T1 | 3763–4197 | chartHTML, chLineHTML, writingTask, marksHTML, correctedHTML, fxPopOpen, aiHTML, aiRun, renderWriting, submitWriting, renderSpeaking, submitSpeaking, renderSubmittedWriting | AIR, WNEW, WVER, CH_EXAMPLE | fx-tip, cx-copy, ai-card, ai-retry, w-new, w-task, w-task-x (151), w-view, sub-w, sub-s, sp-new |
 | Teacher dashboard | 4198 | dRing, dCard, dLine, dRank, renderDash | DRC | dtab, stu |
 | Assignments (teacher) | 4319 | pickBooks, treeHTML, agCollect, openForm, formHTML, hwRows, hwSubCell, hwCompCell, dlAssignable | AG, MKI | pk-*, ax-add/rm, asg-cancel, save-asg |
 | Attempts loaded by need + Classes | 4419 | attMerge, attNeed, attCapHTML, hwMatrixHTML, classCard, shownAsg (149), saveClass, saveDoc, asgOweHTML, ceHTML, settingsHTML, clsDelete, renderAsg, saveAsg | ATT, CE | att-older, asg-open/edit, cls-*, ce-*, cs-* |
@@ -67,7 +67,7 @@ Hàm thêm ở đợt 122 (xem CHANGELOG 122):
 | Prizes / wheel / inventory | 6989 | invCode, spinRates, pickTier, prizeOdds, wheelSVG, renderWheel, doSpin, spinApply, renderBag, giveExtPass, renderPrize | PZ, WH, PRIZE0 | wh-*, bag-*, pr-*, notif-toggle |
 | Avatars / frames / settings / editor + **extAct** | 7254 | avatarHTML, rfPreviewHTML, rfSave, renderSettings, renderXps, renderEditor, xSave, **extAct** (~7394), actFail, APP_VERSION | RFV, FRD, XED | img-pick, rf-*, st-*, xp-*, xed-* |
 | Listening lesson | 7489 | parseLesson, lsFix, lsGrade, renderLesson, lsCheck, lsFinish, lsAct | LPROMPT, LS, STG | ls-* |
-| Reading lesson | 7772–8578 | parseReading, rlPick, renderRLesson, rmStage1–4, rmStepsHTML (thanh bước chung, 150), rmDraw, rmKeep, rmCheck, rmFinish, hlHTML/hlFix (tô màu), rmSplitSet, rmPnPick, rmAct | RM, RMH, RMT, RFS | rm-* |
+| Reading lesson | 7772–8578 | parseReading, rlPick, renderRLesson, rmStage1–4, rmStepsHTML (thanh bước chung, 150), rmTabsHTML, rmTipHTML (tab Passage/Questions, tip trong trang, 151), rmDraw, rmKeep, rmCheck, rmFinish, hlHTML/hlFix (tô màu), rmSplitSet, rmPnPick, rmAct | RM, RMH, RMT, RFS | rm-* |
 | Admin | 8579 | adminApi, adPost, adLoad, renderAdmin, adSheetHTML, adListHTML, adMenuOpen, adMenuItems, adAiTestRun, rdcScan, demoAdminRun | AD, ADM, AD_GROUPS | ad-* |
 | Homework Assistant | 9017 | hwaApi, hwaLoad, hwaWatch, hwaReport, renderHwa, hwaAct | HWA | hwa-* |
 | Admin › Assistants / Season / nav | 9135 | adAssistHTML, adAsAct, adSeasonHTML, adSeasonStart, adMeHTML, adNavHTML | | ad-as-*, ad-sea-*, ad-nav |

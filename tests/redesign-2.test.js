@@ -47,8 +47,8 @@ t('sub tabs scroll sideways instead of widening the page',function(){
 });
 t('reading tools fit at 390 and the tip sits at the bottom of the screen',function(){
   has('.rmhd2>.stepbar{order:9;flex:1 1 100%}'); /* the steps get their own row, so the current name reads in full */
-  has('.rmtip{position:static;width:auto;margin:0 0 var(--sp-3)}'); /* 5a: in the page on a phone, never over the answers */
-  assert.ok(CSS.indexOf('.rmtip{position:absolute')<CSS.indexOf('.rmtip{position:static'),'the phone rule must come after the base rule');
+  has('.rmtip{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-4);margin:0 0 var(--sp-3);'); /* 5a: in the page on a phone, never over the answers */
+  assert.ok(!/\.rmtip\{[^}]*position:(absolute|fixed)/.test(CSS),'never over the page, at any width');
 });
 t('a score is not coloured as right or wrong',function(){
   has('.pane .result .score b{color:var(--ink);');

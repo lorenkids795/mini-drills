@@ -1386,7 +1386,9 @@ mark.wch.act,mark.wch:focus-visible{outline:2px solid var(--accent);outline-offs
 .rmk{min-width:9em}.rmkw{display:block;color:var(--bad);font-size:var(--fs-sm);margin-top:4px}.rmkw:empty{display:none}
 .opts.rmtf .opt{flex:1 1 0;min-width:96px;justify-content:center;text-align:center}
 .lswarn{border:1px solid var(--warn);border-radius:var(--r-sm);padding:8px 12px;margin:8px 0;font-size:var(--fs-body)}.lswarn ul{margin:4px 0 0;padding-left:18px}
-.rmsplit{display:none}
+.rmsplit{display:none}.rm .rmtabs{display:none}
+@media (max-width:899px){.rm .rmtabs{display:flex;position:static;grid-column:1/-1;margin:var(--sp-2) 0 0;box-shadow:none}.rm .rmtabs button{min-height:44px}
+  .rm .rmdeep[data-pane="m"]>.rmqs,.rm .rmdeep[data-pane="q"]>.rmpsg{display:none}.rm .rmdeep[data-pane]>.rmpsg{max-height:none}}
 @media (min-width:900px){.rmdeep{display:grid;grid-template-columns:minmax(0,var(--rmp,50%)) 14px minmax(0,1fr);gap:0 10px;align-items:start}
   .rmsplit{display:flex;justify-content:center;align-self:stretch;cursor:col-resize;touch-action:none;border-radius:var(--r-sm);min-height:200px}
   .rmsplit span{width:4px;border-radius:var(--r-xs);background:var(--line-strong);transition:background .15s}
@@ -1422,7 +1424,7 @@ mark.wch.act,mark.wch:focus-visible{outline:2px solid var(--accent);outline-offs
 .rmhlm button[aria-checked="true"]{border:2px solid var(--accent);font-weight:700}
 .rmhlhelp{margin:6px 0 4px;font-size:var(--fs-sm)}
 .rmfsw{position:relative}
-.rmtipw{position:relative;height:0;z-index:30}.rmtip{position:absolute;right:0;top:0;width:min(300px,calc(100vw - 32px));z-index:30;background:var(--elev);border:1px solid var(--line-strong);box-shadow:var(--elev-shadow,0 8px 24px rgba(0,0,0,.15));border-radius:var(--r-md);padding:14px 16px;text-align:left}
+.rmtip{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-4);margin:0 0 var(--sp-3);background:var(--elev);border:1px solid var(--line-strong);box-shadow:var(--elev-shadow,0 8px 24px rgba(0,0,0,.15));border-radius:var(--r-md);padding:14px 16px;text-align:left}
 .rmtip h4{margin:0 0 6px;font-size:var(--fs-md)}.rmtip p{margin:0 0 10px;font-size:var(--fs-body);line-height:1.6;color:var(--ink)}
 @media (max-width:640px){.rmpal{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}.rmqn{flex:none}}
 .hwst{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-size:var(--fs-sm);color:var(--muted)}.hwst.ok{color:var(--good)}.hwst.no{color:var(--bad)}.hwst.warn{color:var(--warn);font-weight:700}
@@ -1445,7 +1447,7 @@ mark.wch.act,mark.wch:focus-visible{outline:2px solid var(--accent);outline-offs
 .rmfsm .rmhlclr{color:var(--bad);align-self:flex-start;padding:6px 0;min-height:0}
 .rmfsm .linkish{text-align:left;padding:6px 0;min-height:0}
 .rmlook{margin-left:4px}
-@media (max-width:640px){.rmtipw{height:auto}.rmtip{position:static;width:auto;margin:0 0 var(--sp-3)}.rmsetp{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-width:none;max-height:75dvh;border-radius:var(--r-lg) var(--r-lg) 0 0;padding-bottom:calc(12px + env(safe-area-inset-bottom))}}
+@media (max-width:640px){.rmtip h4,.rmtip p{flex:1 1 100%}.rmsetp{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-width:none;max-height:75dvh;border-radius:var(--r-lg) var(--r-lg) 0 0;padding-bottom:calc(12px + env(safe-area-inset-bottom))}}
 /* Admin navigation (11/2026): one row of four group menus */
 .adnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0 0 10px;border-bottom:1px solid var(--line)}
 .adng{position:relative}
@@ -1835,14 +1837,17 @@ body.nav-on .side .tabs button:focus-visible,.sbout:focus-visible{outline-offset
 .wwide #fixes,.wwide #result{max-width:1080px;margin-inline:auto}.ls .lsseg,.ls .lsc .ex{max-width:80ch}.lmfocus{max-width:1180px;margin-inline:auto}
 @media (min-width:1024px){body.nav-on{--rail:64px;padding-left:calc(var(--rail) + clamp(20px,2vw,40px));padding-right:clamp(20px,2vw,40px)}
   html:has(body.nav-on){scrollbar-gutter:stable}} /* room for the scrollbar on every tab: short pages no longer shift the layout */
+@media (min-width:1024px){
+  .wsplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--sp-5);align-items:start}
+  .wsplit>.wtsk{position:sticky;top:var(--sp-3);max-height:calc(100vh - 24px);overflow:auto}
+  .cpPvBody .wsplit>.wtsk{position:static;max-height:none}
+  .wtaskbtn{display:none}
+}
 @media (min-width:1280px){
   .pane.single.wwide{max-width:none}
   .hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--sp-5);align-items:start}
   .hgrid.todo{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
-  .wsplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--sp-5);align-items:start}
-  .wsplit>.wtsk{position:sticky;top:var(--sp-3);max-height:calc(100vh - 24px);overflow:auto}
-  .cpPvBody .wsplit>.wtsk{position:static;max-height:none}
-  .wans>.lbl:first-child{margin-top:0}
+  .wans>.wlblrow>.lbl{margin-top:0}
   .wans .wbox{min-height:min(60vh,640px)}.wans .essay{max-width:none}
   .mq .opts:not(.h),.ls .lsc .opts:not(.h){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .player .mq .opts:not(.h){grid-template-columns:minmax(0,1fr)}
@@ -1863,6 +1868,11 @@ body.nav-on .side .tabs button:focus-visible,.sbout:focus-visible{outline-offset
 /* questions */
 .exl>.mq,.qpane>.mq,.exl>.qrow,.qpane>.qrow,.exl>.lines,.qpane>.lines{border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-3) var(--sp-4);margin-bottom:var(--sp-3);background:var(--surface-2)}
 .exl>.mq,.qpane>.mq{padding:var(--sp-4)}.exl>.mq>legend,.qpane>.mq>legend{float:left;width:100%;margin-bottom:var(--sp-3)}.exl>.mq>.opts,.qpane>.mq>.opts{clear:both}
+.exl>.mq,.qpane>.mq,.ls .lsc:not(.ok):not(.no),.rm .lsc:not(.ok):not(.no),.lucard .luq{border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:var(--sp-4) 0}
+.ls .lsc,.ls .qrow,.ls .gap,.ls .opt{scroll-margin-top:72px}.qpane .qrow,.qpane .mq{scroll-margin-top:64px}.exl .gap,.exl .msel,.exl .qrow,.exl .mq{scroll-margin-top:96px} /* below the sticky audio bar */
+@media (min-width:900px){.rm [data-rmq],.rm .lsc{scroll-margin-top:80px}}
+@media (max-width:899px){.rm [data-rmq],.rm .lsc{scroll-margin-top:180px}}
+@media (max-width:640px){.opts.h{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:var(--sp-2)}.opts.h .opt{min-width:0;justify-content:center;gap:var(--sp-1);padding-inline:var(--sp-1);text-align:center;font-size:var(--fs-sm)}}
 .exl>.an,.qpane>.an{border-color:color-mix(in srgb,var(--ex) var(--tn-b),var(--line))}
 .exl .qrow,.qpane .qrow{grid-template-columns:auto minmax(0,1fr);gap:var(--sp-3)}
 .exl .qn,.qpane .qn{flex:none;min-width:28px;height:28px;padding:0 var(--sp-1);border-radius:var(--r-sm);display:inline-grid;place-items:center;line-height:1;font-weight:600;color:var(--exk);background:var(--hl-soft);background:color-mix(in srgb,var(--ex) var(--tn-2),var(--surface))}
@@ -1897,7 +1907,13 @@ body.nav-on .side .tabs button:focus-visible,.sbout:focus-visible{outline-offset
 .pane .abtn.play{background:var(--sk-l);border-color:var(--sk-l);color:var(--surface)}.pane .abar input[type=range]{accent-color:var(--sk-l)}
 /* Writing */
 .wwide .wtsk{padding:var(--sp-4);border-radius:var(--r-md);border:1px solid var(--line);border-left:4px solid var(--ex);background:var(--surface-2);background:color-mix(in srgb,var(--ex) var(--tn-1),var(--surface))}
-.wwide .wtsk>p:first-child{font-size:var(--fs-md);line-height:1.65}
+.wwide .wtsk>p:first-of-type{font-size:var(--fs-md);line-height:1.65}
+.wlblrow{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);margin-bottom:var(--sp-2)}.wlblrow>.lbl{margin:0}.wtaskbtn{min-height:44px}
+.wtaskx{display:none}.wwide .wtsk.open{position:fixed;inset:0;z-index:71;overflow:auto;background:var(--bg);padding:calc(var(--sp-6) + 44px) var(--sp-4) var(--sp-4);border-radius:0;max-height:none}.wtsk.open>.wtaskx{display:block;position:fixed;top:var(--sp-3);right:var(--sp-3);min-height:44px}
+body.wtaskopen{overflow:hidden}
+/* W10: the highlighted answer is already above; keep the list of mistakes and the folded corrected essay */
+.wwide #fixes .aib>.essay,.wwide #fixes .aib>.cxnote{display:none}
+#submit[hidden]{display:none}
 .wwide .wbox:focus{outline:2px solid transparent;border-color:var(--ex);box-shadow:0 0 0 3px color-mix(in srgb,var(--ex) var(--tn-b),transparent)}
 .wgoal{height:6px;margin-top:var(--sp-2);border-radius:var(--r-pill);background:var(--track);overflow:hidden}.wgoal span{display:block;height:100%;width:0}.wgoal span.ok{background:var(--good)}
 /* Speaking */
@@ -1909,13 +1925,13 @@ body.nav-on .side .tabs button:focus-visible,.sbout:focus-visible{outline-offset
 /* result */
 
 .pane .result .score b{color:var(--ink);font-weight:600}
-@media (max-width:640px){.exl>.mq,.qpane>.mq,.exl>.qrow,.qpane>.qrow,.exl>.lines,.qpane>.lines,.wwide .wtsk{padding:var(--sp-3)}}
+@media (max-width:640px){.exl>.qrow,.qpane>.qrow,.exl>.lines,.qpane>.lines,.wwide .wtsk{padding:var(--sp-3)}}
 /* ---------- Fill the screen (12/2026): a short exercise uses the height of the window and bigger text. Only min-heights, so long content just grows
    and nothing is cut; 190px / 240px = page header + margins (+ the path above a Library exercise). Capped, so a very tall screen does not get a huge empty card. */
 .exl,.exs,.dlw,.ls,.wwide,.dyq,.player>.qpane{--fill:min(calc(100vh - 240px),820px);min-height:var(--fill)}.dyq{--fill:min(calc(100vh - 190px),820px)}
 @supports (height:1dvh){.exl,.exs,.dlw,.ls,.wwide,.dyq,.player>.qpane{--fill:min(calc(100dvh - 240px),820px)}.dyq{--fill:min(calc(100dvh - 190px),820px)}}
 .pvhost .pane,.cpPvBody .pane{min-height:0}
-.pane.single.exl,.pane.single.exs,.pane.single.dlw,.pane.single.dyq{max-width:1240px}
+.pane.single.exl,.pane.single.exs,.pane.single.dlw,.pane.single.dyq{max-width:1080px}.player .para{max-width:72ch}
 .exl,.player>.qpane{display:flex;flex-direction:column}.exl>*,.player>.qpane>*{flex:none;min-width:0}.exl>.exdock,.player>.qpane>.exdock{margin-top:auto}
 .ls,.exs{display:flex;flex-direction:column}.ls>*,.exs>*{flex:none;min-width:0}.exs>.spph{align-self:flex-start}.ls>.actions,.exs>.actions:has(#submit){margin-top:auto;padding-top:var(--sp-3)}
 .exl .opt,.qpane .opt{min-height:48px}.dlw .dlta{min-height:clamp(240px,46vh,520px)}
@@ -3667,7 +3683,7 @@ function bookCoverHTML(b,dm,stu){var ids=allIdsBook(b.id),n=ids.length,num=b.id.
   return '<button class="bk'+(n?'':' e')+(on?' sel':'')+(stu?' pg':'')+'" type="button" data-act="lx" data-l="book" data-v="'+b.id+'" aria-expanded="'+on+'" aria-label="'+esc(b.title)+', '+cnt+(stu?', '+p+'% completed':'')+'" style="--h:'+h+';--l:'+l+'%"><small>CAMBRIDGE IELTS</small><b>'+num+'</b><span class="bkn">'+(n?cnt:'Empty')+'</span>'+
     (stu?'<span class="bkp" aria-hidden="true"><span class="bkbar"><i style="width:'+p+'%"></i></span><span>'+(p===100?'✓ Done':p+'% done')+'</span></span>':'')+'</button>'}
 function renderLib(){
-  stopAudio();clearTimer();WL.on=false;setLock(false);crumbs();
+  stopAudio();clearTimer();WL.on=false;setLock(false);crumbs();document.body.classList.toggle('wtaskopen',false);
   if(!NAV.ex&&!NAV.daily){recClearAll();REC_EX=null} // left the exercise: drop its recorders (microphone off)
   if(NAV.daily)return renderDailyTask();
   if(NAV.ex)return renderPlayer();
@@ -3776,6 +3792,7 @@ function recInner(rid){
   if(R.st==='rec')return h+'<div class="recrow recing" aria-live="polite"><span class="recdot on" aria-hidden="true"></span><span class="mono rect" id="rect_'+r+'">'+fmtT(Math.floor((Date.now()-R.t0)/1000))+' / '+mx+'</span>'+
     '<span class="recmeter" aria-hidden="true"><i id="recm_'+r+'"></i></span><button class="btn sm" type="button" data-act="rec-stop" data-rid="'+r+'">■ Stop</button></div>';
   if(R.st==='done'&&o.local)return h+AT(R.url)+'<div class="recrow"><span class="saved">Listen to yourself, then record again or finish.</span>'+redo+'</div>'+err; // practice only: never uploaded
+  if((R.st==='done'||R.st==='up'||R.st==='err')&&R.url)h+='<p><span class="pill pend">Not uploaded yet</span></p>'; // gone only when the server has it
   var kl=recKeepHTML(R),del=R.keep?'<button type="button" class="linkish recdel" data-act="rec-del" data-rid="'+r+'" aria-label="Delete recording, '+esc(o.part||'Recording')+'">Delete</button>':'';
   if(R.st==='done')return h+AT(R.url)+kl+'<div class="recrow"><button class="btn pri sm" type="button" data-act="rec-use" data-rid="'+r+'">Use this recording</button>'+redo+del+'</div>'+err;
   if(R.st==='up')return h+AT(R.url)+upBarHTML('rec_'+rid,R.pct)+(R.nokeep?kl:'');
@@ -4227,7 +4244,7 @@ var PANEY={}; /* Reading on a phone: where Passage and Questions were left */
 var HOMEY=0; /* where the list was scrolled when an exercise was opened from it */
 function pvTop(){var b=PV&&document.querySelector('.cpPvBody');if(b)b.scrollTop=0;else window.scrollTo&&window.scrollTo(0,0)}
 function renderPlayer(){
-  var ex=exOf(NAV.ex);done=false;SUBSCR++;PANEY={};
+  var ex=exOf(NAV.ex);done=false;SUBSCR++;PANEY={};document.body.classList.toggle('wtaskopen',false);
   if(REC_EX!==NAV.ex){recClearAll();REC_EX=NAV.ex} // recorders belong to one exercise
   var C=PV?{open:[],ctx:null,lock:null}:exCtx(NAV.ex,NAV.asg),lk=C.lock;PCTX=C.ctx?C.ctx.id:'';if(WNEW!==NAV.ex)WNEW=null;if(WVER&&WVER.ex!==NAV.ex)WVER=null;
   if(lk&&!((ex.kind==='writing'||ex.kind==='speaking'||ex.kind==='readaloud')&&mySub(ex.id))){
@@ -4267,8 +4284,10 @@ function reviewBtnHTML(n){return n>0?'<button type="button" class="btn sm" data-
 /* jump to the first wrong answer on screen; a locked control cannot take focus, so its question block does */
 function exReview(t){
   var box=t.closest&&t.closest('.pane'),el=box&&box.querySelector('.opt.bad,.gap.bad,.msel.bad,.lsc .bad,.lsc.no,.rmal.no,.rmslot.no,.rmblank.no,.rmpn.no,.opt.good input:not(:checked)');if(!el)return; // the last one: a choice left blank has no red option
-  if(el.disabled||el.tagName==='LABEL')el=el.closest('[data-rmq],.qrow,.mq,.lsc')||el.parentNode;
-  el.setAttribute('tabindex','-1');if(el.scrollIntoView)el.scrollIntoView({block:'center',behavior:reducedMotion()?'auto':'smooth'});uiFocus(el);
+  if(RM&&el.closest&&el.closest('.rm .rmqs'))rmPane('q',true);
+  var blk=(el.closest&&el.closest('[data-rmq],.qrow,.mq,.lsc'))||el,sc=el.getBoundingClientRect&&blk.getBoundingClientRect&&el.getBoundingClientRect().bottom-blk.getBoundingClientRect().top>(window.innerHeight||800)-80?el:blk; /* the title, unless the wrong answer would then be off screen */
+  if(el.disabled||el.tagName==='LABEL')el=blk===el?el.parentNode:blk;
+  el.setAttribute('tabindex','-1');if(sc.scrollIntoView)sc.scrollIntoView({block:'start',behavior:reducedMotion()?'auto':'smooth'});uiFocus(el);
 }
 /* answers were just judged: a second press (double click, held Enter) must not reach the button that replaced Submit / Check */
 var JUDGED=0;
@@ -4753,11 +4772,25 @@ function renderWriting(ex,head,ban){
   var key='md-draft-'+U.email+'-'+ex.id,draft=PV?'':lsGet(key)||'',lock=!PV&&U.role==='student'; // preview: no saved draft, no leave-the-page rule
   WL.n=lock?(+lsGet('md-wl-'+U.email+'-'+ex.id)||0):0;WL.on=lock;if(lock){setLock(true);$('#crumbs').innerHTML=''}
   var t1=t1On(ex); /* Task 1 with its overview panel already has two columns */
-  libHost().innerHTML='<div class="pane single wwide">'+head+ban+(lock?'<p class="banner lockmsg" id="wLock">Stay on this page until you submit. Switching to another app or tab 3 times deletes your text.'+(WL.n?' Left so far: '+WL.n+'/3.':'')+'</p>':'')+(t1?'<div>':'<div class="wsplit"><div class="wtsk">')+writingTask(ex)+(t1?'':'</div><div class="wans">')+
-  (t1?'<div class="t1grid"><div><label class="lbl" for="wText">Your overview</label>':'<label class="lbl" for="wText">Your answer</label>')+(lock?'<p class="err" id="wWarn" role="alert">'+(WL.n?wlLeft(WL.n):'')+'</p>':'')+'<textarea class="wbox" id="wText" spellcheck="true">'+esc(draft)+'</textarea>'+(t1?'</div>'+t1PanelHTML(ex)+'</div>':'')+(ex.minWords?'<div class="wgoal" aria-hidden="true"><span id="wBar"></span></div>':'')+'<div class="wmeta"><span id="wCount"></span><span id="wDraft">Drafts save automatically on this device.</span></div>'+
+  libHost().innerHTML='<div class="pane single wwide">'+head+ban+(lock?'<p class="banner lockmsg" id="wLock">Stay on this page until you submit. Switching to another app or tab 3 times deletes your text.'+(WL.n?' Left so far: '+WL.n+'/3.':'')+'</p>':'')+(t1?'<div>':'<div class="wsplit"><div class="wtsk">')+writingTask(ex)+(t1?'':'<button type="button" class="btn sm wtaskx" data-act="w-task-x">Close</button></div><div class="wans"><div class="wlblrow">')+
+  (t1?'<div class="t1grid"><div><label class="lbl" for="wText">Your overview</label>':'<label class="lbl" for="wText">Your answer</label>')+(t1?'':'<button type="button" class="btn sm wtaskbtn" data-act="w-task">View task</button></div>')+(lock?'<p class="err" id="wWarn" role="alert">'+(WL.n?wlLeft(WL.n):'')+'</p>':'')+'<textarea class="wbox" id="wText" spellcheck="true">'+esc(draft)+'</textarea>'+(t1?'</div>'+t1PanelHTML(ex)+'</div>':'')+(ex.minWords?'<div class="wgoal" aria-hidden="true"><span id="wBar"></span></div>':'')+'<div class="wmeta"><span id="wCount"></span><span id="wDraft">Drafts save automatically on this device.</span></div>'+
   '<div class="actions"><button class="btn pri" data-act="sub-w" id="submit" type="button">Submit essay</button><span class="saved" id="saveMsg" role="status"></span></div>'+(t1?'</div>':'</div></div>')+'<div id="result"></div></div>';
   updWords();
 }
+/* narrow screens: the task opens over the page while the answer box stays as it is (same text, cursor, undo; not "leaving the page") */
+function wTask(open){
+  var w=$('#libBody .wtsk'),b=$('#libBody .wtaskbtn');document.body.classList.toggle('wtaskopen',!!(open&&w));if(!w||!w.classList.contains('open')===!open)return;
+  var y=open?(window.pageYOffset||0):w.wtY; /* the open task leaves the page flow, so the page gets shorter */
+  if(open)w.wtY=y;w.classList.toggle('open',open);
+  if(open){w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Task');w.scrollTop=0;uiFocus($('#libBody .wtaskx'))}
+  else{w.removeAttribute('role');w.removeAttribute('aria-modal');w.removeAttribute('aria-label');if(window.scrollTo)window.scrollTo(0,y||0);uiFocus(b)}
+}
+document.addEventListener('keydown',function(e){if(!document.body.classList.contains('wtaskopen')||$('#uiDlg'))return;
+  if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();wTask(false);return}
+  var w=e.key==='Tab'&&$('#libBody .wtsk');if(!w)return; /* aria-modal: Tab stays inside the task, never in the hidden answer box */
+  var f=Array.prototype.filter.call(w.querySelectorAll('button,a[href],summary,input,select,textarea,[tabindex]:not([tabindex="-1"])'),function(x){return x.getClientRects().length});
+  e.preventDefault();if(!f.length)return;var i=f.indexOf(document.activeElement);uiFocus(f[i<0?0:(i+(e.shiftKey?f.length-1:1))%f.length]);
+},true);
 function updWords(){
   var t=$('#wText');if(!t)return;var n=wordCount(t.value),ex=exOf(NAV.ex),c=$('#wCount');
   c.innerHTML='<span class="mono">'+n+'</span> words'+(n<ex.minWords?' <span class="low">· minimum '+ex.minWords+'</span>':'');
@@ -4812,7 +4845,7 @@ function submitWriting(btn){
     ok:function(how){
       if(stu){lsSet('md-wl-'+em+'-'+ex.id,'0');if(lsGet(dkey)===t||lsGet(dkey)==null)lsSet(dkey,'')}
       if(!sameUser(em))return;
-      if(here()){subMsg(doneHTML());var m=$('#saveMsg');if(m)m.textContent=how==='db'?'Saved.':'Kept for this session only.';autoFix(t,ex,how)}else{toast('Your writing was submitted.');subRedraw(ex)}
+      if(here()){var sent=doneHTML();if(stu&&!lockInfo(ex.id))sent=sent.replace(/<\/div>$/,'<button type="button" class="btn" data-act="w-new" data-ex="'+esc(ex.id)+'">Write a new version</button></div>');subMsg(sent);var sb=$('#submit');if(sb)sb.hidden=true;var m=$('#saveMsg');if(m)m.textContent=how==='db'?'Saved.':'Kept for this session only.';autoFix(t,ex,how)}else{toast('Your writing was submitted.');subRedraw(ex)}
       onAttemptSaved(ex,0,0,false)},
     slow:function(){if(sameUser(em)&&here())subMsg('<p style="margin:0" role="status"><b>Not sent yet.</b> Keep this tab open; your text is saved on this device.</p>')},
     fail:function(){
@@ -7200,6 +7233,7 @@ document.addEventListener('click',function(e){
   if(a==='ai-retry'){aiRun();return}
   if(a==='w-new'){var wsub=mySubs(t.dataset.ex).filter(function(x){return x.id===t.dataset.id})[0]||mySub(t.dataset.ex),wk='md-draft-'+U.email+'-'+t.dataset.ex;WNEW=t.dataset.ex;if(wsub&&(!lsGet(wk)||wsub!==mySub(t.dataset.ex)))lsSet(wk,wsub.text||''); /* from an older version: start from that text */renderPlayer();window.scrollTo&&window.scrollTo(0,0);return}
   if(a==='w-view'){WNEW=null;renderPlayer();return}
+  if(a==='w-task'||a==='w-task-x'){wTask(a==='w-task');return}
   if(a==='sp-new'){var sx=exOf(t.dataset.ex),to=t.dataset.asg;
     if(to!=null){if(recUnsaved()&&uiGate(t,{title:'Leave without saving the recording?',text:REC_LEAVE,ok:'Leave',danger:true,cancel:'Stay'}))return;NAV.asg=to||null} /* the recording's own assignment */
     if(sx)spParts(sx).forEach(function(p,i){recReset(spRid(sx,i))});WNEW=t.dataset.ex;renderPlayer();window.scrollTo&&window.scrollTo(0,0);return}
@@ -8665,7 +8699,7 @@ function xSave(){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-31g'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-31h'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;
@@ -8936,7 +8970,7 @@ function lsBody(){
       h+='<div class="lsc"><p class="lsq"><b>'+(i+1)+'.</b> '+esc(p.question_text)+'</p><div class="lsseg">'+tk.map(function(t,x){
         var inT=rg&&t.s<rg[1]&&t.e>rg[0],cl='lshw'+(sel[x]?' on':'');
         if(chk){if(inT)cl+=' tg';if(sel[x]&&!inT)cl+=' wr'}
-        return '<span class="'+cl+'" data-act="ls-hw" data-i="'+i+'" data-w="'+x+'" role="button" tabindex="0">'+esc(t.w)+'</span>'}).join(' ')+'</div>'+
+        return '<span class="'+cl+'" data-act="ls-hw" data-i="'+i+'" data-w="'+x+'" role="button" tabindex="0" aria-pressed="'+!!sel[x]+'">'+esc(t.w)+'</span>'}).join(' ')+'</div>'+
       (chk?'<div class="lsexp">'+(p.question_phrase&&p.transcript_phrase?'<b>“'+esc(p.question_phrase)+'”</b> → <b>“'+esc(p.transcript_phrase)+'”</b><br>':'')+esc(p.explanation||'')+'</div>':'')+'</div>';
     });
     h+='<h3 class="lsh">2.2 Trap alert</h3>';
@@ -8969,8 +9003,12 @@ function lsDraw(){
   if(LS.fail===st)act='<div class="actions exdock">'+chip+'<button class="btn" data-act="ls-retry" type="button">Try again</button></div><p class="muted" style="margin:6px 0 0">You need at least 70% to move on. The correct answers stay hidden until you reach it, so listen again and retry.</p>';
   else if(!chk)act='<div class="actions exdock">'+(PV&&st<4?'<button class="btn" data-act="ls-goto" data-i="'+(st+1)+'" type="button">Next: '+STG[st+1]+' →</button>':'')+'<button class="btn pri" data-act="ls-check" type="button">Check answers</button></div>';
   else act='<div class="actions exdock">'+chip+rv+(st<4?'<button class="btn pri" data-act="ls-next" type="button">Next: '+STG[st+1]+' →</button>':'')+'</div>';
+  var old=$('#aud'),same=!!old&&LS.aSt===st; /* a redraw of the same stage (Check, Try again) must not stop the recording */
   libHost().innerHTML='<div class="pane single ls">'+LS.head+LS.ban+bar+'<div id="lsBody">'+(chk?'':demo)+lsBody()+'</div>'+act+'<div id="result">'+(LS.final||'')+'</div></div>';
-  if(st>=2)initAudio();
+  LS.aSt=st;
+  if(st>=2){var fresh=$('#aud');
+    if(same&&fresh&&fresh!==old&&fresh.parentNode){fresh.parentNode.replaceChild(old,fresh);updAudio()} /* the same element goes back at once: it keeps its place, speed and playing state */
+    else initAudio()}
 }
 function renderLesson(ex,head,ban){
   var L=ex.lesson,o={};
@@ -9047,7 +9085,7 @@ DFILL.ls=function(g,wr){
 };
 function lsAct(a,t){
   if(!LS)return true;
-  if(a==='ls-hw'){var i=+t.dataset.i,w=+t.dataset.w;if(LS.chk[1]||LS.fail===1)return true;LS.hl[i]=LS.hl[i]||{};LS.hl[i][w]=!LS.hl[i][w];t.classList.toggle('on',!!LS.hl[i][w]);return true}
+  if(a==='ls-hw'){var i=+t.dataset.i,w=+t.dataset.w;if(LS.chk[1]||LS.fail===1)return true;LS.hl[i]=LS.hl[i]||{};LS.hl[i][w]=!LS.hl[i][w];t.classList.toggle('on',!!LS.hl[i][w]);if(t.setAttribute)t.setAttribute('aria-pressed',String(!!LS.hl[i][w]));return true}
   if(a==='ls-check'){if(!lsGate(t))lsCheck();return true}
   if(a==='ls-goto'){if(PV){LS.st=Math.max(0,Math.min(4,+t.dataset.i||0));LS.fail=-1;lsDraw();pvTop()}return true}
   if(a==='ls-retry'){lsIds(LS.st).forEach(function(id){delete LS.ans[id];delete LS.res[id]});LS.fail=-1;lsDraw();pvTop();return true}
@@ -9382,7 +9420,7 @@ document.addEventListener('focusin',function(e){if(!RM)return;var q=e.target&&e.
 // Stage 1 on a laptop: the two cards fill the screen under the sticky header and above the dock; each card scrolls on its own.
 // The height is measured from the real header / dock (no fixed offset), again on resize and after a redraw.
 function rmFit(){var d=document.querySelector('.rm .rmdeep');if(!d)return;if((window.innerWidth||1280)<900){d.style.height='';return}
-  var top=document.querySelector('.rm .rmtop'),dock=document.getElementById('rmDock'),th=top?top.offsetHeight:0,dh=dock?dock.offsetHeight:0;
+  var top=document.querySelector('.rm .rmtop'),dock=document.getElementById('rmDock'),tip=document.getElementById('rmTipW'),th=(top?top.offsetHeight:0)+((tip&&tip.offsetHeight)||0),dh=dock?dock.offsetHeight:0;
   d.style.height=Math.max(380,(window.innerHeight||800)-th-dh-36)+'px'}
 window.addEventListener('resize',function(){if(RM)rmFit()});
 function rmScore(st){var a=rmIds(RM.D,st);return a.filter(function(x){return RM.res[x]}).length+'/'+a.length}
@@ -9611,8 +9649,19 @@ function rmStage1(){
 }
 // passage left | questions right (drag the divider, or ← → on it); phones: stacked. One frame for Deep reading and Pronouns.
 function rmSplitHTML(psg,qs,st){var sp=rmSplitPct(),ids=rmIds(RM.D,st),qr=ids.length?rmNo(ids[0])+'–'+rmNo(ids[ids.length-1]):'';
-  return '<div class="rmdeep" style="--rmp:'+sp+'%"><section class="rmpsg" aria-label="Reading passage" tabindex="0"><h3 class="sr">Reading passage</h3><div class="rmpb">'+psg+'</div></section>'+
+  return '<div class="rmdeep"'+(st===0?' data-pane="'+(RM.pane||'m')+'"':'')+' style="--rmp:'+sp+'%"><section class="rmpsg" aria-label="Reading passage" tabindex="0"><h3 class="sr">Reading passage</h3><div class="rmpb">'+psg+'</div></section>'+
     '<div class="rmsplit" role="separator" aria-orientation="vertical" aria-label="Resize the passage and the questions" aria-valuemin="'+RM_SPMIN+'" aria-valuemax="'+RM_SPMAX+'" aria-valuenow="'+sp+'" tabindex="0"><span aria-hidden="true"></span></div><section class="rmqs" tabindex="-1" aria-label="Questions"><div class="rmph"><h3>Questions '+qr+'</h3></div><div class="rmpb">'+qs+'</div></section></div>'}
+/* phones, Deep reading: one of Passage / Questions at a time. Only an attribute changes (no redraw), each side keeps its place */
+function rmTabsHTML(){var p=RM.pane||'m';
+  return '<div class="ptabs rmtabs" role="tablist">'+[['m','Passage'],['q','Questions']].map(function(x){return '<button type="button" role="tab" data-act="rm-pane" data-pane="'+x[0]+'" aria-selected="'+(p===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'}
+function rmPane(p,still){
+  var d=$('.rm .rmdeep');if(!d||RM.st!==0||(RM.pane||'m')===p)return;
+  var y=window.pageYOffset||0,at=RM.paneY||(RM.paneY={});at[RM.pane||'m']=y;RM.pane=p;d.setAttribute('data-pane',p);
+  $$('.rm .rmtabs button').forEach(function(b){b.setAttribute('aria-selected',String(b.dataset.pane===p))});
+  if(still||(window.innerWidth||1280)>=900)return;
+  var to=at[p];if(to==null){var top=$('.rm .rmtop');to=y;if(d.getBoundingClientRect)to=Math.min(y,Math.max(0,d.getBoundingClientRect().top+y-((top&&top.offsetHeight)||0)))}
+  if(window.scrollTo)window.scrollTo(0,to);
+}
 function rmStage2(){
   var D=RM.D,chk=RM.chk[1];
   if(!RM.c2){RM.c2={};D.paras.forEach(function(p,i){RM.c2[i]=!D.prons.some(function(x){return x.p===i})})} // made once: question paragraphs open
@@ -9689,7 +9738,7 @@ function rmDraw(){
   else{var s=rmOutOk();act='<div class="actions exdock">'+chip+rv+'<button class="btn pri" id="rmFin" data-act="rm-finish" type="button"'+(s.ok?'':' disabled')+'>Finish lesson</button></div><p class="muted" id="rmWhy" aria-live="polite">'+esc(s.why)+'</p>'}
   var host=RM.root?document.getElementById(RM.root):$('#libBody');if(!host)return;
   rmHlHide();
-  host.innerHTML='<div class="pane single rm'+(st<2&&!RM.fin?' rmwide':'')+'" style="--rmfs:'+RFS[rmFsIdx()][1]+'">'+RM.ban+'<div class="rmtop">'+rmHeadHTML()+'</div><div class="rmtipw" id="rmTipW">'+rmTipHTML()+'</div><div id="rmBody">'+[rmStage1,rmStage2,rmStage3,rmStage4][st]()+'</div>'+act+'<div id="result">'+(RM.fin?rmFinal():'')+'</div></div>';
+  host.innerHTML='<div class="pane single rm'+(st<2&&!RM.fin?' rmwide':'')+'" style="--rmfs:'+RFS[rmFsIdx()][1]+'">'+RM.ban+'<div class="rmtop">'+rmHeadHTML()+(st===0?rmTabsHTML():'')+'</div><div class="rmtipw" id="rmTipW">'+rmTipHTML()+'</div><div id="rmBody">'+[rmStage1,rmStage2,rmStage3,rmStage4][st]()+'</div>'+act+'<div id="result">'+(RM.fin?rmFinal():'')+'</div></div>';
   rmFit();
 }
 // Create › Preview: the same student screen is drawn in #pvHost by renderRLesson (root 'pvHost'); nothing is saved (PV guards)
@@ -9726,7 +9775,7 @@ function rmTold(st,sc,n,fail){uiFocus($('.rm [data-act="rm-next"],.rm [data-act=
 /* told = there is a message in the bottom bar: on a phone a focused text box opens the keyboard and unsticks that bar, so the question itself gets the focus */
 function rmGoQ(q,told){
   if(RM.st===1&&/^n\d+$/.test(q||'')){rmPnPick(+q.slice(1),true);return}
-  RM.qcur=q;var qe=document.querySelector('.rm [data-rmq="'+q+'"]');if(qe){if(qe.scrollIntoView)qe.scrollIntoView({block:'center',behavior:reducedMotion()?'auto':'smooth'});
+  rmPane('q',true);RM.qcur=q;var qe=document.querySelector('.rm [data-rmq="'+q+'"]');if(qe){if(qe.scrollIntoView)qe.scrollIntoView({block:'center',behavior:reducedMotion()?'auto':'smooth'});
       var fo=qe.matches&&qe.matches('button,input,select')?qe:qe.querySelector('input,select,button');if(told&&fo&&fo.type==='text'&&window.matchMedia&&matchMedia('(max-width:640px)').matches){qe.setAttribute('tabindex','-1');uiFocus(qe)}else if(fo&&fo.focus)fo.focus({preventScroll:true})}
 }
 function rmCheck(){
@@ -9846,6 +9895,7 @@ function rmAct(a,t){
   if(a==='rm-finish'){rmFinish();return true}
   if(a==='rm-saveall'){var n2=0;D.words.forEach(function(x){if(saveCard({w:x.w,ipa:'',pos:x.pos||x.fam||'',en:x.en,vi:x.vi||'',ex:x.ex||rmSentOf(x.p,x.w,D),syn:[],ant:[]}))n2++});if(n2)toast(n2+' word'+(n2>1?'s':'')+' saved to Flashcards.');saveAllDone(t,'rm',D.words.map(function(x){return x.w}));return true}
   if(a==='rm-qn'){rmGoQ(t.dataset.q);return true}
+  if(a==='rm-pane'){rmPane(t.dataset.pane);return true}
   if(a==='rm-fs'){RM.fsOpen=!RM.fsOpen;RM.pop='fs';rmToolsDraw();RM.pop='';var fm=RM.fsOpen?$('.rm .rmsetp .rmsetx'):$('.rm .rmgear');if(fm)fm.focus();return true}
   if(a==='rm-fsv'){var fi=Math.max(0,Math.min(RFS.length-1,+t.dataset.i));lsSet('md-rmfs',String(fi));var pn=$('.pane.rm');if(pn)pn.style.setProperty('--rmfs',RFS[fi][1]);rmToolsDraw();rmFit();var fb2=$('.rm .rmfst [aria-label="'+(t.getAttribute&&t.getAttribute('aria-label')||'')+'"]:not([disabled])')||$('.rm .rmfst button:not([disabled])');if(fb2)fb2.focus();return true}
   if(a==='rm-hl'){hlApply(RHL,t.dataset.c);return true}
@@ -9853,7 +9903,7 @@ function rmAct(a,t){
   if(a==='rm-pc'){rmPcToggle(+t.dataset.pi,true);return true}
   if(a==='rm-hlm'){rdPrefSet({hl:t.dataset.v});if(t.dataset.v==='off')rmHlHide();rmToolsDraw();var hb=$('.rm .rmhlm [data-v="'+t.dataset.v+'"]');if(hb)hb.focus();return true}
   if(a==='rm-hlclr'){if(uiGate(t,{title:'Remove every highlight in this lesson?',text:'Only your highlights change. Your answers stay.',ok:'Remove highlights',danger:true}))return true;RM.hl={};var hk2=RM.root?'pv:'+RM.ex.id+':'+RM.lv:RM.ex.id+':'+RM.lv;RMH[hk2]=RM.hl;rmHlSave();rmKeep(rmDraw);toast('Highlights removed.');return true}
-  if(a==='rm-tipok'){rdPrefSet({tip:true});RM.tipOpen=false;rmToolsDraw();var gb=$('.rm .rmgear');if(gb)gb.focus();return true}
+  if(a==='rm-tipok'){rdPrefSet({tip:true});RM.tipOpen=false;rmToolsDraw();rmFit();var gb=$('.rm .rmgear');if(gb)gb.focus();return true}
   if(a==='rm-tipshow'){RM.tipOpen=true;RM.fsOpen=false;RM.pop='tip';rmToolsDraw();RM.pop='';var tp=$('#rmTipW');if(tp&&tp.scrollIntoView)tp.scrollIntoView({block:'nearest'});return true} /* asked for by name: bring it into view */
   if(a==='rm-tmr'){if(RM.trun)rmTStop();else rmTStart();var tm=$('#rmTimer');if(tm){tm.outerHTML=rmTimerHTML();var tb=$('#rmTimer .rmtp');if(tb){try{tb.focus({preventScroll:true})}catch(x){}}}return true}
   return true;

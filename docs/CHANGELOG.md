@@ -787,3 +787,11 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - Bìa sách: 100% ghi "✓ Done".
    - Lưu ý: rời Writing bằng nút quay lại trong app rồi đổi tab ở Home không bị tính là rời trang (menu bên trước đây cũng vậy). Nháp và bộ đếm giữ nguyên.
    - Test: `tests/redesign-5a.test.js` (mới). `tests/shots.js` có thêm `--stable` và `--compare`.
+
+151. **Thiết kế lại đợt 5b: từng màn làm bài (31/12/2026)** (`APP_VERSION` `2026-12-31h`; không đổi chấm điểm, XP, dữ liệu, server). Spec: `docs/specs/2026-12-31-redesign-lat5.md` (phần 5b). Kết quả QA: đạt (76/76 file test; điểm và XP bằng bản trước; Chrome headless 390, 768, 1280; chưa kiểm tải ghi âm thật, AI chấm, Dictation, máy thật).
+   - Writing: sau khi nộp có nút "Write a new version" (`w-new`); dưới 1024px có "View task" (`w-task`) mở đề toàn màn; bài mẫu gọn hơn (`w-task-x` đóng). Từ 1024px hai cột.
+   - Reading dưới 900px: tab Passage / Questions (`rmTabsHTML`, `rm-pane`); tip nằm trong trang ở mọi bề rộng (`rmTipHTML`).
+   - Speaking: bản ghi âm báo "Not uploaded yet" (`recInner`) tới khi server xác nhận.
+   - Listening: chặng 3 bấm Check không đưa audio về 0:00 (lỗi có từ trước).
+   - Độ rộng dòng giới hạn theo đoạn; nút chọn từ có `aria-pressed` (`ls-hw`).
+   - Test: `tests/redesign-5b.test.js` (mới).

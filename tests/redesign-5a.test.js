@@ -106,7 +106,7 @@ t('the first-time tip is part of the page (never over answers or buttons on a ph
   const RM = B.T.RM; for (let i = 0; i < 20; i++) { RM.k[i] = 'x'; RM.tf[i] = 0; RM.h[i] = 0; RM.mi[i] = 0; }
   B.press({ act: 'rm-check' });
   const c = check(); assert.ok(/data-act="rm-retry"/.test(c.h) && c.ok, 'after Check the tip is still in the page, above the passage');
-  has('.rmtipw{height:auto}.rmtip{position:static;width:auto;margin:0 0 var(--sp-3)}'); assert.ok(!/\.rmtip\{position:fixed/.test(CSS));
+  has('.rmtip{display:flex;'); assert.ok(!/\.rmtip\{[^}]*position:(absolute|fixed)/.test(CSS));
   B.press({ act: 'rm-tipok' }); assert.ok(!RM.tipOpen && B.el('rmTipW').innerHTML === '');
 });
 

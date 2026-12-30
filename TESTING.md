@@ -951,3 +951,10 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 - [ ] Đỗ còn câu sai: "Review mistakes (N)" đưa tới đúng câu; trượt thì không có nút và không lộ đáp án.
 - [ ] Reading lesson trên điện thoại, lần đầu (chưa bấm Got it): tip không che Check, Next, Review mistakes.
 - [ ] Điện thoại thật: mở bàn phím, ô đang gõ không bị thanh dưới che; audio Listening không mất khi Check.
+
+## Thiết kế lại đợt 5b (từng màn làm bài), app 2026-12-31h
+- [ ] Writing trên điện thoại: View task rồi Close/Esc, chữ, con trỏ, Undo và vị trí đang gõ còn nguyên, không bị tính rời trang.
+- [ ] Nộp Writing khi mạng chậm: "Write a new version" chỉ hiện sau khi lưu xong; bài cũ còn ở "Back to my submission".
+- [ ] Reading lesson: đổi Passage/Questions giữ vị trí cuộn, câu trả lời, highlight.
+- [ ] Speaking thật: "Not uploaded yet" hiện khi chưa lên máy chủ, mất khi "Saved".
+- [ ] "Review mistakes" (cả Listening điền chỗ trống): câu sai không nằm dưới thanh audio; Dictation chặng 3 bấm Check audio vẫn phát.
