@@ -16,6 +16,13 @@ function h(tag, attrs, ...kids) {
   for (const c of kids.flat()) if (c != null && c !== false) e.append(c instanceof Node ? c : document.createTextNode(String(c)));
   return e;
 }
+/* the app's loading shape and upload bar (index.html .ux-skel, .upb) */
+const skel = () => h("div", { class: "ux-skel", role: "status" }, h("p", { class: "ux-load dl-muted", text: "Loading…" }), h("i"), h("i"));
+function upBar() {
+  const fill = h("i", { style: "width:0%" }), txt = h("span", { class: "upn", text: "Uploading… 0%" });
+  const el = h("div", { class: "upb new", role: "progressbar", "aria-label": "Uploading", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": "0" }, h("span", { class: "upt" }, fill), txt);
+  return { el, set(p) { el.setAttribute("aria-valuenow", p); fill.style.width = p + "%"; txt.textContent = "Uploading… " + p + "%"; } };
+}
 const btn = (label, on, cls = "btn", extra = {}) => h("button", { type: "button", class: cls, onclick: on, ...extra }, label);
 const pct = (f) => (f && f.den ? Math.round((100 * f.num) / f.den) + "%" : "–");
 const store = { get(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }, del(k) { try { localStorage.removeItem(k); } catch {} } };
@@ -187,7 +194,7 @@ export function mountPractice(el, o) {
 
 /* ---------- Homework (server-scored) ---------- */
 export async function mountHomework(el, o) {
-  css(); const root = h("div", { class: "dl" }); el.replaceChildren(root, h("p", { class: "dl-muted", text: "Loading…" }));
+  css(); const root = h("div", { class: "dl" }); el.replaceChildren(root, skel());
   const dkey = "md-dlhw:" + (o.email || "") + ":" + o.asgId + ":" + o.exId; const call = (path, extra) => o.api("dictation/" + path, Object.assign({ exId: o.exId, asgId: o.asgId }, extra || {}));
   let res; try { res = await call("payload"); } catch (e) { el.replaceChildren(h("p", { class: "dl-err", text: "Could not load this homework: " + (e.message || e) })); return; }
   el.replaceChildren(root); const player = audioPlayer(o.audio);
@@ -252,7 +259,7 @@ export function mountAuthor(el, o) {
   const out = h("div", { class: "dl-form-out" }); const list = h("div", {});
   let pvEl = null, pvKey = null, pvOpener = null, pvOv = "";
   const say = (text, cls) => { S.msg = { text, cls }; drawOut(); };
-  file.addEventListener("change", async () => { const f = file.files[0]; if (!f) return; S.up = true; S.fname = f.name; say("Uploading audio…"); try { const r = await o.uploadAudio(f); S.audio = r.url; S.up = false; say("Audio uploaded."); } catch (e) { S.up = false; say("Audio upload failed: " + (e.message || e), "dl-err"); } file.value = ""; drawOut(); });
+  file.addEventListener("change", async () => { const f = file.files[0]; if (!f) return; S.up = true; S.fname = f.name; say("Uploading audio…"); const bar = upBar(); audBtn.hidden = true; audBtn.after(bar.el); try { const r = await o.uploadAudio(f, (p) => bar.set(p)); S.audio = r.url; S.up = false; say("Audio uploaded."); } catch (e) { S.up = false; say("Audio upload failed: " + (e.message || e), "dl-err"); } bar.el.remove(); audBtn.hidden = false; file.value = ""; drawOut(); });
   src.addEventListener("input", () => { S.words = compareScript(src.value, "").words.script; drawOut(); });
   function drawOut() {
     audBtn.textContent = S.audio ? "Change audio" : "Choose audio file"; audBtn.disabled = S.up;
@@ -297,8 +304,8 @@ export function mountAuthor(el, o) {
       say("Saved v " + r.n + (r.audited ? " (checked against the audio: can be homework)." : " (not checked against the audio: practice only).") + " Next: Approve below.", "dl-ok"); loadList(); }
     catch (e) { say("Not saved: " + (e.message || e), "dl-err"); }
   }
-  const adm = (body, q) => o.ask({ title: q, ok: "Yes", onOk: async () => { try { await o.adminApi("admin/dictation", body); o.toast && o.toast("Done."); loadList(); } catch (e) { say(String(e.message || e), "dl-err"); } } });
-  /* Delete (admin, soft): dry run -> confirm (must:'DELETE' via window.uiAsk when reachable, else o.ask with danger, else confirm) -> delete */
+  const adm = (body, q, ok) => o.ask({ title: q, ok, onOk: async () => { try { await o.adminApi("admin/dictation", body); o.toast && o.toast("Done."); loadList(); } catch (e) { say(String(e.message || e), "dl-err"); } } });
+  /* Delete (admin, soft): dry run -> confirm (hold 2 s via window.uiAsk when reachable, else o.ask with danger, else confirm) -> delete */
   async function delLesson(L, bt) {
     if (bt) bt.disabled = true;
     try {
@@ -306,7 +313,7 @@ export function mountAuthor(el, o) {
       const live = Number(dry && dry.liveHw) || 0;
       const text = "Delete “" + L.title + "”? It disappears from Lessons" + (dry && dry.published ? ", and is removed from the Library" : "") + ". Students' submitted work is kept." + (live > 0 ? " Warning: " + live + " homework still open uses it — students will not be able to open it." : "");
       const go = async () => { try { await o.adminApi("admin/dictation", { op: "delete", lid: L.lid }); if (S.lid === L.lid) newLesson(); else closePv(); say("Deleted.", "dl-ok"); o.toast && o.toast("Deleted."); loadList(); } catch (e) { say(String(e.message || e), "dl-err"); if (bt) bt.disabled = false; } };
-      const cfg = { title: "Delete lesson", text, ok: "Delete", danger: true, must: "DELETE", onOk: go, onCancel: () => { if (bt) bt.disabled = false; } };
+      const cfg = { title: "Delete lesson", text, ok: "Delete", danger: true, hold: 2000, onOk: go, onCancel: () => { if (bt) bt.disabled = false; } };
       if (typeof window.uiAsk === "function") window.uiAsk(cfg);
       else if (o.ask) o.ask(cfg);
       else if (window.confirm(text)) go(); else if (bt) bt.disabled = false;
@@ -318,16 +325,16 @@ export function mountAuthor(el, o) {
     const pill = (t, cls, tip) => h("span", { class: "dl-pill" + (cls ? " " + cls : ""), title: tip || null }, t);
     list.replaceChildren(h("div", { class: "dl-cards" }, ...S.lessons.map((L) => { const aud = ["GATE_PASS", "GATE_PASS_WITH_EXCLUSIONS", "SCRIPT_CHECKED"].includes(L.gate); const fresh = L.approved === L.cur; const mine = S.lid === L.lid;
         const meta = ["v " + L.cur, L.approved ? "Approved v" + L.approved + " (" + L.approvedMode + ")" : "Not approved", L.published ? "In Library v" + L.published : "", when(L.ts)].filter(Boolean).join(" · ");
-        const pub = (cls) => btn("Publish", () => { const sl = o.getSlot ? o.getSlot() : null; if (!sl) return say("Pick a free Listening slot (book, test, part) or an Extra practice category at the top of Create first.", "dl-err"); adm({ op: "publish", lid: L.lid, bookId: sl.book, testId: sl.test, part: sl.part, cat: sl.cat || "" }, "Publish approved version " + L.approved + " of “" + L.title + "” to " + sl.label + "?"); }, cls);
+        const pub = (cls) => btn("Publish", () => { const sl = o.getSlot ? o.getSlot() : null; if (!sl) return say("Pick a free Listening slot (book, test, part) or an Extra practice category at the top of Create first.", "dl-err"); adm({ op: "publish", lid: L.lid, bookId: sl.book, testId: sl.test, part: sl.part, cat: sl.cat || "" }, "Publish approved version " + L.approved + " of “" + L.title + "” to " + sl.label + "?", "Publish"); }, cls);
         const canPub = L.approved && L.published !== L.approved; /* primary only when not yet in the Library at this version */
-        const primary = !fresh ? btn("Approve for practice", () => adm({ op: "approve", lid: L.lid, n: L.cur, mode: "practice" }, "Approve version " + L.cur + " of “" + L.title + "” for practice?"), "btn sm pri") : canPub ? pub("btn sm pri") : null;
+        const primary = !fresh ? btn("Approve for practice", () => adm({ op: "approve", lid: L.lid, n: L.cur, mode: "practice" }, "Approve version " + L.cur + " of “" + L.title + "” for practice?", "Approve"), "btn sm pri") : canPub ? pub("btn sm pri") : null;
         const pubOld = L.approved && !(fresh && canPub) ? pub("btn sm") : null;
-        const prac = fresh && L.approvedMode === "homework" ? btn("Approve for practice", () => adm({ op: "approve", lid: L.lid, n: L.cur, mode: "practice" }, "Approve version " + L.cur + " of “" + L.title + "” for practice?"), "btn sm") : null;
-        const hw = !aud ? null : (fresh && L.approvedMode === "homework") ? null : btn("Approve for homework", () => adm({ op: "approve", lid: L.lid, n: L.cur, mode: "homework" }, "Approve version " + L.cur + " of “" + L.title + "” for homework? Students will be marked on it."), "btn sm");
+        const prac = fresh && L.approvedMode === "homework" ? btn("Approve for practice", () => adm({ op: "approve", lid: L.lid, n: L.cur, mode: "practice" }, "Approve version " + L.cur + " of “" + L.title + "” for practice?", "Approve"), "btn sm") : null;
+        const hw = !aud ? null : (fresh && L.approvedMode === "homework") ? null : btn("Approve for homework", () => adm({ op: "approve", lid: L.lid, n: L.cur, mode: "homework" }, "Approve version " + L.cur + " of “" + L.title + "” for homework? Students will be marked on it.", "Approve"), "btn sm");
         return h("div", { class: "dl-card" + (mine ? " editing" : "") }, h("b", { title: "#" + String(L.lid).slice(0, 4) }, L.title), h("p", { class: "dl-meta" }, meta),
           h("div", { class: "dl-pills" }, aud ? pill("Checked against audio", "on") : pill("Practice only", "", "Homework needs the script checked against the audio."), mine ? pill("Editing", "acc") : null),
           h("div", { class: "dl-row" }, primary, hw, prac, pubOld, btn("Edit", () => edit(L.lid), "btn sm"),
-            L.published ? btn("Unpublish", () => adm({ op: "unpublish", lid: L.lid }, "Remove “" + L.title + "” from the Library? Submitted results are kept."), "btn sm dl-unpub") : null, btn("Delete", (e) => delLesson(L, e.currentTarget), "btn sm dl-del", { "aria-label": "Delete " + L.title }))); })));
+            L.published ? btn("Unpublish", () => adm({ op: "unpublish", lid: L.lid }, "Remove “" + L.title + "” from the Library? Submitted results are kept.", "Unpublish"), "btn sm dl-unpub") : null, btn("Delete", (e) => delLesson(L, e.currentTarget), "btn sm dl-del", { "aria-label": "Delete " + L.title }))); })));
   }
   async function loadList() {
     try { const r = await o.staffApi("dictation/staff", { op: "list" }); S.lessons = (r.lessons || []).sort((x, y) => (y.ts || 0) - (x.ts || 0)); } catch (e) { list.replaceChildren(h("p", { class: "dl-err", text: "Could not load the lessons: " + (e.message || e) })); return; }
@@ -350,6 +357,6 @@ export function mountAuthor(el, o) {
         h("label", { class: "dl-chk" }, attest, h("span", {}, "I may use this recording and script")), h("label", { class: "dl-chk" }, checked, h("span", {}, "Script checked against the audio (needed for homework)")),
         out)),
     h("section", { class: "dl-sec dl-lessons" }, h("h3", {}, "Lessons"), list));
-  list.replaceChildren(h("p", { class: "dl-muted", "aria-live": "polite" }, "Loading…"));
+  list.replaceChildren(skel());
   drawOut(); loadList();
 }

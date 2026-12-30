@@ -55,7 +55,7 @@ Thứ tự nạp script: `md-config` → `md-backend` → `md-chart` → `md-hw`
 6. **Sửa nhỏ bằng Edit thay chuỗi chính xác**, không viết lại `index.html` (dòng rất dài; định vị bằng `grep -n`, Read có offset). Chú thích giữa dòng dài dùng `/* */`, không `//`.
 7. Không đổi route `/api/*`, đường dẫn `functions/api/[[path]].js`, claims (`em role nm adm`), tên collection — trừ khi được yêu cầu.
 8. `md-config.js` luôn `demo: false` khi commit. Không đưa secret vào repo (`apiKey` Firebase web là công khai).
-9. Hỏi xác nhận bằng `uiGate(t,{title,text,ok,danger})` / `uiAsk({…, must:'DELETE'})`, không `confirm/prompt/alert` (trừ các chỗ dự phòng đã ghi ở CHANGELOG mục 82).
+9. Hỏi xác nhận bằng `uiGate(t,{title,text,ok,danger})` / `uiAsk({…})`, không `confirm/prompt/alert` (trừ các chỗ dự phòng đã ghi ở CHANGELOG mục 82). Mọi hộp xác nhận là nút giữ: 0,9s; việc lớn không hoàn tác được giữ 2s (`hold:2000`: xóa lớp, category, Dictation, season, MOVE, RETIRE, Kick, xóa dữ liệu, gỡ giáo viên). Hộp chỉ thông báo và form (Edit class, Change password) bấm thường.
 10. Cỡ chữ/bo góc dùng token `--fs-*`, `--r-*`. Không dùng lại tên class `.lt`, `.rl`, `.ic`.
 11. Đổi hành vi đáng kể → tăng `APP_VERSION` (index.html) / `API_VERSION` (server).
 
@@ -84,10 +84,10 @@ Phiên chính = **Tech Lead** (Opus): nhận yêu cầu, hỏi khi mơ hồ, chi
 
 **Luồng**: (1) Phân loại S (< 30 dòng, 1 file) / M (vài hàm, 1–2 file) / L (nhiều file, dữ liệu, đăng nhập/quyền, XP, AI schema). (2) `code-scout` định vị. (3) Thiết kế: S = task ngắn trong lời giao; M = spec ≤ 30 dòng trong lời giao; L = `architect`; có giao diện/ảnh/Figma → `ui-designer` trước. (4) **L: DỪNG, gửi người dùng tóm tắt spec ≤ 15 dòng để duyệt**; S/M làm tiếp. (5) Thi công: dev chạy song song chỉ khi sửa file khác nhau; **mỗi lúc chỉ MỘT agent sửa `index.html`**. (6) `qa-reviewer`; FAIL → giao lại đúng dev kèm lỗi, tối đa 2 vòng rồi báo người dùng. (7) `docs-writer`. (8) Báo cáo ≤ 20 dòng: đã làm gì → file/hàm → việc trên Cloudflare/Firebase → cách test (TESTING.md) → rủi ro.
 
-**Lời giao việc** phải tự đủ: mục tiêu người dùng, file/hàm/dòng (từ scout), hiện trạng + vấn đề cụ thể (ảnh → khối nào sai gì), ràng buộc, tiêu chí xong kiểm được, định dạng trả về; việc giao diện kèm đường dẫn spec UI + DESIGN.md mục Spacing. **Tiết kiệm token**: subagent chỉ trả tóm tắt; Haiku đọc/tài liệu, Sonnet code/QA/UI, Opus chỉ Tech Lead + architect + pentester; không đọc lại file đã được tóm tắt. Việc S có thể tự làm nhưng **vẫn qua `qa-reviewer`**. Subagent không gọi subagent (`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1`).
+**Lời giao việc** phải tự đủ: mục tiêu người dùng, file/hàm/dòng (từ scout), hiện trạng + vấn đề cụ thể (ảnh → khối nào sai gì), ràng buộc, tiêu chí xong kiểm được, định dạng trả về; việc giao diện kèm đường dẫn spec UI + DESIGN.md mục Spacing. **Tiết kiệm token**: subagent chỉ trả tóm tắt; Haiku đọc/tài liệu, Sonnet code/QA/UI, Opus chỉ Tech Lead + architect + pentester; không đọc lại file đã được tóm tắt. Mọi việc, kể cả S, chạy bằng agent team (mục 7b) và **vẫn qua `qa-reviewer`**. Subagent không gọi subagent (`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1`).
 
 ### 7b. Agent team (`/team <việc>`, quy trình ở `.claude/skills/team`)
-- **Mặc định cho việc M/L** (chủ dự án chọn agent team, không phải subagent): mỗi thành viên là một phiên riêng, nhắn thẳng nhau, chung danh sách task. Bảng vai và luồng ở mục 7 vẫn dùng; chỉ đổi cách gọi. Việc S lẻ hoặc chỉ cần định vị code: subagent.
+- **BẮT BUỘC dùng agent team cho MỌI việc** (yêu cầu chủ dự án, 31/12/2026): mỗi thành viên là một phiên riêng, nhắn thẳng nhau, chung danh sách task. Tech Lead chỉ làm một mình khi chủ dự án nói rõ. Bảng vai và luồng ở mục 7 vẫn dùng; chỉ đổi cách gọi. Chỉ định vị code (đọc, tìm) mới dùng `code-scout` dạng subagent.
 - **Bạn là teammate** (được giao một vai): bạn không phải Tech Lead. Làm đúng vai và file mình sở hữu; cần đổi file người khác thì nhắn chủ file bằng `SendMessage`; xong thì cập nhật task và báo ≤ 20 dòng cho lead.
 - Tên teammate = tên vai. Hook `TaskCompleted` (`.claude/hooks/team-gate.js`) không cho dev đóng task khi `node tests/check.js` lỗi.
 

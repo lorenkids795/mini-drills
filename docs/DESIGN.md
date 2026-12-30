@@ -44,15 +44,33 @@ Thang `--sp-1 4px · --sp-2 8px · --sp-3 12px · --sp-4 16px · --sp-5 24px · 
 ## Chuyển động và bóng (12/2026, spec docs/specs/2026-12-24-ui-polish.md)
 Token: `--t-fast .12s · --t-med .18s · --t-slow .24s`, `--ease cubic-bezier(.2,.7,.2,1)`, `--sh-1` (thẻ đứng yên), `--sh-2` (hover, toast), `--edge` (viền sáng 1px ở tối), `--ring` (quầng ô nhập), `--brand-a/--brand-b` (chỉ trang trí). Khai báo ở `:root`, dark media và `:root[data-theme="dark"]`.
 Quy tắc:
-1. **Mọi lần đổi màn đều có hiệu ứng, nhưng chỉ ở phần nội dung mới** (yêu cầu người dùng, CHANGELOG 139): nút đổi màn phải có tên trong `SCR_ACT`; `scrWatch/scrPlay` cho phần mới hiện dần 170ms. Phần không đổi và thanh tab/bước (`SCR_BAR`) đứng yên, nút trong thanh chỉ chuyển màu dần. Không hòa cả trang, không giữ hình màn cũ. Thêm thanh tab mới → thêm vào `SCR_BAR`.
+1. **Mọi lần đổi màn đều có hiệu ứng, nhưng chỉ ở phần nội dung mới** (yêu cầu người dùng, CHANGELOG 139): nút đổi màn phải có tên trong `SCR_ACT`; `scrWatch/scrPlay` cho phần mới hiện dần 170ms. Thanh tab/bước (`SCR_BAR`) đứng yên nhưng **dấu chọn trượt sang tab mới** (pill lướt, `glPlay`, `GL_BAR`, 220ms); chip rời có viền chỉ đổi màu. Không hòa cả trang, không giữ hình màn cũ. Thêm thanh tab mới → thêm vào `SCR_BAR` và `GL_BAR`.
 2. Trong lúc làm bài, nội dung đứng yên: chọn đáp án, gõ, hiện đúng/sai không animate; chỉ sang câu / bước / bài khác mới có hiệu ứng.
 3. Mọi chuyển động nằm trong `@media (prefers-reduced-motion:no-preference)`; keyframe dùng `backwards`, không `forwards`/`both`, và không phần tử nào có `opacity:0` sẵn.
 4. Đổi sáng/tối: `themeFade()` hòa màu cả trang .45s (View Transitions, dự phòng `html.thfade`); không gọi thẳng `applyTheme` từ nút bấm.
+
+**10 chuyển động nhỏ (31/12/2026, spec docs/specs/2026-12-31-transitions.md, CHANGELOG 145).** Đều nằm trong `no-preference`; reduced motion tắt hết, trừ phần nền giữ nút (xem ghi chú dưới bảng).
+
+| # | Hiệu ứng | Class / hàm | Đặt ở đâu | Quy tắc |
+|---|---|---|---|---|
+| 1 | Công tắc nén | `.thsw` (`#themeBtn`) | Đổi sáng/tối | Chỉ công tắc này; 390px hiện trăng, không bóng đôi |
+| 2 | Giữ để xác nhận | `.btn.hold` (việc xóa: `.btn.bad.hold`), `uiGate`/`uiAsk` `hold`; cũng có nút trong trang (late pass, bag-extgo, bag-vipgo) | Mọi hộp xác nhận | Nút giữ 0,9s; việc lớn không hoàn tác được giữ 2s; hộp chỉ thông báo và form bấm thường; không còn ô gõ chữ |
+| 3 | Nút từ tính | (JS chỉ chuột) | CTA đăng nhập, thẻ homework | ≤ 6px, .12s; không dùng trong bài làm |
+| 4 | Pill lướt | `glPlay`, `GL_BAR` | Thanh tab/tab con, sidebar | 220ms; chip có viền chỉ đổi màu |
+| 5 | Khung chờ → nội dung | `skHTML`, `skHand`, `.ux-skel` | Tải dữ liệu | Shimmer 1.5s, phần mới hiện 170ms; thanh tab đứng yên |
+| 6 | Nút → thanh tiến độ | `upBarHTML`, `.upb` | Nộp ảnh, ghi âm, upload audio | .24s; không đổi chiều cao hàng |
+| 7 | Menu mọc từ nút | `.admenu`, `.adngm`, `.fxpop`, `.rmfsm`, `.rmtip` (`.new`) | Menu, popover | .18s; `.vpop` ở đáy không áp dụng |
+| 8 | Ô tìm nở ra | `.sxw`, `#adQ`, `#rstQ` | Ô tìm | .24s, ≥ 641px; không đẩy phần tử bên cạnh |
+| 9 | Bong bóng nghiêng | (keyframe) | Thanh chấm điểm, khung rank, zoom bìa | 90ms, tắt sau .9s; không gắn thanh tua audio |
+| 10 | Tim đầy dần | `heartHTML` | Nút lưu từ | .8s một lần; đã lưu: tim đầy + "✓", nút khóa |
+
+Nền giữ nút (`.btn.hold`, reduced motion): không chạy thanh trượt mà đậm dần theo `--hold` (0,9s hoặc 2s, `background-color`), để người dùng vẫn thấy đang giữ.
 
 ## Component dùng chung
 Menu bên (`.side`): ≥ 1024px là dải icon cố định 64px (`--rail`) sát mép trái cửa sổ, rê chuột / focus bàn phím / ☰ thì mở rộng 232px **đè lên trang, không bao giờ đổi bố cục trang**; < 1024px là ngăn kéo. Không khối đen; mục đang mở = nền nhạt màu của chính nó (13%) + icon tô đặc; mọi trạng thái cùng độ đậm chữ để không xê dịch. `tabsDraw` chỉ đổi `aria-selected` khi danh sách tab không đổi.
 Nhãn trạng thái (`#status`, `setStatus`): chỉ "Up to date" khi server xác nhận; "Not sent yet" ở Home cho bài đang chờ gửi; "Not synced" khi đọc từ cache; thanh `#netBar` (role=alert, nút Reload) sau 12 giây chưa có dữ liệu.
 `.btn` (`.sm`, `.sec`, `.bad`, `.iconbtn`; cao ≥ 40px, cảm ứng ≥ 44px) · `.pill` (`.role`, `.tst`, `.pend`) · `.seg` (nút liền) · `.lucard` · `.essay` (bài viết) · `.modal`/`.mbox` (`#pwModal` = popup đổi mật khẩu học sinh, 420px, 390px toàn màn hình) · `.banner.pwnote` (lời nhắc đổi mật khẩu ở Home, nút `.btn.sm` không `.pri`, × `.iconbtn`) · `#uiDlg` (hộp xác nhận chung `uiAsk`/`uiGate`) · `.msheet` (bottom sheet) · `.fxpop` (popover) · icon SVG nét (`ICO_EDIT`, `ICO_DEL`, `ICO_SPK`, `ICO_GEAR`, `ICO_FLAME`, `SKSVG`, `DICO`, `LM_ICO`).
+Thêm (31/12/2026): `.btn.hold` = nút giữ để xác nhận (thêm `.bad` cho việc xóa, tức `.btn.bad.hold`; cũng có nút giữ trong trang: late pass, bag-extgo, bag-vipgo). Mọi hộp xác nhận qua `uiGate`/`uiAsk`: giữ 0,9s (biến `--hold`); giữ 2s cho việc lớn không hoàn tác được (xóa lớp, category, Dictation, season, MOVE, RETIRE, Kick, xóa dữ liệu, gỡ giáo viên). Hộp chỉ thông báo và form (Edit class, Change password) bấm thường; nhả sớm thì hiện câu nhắc, không thực hiện. · `.upb` = thanh tiến độ upload (`upBarHTML(id,p)`; `.new` chỉ khi p=0 để chữ hiện dần, không đổi chiều cao; min-height 40px, 34px trong `.rec`, 44px cảm ứng) · `.ux-skel` = khung chờ shimmer, vẽ bằng `skHTML(text)` và bọc bằng `skHand(draw)` (chỉ phần mới hiện, thanh tab giữ nguyên; màu shimmer `--shim`) · `heartHTML(id,on)` = tim lưu từ (đã lưu: tim đầy + "✓", nút khóa) · `.thsw` = công tắc sáng/tối (`#themeBtn`) · `.sxw` = ô tìm có icon, nở ra từ 641px.
 
 ⚠ Tên class đã bị CSS điện thoại dùng: **không dùng lại `.lt`, `.rl`, `.ic`**. `.rmhl` chỉ dùng trong `.rmhd2`.
 

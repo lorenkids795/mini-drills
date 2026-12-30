@@ -31,8 +31,8 @@ t('Settings: "Saved." only after the server has answered; a refusal keeps the fo
 t('Word of the Day: Save to flashcards becomes Saved', async () => {
   const B = boot({ demo: true, rand: 5, hooks: HOOKS, user: STU }); B.T.open('wotd'); const it = B.T.DY.items[0], page = () => B.el('libBody').innerHTML;
   B.press({ act: 'dpick', k: String((it.ans + 1) % it.opts.length) }); const had = B.T.cards().some((c) => c.word === it.learn.w);
-  if (!had) { assert.ok(/data-act="dy-save"[^>]*>Save to flashcards</.test(page())); B.press({ act: 'dy-save' }); }
-  assert.ok(/disabled>Saved ✓</.test(page()) && !/data-act="dy-save"/.test(page())); assert.ok(!html.includes('Save this word anyway'));
+  if (!had) { assert.ok(/data-act="dy-save"[^>]*><svg class="lqh"[\s\S]*?<\/svg>Save to flashcards</.test(page())); B.press({ act: 'dy-save' }); }
+  assert.ok(/disabled><svg class="lqh on[\s\S]*?<\/svg>Saved ✓</.test(page()) && !/data-act="dy-save"/.test(page())); assert.ok(!html.includes('Save this word anyway'));
 });
 t('a message about something NOT saved stays until it is closed', async () => {
   const B = boot({ demo: true, hooks: HOOKS, user: STU }), el = B.el('toast'); let timers = 0, btn = ''; B.W.setTimeout = () => { timers++; return 1; }; el.insertAdjacentHTML = (p, h) => { btn = h; };

@@ -28,7 +28,7 @@
   --bg:#f2f4f8; --surface:#ffffff; --ink:#14213d; --muted:#535e74; --line:#d8dee8;
   --accent:#2347d6; --accent-ink:#ffffff; --hl:#ffe45c; --hl-soft:#fff3b0;
   --good:#12703f; --good-bg:#def3e7; --bad:#be2a2a; --bad-bg:#fde6e6; --bad-ink:#ffffff; --warn:#8f5b06;
-  --surface-2:#ffffff; --line-2:#858fa3; --fill-bg:var(--hl-soft); --fill-line:var(--ink); --dis-op:.5;
+  --surface-2:#ffffff; --line-2:#858fa3; --shim:#ffffff; --fill-bg:var(--hl-soft); --fill-line:var(--ink); --dis-op:.5;
   --ch0:#1d4ed8;--ch1:#b45309;--ch2:#047857;--ch3:#be185d;--ta:#cfe0ff;--tal:#2650b8;--cc:#c9f0dc;--ccl:#0d6b56;--star:#f5b301;--mk-y:#fde68a;--mk-g:#bbf7d0;--mk-p:#fbcfe8;--mk-b:#bfdbfe;--elev:#ffffff; --line-strong:#c5ccd9; --elev-shadow:0 10px 28px rgba(10,15,30,.18); --sel-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23586379' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --done:#16803c; --done-ink:#ffffff; --more:#e8820c; --more-ink:#1b1200;
   --gold-a:#fbecb8; --gold-b:#f3d277; --gold-e:#c99a1c; --silv-a:#eff1f5; --silv-b:#d8dde5; --silv-e:#98a2b1; --brz-a:#f7e4d3; --brz-b:#e8c09b; --brz-e:#b06f3a;
@@ -36,14 +36,14 @@
   --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#11121b; --surface:#1b1d2a; --surface-2:#242738; --ink:#eef0f8; --muted:#b2b6ca; --line:#353950; --line-2:#7b81a1;
+  --bg:#11121b; --surface:#1b1d2a; --surface-2:#242738; --shim:#4a506e; --ink:#eef0f8; --muted:#b2b6ca; --line:#353950; --line-2:#7b81a1;
   --accent:#a3b0ff; --accent-ink:#11121b; --hl:#ffd84d; --hl-soft:#40361a;
   --good:#5fe0a6; --good-bg:#173a2e; --bad:#ff9191; --bad-bg:#45202b; --bad-ink:#11121b; --warn:#ffbe55;
   --fill-bg:var(--surface-2); --fill-line:var(--accent); --dis-op:.72;
   --ch0:#8fb2ff;--ch1:#f2b84f;--ch2:#62d6a0;--ch3:#f9a8d4;--ta:#223a6e;--tal:#8fb2ff;--cc:#14423a;--ccl:#4fd1a8;--star:#f5c542;--mk-y:#6b5a12;--mk-g:#1d5a3b;--mk-p:#6a2650;--mk-b:#1f3d73;--elev:#2c3044; --line-strong:#686f93; --elev-shadow:0 10px 28px rgba(0,0,0,.55); --sel-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a6b0c5' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --done:#3fbf7f; --done-ink:#08210f; --more:#f5a04a; --more-ink:#1b1200; --gold-a:#33291a; --gold-b:#5c4713; --gold-e:#d4a72c; --silv-a:#232a38; --silv-b:#333b4c; --silv-e:#aab3c2; --brz-a:#30221b; --brz-b:#45301f; --brz-e:#c98a55; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#11121b; --surface:#1b1d2a; --surface-2:#242738; --ink:#eef0f8; --muted:#b2b6ca; --line:#353950; --line-2:#7b81a1;
+  --bg:#11121b; --surface:#1b1d2a; --surface-2:#242738; --shim:#4a506e; --ink:#eef0f8; --muted:#b2b6ca; --line:#353950; --line-2:#7b81a1;
   --accent:#a3b0ff; --accent-ink:#11121b; --hl:#ffd84d; --hl-soft:#40361a;
   --good:#5fe0a6; --good-bg:#173a2e; --bad:#ff9191; --bad-bg:#45202b; --bad-ink:#11121b; --warn:#ffbe55;
   --fill-bg:var(--surface-2); --fill-line:var(--accent); --dis-op:.72;
@@ -1970,7 +1970,7 @@ body.nav-on .side .tabs button:focus-visible,.sbout:focus-visible{outline-offset
   .ux-in .rs-bars .rb{transform-origin:bottom;animation:uxGrowY .28s var(--ease) 60ms backwards}
   /* overlays drawn once (not redrawn by live data) */
   #uiDlg .modal,.msbg{animation:uxFade var(--t-med) ease backwards}
-  #uiDlg .mbox,.fxpop{animation:uxRise var(--t-med) var(--ease) backwards}
+  #uiDlg .mbox{animation:uxRise var(--t-med) var(--ease) backwards}
   .fbbox{animation:uxFade var(--t-med) ease backwards}
   .msheet{animation:uxSheet var(--t-slow) var(--ease) backwards}
   .toast{animation:uxToast var(--t-med) var(--ease) backwards}
@@ -2000,8 +2000,46 @@ body.nav-on .side .tabs button:focus-visible,.sbout:focus-visible{outline-offset
 #v-login:not([data-wait]):not([data-ready]) .login{visibility:hidden}
 body.bye .app{pointer-events:none}
 #v-login[data-wait="slow"] .login>#waitReload{display:inline-flex;margin-top:var(--sp-5)}
-.ux-skel i{display:block;height:12px;margin-top:var(--sp-3);border-radius:var(--r-pill);background:var(--line)}.ux-skel i:last-child{width:60%}
-@media (prefers-reduced-motion:no-preference){.ux-skel i{animation:uxPulse 1.2s ease-in-out infinite alternate}@keyframes uxPulse{from{opacity:.45}}}
+.ux-skel i{display:block;height:12px;margin-top:var(--sp-3);border-radius:var(--r-pill);background:var(--line)}.ux-skel i:last-child{width:60%}.ux-skel i:first-of-type{height:48px;border-radius:var(--r-md)}
+/* ---------- ten small transitions (docs/DESIGN.md, Chuyển động) ---------- */
+.thsw{display:inline-block;width:38px;height:22px;padding:2px;border-radius:var(--r-pill);background:var(--line-2);vertical-align:middle}.lt+.thsw{margin-left:var(--sp-2)}
+.thsw i{display:flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:var(--r-pill);background:var(--surface);color:var(--muted)}
+@media (max-width:640px){.lt+.thsw{margin-left:0}}
+#themeBtn[aria-checked="true"] .thsw{background:var(--accent)}#themeBtn[aria-checked="true"] .thsw i{transform:translateX(16px)}
+.btn.hold{--holdc:var(--accent);position:relative;isolation:isolate;overflow:hidden;max-width:100%;white-space:normal;background:color-mix(in srgb,var(--accent) 10%,var(--surface));background-image:none!important;border-color:var(--accent);color:var(--ink);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.btn.bad.hold{--holdc:var(--bad);background:var(--bad-bg);border-color:var(--bad)}.uidact{flex-wrap:wrap}
+.btn.hold::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--holdc) 32%,transparent);transform:scaleX(0);transform-origin:left}
+.btn.hold.on::before{transform:scaleX(1)}
+.gl0 button{transition:none!important}.glr{position:relative}.gl1 button,.gl2 button{position:relative;z-index:1}
+.gl1 button{background:transparent!important;box-shadow:none!important}.gl2 button{border-bottom-color:transparent!important}
+.glp{position:absolute;z-index:0;box-sizing:border-box;pointer-events:none}
+.upb{flex:1 1 220px;max-width:320px;min-height:40px;display:flex;flex-direction:column;justify-content:center;gap:var(--sp-1)}
+.upt{display:block;height:8px;border-radius:var(--r-pill);background:var(--line);overflow:hidden}.upt i{display:block;height:100%;border-radius:inherit;background:var(--accent)}
+.rec .upb{min-height:34px}.hwact .upb{flex:1 1 150px;max-width:none}@media (pointer:coarse){.upb,.rec .upb{min-height:44px}}
+.upn{font-size:var(--fs-sm);color:var(--muted);font-variant-numeric:tabular-nums}
+.sxw{position:relative;display:block}.sxw svg{position:absolute;left:12px;top:50%;margin-top:-8px;color:var(--muted);pointer-events:none}.field .sxw input{width:100%;padding-left:36px}
+@media (min-width:641px){.field .sxw input{width:220px}.field .sxw input:focus,.field .sxw input:not(:placeholder-shown){width:100%}}
+.vtip{position:fixed;z-index:999;pointer-events:none}.vtip span{position:absolute;bottom:0;left:0;margin-left:-20px;width:40px;text-align:center;padding:var(--sp-1) 0;border-radius:var(--r-sm);background:var(--ink);color:var(--bg);font:600 var(--fs-sm)/1.4 var(--mono);transform-origin:50% 100%}
+.lqh{flex:none;margin-right:var(--sp-2);vertical-align:-4px}.lqw{transform:translate(12px,-6px)}
+@media (prefers-reduced-motion:no-preference){
+  .ux-skel i{background:linear-gradient(100deg,var(--line) 40%,var(--shim) 50%,var(--line) 60%) 0 0/250% 100%;animation:uxShim 1.5s linear infinite}@keyframes uxShim{from{background-position:120% 0}to{background-position:-50% 0}}
+  .thsw{transition:background-color var(--t-slow) var(--ease)}.thsw i{transition:transform var(--t-slow) var(--ease),width var(--t-med) var(--ease)}
+  .thsw{view-transition-name:thsw}::view-transition-old(thsw){display:none}::view-transition-new(thsw){animation:none}
+  html.thfade .thsw,html.thfade .thsw i{transition:transform var(--t-slow) var(--ease),background-color var(--t-slow) var(--ease)!important}
+  #themeBtn:active .thsw i{width:24px}#themeBtn[aria-checked="true"]:active .thsw i{transform:translateX(10px)}
+  .btn.hold::before{transition:transform .2s var(--ease)}.btn.hold.on::before{transition:transform var(--hold,.9s) linear}
+  @keyframes uxMorph{from{transform:scaleY(4)}}.upt i{transition:width var(--t-med) linear}
+  .upb.new .upt{animation:uxMorph var(--t-slow) var(--ease) backwards}
+  .upok,.recok{animation:uxPop var(--t-slow) var(--ease) backwards}@keyframes uxPop{from{opacity:.3;transform:scale(.9)}}
+  .admenu,.adngm,.fxpop{transform-origin:top right;animation:uxMenu var(--t-med) var(--ease) backwards}.adngm{transform-origin:top left}@keyframes uxMenu{from{opacity:0;transform:scale(.9)}}
+  .field .sxw input{transition:width var(--t-slow) var(--ease),border-color var(--t-fast) var(--ease),box-shadow var(--t-med) var(--ease)}
+  .rmfsm.new,.rmtip.new{transform-origin:top right;animation:uxMenu var(--t-med) var(--ease) backwards}
+  .vtip span{transition:transform var(--t-med) var(--ease)}
+  .lqh.now .lqw{animation:lqFill .8s ease-out backwards}@keyframes lqFill{from{transform:translate(0,18px)}}
+}
+@media (max-width:640px){.adng:nth-child(2n) .adngm{transform-origin:top right}.rmfsm.new{transform-origin:bottom center}}
+/* reduced motion: the hold still shows as a slowly deepening colour, not a bar that is full at once */
+@media (prefers-reduced-motion:reduce){.btn.hold::before{transform:none;background:transparent}.btn.hold.on::before{background:color-mix(in srgb,var(--holdc) 32%,transparent);transition:background-color var(--hold,.9s) linear!important}}
 @media (max-width:640px){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:max(16px,1em)!important}.gap{max-width:100%}}
 .dlw:has(#dlText) .dlaud{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;background:var(--surface)}
 @media (max-width:640px){.dlw:has(#dlText:focus) .dlaud :is(.dl-keys,.dl-hint,.dl-spw),.dlw:has(#dlText:focus) .dlaud .dl-loop:not(:has(.on)){display:none}}
@@ -2020,7 +2058,7 @@ body.bye .app{pointer-events:none}
     <div class="right">
       <div class="who" id="who" hidden><span id="whoName"></span></div>
       <div class="status" id="status" data-s="wait" role="img" aria-label="Connecting…" title="Connecting…"><i></i></div>
-      <button class="iconbtn" id="themeBtn" data-act="theme" type="button" aria-label="Toggle dark mode"><span class="lt">Dark mode</span><span class="ic">☾</span></button>
+      <button class="iconbtn" id="themeBtn" data-act="theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><span class="lt">Dark mode</span><span class="thsw" aria-hidden="true"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M21 14.5A9 9 0 119.5 3a7 7 0 0011.5 11.5z"/></svg></i></span></button>
       <button class="iconbtn" id="logoutBtn" data-act="logout" type="button" aria-label="Sign out"><span class="lt">Sign out</span><span class="ic">⎋</span></button>
     </div>
   </header>
@@ -2407,7 +2445,8 @@ var isDemoStudent=function(e){return STU.some(function(s){return s[1]+'@demo.vn'
    nothing to wait for). liveHTML(keys, empty) = the honest text in place of an "empty" message. */
 var LIVE={},DBON=false,NETOFF=false;
 function liveState(ks){var i,w=false;for(i=0;i<ks.length;i++){if(LIVE[ks[i]]===-1)return 'err';if(!LIVE[ks[i]])w=true}return w&&DBON?'load':'ok'}
-function liveHTML(ks,empty){var s=liveState(ks);return s==='ok'?empty:s==='load'?'<div class="ux-skel" role="status"><p class="ux-load muted">Loading…</p><i></i><i></i></div>':'<div role="alert"><p class="muted">Could not load your data. Check your internet.</p><button class="btn sm" type="button" data-act="ux-reload">Try again</button></div>'}
+function skHTML(t){return '<div class="ux-skel" role="status"><p class="ux-load muted">'+(t||'Loading…')+'</p><i></i><i></i></div>'}
+function liveHTML(ks,empty){var s=liveState(ks);return s==='ok'?empty:s==='load'?skHTML():'<div role="alert"><p class="muted">Could not load your data. Check your internet.</p><button class="btn sm" type="button" data-act="ux-reload">Try again</button></div>'}
 /* Listeners ask for metadata changes so that an EMPTY answer from the cache (offline) is not taken for "there is nothing": the server's
    confirmation of the same empty result only arrives as a metadata-only change. Once received, such changes are ignored (no redraw). */
 var SNAPOPT={includeMetadataChanges:true};
@@ -2625,6 +2664,9 @@ function waitHTML(kind){return '<div class="pc wait"><div class="prog"><i style=
 // one external task (student): instructions, Open link, its own screenshot = Submitted (not a mark of correctness)
 // one external task (student) = one row titled with its Source ("External task" when empty), status on the right like an exercise.
 // Pressing the row opens its details: instructions, Open link, the screenshot and Upload / Replace (a screenshot = submitted, never "correct").
+/* the Upload button turns into this bar while it sends, then back into a button */
+function upBarHTML(id,p){p=p||0;return '<div class="upb'+(p?'':' new')+'" data-up="'+esc(id)+'" role="progressbar" aria-label="Uploading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+p+'"><span class="upt"><i style="width:'+p+'%"></i></span><span class="upn">Uploading… '+p+'%</span></div>'}
+function upSet(id,p){$$('.upb').forEach(function(b){if(b.getAttribute('data-up')!==id)return;b.setAttribute('aria-valuenow',p);b.querySelector('i').style.width=p+'%';b.querySelector('.upn').textContent='Uploading… '+p+'%'})}
 var HWX={},HWUP={}; // HWX = open task rows, HWUP = upload state per 'assignment|task'
 function extHwHTML(x,t,i){var a=x.a,k=a.id+'|'+t.x.id,up=HWUP[k]||{},r=t.s,img=r?hwImg(r.url):'',open=!!(HWX[k]||up.busy||up.err),pid='hwxd_'+a.id+'_'+t.x.id,nm=t.x.src||'External task',bad=!r&&x.over;
   var st=r?'<div class="pc"><div class="prog"><i style="width:100%;background:var(--good)"></i></div><span class="best">'+(t.st==='unverified'?'After deadline · not counted':t.late?'Submitted late':'Submitted')+'</span></div>':t.wait?waitHTML('sending'):'<div class="pc'+(bad?' bad':'')+'"><div class="prog"><i style="width:0"></i></div><span>'+(bad?'Missed':'Waiting')+'</span></div>';
@@ -2635,7 +2677,7 @@ function extHwHTML(x,t,i){var a=x.a,k=a.id+'|'+t.x.id,up=HWUP[k]||{},r=t.s,img=r
     '<span class="pill'+(r?' ok':t.wait?' pend':'')+'" role="status">'+(r?(t.st==='unverified'?'After deadline · not counted':t.late?'Submitted late':'Submitted')+' · '+esc(fmtDue(new Date(r.ts))):t.wait?'Not sent yet':'Not submitted')+'</span></div>';
   if(r&&img)h+='<a class="hwthumb" href="'+esc(img)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+esc(img)+'" alt="Your screenshot for '+esc(nm)+'"></a>';
   if(x.over){h+='<p class="muted hwhelp" role="status">'+(t.st==='unverified'?'This screenshot came after the deadline, so it does not count. ':'')+'The deadline has passed. '+(passFor(U.email,a.id)?'Your late pass has ended too.':'Only a late pass can reopen it.')+'</p>';return h+'</div>'}
-  h+='<div class="hwact"><button class="btn'+(r?'':' pri')+'" type="button" data-act="hw-shot" data-asg="'+esc(a.id)+'" data-x="'+esc(t.x.id)+'"'+(up.busy?' disabled':'')+'>'+(up.busy?'Uploading… '+(up.pct||0)+'%':r?'Replace screenshot':'Upload screenshot')+'</button>'+
+  h+='<div class="hwact">'+(up.busy?upBarHTML(k,up.pct):'<button class="btn'+(r?'':' pri')+(Date.now()-(up.ok||0)<1000?' upok':'')+'" type="button" data-act="hw-shot" data-asg="'+esc(a.id)+'" data-x="'+esc(t.x.id)+'">'+(r?'Replace screenshot':'Upload screenshot')+'</button>')+
     '<input type="file" accept="image/*" hidden id="hwShot_'+esc(a.id)+'_'+esc(t.x.id)+'" data-hwshot="'+esc(a.id)+'" data-x="'+esc(t.x.id)+'" aria-label="Screenshot for '+esc(nm)+'"></div>'+
     (up.err?'<p class="err" role="alert">'+esc(up.err)+'</p>':'')+(r?'':'<p class="muted hwhelp">Do the task at the link, take a screenshot of your result, then upload it here.</p>');
   return h+'</div>'}
@@ -2653,15 +2695,15 @@ document.addEventListener('change',function(e){var f=e.target,aid=f&&f.getAttrib
   if(!/^image\//.test(file.type)){HWUP[key]={err:'Choose a picture (PNG, JPG, WebP or GIF).'};return renderLib()}
   if(file.size>15*1024*1024){HWUP[key]={err:'This picture is too big. Take a smaller screenshot.'};return renderLib()}
   var ha=allAsgs().filter(function(x){return x.id===aid})[0];if(ha&&Date.now()>effDue(ha,U.email).getTime()){HWUP[key]={err:'The deadline has passed. Only a late pass can reopen this homework.'};return renderLib()}
-  HWUP[key]={busy:true,pct:0};renderLib();
+  HWUP[key]={busy:true,pct:0};renderLib();srSay('Uploading…');
   var em=U.email;
-  hwShrink(file).then(function(b){if(b.size>5*1024*1024)throw new Error('The picture is too big (5 MB at most).');return hwShotUpload(b,function(p){HWUP[key].pct=p;var bt=document.querySelector('[data-act="hw-shot"][data-asg="'+aid+'"][data-x="'+xid+'"]');if(bt)bt.textContent='Uploading… '+p+'%'})})
+  hwShrink(file).then(function(b){if(b.size>5*1024*1024)throw new Error('The picture is too big (5 MB at most).');return hwShotUpload(b,function(p){HWUP[key].pct=p;upSet(key,p)})})
     .then(function(d){if(!sameUser(em)){HWUP[key]={};return}var now=Date.now(),old=hwRec(U.email,aid),did=slug(U.email)+'_'+aid,asg=allAsgs().filter(function(x){return x.id===aid})[0],was=asg?asgState(asg,U.email).turned:false;
       var shots=hwShots(old);shots[xid]={id:d.id,url:d.url,ts:now};
       var rec={email:U.email,asgId:aid,ts:old&&old.ts||now,status:'submitted',shots:shots,updatedAt:now};
       if(shots.x1)rec.shot=shots.x1; // older app versions read "shot"
       if(old&&(old.done===true||(!old.shot&&!old.shots)))rec.done=true; // the Library part stays turned in
-      var fin=function(){HWUP[key]={};if(!sameUser(em))return;var now2=asg?asgState(asg,U.email).turned:true;if(!was&&now2)onHwDone(aid);renderLib();toast(now2?'Screenshot uploaded. Your homework is submitted.':'Screenshot uploaded. Finish the other parts to complete this homework.')};
+      var fin=function(){HWUP[key]={ok:Date.now()};if(!sameUser(em))return;var now2=asg?asgState(asg,U.email).turned:true;if(!was&&now2)onHwDone(aid);renderLib();toast(now2?'Screenshot uploaded. Your homework is submitted.':'Screenshot uploaded. Finish the other parts to complete this homework.')};
       var loc=function(){upsertHwdone(did,rec);fin()};
       var bad=function(){if(!sameUser(em)){HWUP[key]={};return}HWUP[key]={err:'Your picture was uploaded but the homework could not be saved. Upload it again.'};renderLib()};
       if(dbh)dbh.doc('hwdone/'+did).set(rec).then(loc,bad);else if(DBON)bad();else loc()})
@@ -2688,7 +2730,7 @@ function actionsHTML(x){
     if(!avail.length)return h+'<p class="muted" style="margin:10px 0 0;font-size:var(--fs-body)">No late passes left this month.</p>';
     if(PASSCONF&&PASSCONF.asg===a.id){
       var nd=new Date(a.due+PASS[PASSCONF.kind].days*864e5);
-      return h+'<div class="pconf"><span>Use your <b>'+PASS[PASSCONF.kind].label+'</b>? The new deadline is <b>'+fmtDue(nd)+'</b>. This cannot be undone.</span><div class="prow"><button class="btn pri sm" data-act="pass-use" type="button"'+(PASSCONF.busy?' disabled':'')+'>'+(PASSCONF.busy?'Saving…':'Confirm')+'</button><button class="btn sm" data-act="pass-cancel" type="button">Cancel</button></div></div>';
+      return h+'<div class="pconf"><span>Use your <b>'+PASS[PASSCONF.kind].label+'</b>? The new deadline is <b>'+fmtDue(nd)+'</b>. This cannot be undone.</span><div class="prow"><button class="btn pri sm hold" data-act="pass-use" type="button"'+(PASSCONF.busy?' disabled':'')+'>'+(PASSCONF.busy?'Saving…':'Hold to use the pass')+'</button><button class="btn sm" data-act="pass-cancel" type="button">Cancel</button></div></div>';
     }
     h+='<div class="passes"><span class="muted">Pick a late pass. '+avail.length+' of 2 left this month (one 1-day, one 1-week).</span><div class="prow">'+avail.map(function(k){var nd=new Date(a.due+PASS[k].days*864e5),ok=nd>new Date();return '<button class="btn sm" data-act="pass-ask" data-asg="'+a.id+'" data-kind="'+k+'" type="button"'+(ok?'':' disabled')+'>'+PASS[k].label+(ok?' · until '+fmtDue(nd):' · too late')+'</button>'}).join('')+'</div></div>';
   }
@@ -2824,7 +2866,7 @@ function libTestHTML(bk,t,dm,stu){
     return '<div class="lsn" style="--c:'+(SKC[cur]||'var(--accent)')+'"><button class="lsnb" type="button" data-act="nav" data-book="'+bk.id+'" data-test="'+t+'" data-skill="'+cur+'" data-ex="'+id+'">'+skIco(cur)+
       '<span class="m"><span class="n">'+esc(e.title)+'</span><span class="d">'+exSub(e)+'</span></span>'+lpvHTML(e,d,id)+'</button>'+
       (tch?'<span class="act"><button class="ib" data-act="ex-edit" data-ex="'+id+'" type="button" aria-label="Edit exercise"'+(own?' title="Edit"':bi)+'>'+ICO_EDIT+'</button>'+
-        (own&&DELC===id?'<button class="ib bad" data-act="ex-del" data-ex="'+id+'" type="button">Delete?</button>':'<button class="ib" data-act="ex-del" data-ex="'+id+'" type="button" aria-label="Delete exercise"'+(own?' title="Delete"':bi)+'>'+ICO_DEL+'</button>')+'</span>':'')+'</div>';
+        (own&&DELC===id?'<button class="btn bad sm hold" data-act="ex-del" data-ex="'+id+'" type="button">Hold to delete</button>':'<button class="ib" data-act="ex-del" data-ex="'+id+'" type="button" aria-label="Delete exercise"'+(own?' title="Delete"':bi)+'>'+ICO_DEL+'</button>')+'</span>':'')+'</div>';
   }).join('');
   return h+'</div></div>';
 }
@@ -3270,10 +3312,10 @@ function luAct(a,t){
   if(a==='lu-self'){LU.self[t.dataset.id]=t.checked;return true}
   if(a==='lu-gidea'){var gi=luGet(u,'guided')||{};gi.ideas=gi.ideas||{};var gid=t.dataset.id;if(gi.ideas[gid])delete gi.ideas[gid];else gi.ideas[gid]=true;luPut(u,'guided',gi);keep();return true}
   if(a==='lu-gcomb'){var gc=luGet(u,'guided')||{},Wc=gc.w||{},jt=['trend','high','note'].map(function(k){return String(Wc[k]||'').trim()}).filter(Boolean).join(' ');if(!jt)return true;
-    if(String(gc.t||'').trim()&&uiGate(t,{title:luU(u,'ui.gd.comb.confirm'),ok:'OK'}))return true;gc.t=jt;gc.sub=false;LU.gres=null;luPut(u,'guided',gc);keep();var gg=$('#luG');if(gg&&gg.focus)gg.focus();return true}
+    if(String(gc.t||'').trim()&&uiGate(t,{title:luU(u,'ui.gd.comb.confirm'),ok:'Replace my text'}))return true;gc.t=jt;gc.sub=false;LU.gres=null;luPut(u,'guided',gc);keep();var gg=$('#luG');if(gg&&gg.focus)gg.focus();return true}
   if(a==='lu-stale-copy'){var sc0=luGet(u,t.dataset.a==='guided'?'guided':'indep')||{},stx=luDraftText(sc0);try{navigator.clipboard.writeText(stx).then(function(){toast(luU(u,'ui.dr.copied'))},function(){})}catch(e){}return true}
   if(a==='lu-stale-keep'){var ka=t.dataset.a==='guided'?'guided':'indep',kd=luGet(u,ka)||{};kd.cv=luChartSig(u,ka);kd.cvOk=kd.cv;luPut(u,ka,kd);keep();return true}
-  if(a==='lu-stale-new'){var na=t.dataset.a==='guided'?'guided':'indep',nd=luGet(u,na)||{};if(uiGate(t,{title:luU(u,'ui.dr.staleNewConfirm'),ok:'OK'}))return true; // nothing is deleted: the old text moves to "Earlier draft"
+  if(a==='lu-stale-new'){var na=t.dataset.a==='guided'?'guided':'indep',nd=luGet(u,na)||{};if(uiGate(t,{title:luU(u,'ui.dr.staleNewConfirm'),ok:'Start a new draft'}))return true; // nothing is deleted: the old text moves to "Earlier draft"
     var arch=luDraftText(nd);luPut(u,na,{arch:[nd.arch,arch].filter(Boolean).join('\n\n—\n\n'),cv:luChartSig(u,na)});if(na==='indep'){LU.self={};if(LU.stage==='review')LU.stage='independent'}LU.wres=null;LU.gres=null;redraw();return true}
   if(a==='lu-rvsave'){var rd=luGet(u,'indep')||{},rta=$('#luI'),rtx=rta?rta.value:String(rd.t||''),rpc=luPre(u,'B',rtx,'overview');LU.rvres=rpc;
     if(!rpc){rd.t=rtx;rd.rev={t:rtx,ts:Date.now(),same:lmNorm(rtx)===lmNorm(rd.orig||'')};luPut(u,'indep',rd)}keep();return true}
@@ -3284,8 +3326,8 @@ function luAct(a,t){
     LU.wres=R;gd.wok=!R.trend&&!R.high&&!R.note&&!LU.wmin;luPut(u,'guided',gd);keep();return true}
   if(a==='lu-gsub'){if(luStale(u,'guided',luGet(u,'guided')||{})==='stale'){toast(luU(u,'ui.dr.staleBlock'));return true}var g2=luGet(u,'guided')||{},pc2=luPre(u,'A',g2.t,'overview');LU.gres=pc2;if(!pc2){g2.sub=true;luPut(u,'guided',g2)}keep();return true}
   if(a==='lu-grv'){var g3=luGet(u,'guided')||{};g3.rv=g3.rv||{};g3.rv[t.dataset.k]=!!t.checked;luPut(u,'guided',g3);return true}
-  if(a==='lu-clear'){var act=t.dataset.a==='guided'?'guided':'indep';if(uiGate(t,{title:luU(u,'ui.dr.confirmClear'),ok:'OK',danger:true}))return true;luDrop(u,act);if(act==='indep'){LU.self={};LU.stage='independent'}redraw();toast(luU(u,'ui.dr.cleared'));return true}
-  if(a==='lu-old'){var ak=t.dataset.a==='guided'?'guided':'indep';if(uiGate(t,{title:luU(u,'ui.dr.confirmOld'),ok:'OK',danger:true}))return true;luOld(u,ak).forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});redraw();return true}
+  if(a==='lu-clear'){var act=t.dataset.a==='guided'?'guided':'indep';if(uiGate(t,{title:luU(u,'ui.dr.confirmClear'),ok:'Clear draft',danger:true}))return true;luDrop(u,act);if(act==='indep'){LU.self={};LU.stage='independent'}redraw();toast(luU(u,'ui.dr.cleared'));return true}
+  if(a==='lu-old'){var ak=t.dataset.a==='guided'?'guided':'indep';if(uiGate(t,{title:luU(u,'ui.dr.confirmOld'),ok:'Delete old draft',danger:true}))return true;luOld(u,ak).forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});redraw();return true}
   return false;
 }
 // select-box choices (change event): the Learn frame and the Guided sentences
@@ -3559,8 +3601,8 @@ function u0Act(a,t){
     U0S.iorig=JSON.parse(JSON.stringify(U0S.ind||{}));if(!U0_CK.some(function(c){return String((U0S.rev||{})[c]||'').trim()}))U0S.rev=JSON.parse(JSON.stringify(U0S.iorig));U0S.revSaved='';U0S.rv=true;U0S.stage='review';save();top();return true}
   if(a==='u0-self'){U0S.self[t.dataset.id]=!!t.checked;save();return true}
   if(a==='u0-rdone'){U0S.rdone=true;save();keep();return true}
-  if(a==='u0-clear'){if(uiGate(t,{title:luU(u,'u0.dr.confirmClear'),ok:'OK',danger:true}))return true;luDrop(u,'state');U0S=null;u0State(u);keep();toast(luU(u,'u0.dr.cleared'));return true}
-  if(a==='u0-old'){if(uiGate(t,{title:luU(u,'u0.dr.confirmOld'),ok:'OK',danger:true}))return true;luOld(u,'state').forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});keep();return true}
+  if(a==='u0-clear'){if(uiGate(t,{title:luU(u,'u0.dr.confirmClear'),ok:'Clear draft',danger:true}))return true;luDrop(u,'state');U0S=null;u0State(u);keep();toast(luU(u,'u0.dr.cleared'));return true}
+  if(a==='u0-old'){if(uiGate(t,{title:luU(u,'u0.dr.confirmOld'),ok:'Delete old draft',danger:true}))return true;luOld(u,'state').forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});keep();return true}
   return false;
 }
 // Guided selects (change) and the writing boxes (input): save on this device, no redraw while typing
@@ -3690,7 +3732,7 @@ function recInner(rid){
   if(R.st==='done'&&o.local)return h+AT(R.url)+'<div class="recrow"><span class="saved">Listen to yourself, then record again or finish.</span>'+redo+'</div>'+err; // practice only: never uploaded
   var kl=recKeepHTML(R),del=R.keep?'<button type="button" class="linkish recdel" data-act="rec-del" data-rid="'+r+'" aria-label="Delete recording, '+esc(o.part||'Recording')+'">Delete</button>':'';
   if(R.st==='done')return h+AT(R.url)+kl+'<div class="recrow"><button class="btn pri sm" type="button" data-act="rec-use" data-rid="'+r+'">Use this recording</button>'+redo+del+'</div>'+err;
-  if(R.st==='up')return h+AT(R.url)+'<p class="saved" aria-live="polite">Uploading… <span id="recp_'+r+'">'+R.pct+'</span>%</p>'+(R.nokeep?kl:'');
+  if(R.st==='up')return h+AT(R.url)+upBarHTML('rec_'+rid,R.pct)+(R.nokeep?kl:'');
   if(R.st==='saved'&&R.keep)return h+AT(R.saved.url)+kl+'<div class="recrow">'+redo+del+'</div>';
   if(R.st==='saved')return h+AT(R.saved.url)+'<div class="recrow"><span class="recok" aria-live="polite">Saved ✓</span>'+redo+'</div>';
   if(R.st==='err')return h+AT(R.url)+err+kl+'<div class="recrow"><button class="btn pri sm" type="button" data-act="rec-use" data-rid="'+r+'">Try again</button>'+redo+del+'</div>';
@@ -3767,8 +3809,8 @@ function recLocal(R,blob,type){
 }
 function recUse(rid){
   var R=REC[rid];if(!R||!R.blob)return;
-  R.st='up';R.pct=0;R.err='';recRender(rid);
-  audioUpload(R.blob,R.opts.kind,function(p){R.pct=p;var e=document.getElementById('recp_'+rid);if(e)e.textContent=p}).then(function(d){
+  R.st='up';R.pct=0;R.err='';recRender(rid);srSay('Uploading…');
+  audioUpload(R.blob,R.opts.kind,function(p){R.pct=p;upSet('rec_'+rid,p)}).then(function(d){
     if(REC[rid]!==R)return;
     R.saved={id:d.id,url:d.url,size:d.size||R.blob.size,dur:R.dur||0,type:R.type};R.st='saved';keepSave(rid);recRender(rid);
   },function(e){
@@ -3869,7 +3911,7 @@ function keepRestore(rid){
 function recKeepHTML(R){
   if(!R.keep||!R.blob)return '';
   var w=R.nokeep?'<p class="recerr" role="alert">⚠ This device cannot keep the recording. Do not close this tab before you submit.</p>':'',d=R.restored?'Recorded '+fmtDue(new Date(R.ts))+'. ':'';
-  if(R.st==='saved')return '<p class="saved" role="status">'+d+'Uploaded ✓ Press "Submit recordings" to send it.</p>'+w;
+  if(R.st==='saved')return '<p class="saved upok" role="status">'+d+'Uploaded ✓ Press "Submit recordings" to send it.</p>'+w;
   return w||(R.kept?'<p class="saved" role="status">'+d+'Kept on this device, not submitted yet.</p>':'');
 }
 // Recordings of this exercise still on this device, for every assignment: the recorders only take back their own assignment's copy, so the
@@ -4040,7 +4082,7 @@ function dlLoad(cb){
   DLQ.push(cb);
 }
 function dlUserApi(path,body){return authHdr().then(function(hd){return adPost(path,body,'',hd)}).then(function(d){if(d._status===401)throw new Error(d.error||'Your sign-in has expired. Sign in again.');if(d._nojson)throw new Error('The server does not know Dictation Lab yet.');return d})}
-function dlAsk(o){uiAsk({title:o.title,text:o.text||'',ok:o.ok||'OK',cancel:o.cancel||'Cancel',danger:!!o.danger,must:o.must||'',onOk:o.onOk,onCancel:o.onCancel})}
+function dlAsk(o){uiAsk({title:o.title,text:o.text||'',ok:o.ok||'OK',cancel:o.cancel||'Cancel',danger:!!o.danger,hold:o.hold,onOk:o.onOk,onCancel:o.onCancel})}
 function dlSubOf(ex){if(!U)return null;var L=attemptsOf(U.email).filter(function(a){return a.ex===ex.id&&a.kind==='dictation'});return L.length?L[L.length-1]:null}
 /* Dictation = "write the script" (owner 11/2026): listen, write the WHOLE recording in one box, submit. The server marks every word
    (dictation/script.js) and the AI explains the mistakes + picks new words; the result uses the Writing feedback (aiHTML: Corrections,
@@ -4054,7 +4096,7 @@ function renderDictation(ex,head,ban,C){
   var stu=U.role==='student',sub=stu?dlSubOf(ex):null,hw=!!(stu&&ex.dl.homework&&(C.ctx||sub)),asg=hw?(C.ctx?C.ctx.id:sub.asg):'';
   if(stu&&ex.dl.homework&&!hw){$('#libBody').innerHTML='<div class="pane single dlw">'+head+ban+'<p class="muted">This dictation is homework. Open it from your homework list; you can practise it again after you submit.</p></div>';return}
   var W=DLW={ex:ex,mode:hw?'hw':(stu?'pr':'pv'),asg:asg,info:null,res:null,sum:null,script:'',busy:false,msg:''};
-  $('#libBody').innerHTML='<div class="pane single dlw">'+head+ban+'<div id="dlAud" class="dlaud"></div><div id="dlMain"><p class="muted ux-load" role="status">Loading…</p></div><div id="dlRaw"></div></div>';
+  $('#libBody').innerHTML='<div class="pane single dlw">'+head+ban+'<div id="dlAud" class="dlaud"></div><div id="dlMain">'+skHTML()+'</div><div id="dlRaw"></div></div>';
   if(DEMO){$('#dlMain').innerHTML='<p class="muted">Dictation needs the live site (it is marked on the server).</p>';return}
   var exId=ex.id.slice(2);
   (W.mode==='hw'?dlUserApi('dictation/payload',{exId:exId,asgId:asg}):dlUserApi('dictation/practice',{exId:exId})).then(function(d){if(DLW!==W)return;
@@ -4110,8 +4152,8 @@ function dlSubmit(t){var W=DLW,ta=$('#dlText');if(!W.ex||W.busy||!ta)return;var 
 /* P-05 (owner: 90 days): the class teacher sees each student's final submitted answers; the server checks the class on every request,
    hides expired details (score kept) and deletes them. Everything from the server goes through esc(). */
 function dlRawLoad(exId){
-  var b=$('#dlRaw');if(!b)return;b.innerHTML='<h3>Submitted answers</h3><p class="muted ux-load" role="status">Loading…</p>';
-  staffApi('dictation/raw',{op:'list',exId:exId}).then(function(d){var el=$('#dlRaw');if(!el)return;el.innerHTML='<h3>Submitted answers</h3>'+(d&&d.ok?dlRawHTML(d):'<p class="err">'+esc((d&&d.error)||'Could not load the answers.')+'</p>')},function(e){var el=$('#dlRaw');if(el)el.innerHTML='<h3>Submitted answers</h3><p class="err">'+esc(e.message||e)+'</p>'});
+  var b=$('#dlRaw');if(!b)return;b.innerHTML='<h3>Submitted answers</h3>'+skHTML();
+  staffApi('dictation/raw',{op:'list',exId:exId}).then(function(d){var el=$('#dlRaw');if(!el)return;skHand(function(){el.innerHTML='<h3>Submitted answers</h3>'+(d&&d.ok?dlRawHTML(d):'<p class="err">'+esc((d&&d.error)||'Could not load the answers.')+'</p>')})},function(e){var el=$('#dlRaw');if(el)el.innerHTML='<h3>Submitted answers</h3><p class="err">'+esc(e.message||e)+'</p>'});
 }
 function dlRawHTML(d){
   var note='<p class="dlnote">'+(d.on?'Answers are kept '+(+d.days||90)+' days, then deleted. Scores stay.':'Answer details are not kept. Scores are shown.')+(d.hidden?' '+(+d.hidden)+' submission(s) from classes that are not yours are not shown.':'')+'</p>';
@@ -4128,8 +4170,8 @@ function dlSlot(){if(!CP.slot)return null;if(CP.book===XTRA)return CP.test?{book
 function renderDlBox(){
   var b=$('#dlBox');if(!b)return;b.hidden=!(CP.skill==='listening'&&U&&U.adm&&CP.ltype==='dl');if(b.hidden||DLB)return;DLB=true;
   if(DEMO){b.innerHTML='<h3>Dictation lesson</h3><p class="muted">Dictation Lab needs the live site.</p>';return}
-  b.innerHTML='<h3>Dictation lesson</h3><p class="muted ux-load" role="status">Loading…</p>';
-  dlLoad(function(){var el=$('#dlBox');if(el)window.MD_DL.mountAuthor(el,{staffApi:staffApi,adminApi:adminApi,uploadAudio:function(f){return audioUpload(f,'lesson')},getSlot:dlSlot,ask:dlAsk,toast:toast,renderResult:function(el,r){el.innerHTML=dlResultHTML(r,null,r.script,'pva')}})});
+  b.innerHTML='<h3>Dictation lesson</h3>'+skHTML();
+  dlLoad(function(){var el=$('#dlBox');if(el)window.MD_DL.mountAuthor(el,{staffApi:staffApi,adminApi:adminApi,uploadAudio:function(f,prog){return audioUpload(f,'lesson',prog)},getSlot:dlSlot,ask:dlAsk,toast:toast,renderResult:function(el,r){el.innerHTML=dlResultHTML(r,null,r.script,'pva')}})});
 }
 function libHost(){return PV?document.getElementById('pvHost'):$('#libBody')} // where an exercise is drawn: the Library page, or the Create preview popup
 /* a book was opened on Home: its panel is below the whole grid, so bring it into view (focus stays on the book) */
@@ -4456,6 +4498,7 @@ function fxPopOpen(t){
   var W=document.documentElement.clientWidth||window.innerWidth,Hh=window.innerHeight,pw=p.offsetWidth,ph=p.offsetHeight;
   var top=r.bottom+8;if(top+ph>Hh-8&&r0.top-ph-8>=8){top=r0.top-ph-8;r=r0}
   p.style.left=Math.max(8,Math.min(r.left,W-pw-8))+'px';p.style.top=Math.max(8,top)+'px';
+  p.style.transformOrigin=Math.max(0,r.left+r.width/2-parseFloat(p.style.left))+'px '+(r===r0&&top<r0.top?'100%':'0');
   FXP=t;t.setAttribute('aria-expanded','true');
 }
 document.addEventListener('scroll',function(){if(FXP)fxPopClose()},true);
@@ -4541,7 +4584,7 @@ function aiHTML(ai,text,vt){
     var stu=U&&U.role==='student',got=stu&&vuHas(v);
     return '<div class="vur"><div class="vul"><span class="vuo">'+esc(v.original||'')+'</span><b class="vuu">'+esc(v.upgraded||'')+'</b></div><div class="vurt">'+
       (v.example?'<p class="vue">'+vuBold(v.example,v.upgraded)+'</p>':'')+(v.note?'<p class="vun">'+esc(v.note)+'</p>':'')+
-      (stu?'<button class="btn sm" type="button" data-act="ai-card" data-i="'+i+'"'+(got?' disabled':'')+'>'+(got?'Added ✓':'+ Flashcard')+'</button>':'')+'</div></div>'}).join('')+'</div></details>';
+      (stu?'<button class="btn sm" type="button" data-act="ai-card" data-i="'+i+'"'+(got?' disabled':'')+'>'+heartHTML('ai'+i,got)+(got?'Added ✓':'Add flashcard')+'</button>':'')+'</div></div>'}).join('')+'</div></details>';
   return h+'</div>';
 }
 function aiShow(ai,text,added,demo){
@@ -5108,7 +5151,7 @@ function attCapHTML(){if(DEMO||!U||U.role!=='teacher'||!ATT.db||!ATT.more||!attO
   return '<p class="muted attcap" role="note">'+(ATT.busy?'Loading older work…':'Work before '+esc(fmtShort(ATT.lo))+' is not loaded yet (it is not lost).')+(ATT.err?' '+esc(ATT.err):'')+
     (ATT.busy?'':' <button type="button" class="btn sm" data-act="att-older">Load older work</button>')+'</p>'}
 function hwMatrixHTML(a,only){
-  a=normAsg(a);if(!attHas(a.start)){attNeed(a.start);return '<p class="banner ux-load" role="status">Loading the work for this assignment…</p>'}return hwMatrixBody(a,only)}
+  a=normAsg(a);if(!attHas(a.start)){attNeed(a.start);return skHTML('Loading the work for this assignment…')}return hwMatrixBody(a,only)}
 function hwMatrixBody(a,only){
   if(!a.ex.filter(exOf).length&&a.ext.length===1)return extSubsHTML(a);
   var d=hwRows(a,only);if(!d.rows.length)return '<p class="saved">No students in this class.</p>';
@@ -5230,7 +5273,7 @@ function setStuLevel(em,lv){
 }
 function clsDelete(c,btn){
   var title=classTitle(c),L=allRoster().filter(function(r){return r.role==='student'&&r.cls===c&&r.tester!==true}).map(function(r){return r.email});
-  uiAsk({title:'Delete the class “'+title+'”?',text:L.length+' student account(s) and ALL their learning data (results, Error Notebook, flashcards, homework, XP, prizes) are deleted for good, with the class assignments.',ok:'Delete class',danger:true,must:'DELETE',onOk:function(){clsDeleteRun(c,btn,L,title)}});
+  uiAsk({title:'Delete the class “'+title+'”?',text:L.length+' student account(s) and ALL their learning data (results, Error Notebook, flashcards, homework, XP, prizes) are deleted for good, with the class assignments.',ok:'Delete class',danger:true,hold:2000,onOk:function(){clsDeleteRun(c,btn,L,title)}});
 }
 function clsDeleteRun(c,btn,L,title){
   var msg=$('#csDelMsg'),say=function(t){if(msg)msg.textContent=t},i=0,done=0;
@@ -5758,7 +5801,7 @@ function renderRoster(){
   var sh=cfgGet('sheet'),lk=!!(sh&&sh.linked);
   $('#sheetNote').hidden=!lk;$('#csvBox').hidden=lk;$('#sheetNoteBtn').hidden=!(U&&U.adm);
   var f=document.activeElement;if(f&&f.id==='rstQ')return rstDraw(); /* live data while someone is typing: the box stays */
-  $('#rosterBody').innerHTML='<label class="field rstq" for="rstQ">Search<input id="rstQ" type="search" value="'+esc(RSTQ)+'" placeholder="Name, email or class" autocomplete="off"></label><div id="rstList">'+rstListHTML()+'</div>';
+  $('#rosterBody').innerHTML='<label class="field rstq" for="rstQ">Search<span class="sxw"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input id="rstQ" type="search" value="'+esc(RSTQ)+'" placeholder="Name, email or class" autocomplete="off"></span></label><div id="rstList">'+rstListHTML()+'</div>';
 }
 
 /* ---------- Create (AI import) ---------- */
@@ -6543,35 +6586,59 @@ function addExercise(gate){ // gate = the Add button (the replace question is as
 }
 
 /* ---------- Shared confirm / ask box (instead of the browser's confirm() / prompt()) ----------
-   uiAsk({title, text, ok, danger, must:'DELETE', onOk:function(){}}) draws #uiDlg (a child of <body>, above every other box,
+   uiAsk({title, text, ok, danger, onOk:function(){}}) draws #uiDlg (a child of <body>, above every other box,
    role alertdialog, focus kept inside). Cancel, Esc and the backdrop close it without doing anything.
+   A box with an action (onOk) is always confirmed by holding: the OK button must be held for HOLD_MS (a box that only informs has a plain OK), by mouse, finger, Enter or Space. A press without
+   any hold (screen reader, voice control) still works: the box itself is already the question.
+   hold:2000 = its own time in ms, for big things that cannot be undone (delete a class / category / lesson / data, season, MOVE, RETIRE,
+   kick, remove a teacher); the fill follows it through --hold. Nothing asks to type a word.
    uiGate(t, {...}) = ask, then press the same button again; that second press skips the question, so a click handler
    only needs `if(uiGate(t,{…}))return true;` where it used confirm(). The browser's own dialogs stay only where an answer is
    needed at once: leaving the page with an unsaved recording, signing out with unsaved work, and the Admin fallback. */
 var UIA=null,UIGO=null,UIR=null;
-function uiAsk(o){UIA=o;UIA.back=document.activeElement;uiDraw()}
+function uiAsk(o){HOLD.early=false;UIA=o;UIA.back=document.activeElement;uiDraw()}
 function uiDraw(){var r=UIR;
   if(!UIA){if(r){r.innerHTML='';if(r.remove)r.remove();else if(r.parentNode)r.parentNode.removeChild(r);UIR=null}return}
   if(!r){r=UIR=document.createElement('div');r.id='uiDlg';document.body.appendChild(r)}
-  var o=UIA;
+  var o=UIA,hd=o.onOk?o.hold||true:0;
   r.innerHTML='<div class="modal uidlg" data-act="ui-cancel"><div class="mbox" data-act="ui-box" role="alertdialog" aria-modal="true" aria-labelledby="uiDT"'+(o.text?' aria-describedby="uiDD"':'')+'><h3 id="uiDT">'+esc(o.title)+'</h3>'+(o.text?'<p id="uiDD" class="uidtx">'+esc(o.text)+'</p>':'')+
-    (o.must?'<label class="field" for="uiIn">Type '+esc(o.must)+' to confirm<input id="uiIn" type="text" autocomplete="off" spellcheck="false" autocapitalize="characters"></label>':'')+
-    '<p class="err" id="uiErr" aria-live="polite"></p><div class="actions uidact"><button class="btn" type="button" data-act="ui-cancel">'+esc(o.cancel||'Cancel')+'</button><button class="btn '+(o.danger?'bad':'pri')+'" type="button" data-act="ui-ok">'+esc(o.ok||'OK')+'</button></div></div></div>';
-  var f=o.must?document.getElementById('uiIn'):r.querySelector&&r.querySelector(o.danger?'.uidact [data-act="ui-cancel"]':'[data-act="ui-ok"]');if(f&&f.focus)try{f.focus()}catch(x){}}
+    '<p class="err" id="uiErr" aria-live="polite"></p><div class="actions uidact"><button class="btn" type="button" data-act="ui-cancel">'+esc(o.cancel||'Cancel')+'</button><button class="btn '+(o.danger?'bad':'pri')+(hd?' hold':'')+'" type="button" data-act="ui-ok"'+holdAttr(hd)+'>'+esc(hd?holdLbl(o.ok||'Confirm'):o.ok||'OK')+'</button></div></div></div>';
+  var f=r.querySelector&&r.querySelector(o.danger?'.uidact [data-act="ui-cancel"]':'[data-act="ui-ok"]');if(f&&f.focus)try{f.focus()}catch(x){}}
 function uiClose(){var b=UIA&&UIA.back;UIA=null;uiDraw();if(b&&b.focus)try{b.focus()}catch(x){}}
 function uiAct(a,t){if(a.indexOf('ui-')!==0)return false;
   if(a==='ui-box')return true;
   if(a==='ui-cancel'){if(UIA&&UIA.onCancel)UIA.onCancel();uiClose();return true}
   if(a==='ui-ok'){var o=UIA;if(!o)return true;
-    if(o.must){var v=String(($('#uiIn')||{}).value||'').trim();if(v!==o.must){var er=$('#uiErr');if(er)er.textContent='Type '+o.must+' exactly to confirm.';return true}}
     var b=o.back;UIA=null;uiDraw();if(b&&b.focus)try{b.focus()}catch(x){}if(o.onOk)o.onOk();return true}
   return false}
 function uiGate(t,o){if(UIGO&&UIGO===t){UIGO=null;return false}
   uiAsk(Object.assign({},o,{onOk:function(){if(t.isConnected===false||!t.click){toast('The page changed. Press the button again.');return}UIGO=t;t.click();UIGO=null}}));return true}
-// Esc closes the box first (before any other Esc handler); Tab stays inside it; Enter in the "type DELETE" field = OK
+var HOLD={t:null,b:null,early:false,eat:'',done:null},HOLD_MS=900;
+function holdAttr(h){return +h>1?' data-hold="'+(+h)+'" style="--hold:'+(+h/1000)+'s"':''}
+function holdLbl(ok){return 'Hold to '+ok.charAt(0).toLowerCase()+ok.slice(1)}
+function holdBtn(e){var b=e.target&&e.target.closest?e.target.closest('.btn.hold'):null;return b&&!b.disabled?b:null}
+function holdStart(b,key){holdStop();HOLD.early=false;HOLD.done=null;HOLD.key=key||'';HOLD.b=b;b.classList.add('on');
+  HOLD.t=setTimeout(function(){HOLD.t=null;HOLD.b=null;b.classList.remove('on');if(!document.contains(b))return;HOLD.eat=key||'';b.click();if(!key)HOLD.done=b},(b.getAttribute&&+b.getAttribute('data-hold'))||HOLD_MS)}
+function holdStop(){if(!HOLD.t)return;var b=HOLD.b;clearTimeout(HOLD.t);HOLD.t=null;if(b)b.classList.remove('on');HOLD.b=null;if(!HOLD.key)HOLD.early=true; /* a cancelled mouse / touch hold: the click of its release must do nothing, however late it comes (a held key has no click) */
+  var box=b&&b.closest('.mbox'),er=box&&box.querySelector('#uiErr,#adMMsg,.holdmsg'),say='Keep holding until the button is full.';if(er)er.textContent=say;else if(b&&!box)toast(say)}
+document.addEventListener('pointerdown',function(e){var b=holdBtn(e);if(b&&!e.button)holdStart(b)},true);
+['pointerup','pointercancel'].forEach(function(ev){document.addEventListener(ev,function(){holdStop();if(HOLD.done||HOLD.early)setTimeout(function(){HOLD.done=null;HOLD.early=false},0)},true)});
+document.addEventListener('pointerout',function(e){if(HOLD.b&&holdBtn(e)&&!(e.relatedTarget&&HOLD.b.contains(e.relatedTarget)))holdStop()},true);
+/* the click that follows a hold does nothing: too short = not confirmed, long enough = already done (the box may still be there) */
+document.addEventListener('click',function(e){var b=holdBtn(e);if(b&&(HOLD.early||HOLD.done===b)){HOLD.early=false;HOLD.done=null;e.preventDefault();e.stopImmediatePropagation()}},true);
+document.addEventListener('contextmenu',function(e){if(holdBtn(e))e.preventDefault()},true);
+/* eat: the key that confirmed is still down; it must not press the button that gets the focus back */
+/* a finger keeps the pointer on the button after it slides off, and a switched window never sends the release */
+document.addEventListener('pointermove',function(e){if(!HOLD.t||e.pointerType!=='touch')return;var q=HOLD.b.getBoundingClientRect();if(e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom)holdStop()},true);
+if(typeof window!=='undefined'&&window.addEventListener)window.addEventListener('blur',holdStop);
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape')holdStop();
+  if(HOLD.eat&&e.key===HOLD.eat&&e.repeat){e.preventDefault();e.stopImmediatePropagation();return}
+  HOLD.eat='';var b=(e.key==='Enter'||e.key===' ')&&holdBtn(e);if(b){e.preventDefault();if(!e.repeat)holdStart(b,e.key)}},true);
+document.addEventListener('keyup',function(e){if(HOLD.eat===e.key||((e.key==='Enter'||e.key===' ')&&holdBtn(e)))e.preventDefault();HOLD.eat='';holdStop()},true);
+// Esc closes the box first (before any other Esc handler); Tab stays inside it
 document.addEventListener('keydown',function(e){if(!UIA)return;var r=UIR;
   if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();var oc=UIA&&UIA.onCancel;uiClose();if(oc)oc();return}
-  if(e.key==='Enter'&&e.target&&e.target.id==='uiIn'){e.preventDefault();uiAct('ui-ok');return}
   if(e.key==='Tab'&&r&&r.querySelectorAll){var F=[].slice.call(r.querySelectorAll('button,input')),i=F.indexOf(document.activeElement);if(!F.length)return;
     if(e.shiftKey&&i<=0){e.preventDefault();F[F.length-1].focus()}else if(!e.shiftKey&&i===F.length-1){e.preventDefault();F[0].focus()}}},true);
 /* Enter held down on an answer must not also press the Next button that gets the focus after it */
@@ -6692,7 +6759,7 @@ document.addEventListener('input',function(e){if(PW&&e.target&&PW_IDS.indexOf(e.
 /* unsaved things kept in memory for the signed-in person (marking box, assignment form, notes, new passwords) */
 function dropDrafts(){AD.made=null;AG.copy=null;MK.open=false;MK.dirty=false;AG.form=null;AG.cur=null;AG.open=null;AG.sub='list';HWA.draft={};HWA.busy={}}
 /* ---------- Shell ---------- */
-function setThemeLbl(d){$('#themeBtn').innerHTML='<span class="lt">'+(d?'Light mode':'Dark mode')+'</span><span class="ic">'+(d?'☀':'☾')+'</span>'}
+function setThemeLbl(d){$('#themeBtn').setAttribute('aria-checked',String(!!d))} /* the switch stays in place, so its knob can slide */
 function applyTheme(t){document.documentElement.setAttribute('data-theme',t);lsSet('md-theme',t);setThemeLbl(t==='dark')}
 /* Sidebar: ☰ #sbBtn opens / closes #sideNav. >= 1024px: icon rail that opens over the page (closed again after a choice, Esc or a click outside).
    < 1024px: drawer over the page, closed by default; closes on the backdrop, ×, Esc or picking a tab. Changing tab never opens it. */
@@ -6810,6 +6877,62 @@ function tabIco(k){var x=tabI(k);
 var TABK='';function tabsDraw(t){var L=tabsFor(),k=L.map(function(x){return x[0]}).join(),B=$$('#tabs [data-tab]');
   if(k===TABK&&B.length===L.length){B.forEach(function(b){b.setAttribute('aria-selected',String(b.getAttribute('data-tab')===t))});return} /* same tabs: only move the mark, so it fades and keeps the focus */
   TABK=k;$('#tabs').innerHTML=L.map(function(x){return '<button role="tab" data-act="tab" data-tab="'+x[0]+'"'+(tabI(x[0])?' style="--c:var(--sk-'+tabI(x[0])[0]+')"':'')+' aria-selected="'+(x[0]===t)+'">'+tabIco(x[0])+'<span>'+x[1]+'</span></button>'}).join('')}
+/* The mark of the chosen tab glides to the new one (all tab bars and joined buttons). A copy of the mark (.glp) moves for GL_MS while the real one is
+   hidden; the bar itself never moves. Listens after scrWatch, so the two never see each other's changes. */
+var GL_BAR='.seg,.subtabs,.ptabs,.mode,.tabs,.ltabs,.dl-seg',GL_MS=220;
+function glBtns(b){return [].slice.call(b.querySelectorAll('button'))}
+function glSel(b){return b.querySelector('[aria-selected="true"],[aria-pressed="true"]')}
+function glKey(b){return glBtns(b).map(function(x){return x.textContent}).join('|')}
+function glRect(bar,x){var a=bar.getBoundingClientRect(),r=x.getBoundingClientRect();
+  return {left:r.left-a.left-bar.clientLeft+bar.scrollLeft+'px',top:r.top-a.top-bar.clientTop+bar.scrollTop+'px',width:r.width+'px',height:r.height+'px'}}
+function glNone(c){return !c||c==='transparent'||/^rgba\(.*, 0\)$/.test(c)}
+function glPlay(bar,btn,from,col){
+  if(bar._gl)bar._gl();bar.classList.add('gl0'); /* no colour transitions while the colours are read */
+  glBtns(bar).forEach(function(x){if(x.getAnimations)x.getAnimations().forEach(function(y){y.cancel()})}); /* scrPlay fades the same buttons: read their final colours */
+  var c=getComputedStyle(btn),fill=!glNone(c.backgroundColor),line=!fill&&parseFloat(c.borderBottomWidth)>0&&!glNone(c.borderBottomColor),to=glRect(bar,btn),p,a;
+  var over=false;
+  function end(){if(over)return;over=true;bar._gl=null;if(p&&p.parentNode)p.parentNode.removeChild(p);bar.classList.remove('gl1','gl2','glr');void bar.offsetWidth;bar.classList.remove('gl0')}
+  if(!fill&&!line||!btn.animate)return end();
+  p=document.createElement('em');p.className='glp';p.setAttribute('aria-hidden','true');
+  if(fill){p.style.background=c.backgroundColor;p.style.borderRadius=c.borderRadius;p.style.boxShadow=c.boxShadow}else p.style.borderBottom=c.borderBottomWidth+' solid '+c.borderBottomColor;
+  Object.keys(to).forEach(function(k){p.style[k]=to[k]});
+  if(getComputedStyle(bar).position==='static')bar.classList.add('glr');
+  var ink=c.color;bar.classList.add(fill?'gl1':'gl2');bar.appendChild(p);bar._gl=end;
+  btn.animate([{color:col},{color:ink}],{duration:GL_MS,easing:'ease-out'});
+  a=p.animate([from,to],{duration:GL_MS,easing:'cubic-bezier(.2,.7,.2,1)'});a.onfinish=end;setTimeout(end,GL_MS+100);
+}
+if(window.addEventListener)window.addEventListener('click',function(e){
+  var t=e.target&&e.target.closest&&e.target.closest('button'),bar=t&&!t.disabled&&t.closest(GL_BAR);
+  if(!bar||!window.requestAnimationFrame||reducedMotion())return;
+  var s=glSel(bar);if(!s||s===t)return;
+  var i=glBtns(bar).indexOf(s),key=glKey(bar),same=function(){return $$(GL_BAR).filter(function(b){return b.offsetParent&&glKey(b)===key})},n=same().indexOf(bar),from=glRect(bar,s),col=getComputedStyle(t).color;
+  requestAnimationFrame(function(){try{
+    var nb=document.contains(bar)?bar:same()[n],x=nb&&nb.offsetParent&&glSel(nb);
+    if(x&&glBtns(nb).indexOf(x)!==i)glPlay(nb,x,from,col)}catch(err){}})},true);
+/* Magnetic button: the main button of the sign-in page and of a homework card leans up to 6px towards the mouse. Never inside an exercise. */
+var MAG='#v-login .btn.pri,#v-lib .hw .btn.pri,#v-lib .hw .btn.done',MG=null;
+function magOff(){if(MG){MG.b.style.transform='';MG=null}}
+document.addEventListener('pointermove',function(e){
+  var b=e.pointerType==='mouse'&&e.target&&e.target.closest?e.target.closest(MAG):null;
+  if(!b||b.disabled||reducedMotion())return magOff();
+  if(!MG||MG.b!==b){magOff();MG={b:b,x:0,y:0}}
+  var r=b.getBoundingClientRect(),lim=function(v){return Math.max(-6,Math.min(6,v))};
+  MG.x=lim((e.clientX-(r.left+r.width/2-MG.x))*.12);MG.y=lim((e.clientY-(r.top+r.height/2-MG.y))*.25);
+  b.style.transform='translate('+MG.x.toFixed(1)+'px,'+MG.y.toFixed(1)+'px)'},{passive:true});
+/* Sliders with a value (marking, rank frame, cover zoom; not the audio position): the value shows in a bubble above the thumb while it moves; the bubble leans against the movement, then swings back */
+var VT=null;
+function vtOff(){if(VT){clearTimeout(VT.t);clearTimeout(VT.h);if(VT.el.parentNode)VT.el.parentNode.removeChild(VT.el);VT=null}}
+function vtShow(t){
+  var r=t.getBoundingClientRect?t.getBoundingClientRect():null;if(!r||!r.width)return;
+  var lo=+t.min||0,hi=+t.max||9,x=r.left+8+(r.width-16)*((+t.value-lo)/((hi-lo)||1)),now=Date.now(),b;
+  if(!VT||VT.of!==t){vtOff();b=document.createElement('div');b.className='vtip';b.setAttribute('aria-hidden','true');b.innerHTML='<span></span>';document.body.appendChild(b);VT={el:b,of:t,x:x,at:now}}
+  b=VT.el;clearTimeout(VT.t);clearTimeout(VT.h);
+  var v=(x-VT.x)/Math.max(16,now-VT.at),s=b.firstChild;VT.x=x;VT.at=now;
+  b.style.left=x+'px';b.style.top=r.top-6+'px';s.textContent=t.dataset.crit!==undefined?fmtS(t.value):t.value+(t.id==='ceZoom'?'%':'');
+  if(!reducedMotion())s.style.transform='rotate('+Math.max(-22,Math.min(22,-v*30)).toFixed(1)+'deg)';
+  VT.t=setTimeout(function(){s.style.transform=''},90);VT.h=setTimeout(vtOff,900);
+}
+document.addEventListener('input',function(e){var t=e.target;if(t&&t.type==='range'&&t.dataset&&(t.dataset.crit!==undefined||t.dataset.fr||t.id==='ceZoom'))vtShow(t)});
 /* screen entrance animation: class on the section for 400ms, only when the screen changes; live redraws drop it first */
 var UXK='',uxT=null,uxEl=null;
 function uxStop(){clearTimeout(uxT);if(uxEl&&uxEl.classList)uxEl.classList.remove('ux-in');uxEl=null}
@@ -6868,7 +6991,11 @@ var DASHD=false;
 function dashBusy(){var a=document.activeElement;return !!(a&&a.closest&&a.closest('#v-dash')&&/^(INPUT|SELECT)$/.test(a.tagName))}
 function dashFlush(){if(!DASHD||PTRDOWN||dashBusy())return;DASHD=false;if(U&&TAB==='dash')renderDash()}
 document.addEventListener('focusout',function(){if(DASHD)setTimeout(dashFlush,0)});
-function refreshLive(){
+/* loading shapes -> real content: only the new parts fade in (scrPlay); the tab bars stay still */
+function skSecs(){return scrSecs().filter(function(x){return x.querySelector&&x.querySelector('.ux-skel')})}
+function refreshLive(){skHand(liveDraw)}
+function skHand(draw){var W=null;if(!reducedMotion()&&skSecs().length)try{W=scrSnap()}catch(e){}draw();if(W)try{scrPlay(W)}catch(e){}}
+function liveDraw(){
   if(!U)return;uxStop();updMarq();
   if(TABK&&tabsFor().map(function(x){return x[0]}).join()!==TABK)tabsDraw(TAB); /* e.g. the tester flag arrived with the roster */
   if(TAB==='dash'){if(dashBusy())DASHD=true;else renderDash()} /* an open filter is not redrawn: redrawn when it is left */
@@ -6926,7 +7053,7 @@ document.addEventListener('click',function(e){
   if(a==='sp-new'){var sx=exOf(t.dataset.ex),to=t.dataset.asg;
     if(to!=null){if(recUnsaved()&&uiGate(t,{title:'Leave without saving the recording?',text:REC_LEAVE,ok:'Leave',danger:true,cancel:'Stay'}))return;NAV.asg=to||null} /* the recording's own assignment */
     if(sx)spParts(sx).forEach(function(p,i){recReset(spRid(sx,i))});WNEW=t.dataset.ex;renderPlayer();window.scrollTo&&window.scrollTo(0,0);return}
-  if(a==='ai-card'){var v=AIX&&(AIX.vocabulary_upgrades||[])[+t.dataset.i];if(!v)return;saveCard({w:vuWord(v),ipa:'',pos:'',en:v.vi?'':v.note||'',vi:v.vi||'',ex:v.example||'',syn:v.original?[v.original]:[],ant:[]});if(vuHas(v)){t.disabled=true;t.textContent='Added ✓'}return}
+  if(a==='ai-card'){var v=AIX&&(AIX.vocabulary_upgrades||[])[+t.dataset.i];if(!v)return;saveCard({w:vuWord(v),ipa:'',pos:'',en:v.vi?'':v.note||'',vi:v.vi||'',ex:v.example||'',syn:v.original?[v.original]:[],ant:[]});if(vuHas(v)){t.disabled=true;LQNOW=true;t.innerHTML=heartHTML('ai'+t.dataset.i,true)+'Added ✓';LQNOW=false}return}
   if(a==='cx-copy'){var cv=CXP[t.dataset.k]||'',cno=function(){toast('Copy failed. Select the text and copy it by hand.')};try{navigator.clipboard.writeText(cv).then(function(){toast('Copied.')},cno)}catch(x){cno()}return}
   if(a==='fx-tip'){if(t.getAttribute('data-why')!=null)fxPopOpen(t);fxHot(t);return}
   if(a==='sub-s')return submitSpeaking(t);
@@ -6967,7 +7094,7 @@ document.addEventListener('click',function(e){
   if(a==='ce-save'){if(!CE)return;var ce=CE;CE=null;return saveClass(ce.c,{cover:ce.src,coverPos:{x:ce.x,y:ce.y,z:ce.z}})}
   if(a==='cs-status'){var sv=($('#csStatus')||{}).value;if(['pending','active','archived'].indexOf(sv)<0)return true;saveClass(AG.cur,{status:sv},'Status saved.');return true}
   if(a==='cs-jump'){var jt=document.getElementById(t.dataset.id);if(jt){if(jt.tagName==='DETAILS')jt.open=true;if(jt.scrollIntoView)jt.scrollIntoView({block:'start',behavior:'smooth'})}return true}
-  if(a==='cs-code'){var oc=classCfg(AG.cur).code;if(oc&&uiGate(t,{title:'Make a new join code?',text:'The old link and code stop working at once.',ok:'New code',danger:true}))return true;saveClass(AG.cur,{code:joinNew()},'Join link ready. Copy it and send it to the class.');return true}
+  if(a==='cs-code'){var oc=classCfg(AG.cur).code;if(oc&&uiGate(t,{title:'Make a new join code?',text:'The old link and code stop working at once.',ok:'Make a new code',danger:true}))return true;saveClass(AG.cur,{code:joinNew()},'Join link ready. Copy it and send it to the class.');return true}
   if(a==='cs-del'){if(U&&U.adm)clsDelete(AG.cur,t);return true}
   if(a==='cs-rm'){var c1=classCfg(AG.cur).removed.slice();c1.push(t.dataset.email);return saveClass(AG.cur,{removed:c1})}
   if(a==='cs-restore'){return saveClass(AG.cur,{removed:classCfg(AG.cur).removed.filter(function(e){return e!==t.dataset.email})})}
@@ -7006,7 +7133,7 @@ document.addEventListener('click',function(e){
     if(!drs.length){if(CP.xnew&&CP.xnew.k===dk)CP.xnew=null;if(CP.test===dk)CP.test='';CP.msg='';cpBtSave();renderSlotMap();cpWarnUpdate();return}
     if(drs.some(function(d){return d.kind==='dictation'})){toast('“'+dn+'” has a Dictation lesson. Unpublish it first (Dictation lesson › Lessons), then remove the category.');return}
     var dna=realAttempts().filter(function(x){return drs.some(function(d){return x.ex==='c_'+d.id})}).length;
-    if(uiGate(t,{title:'Remove the category “'+dn+'”?',text:'Its '+drs.length+' exercise'+(drs.length>1?'s are':' is')+' deleted from the Library (every skill).'+(dna?' Students keep their '+dna+' result'+(dna>1?'s':'')+'; the exercise name shows as “Removed exercise”.':'')+' This cannot be undone.',ok:'Remove category',danger:true,must:'DELETE'}))return;
+    if(uiGate(t,{title:'Remove the category “'+dn+'”?',text:'Its '+drs.length+' exercise'+(drs.length>1?'s are':' is')+' deleted from the Library (every skill).'+(dna?' Students keep their '+dna+' result'+(dna>1?'s':'')+'; the exercise name shows as “Removed exercise”.':'')+' This cannot be undone.',ok:'Delete category',danger:true,hold:2000}))return;
     saveDoc(function(){return Promise.all(drs.filter(function(d){return d.docId}).map(function(d){return dbh.doc('exercises/'+d.docId).delete()}))},function(){
       customDocs=customDocs.filter(function(d){return drs.indexOf(d)<0});localCustom=localCustom.filter(function(d){return drs.indexOf(d)<0});
       if(CP.test===dk)CP.test='';CP.msg='';rebuildCustom();cpBtSave();renderSlotMap();cpWarnUpdate();toast('Category “'+dn+'” removed.')});return}
@@ -7172,6 +7299,14 @@ function rateCard(c,ok){
   setCard(Object.assign({},c,{box:box,rev:(c.rev||0)+1,due:Date.now()+INTV[Math.min(box,2)]*DAYMS,last:Date.now()}));
 }
 
+/* heart of the "save this word" buttons: empty = not saved, full = saved; it fills like a glass only right after saving (now) */
+var LQNOW=false;
+function allSaved(ws){if(!U||U.role!=='student'||!ws.length)return false;var L=cardList(U.email);return ws.every(function(w){return L.some(function(c){return c.word===w})})}
+function saveAllHTML(act,id,ws){var on=allSaved(ws);return '<div class="actions"><button class="btn" data-act="'+act+'" type="button"'+(on?' disabled':'')+'>'+heartHTML(id,on)+(on?'Saved ✓':'Save these words to Flashcards')+'</button></div>'}
+function saveAllDone(t,id,ws){if(!allSaved(ws))return;t.disabled=true;LQNOW=true;t.innerHTML=heartHTML(id,true)+'Saved ✓';LQNOW=false}
+function heartHTML(id,on){var d='M12 20.5C5 15.5 3 12 3 8.8A4.8 4.8 0 0112 6.6 4.8 4.8 0 0121 8.8c0 3.2-2 6.7-9 11.7z';
+  return '<svg class="lqh'+(on?' on':'')+(on&&LQNOW?' now':'')+'" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">'+(on?'<clipPath id="lqh_'+id+'"><path d="'+d+'"/></clipPath><g clip-path="url(#lqh_'+id+')"><path class="lqw" d="M-24 4q6-4 12 0t12 0 12 0 12 0V32H-24z" fill="currentColor" stroke="none"/></g>':'')+'<path d="'+d+'"/></svg>'}
+
 /* popup */
 var VP=null;
 function popHTML(){
@@ -7185,7 +7320,7 @@ function popHTML(){
   '<p><b>EN</b> · '+esc(e.en)+'</p><p><b>VI</b> · '+esc(e.vi)+'</p>'+(e.ex?'<p class="ex">'+hlWord(e.ex,e.w)+'</p>':'')+
   ((e.syn&&e.syn.length)?'<p class="muted" style="font-size:var(--fs-sm);margin-bottom:0">Synonyms</p><div class="wchips">'+e.syn.map(function(s){return '<span class="wc s">'+esc(s)+'</span>'}).join('')+'</div>':'')+
   ((e.ant&&e.ant.length)?'<p class="muted" style="font-size:var(--fs-sm);margin:8px 0 0">Antonyms</p><div class="wchips">'+e.ant.map(function(s){return '<span class="wc a">'+esc(s)+'</span>'}).join('')+'</div>':'')+
-  '<div class="actions" style="margin-top:14px"><button class="btn pri sm" data-act="vp-save" type="button"'+(saved?' disabled':'')+'>'+(saved?'Saved ✓':'Save to Flashcard')+'</button></div></div>';
+  '<div class="actions" style="margin-top:14px"><button class="btn pri sm" data-act="vp-save" type="button"'+(saved?' disabled':'')+'>'+heartHTML('vp',saved)+(saved?'Saved ✓':'Save to Flashcard')+'</button></div></div>';
   return h;
 }
 function showPop(){var o=$('#vpop');if(o)o.remove();if(!VP)return;document.body.insertAdjacentHTML('beforeend',popHTML())}
@@ -7499,7 +7634,7 @@ function renderErrors(){
   }).join('');
   h+=body||'<p class="saved">Nothing here with this filter.</p>';
   if(L.length)h+='<p style="margin:var(--sp-5) 0 0"><button class="linkish" data-act="en-clear" type="button">Delete all errors</button></p>';
-  if(EN.confirm)h+='<div class="modal" id="enModal" role="dialog" aria-modal="true" aria-labelledby="enMt"><div class="mbox" style="width:min(440px,100%)"><h3 id="enMt" style="font-size:var(--fs-lg)">Clear the Error Notebook?</h3><p>This deletes all '+L.length+' errors in your notebook. This cannot be undone.</p><div class="actions"><button class="btn" data-act="en-cancel" type="button" data-enfocus="1">Cancel</button><button class="btn bad" data-act="en-clear-go" type="button">Delete all</button></div></div></div>';
+  if(EN.confirm)h+='<div class="modal" id="enModal" role="dialog" aria-modal="true" aria-labelledby="enMt"><div class="mbox" style="width:min(440px,100%)"><h3 id="enMt" style="font-size:var(--fs-lg)">Clear the Error Notebook?</h3><p>This deletes all '+L.length+' errors in your notebook. This cannot be undone.</p><div class="actions"><button class="btn" data-act="en-cancel" type="button" data-enfocus="1">Cancel</button><button class="btn bad hold" data-act="en-clear-go" type="button">Hold to delete all</button></div><p class="err holdmsg" aria-live="polite"></p></div></div>';
   el.innerHTML=h+'</div>';
 }
 // Full redraw that keeps the scroll position (used only when the list really has to change)
@@ -7864,7 +7999,7 @@ function renderDailyTask(){
   }).join('')+'</div>';
   h+='<div class="dyft">'; /* always there: the answers do not move when Next appears */
   if(DY.stage==='fb'){
-    if(ty==='wotd'&&!DY.res[0]&&it.learn)h+=cardList(U.email).some(function(c){return c.word===it.learn.w})?'<button class="btn" type="button" disabled>Saved ✓</button>':'<button class="btn" data-act="dy-save" type="button">Save to flashcards</button>';
+    if(ty==='wotd'&&!DY.res[0]&&it.learn)h+=cardList(U.email).some(function(c){return c.word===it.learn.w})?'<button class="btn" type="button" disabled>'+heartHTML('dy',true)+'Saved ✓</button>':'<button class="btn" data-act="dy-save" type="button">'+heartHTML('dy',false)+'Save to flashcards</button>';
     h+='<button class="btn pri" data-act="dnext" type="button">'+(DY.i+1>=DY.items.length?'Finish':'Next')+'</button>';
   }
   $('#libBody').innerHTML=h+'</div></div></div>';
@@ -7889,7 +8024,7 @@ function dyAct(a,t){
   if(a==='dpick'){if(DY.stage!=='q')return true;var k=+t.dataset.k;DY.pick=k;var pi=DY.items[DY.i];dyAnswer(k===pi.ans);uiFocus($('#libBody [data-act="dnext"]'));srSay(k===pi.ans?'Correct.':'Not correct. The answer is '+pi.opts[pi.ans]+'.');return true}
   if(a==='dnext'){DY.i++;DY.stage='q';DY.pick=-1;DY.val='';if(DY.i>=DY.items.length){DY.i=DY.items.length-1;finishDY()}else{renderLib();var dq=$('#libBody .dyqt');if(dq){dq.setAttribute('tabindex','-1');uiFocus(dq)}}return true}
   if(a==='dy-say'){speak(DY.items[0].learn.w);return true}
-  if(a==='dy-save'){saveCard(DY.items[0].learn);renderLib();uiFocus($('#libBody [data-act="dnext"]'));return true}
+  if(a==='dy-save'){LQNOW=saveCard(DY.items[0].learn);renderLib();LQNOW=false;uiFocus($('#libBody [data-act="dnext"]'));return true}
   if(a==='dy-play'){var d0=DY.items[0];d0.plays++;speak(d0.text);var cnt=t.parentNode&&t.parentNode.querySelector('.saved');if(cnt)cnt.textContent='Played '+d0.plays+' time'+(d0.plays===1?'':'s');return true}
   if(a==='dy-dcheck'){
     var val=($('#dyDict')||{}).value||'',d1=DY.items[0],rf=normW(d1.text),df=lcsDiff(rf,normW(val));
@@ -8162,11 +8297,11 @@ function renderBag(){
 }
 function extPick(){
   var now=Date.now(),L=allAsgs().filter(function(a){return a.cls===U.cls&&a.start<=now&&!a.tOnly&&effDue(a,U.email).getTime()>=now&&!passFor(U.email,a.id)});
-  return L.length?'<div style="width:100%"><span class="saved">Pick a homework to extend by 1 day:</span><div class="prow" style="margin-top:6px">'+L.map(function(a){return '<button class="btn sm" data-act="bag-extgo" data-asg="'+esc(a.id)+'" type="button">'+esc(asgName(a))+' · due '+fmtDue(effDue(a,U.email))+'</button>'}).join('')+'</div></div>':'<span class="saved">No open homework without a pass right now.</span>';
+  return L.length?'<div style="width:100%"><span class="saved">Hold a homework to extend it by 1 day:</span><div class="prow" style="margin-top:6px">'+L.map(function(a){return '<button class="btn sm hold" data-act="bag-extgo" data-asg="'+esc(a.id)+'" type="button">'+esc(asgName(a))+' · due '+fmtDue(effDue(a,U.email))+'</button>'}).join('')+'</div></div>':'<span class="saved">No open homework without a pass right now.</span>';
 }
 function vipPick(it){
   var L=writingSubs();
-  return L.length?'<div style="width:100%"><select class="linkin" id="vipSel" aria-label="Choose the essay to send">'+L.map(function(a){return '<option value="'+esc(a.id||'')+'">'+esc(exOf(a.ex).title)+' · '+fmtD(a.ts)+'</option>'}).join('')+'</select><div class="prow" style="margin-top:6px"><button class="btn pri sm" data-act="bag-vipgo" data-id="'+it.id+'" type="button">Send to teacher</button></div></div>':'<span class="saved">Submit a Writing task first, then use this.</span>';
+  return L.length?'<div style="width:100%"><select class="linkin" id="vipSel" aria-label="Choose the essay to send">'+L.map(function(a){return '<option value="'+esc(a.id||'')+'">'+esc(exOf(a.ex).title)+' · '+fmtD(a.ts)+'</option>'}).join('')+'</select><div class="prow" style="margin-top:6px"><button class="btn pri sm hold" data-act="bag-vipgo" data-id="'+it.id+'" type="button">Hold to send to teacher</button></div></div>':'<span class="saved">Submit a Writing task first, then use this.</span>';
 }
 function claimItem(it,note){
   var em=U.email,id=it.id,key=em+'|'+id,rec={email:em,name:U.name,cls:U.cls,kind:it.kind,label:prizeName(it),code:it.code||'',note:note||'',ts:Date.now(),done:false};
@@ -8377,7 +8512,7 @@ function xSave(){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-26c'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-31a'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;
@@ -8425,7 +8560,7 @@ function extAct(a,t){
   if(a.indexOf('rm-')===0)return rmAct(a,t);
   if(a==='vp-close'){VP=null;showPop();return true}
   if(a==='vp-say'){if(VP&&VP.entry)speak(VP.entry.w);return true}
-  if(a==='vp-save'){if(VP&&VP.entry)saveCard(VP.entry);showPop();return true}
+  if(a==='vp-save'){LQNOW=!!(VP&&VP.entry&&saveCard(VP.entry));showPop();LQNOW=false;return true}
   if(a==='vp-ai'){aiLookup();return true}
   if(a==='rv-start'){startReview('tab',50);renderCards();return true}
   if(a==='rv-flip'){CV.flip=true;rerenderReview();return true}
@@ -8639,7 +8774,7 @@ function lsBody(){
       if(chk){var f=v.flashcard,pm=/\(([a-z]+)\)/i.exec(f.word_family||''),ps=pm?' ('+pm[1]+')':'',wf=String(f.word_family||'').split(/\s*,\s*/).filter(Boolean),cl=String(f.collocations||'').split(/\s*[,;]\s*/).filter(Boolean),stars=function(a){return '<ul class="lsfu">'+a.map(function(x){return '<li>★ '+esc(x)+'</li>'}).join('')+'</ul>'};if(wf.length>1)wf=wf.slice(1);h+='<div class="lsflash"><div class="lsfh">'+esc(v.target_word)+ps+'</div><div class="lsfd">'+esc(f.meaning_en)+(f.synonyms?' <span class="lssyn">('+esc(f.synonyms)+')</span>':'')+' → '+esc(f.meaning_vi||'')+'</div>'+(wf.length?'<div class="lsfl">word family:</div>'+stars(wf):'')+(cl.length?'<div class="lsfl">collocation:</div>'+stars(cl):'')+(f.new_example?'<div class="lsfe">e.g. '+lsHl(f.new_example,v.target_word)+'</div>':'')+'</div>'}
       h+='</div>';
     });
-    if(chk&&LS.student)h+='<div class="actions"><button class="btn" data-act="ls-saveall" type="button">Save these words to Flashcards</button></div>';
+    if(chk&&LS.student)h+=saveAllHTML('ls-saveall','ls',LS.L.stage_1_vocabulary.map(function(v){return v.target_word}));
   }
   if(st===1){
     h+='<h3 class="lsh">2.1 Highlight the part that confirms the answer</h3><p class="muted">Tap the words in the transcript that prove the answer.</p>';
@@ -8747,7 +8882,7 @@ function lsAct(a,t){
   if(a==='ls-retry'){lsIds(LS.st).forEach(function(id){delete LS.ans[id];delete LS.res[id]});LS.fail=-1;lsDraw();pvTop();return true}
   if(a==='ls-next'){LS.st++;lsDraw();pvTop();return true}
   if(a==='ls-replay'){var au2=$('#aud');if(au2){au2.currentTime=0;au2.play().catch(function(){})}return true}
-  if(a==='ls-saveall'){var n=0;LS.L.stage_1_vocabulary.forEach(function(v){var f=v.flashcard;if(saveCard({w:v.target_word,ipa:'',pos:f.word_family||'',en:f.meaning_en,vi:f.meaning_vi||'',ex:f.new_example||v.context_sentence,syn:[],ant:[]}))n++});if(n)toast(n+' word'+(n>1?'s':'')+' saved to Flashcards.');return true}
+  if(a==='ls-saveall'){var n=0;LS.L.stage_1_vocabulary.forEach(function(v){var f=v.flashcard;if(saveCard({w:v.target_word,ipa:'',pos:f.word_family||'',en:f.meaning_en,vi:f.meaning_vi||'',ex:f.new_example||v.context_sentence,syn:[],ant:[]}))n++});if(n)toast(n+' word'+(n>1?'s':'')+' saved to Flashcards.');saveAllDone(t,'ls',LS.L.stage_1_vocabulary.map(function(v){return v.target_word}));return true}
   return true;
 }
 
@@ -9172,7 +9307,7 @@ function rmToolsHTML(){
   var chk=RM.chk[RM.st],demo=!chk&&RM.fail!==RM.st&&!RM.fin?demoBarHTML('rm'):'';
   // Reading settings (gear). Learners: text size + highlighting only. Staff: + Version. Staff / testers: + tools (tip, demo helper).
   var hm=rdPref().hl,HM=[['off','Off'],['quick','Quick highlight'],['choose','Choose colors']],tools=lmDemoOk()||demo;
-  var panel=RM.fsOpen?'<div class="rmfsm rmsetp" id="rmSet" role="dialog" aria-labelledby="rmSetH"><div class="rmseth"><h3 id="rmSetH">Reading settings</h3><button type="button" class="iconbtn rmsetx" data-act="rm-fs" aria-label="Close settings">✕</button></div>'+
+  var panel=RM.fsOpen?'<div class="rmfsm rmsetp'+(RM.pop==='fs'?' new':'')+'" id="rmSet" role="dialog" aria-labelledby="rmSetH"><div class="rmseth"><h3 id="rmSetH">Reading settings</h3><button type="button" class="iconbtn rmsetx" data-act="rm-fs" aria-label="Close settings">✕</button></div>'+
       (lvh?'<section class="rmsetg"><h4>Version</h4>'+lvh+'</section>':'')+
       '<section class="rmsetg"><h4 id="rmFsH">Text size</h4><div class="rmfst" role="group" aria-labelledby="rmFsH">'+
         '<button type="button" class="rmfsx" data-act="rm-fsv" data-i="'+(k-1)+'" aria-label="Smaller text"'+(k<=0?' disabled':'')+'>A−</button><output class="rmfsn" aria-live="polite">'+esc(RFS[k][0])+'</output>'+
@@ -9181,7 +9316,7 @@ function rmToolsHTML(){
         '<p class="muted rmhlhelp" aria-live="polite">'+({off:'Selecting text does nothing.',quick:'Select words to highlight them. Select them again to remove.',choose:'Select words, then pick a colour.'})[hm]+'</p>'+
         '<button type="button" class="linkish rmhlclr" data-act="rm-hlclr">Remove all my highlights</button></section>'+
       (tools?'<section class="rmsetg"><h4>Tools</h4>'+(lmDemoOk()?'<button type="button" class="linkish" data-act="rm-tipshow">Show the highlighting tip</button>':'')+(demo||'')+'</section>':'')+'</div>':'';
-  var tip=RM.tipOpen&&rdPref().hl!=='off'?'<div class="rmtip" role="dialog" aria-labelledby="rmTipH" aria-describedby="rmTipT"><h4 id="rmTipH">Highlight while reading</h4><p id="rmTipT">Select words or sentences to highlight them. You can change highlight modes or turn highlighting off anytime in Settings.</p><button type="button" class="btn sm pri" data-act="rm-tipok">Got it!</button></div>':'';
+  var tip=RM.tipOpen&&rdPref().hl!=='off'?'<div class="rmtip'+(RM.pop==='tip'?' new':'')+'" role="dialog" aria-labelledby="rmTipH" aria-describedby="rmTipT"><h4 id="rmTipH">Highlight while reading</h4><p id="rmTipT">Select words or sentences to highlight them. You can change highlight modes or turn highlighting off anytime in Settings.</p><button type="button" class="btn sm pri" data-act="rm-tipok">Got it!</button></div>':'';
   return '<div class="rmtools">'+rmStepSelHTML()+rmTimerHTML()+'<div class="rmfsw"><button type="button" class="rmfsb rmgear" data-act="rm-fs" aria-haspopup="dialog" aria-expanded="'+!!RM.fsOpen+'" aria-label="Reading settings" title="Reading settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button>'+panel+tip+'</div></div>';
 }
 function rmToolsDraw(){var t=$('.rm .rmtools');if(t)t.outerHTML=rmToolsHTML()}
@@ -9328,7 +9463,7 @@ function rmStage3(){
     h+='<div class="lsc" data-rmq="g'+i+'"><div class="lsw"><b>'+rmNo('g'+i)+'. '+esc(x.w)+'</b> <span class="muted">· '+rmPL(x.p)+'</span></div><p class="ex">'+lsHl(rmSentOf(x.p,x.w,D),x.w)+'</p><p class="lsq">What does it mean?</p>'+
       rmRadios('rmg'+i,x.opts,RM.gOrd[i],RM.g[i],x.a,chk,lock)+(chk?rmCard(x):'')+'</div>';
   });
-  if(chk&&RM.student)h+='<div class="actions"><button class="btn" data-act="rm-saveall" type="button">Save these words to Flashcards</button></div>';
+  if(chk&&RM.student)h+=saveAllHTML('rm-saveall','rm',D.words.map(function(x){return x.w}));
   h+='<h3 class="lsh">3.2 Match each phrase with its paraphrase</h3><p class="muted">Choose the phrase that means the same. One option is extra.</p>';
   var par=function(id){return id<D.pairs.length?D.pairs[id].par:D.pdist};
   D.pairs.forEach(function(x,i){
@@ -9536,9 +9671,9 @@ function rmAct(a,t){
   if(a==='rm-lv'){if(RM.student)return true;RM_TLV=t.dataset.v;renderPlayer();return true}
   if(a==='rm-full'){RM.full=!RM.full;rmDraw();return true}
   if(a==='rm-finish'){rmFinish();return true}
-  if(a==='rm-saveall'){var n2=0;D.words.forEach(function(x){if(saveCard({w:x.w,ipa:'',pos:x.pos||x.fam||'',en:x.en,vi:x.vi||'',ex:x.ex||rmSentOf(x.p,x.w,D),syn:[],ant:[]}))n2++});if(n2)toast(n2+' word'+(n2>1?'s':'')+' saved to Flashcards.');return true}
+  if(a==='rm-saveall'){var n2=0;D.words.forEach(function(x){if(saveCard({w:x.w,ipa:'',pos:x.pos||x.fam||'',en:x.en,vi:x.vi||'',ex:x.ex||rmSentOf(x.p,x.w,D),syn:[],ant:[]}))n2++});if(n2)toast(n2+' word'+(n2>1?'s':'')+' saved to Flashcards.');saveAllDone(t,'rm',D.words.map(function(x){return x.w}));return true}
   if(a==='rm-qn'){rmGoQ(t.dataset.q);return true}
-  if(a==='rm-fs'){RM.fsOpen=!RM.fsOpen;rmToolsDraw();var fm=RM.fsOpen?$('.rm .rmsetp .rmsetx'):$('.rm .rmgear');if(fm)fm.focus();return true}
+  if(a==='rm-fs'){RM.fsOpen=!RM.fsOpen;RM.pop='fs';rmToolsDraw();RM.pop='';var fm=RM.fsOpen?$('.rm .rmsetp .rmsetx'):$('.rm .rmgear');if(fm)fm.focus();return true}
   if(a==='rm-fsv'){var fi=Math.max(0,Math.min(RFS.length-1,+t.dataset.i));lsSet('md-rmfs',String(fi));var pn=$('.pane.rm');if(pn)pn.style.setProperty('--rmfs',RFS[fi][1]);rmToolsDraw();rmFit();var fb2=$('.rm .rmfst [aria-label="'+(t.getAttribute&&t.getAttribute('aria-label')||'')+'"]:not([disabled])')||$('.rm .rmfst button:not([disabled])');if(fb2)fb2.focus();return true}
   if(a==='rm-hl'){hlApply(RHL,t.dataset.c);return true}
   if(a==='rm-look'){var lw2=t.dataset.w;rmHlHide();try{window.getSelection().removeAllRanges()}catch(x){}openVocab(lw2);return true}
@@ -9546,7 +9681,7 @@ function rmAct(a,t){
   if(a==='rm-hlm'){rdPrefSet({hl:t.dataset.v});if(t.dataset.v==='off')rmHlHide();rmToolsDraw();var hb=$('.rm .rmhlm [data-v="'+t.dataset.v+'"]');if(hb)hb.focus();return true}
   if(a==='rm-hlclr'){if(uiGate(t,{title:'Remove every highlight in this lesson?',text:'Only your highlights change. Your answers stay.',ok:'Remove highlights',danger:true}))return true;RM.hl={};var hk2=RM.root?'pv:'+RM.ex.id+':'+RM.lv:RM.ex.id+':'+RM.lv;RMH[hk2]=RM.hl;rmHlSave();rmKeep(rmDraw);toast('Highlights removed.');return true}
   if(a==='rm-tipok'){rdPrefSet({tip:true});RM.tipOpen=false;rmToolsDraw();var gb=$('.rm .rmgear');if(gb)gb.focus();return true}
-  if(a==='rm-tipshow'){RM.tipOpen=true;RM.fsOpen=false;rmToolsDraw();return true}
+  if(a==='rm-tipshow'){RM.tipOpen=true;RM.fsOpen=false;RM.pop='tip';rmToolsDraw();RM.pop='';return true}
   if(a==='rm-tmr'){if(RM.trun)rmTStop();else rmTStart();var tm=$('#rmTimer');if(tm){tm.outerHTML=rmTimerHTML();var tb=$('#rmTimer .rmtp');if(tb){try{tb.focus({preventScroll:true})}catch(x){}}}return true}
   return true;
 }
@@ -9728,7 +9863,7 @@ function adLoad(force){
   // a forced reload while another load runs: run once more afterwards (the running one may be older than the change)
   if(adLoading){if(force)adAgain=true;return adLoading}if(AD.users&&!force)return Promise.resolve();
   adLoading=adminApi('admin/users',{},true).then(function(d){AD.users=d.users||[];AD.me=d.me||U.email;AD.ver=d.ver||'';AD.loadErr=''},
-    function(e){if(!AD.locked)AD.loadErr=e.message||'Something went wrong.'}).then(function(){adLoading=null;if(adAgain){adAgain=false;adLoad(true);return}if(TAB==='admin')renderAdmin()});
+    function(e){if(!AD.locked)AD.loadErr=e.message||'Something went wrong.'}).then(function(){adLoading=null;if(adAgain){adAgain=false;adLoad(true);return}if(TAB==='admin')skHand(renderAdmin)});
   return adLoading;
 }
 // after a change: close the modal at once, update the list on the spot (patch), then reload it quietly from the server
@@ -9850,12 +9985,12 @@ function adWhen(ts){if(!ts)return '—';var d=new Date(ts);return pad(d.getHours
 var adShBusy=false;
 function adSheetLoad(){
   if(adShBusy)return;adShBusy=true;
-  adminApi('admin/sheet',{op:'get'},true).then(function(d){AD.sheet=d;AD.shErr=''},function(e){if(!AD.locked)AD.shErr=e.message||'Something went wrong.'}).then(function(){adShBusy=false;if(TAB==='admin')renderAdmin();else if(TAB==='asg'&&!AG.cur)renderAsg()});
+  adminApi('admin/sheet',{op:'get'},true).then(function(d){AD.sheet=d;AD.shErr=''},function(e){if(!AD.locked)AD.shErr=e.message||'Something went wrong.'}).then(function(){adShBusy=false;if(TAB==='admin')skHand(renderAdmin);else if(TAB==='asg'&&!AG.cur)renderAsg()});
 }
 function adSheetHTML(){
   var s=AD.sheet,op=AD.shOpen||{};
   if(AD.shErr)return '<p class="saved">Could not load. '+esc(AD.shErr)+' <button class="btn sm" type="button" data-act="ad-sh-reload">Try again</button></p>';
-  if(!s)return '<p class="saved ux-load" role="status">Loading…</p>';
+  if(!s)return skHTML();
   var C=s.classes||[],tot=+s.total||0,open=C.reduce(function(n,c){return n+(c.open||[]).length},0);
   // left: Connection. The link box is read-only once a Sheet is linked; click it to change the link.
   var con='<div class="ascard"><div class="ash">Connection<span class="pill '+(s.linked?'ok':'bad')+'">'+(s.linked?'Connected':'Disconnected')+'</span></div>'+
@@ -9882,15 +10017,16 @@ function adUnlockHTML(){
 }
 function adListState(){
   if(AD.loadErr)return '<p class="saved">Could not load the list. '+esc(AD.loadErr)+' <button class="btn sm" type="button" data-act="ad-reload">Try again</button></p>';
-  if(!AD.users)return '<p class="saved ux-load" role="status">Loading…</p>';
+  if(!AD.users)return skHTML();
   return '';
 }
 function adOpts(list,cur){return list.map(function(o){return '<option value="'+esc(o[0])+'"'+(o[0]===cur?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')}
 function adUsersHTML(){
   var st=adListState();if(st)return st;
   var seen={},classes=[];AD.users.forEach(function(u){if(adGroupOf(u)==='student'&&u.cls&&!seen[u.cls]){seen[u.cls]=1;classes.push(u.cls)}});classes.sort();
-  return '<div class="adtool"><label class="field adq" for="adQ">Search<input id="adQ" type="search" value="'+esc(AD.q)+'" placeholder="Name or email" autocomplete="off"></label>'+
+  return '<div class="adtool">'+
     '<label class="field" for="adCls">Students’ class<select id="adCls" data-adf="cls">'+adOpts([['all','All classes']].concat(classes.map(function(c){return [c,classTitle(c)]})),AD.cls)+'</select></label>'+
+    '<label class="field adq" for="adQ">Search<span class="sxw"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input id="adQ" type="search" value="'+esc(AD.q)+'" placeholder="Name or email" autocomplete="off"></span></label>'+
     '<span class="adcount" id="adCount" role="status">'+esc(adCountText())+'</span></div>'+
     '<div id="adList">'+adListHTML()+'</div><div class="adsec">'+adTesterAddHTML()+adOrphansHTML()+'</div>';
 }
@@ -9941,7 +10077,7 @@ function adMenuOpen(btn){var em=btn.dataset.email,ctx=btn.dataset.ctx||'users',u
   m.innerHTML=I.map(function(x){return '<button type="button" role="menuitem" class="admi'+(x[2]?' bad':'')+'" data-act="'+x[0]+'" data-email="'+esc(em)+'"'+(x[3]?' data-v="'+x[3]+'"':'')+'>'+esc(x[1])+'</button>'}).join('');
   document.body.appendChild(m);ADM={btn:btn,email:em};btn.setAttribute('aria-expanded','true');
   var r=btn.getBoundingClientRect(),w=m.offsetWidth||200,h=m.offsetHeight||(I.length*44+12),W=window.innerWidth||1280,H=window.innerHeight||800;
-  var left=Math.max(8,Math.min(r.right-w,W-w-8)),top=r.bottom+4;if(top+h>H-8)top=Math.max(8,r.top-h-4);
+  var left=Math.max(8,Math.min(r.right-w,W-w-8)),top=r.bottom+4;if(top+h>H-8){top=Math.max(8,r.top-h-4);m.style.transformOrigin='bottom right'}
   m.style.left=left+'px';m.style.top=top+'px';var f=m.querySelector('.admi');if(f&&f.focus)f.focus()}
 // closes on: choosing an item (after its handler ran), a click outside, Esc (focus back on ⋯), Tab, scrolling, resizing
 document.addEventListener('click',function(e){if(!ADM)return;var t=e.target;
@@ -10016,7 +10152,7 @@ function hwaOwe(r){if(!r)return '';if(r.st==='missing')return 'over';if(r.st==='
 var HWA_FU=[['none','Not contacted'],['sent','Reminder sent'],['waiting','Awaiting reply'],['resolved','Resolved']];
 function hwaApi(path,body){if(DEMO)return Promise.reject(new Error('The Homework Assistant workspace needs the live site (demo mode).'));
   return authHdr().then(function(h){return adPost(path,body,'',h)}).then(function(d){if(!d._ok){var e=new Error(d.error||'Something went wrong. Try again.');e.status=d._status;throw e}return d})}
-function hwaLoad(cb){HWA.loading=true;HWA.err='';renderHwa();hwaApi('hwa/data',{days:60}).then(function(d){HWA.data=d;HWA.loading=false;renderHwa();if(cb)cb()},function(e){HWA.loading=false;HWA.err=e.message;renderHwa()})}
+function hwaLoad(cb){HWA.loading=true;HWA.err='';renderHwa();hwaApi('hwa/data',{days:60}).then(function(d){HWA.data=d;HWA.loading=false;skHand(renderHwa);if(cb)cb()},function(e){HWA.loading=false;HWA.err=e.message;renderHwa()})}
 function hwaA(id){var D=HWA.data;return D?(D.assignments.filter(function(a){return a.id===id})[0]||null):null}
 function hwaSel(cls){return function(x){return cls==='all'||x.cls===cls}}
 // assignment-level numbers for one assignment
@@ -10090,7 +10226,7 @@ function renderHwa(){var el=$('#v-hwa');if(!el)return;if(!U||U.role!=='assistant
   agCollect();
   var D=HWA.data,h='<div class="pad hwa"><div class="sechead"><h2>'+({overview:'Homework dashboard',assign:'Assignments',missing:'Missing homework',watch:'Students to watch'}[HWA.view]||'Homework')+'</h2><button type="button" class="btn sm" data-act="hwa-ref"'+(HWA.loading?' disabled':'')+'>'+(HWA.loading?'Loading…':'Refresh')+'</button></div>';
   if(HWA.err)h+='<p class="err" role="alert">'+esc(HWA.err)+'</p>';
-  if(!D){el.innerHTML=h+(HWA.loading?'<p class="muted ux-load" role="status">Loading your classes…</p>':'')+'</div>';if(!HWA.loading&&!HWA.err)hwaLoad();return}
+  if(!D){el.innerHTML=h+(HWA.loading?skHTML('Loading your classes…'):'')+'</div>';if(!HWA.loading&&!HWA.err)hwaLoad();return}
   if(!D.classes.length){el.innerHTML=h+'<p class="lmempty" role="status"><b>No classes yet.</b><span>The admin has not given you a class. Ask the admin to add one.</span></p></div>';return}
   h+='<div class="hwa-top"><label class="field" for="hwaCls">Class<select id="hwaCls"><option value="all">All my classes</option>'+D.classes.map(function(c){return '<option'+(c===HWA.cls?' selected':'')+'>'+esc(c)+'</option>'}).join('')+'</select></label>'+
     '</div>';
@@ -10166,12 +10302,11 @@ function adSeasonHTML(){
   return h+'</div>';
 }
 function adSeasonStart(){
-  AD.modal={title:'Start a new season?',text:'Every student\'s season XP goes down to tier I of the rank below. Lifetime XP and peak-rank badges are kept. This cannot be undone.',ok:'Start new season',busy:'Starting…',danger:true,
-    body:'<div class="form-row" style="padding-block:6px"><label class="field" for="seaId">Season id<input id="seaId" type="text" maxlength="24" autocomplete="off" spellcheck="false" value="'+esc(seasonNextId())+'"></label><label class="field" for="seaNm">Name (optional)<input id="seaNm" type="text" maxlength="40" autocomplete="off"></label><label class="field" for="seaOk">Type RESET to confirm<input id="seaOk" type="text" maxlength="8" autocomplete="off" spellcheck="false"></label></div>',
+  AD.modal={title:'Start a new season?',text:'Every student\'s season XP goes down to tier I of the rank below. Lifetime XP and peak-rank badges are kept. This cannot be undone.',ok:'Start new season',busy:'Starting…',danger:true,hold:2000,
+    body:'<div class="form-row" style="padding-block:6px"><label class="field" for="seaId">Season id<input id="seaId" type="text" maxlength="24" autocomplete="off" spellcheck="false" value="'+esc(seasonNextId())+'"></label><label class="field" for="seaNm">Name (optional)<input id="seaNm" type="text" maxlength="40" autocomplete="off"></label></div>',
     run:function(){
-      var id=($('#seaId').value||'').trim(),nm=($('#seaNm').value||'').trim(),ok=($('#seaOk').value||'').trim();
+      var id=($('#seaId').value||'').trim(),nm=($('#seaNm').value||'').trim();
       if(!/^[A-Za-z0-9][A-Za-z0-9_-]{0,23}$/.test(id))return Promise.reject(new Error('Season id: letters, numbers, - or _, up to 24 characters (for example 2027-S1).'));
-      if(ok!=='RESET')return Promise.reject(new Error('Type RESET (capital letters) to confirm.'));
       return adminApi('admin/season',{op:'start',id:id,name:nm}).then(function(d){
         AD.modal=null;SEA.prev=null;SEA.err=d.failed?(+d.failed)+' profiles could not be reset (busy or offline). Press Start new season again with the same id: finished ones are skipped.':'';
         toast('Season '+(nm||id)+' started: '+(+d.reset||0)+' students reset'+(d.skipped?', '+(+d.skipped)+' already done':'')+'.');renderAdmin()})}};
@@ -10211,7 +10346,7 @@ document.addEventListener('keydown',function(e){var b=e.target&&e.target.closest
 function adModalHTML(){
   var m=AD.modal;if(!m)return '';
   return '<div class="modal" id="adModal" role="dialog" aria-modal="true" aria-labelledby="adMT"><div class="mbox" style="width:min(520px,100%)"><h3 id="adMT" style="font-size:var(--fs-lg);margin-bottom:10px">'+esc(m.title)+'</h3><p>'+esc(m.text)+'</p>'+(m.body||'')+
-    '<p class="msg" id="adMMsg" aria-live="polite"></p><div class="actions uidact"><button class="btn" type="button" data-act="ad-close">Cancel</button><button class="btn'+(m.danger?' bad':' pri')+'" type="button" data-act="ad-ok">'+esc(m.ok)+'</button></div></div></div>';
+    '<p class="msg" id="adMMsg" aria-live="polite"></p><div class="actions uidact"><button class="btn" type="button" data-act="ad-close">Cancel</button><button class="btn'+(m.danger?' bad':' pri')+(m.hold?' hold':'')+'" type="button" data-act="ad-ok"'+holdAttr(m.hold)+'>'+esc(m.hold?holdLbl(m.ok):m.ok)+'</button></div></div></div>';
 }
 // the admin confirm box is drawn in #adModalRoot, a direct child of <body>: no layout of the Admin page can hide or clip it
 function adModalRoot(){var r=document.getElementById('adModalRoot');if(!r||!r.parentNode){r=document.createElement('div');r.id='adModalRoot';r.className='adm';document.body.appendChild(r);dlgWatch(r)}return r} // class adm: keeps .adm .msg (red error line)
@@ -10268,13 +10403,13 @@ function adAct(a,t){
       if(d.dry){RID.n=d.toMove||0;RID.msg=d.legacy+' of '+d.roster+' rows have an old id · '+d.toMove+' can be fixed'+(lst?' · '+lst:'')+'.'}
       else{RID.n=0;RID.msg='Fixed '+d.moved+' row'+(d.moved===1?'':'s')+(d.failed&&d.failed.length?' · '+d.failed.length+' could not be moved: '+d.failed.join(', '):'')+'. Backup saved.'}
       renderAdmin()},function(e){RID.busy=false;RID.msg=(e&&e.message)||'Could not check the class list.';renderAdmin()})};
-    if(rd)rgo();else uiAsk({title:'Fix '+RID.n+' class-list row'+(RID.n===1?'':'s')+'?',text:'Each row is moved to its email so the student can sign in and hand in homework. A backup is saved first. Results, profiles and passes are not touched. Type MOVE to continue.',ok:'Fix',must:'MOVE',onOk:rgo});
+    if(rd)rgo();else uiAsk({title:'Fix '+RID.n+' class-list row'+(RID.n===1?'':'s')+'?',text:'Each row is moved to its email so the student can sign in and hand in homework. A backup is saved first. Results, profiles and passes are not touched.',ok:'Fix rows',hold:2000,onOk:rgo});
     return true}
   if(a==='ad-extl'){var xd=t.dataset.dry==='1',xgo=function(){EXL.busy=true;EXL.msg='Working…';renderAdmin();adminApi('admin/extlegacy',xd?{op:'preview'}:{op:'apply',confirm:'RETIRE'}).then(function(d){EXL.busy=false;
       if(d.dry){var c=d.counts||{};EXL.n=c.legacy||0;EXL.msg=c.legacy+' old extension'+(c.legacy===1?'':'s')+' in '+d.profilesToChange+' profile'+(d.profilesToChange===1?'':'s')+' · '+c.server+' from the server (kept) · '+c.used+' used · '+c.retiredBefore+' already retired · ledger '+c.extitems+' ('+c.extitemsUsed+' used).'}
       else{EXL.n=0;EXL.msg='Retired '+d.itemsRetired+' old extension'+(d.itemsRetired===1?'':'s')+' in '+d.profilesChanged+' profile'+(d.profilesChanged===1?'':'s')+(d.failed&&d.failed.length?' · '+d.failed.length+' changed meanwhile, run it again':'')+'. Backups saved.'}
       renderAdmin()},function(e){EXL.busy=false;EXL.msg=(e&&e.message)||'Could not check the extensions.';renderAdmin()})};
-    if(xd)xgo();else uiAsk({title:'Retire '+EXL.n+' old extension'+(EXL.n===1?'':'s')+'?',text:'They will show as “No longer valid”. A backup of each inventory is saved first. Other prizes, late passes, homework and results are not touched. Type RETIRE to continue.',ok:'Retire',must:'RETIRE',onOk:xgo});
+    if(xd)xgo();else uiAsk({title:'Retire '+EXL.n+' old extension'+(EXL.n===1?'':'s')+'?',text:'They will show as “No longer valid”. A backup of each inventory is saved first. Other prizes, late passes, homework and results are not touched.',ok:'Retire',hold:2000,onOk:xgo});
     return true}
   if(a==='ad-pqm'){var pd=t.dataset.dry==='1';if(!pd&&uiGate(t,{title:'Create the missing late-pass markers?',text:PQM.miss+' monthly late pass'+(PQM.miss===1?'':'es')+' of this month will count toward this month\'s limit. Passes are not changed; a list is saved first (audit).',ok:'Create markers',cancel:'Cancel'}))return true;
     PQM.busy=true;PQM.msg='Working…';renderAdmin();adminApi('admin/passmarkers',{op:pd?'preview':'apply'}).then(function(d){PQM.busy=false;PQM.miss=d.dry?d.missing:0;PQM.msg=d.dry?d.month+': '+d.passes+' monthly pass'+(d.passes===1?'':'es')+', '+d.missing+' without a marker.':d.month+': created '+d.created+' marker'+(d.created===1?'':'s')+'.';renderAdmin()},function(e){PQM.busy=false;PQM.msg=(e&&e.message)||'Could not check the markers.';renderAdmin()});return true}
@@ -10284,7 +10419,7 @@ function adAct(a,t){
     STGS={busy:true,msg:'Working…',acc:STGS.acc};renderAdmin();adminApi('admin/staging',{op:bulk?'bulk':'seed'}).then(function(d){STGS={busy:false,acc:d.accounts||STGS.acc,msg:bulk?'Added '+d.attempts+' attempts.':'Done: '+(d.accounts||[]).length+' accounts, '+(d.assignments||[]).length+' assignments, '+(d.attempts||[]).length+' attempts.'};renderAdmin()},function(e){STGS={busy:false,acc:STGS.acc,msg:(e&&e.message)||'Could not create the test data.'};renderAdmin()});return true}
   if(a==='ad-vch-prev'){VCH.busy=true;VCH.msg='Checking…';renderAdmin();adminApi('admin/vouchers',{op:'preview'}).then(function(d){VCH.busy=false;VCH.rows=d.rows||[];VCH.msg=d.profiles+' of '+d.scanned+' profiles hold '+d.items+' code'+(d.items===1?'':'s')+'.';renderAdmin()},function(e){VCH.busy=false;VCH.msg=e.message;renderAdmin()});return true}
   if(a==='ad-vch-move'){var vr=VCH.rows&&VCH.rows[+t.dataset.i];if(!vr)return true;
-    uiAsk({title:'Move the voucher codes of '+(vr.email||vr.id)+'?',text:vr.items+' code'+(vr.items===1?'':'s')+' will leave the public profile. A backup of the old list is saved first (audit). Type MOVE to continue.',ok:'Move codes',must:'MOVE',onOk:function(){
+    uiAsk({title:'Move the voucher codes of '+(vr.email||vr.id)+'?',text:vr.items+' code'+(vr.items===1?'':'s')+' will leave the public profile. A backup of the old list is saved first (audit).',ok:'Move codes',hold:2000,onOk:function(){
       VCH.busy=true;VCH.msg='Moving…';renderAdmin();adminApi('admin/vouchers',{op:'migrate',id:vr.id}).then(function(d){VCH.busy=false;VCH.rows=VCH.rows.filter(function(x){return x!==vr});VCH.msg='Moved '+d.changed+' code'+(d.changed===1?'':'s')+'. Backup saved.';renderAdmin()},function(e){VCH.busy=false;VCH.msg=e.message;renderAdmin()})}});return true}
   if(a==='ad-rdc-scan'){rdcScan();renderAdmin();return true}
   if(a==='ad-rdc-fix'){var rr=RDC.rows&&RDC.rows[+t.dataset.i];if(!rr)return true;if(uiGate(t,{title:'Clear this explanation?',text:'“'+rr.title+'” · '+(RLV_NAME[rr.lv]||rr.lv)+': '+rr.m+' Students will see no explanation there. A copy of the lesson is kept in this browser first.',ok:'Clear explanation'}))return true;rdcFix(rr);return true}
@@ -10302,7 +10437,7 @@ function adAct(a,t){
   if(a==='ad-tseed'){adBusy(t,true,'Adding…');adminApi('admin/tester',{op:'seed',email:who}).then(function(d){adBusy(t,false);toast('Sample data added for '+nm+': '+(d.added||0)+' results.')},function(e){adBusy(t,false);adSay(e.message)});return true}
   if(a==='ad-orph-prev'){adBusy(t,true,'Checking…');adminApi('admin/orphans',{op:'preview'}).then(function(d){AD.orph={scanned:d.scanned|0,truncated:!!d.truncated,orphans:d.orphans||[]};renderAdmin()},function(e){adBusy(t,false);adSay(e.message)});return true}
   if(a==='ad-orph-del'){var oe=t.dataset.email,oo=((AD.orph||{}).orphans||[]).filter(function(x){return x.email===oe})[0];if(!oo)return true;
-    if(uiGate(t,{title:'Delete ALL learning data left by '+oe+'?',text:oo.attempts+' result'+(oo.attempts===1?'':'s')+', plus their errors, cards, homework, passes, redeems and profile. This cannot be undone.',ok:'Delete data',danger:true}))return true;
+    if(uiGate(t,{title:'Delete ALL learning data left by '+oe+'?',text:oo.attempts+' result'+(oo.attempts===1?'':'s')+', plus their errors, cards, homework, passes, redeems and profile. This cannot be undone.',ok:'Delete data',danger:true,hold:2000}))return true;
     adBusy(t,true,'Deleting…');adminApi('admin/orphans',{op:'purge',email:oe}).then(function(){AD.orph.orphans=AD.orph.orphans.filter(function(x){return x.email!==oe});
       attDrop(function(x){return String(x.email||'').toLowerCase()!==oe});renderAdmin();toast('Data of '+oe+' deleted.')},function(e){adBusy(t,false);adSay(e.message)});return true}
   if(a==='ad-tester-create'){var tf=adForm(['adTsName','adTsEm','adTsCls','adTsPw']);if(!tf)return true;
@@ -10323,7 +10458,7 @@ function adAct(a,t){
     },function(e){adBusy(t,false);adSay(e.message)});
     return true}
   if(a==='ad-sh-unlink'){
-    AD.modal={title:'Unlink the Google Sheet?',text:'The sign-in page goes back to the old class list (CSV). Students who already registered are not changed.',ok:'Unlink',danger:true,
+    AD.modal={title:'Unlink the Google Sheet?',text:'The sign-in page goes back to the old class list (CSV). Students who already registered are not changed.',ok:'Unlink',danger:true,hold:true,
       run:function(){return adminApi('admin/sheet',{op:'unlink'}).then(function(d){AD.sheet=d;AD.modal=null;toast('Sheet unlinked.');renderAdmin()})}};
     renderAdmin();return true}
   if(a==='ad-cls'){
@@ -10357,14 +10492,14 @@ function adAct(a,t){
     AD.modal={title:tch?'Kick this teacher?':'Kick this student?',
       text:tch?'The teacher account of '+nm+' ('+who+') is deleted: the password stops working, they leave the teacher list, and devices that are signed in are signed out within 10 minutes. Their marking and assignments stay in the app. To bring them back, add them again in Admin › Teachers.'+(u.src==='env'?' This email is also listed in TEACHERS on Cloudflare: delete it there too, or it stays in Users as "Removed".':'')
         :'The account of '+nm+' ('+who+') and ALL their learning data are deleted for good: results, Error Notebook, flashcards, homework, late passes, XP, streak and prizes. The password stops working and devices that are signed in are signed out within 10 minutes. This cannot be undone. To come back, they register again on the sign-in page and start from zero.',
-      ok:'Kick',busy:'Kicking…',danger:true,
+      ok:'Kick',busy:'Kicking…',danger:true,hold:2000,
       run:function(){return adminApi('admin/kick',{email:who}).then(function(d){
         return adDone(nm+' was kicked'+(d&&d.role==='student'?' and their data deleted':'')+'.',d&&d.envTeacher?adSet(who,{status:'kicked',hasPassword:false}):function(L){return L.filter(function(x){return x.email!==who})});
       })}};
     renderAdmin();adModalCheck();return true}
   if(a==='ad-on'){adBusy(t,true);adminApi('admin/active',{email:who,active:true}).then(function(){return adDone(nm+' can sign in again.',adSet(who,{status:'active'}))},function(e){adBusy(t,false);adSay(e.message)});return true}
   if(a==='ad-trm'){
-    AD.modal={title:'Remove teacher?',text:nm+' ('+who+') can no longer sign in, and devices that are signed in are signed out within 10 minutes. Their marking and assignments stay in the app.'+(u.src==='env'?' This email is listed in TEACHERS on Cloudflare: it is paused here; also delete it from TEACHERS to remove it for good.':''),ok:'Remove teacher',danger:true,
+    AD.modal={title:'Remove teacher?',text:nm+' ('+who+') can no longer sign in, and devices that are signed in are signed out within 10 minutes. Their marking and assignments stay in the app.'+(u.src==='env'?' This email is listed in TEACHERS on Cloudflare: it is paused here; also delete it from TEACHERS to remove it for good.':''),ok:'Remove teacher',danger:true,hold:2000,
       run:function(){return adminApi('admin/teachers',{op:'remove',email:who}).then(function(){return adDone(nm+' was removed.')})}};
     renderAdmin();return true}
   if(a==='ad-teacher-add'){var cf=adForm(['adTcName','adTcEmail','adTcPw']);if(!cf)return true;

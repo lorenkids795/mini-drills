@@ -76,7 +76,7 @@ const db = () => ({
     const i = SRC.indexOf("if (route.indexOf('admin/') === 0) {"), j = SRC.indexOf("if (route === 'admin/vouchers') return await adminVouchers(env, body);"); assert.ok(i > 0 && j > i);
   });
   await t('Admin › Tools › Voucher check: preview button, move asks to type MOVE, no code shown', async () => {
-    assert.ok(/data-act="ad-vch-prev"/.test(HTML) && /must:'MOVE'/.test(HTML) && /\['vouchers','Voucher check'\]/.test(HTML));
+    assert.ok(/data-act="ad-vch-prev"/.test(HTML) && /ok:'Move codes',hold:2000,/.test(HTML) && /\['vouchers','Voucher check'\]/.test(HTML));
   });
   out.forEach((l) => console.log(l)); console.log('---- ' + pass + '/' + (pass + fail) + ' passed'); if (fail) process.exitCode = 1;
 })();

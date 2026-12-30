@@ -263,8 +263,8 @@ Chuẩn bị: deploy bản mới (có `functions/`); Admin → Users ghi "server
 7. [ ] Rank hiện dạng "Explorer II" ở Home, Leaderboard (podium + danh sách), Inventory, Settings. Kiểm mốc: 369 XP = Beginner I, 370 = Learner III, 760 = Learner I, 1010 = Explorer III, 7890 trở lên = Master I, thanh đầy. Khung avatar vẫn đổi theo rank (6 khung), không theo bậc.
 8. [ ] Admin → XP: nhóm Exercises có ô "25, 18, 13, 8" và ô "under 70%". Gõ "30, 20, 10" → Save → bài Reading đạt lần 1/2/3/4 = 30/20/10/10. Gõ chữ sai (vd. "abc") → báo lỗi, không lưu.
 9. [ ] Admin → Season (dùng demo hoặc tài khoản test): thấy mùa hiện tại (hoặc "No season has been started yet"). Preview reset → bảng tên → rank hiện tại → rank mùa mới (Explorer → Learner I 760, Learner → Beginner I 220, Beginner → 0) và số học sinh đổi rank so với bảng cũ.
-10. [ ] Start new season → nhập id (vd. 2027-S1), gõ RESET → Start. Học sinh Explorer về Learner I 760 XP; Leaderboard XP dùng XP mới; bảng Streak không đổi. Settings học sinh có chip "S1 · Explorer II" (rank cao nhất mùa cũ) và Lifetime XP không giảm.
-11. [ ] Start lại với cùng id → "0 students reset, N already done", XP không đổi thêm. Gõ sai chữ RESET → báo lỗi, không làm gì.
+10. [ ] Start new season → nhập id (vd. 2027-S1), giữ nút "Hold to start new season" 2 giây. Học sinh Explorer về Learner I 760 XP; Leaderboard XP dùng XP mới; bảng Streak không đổi. Settings học sinh có chip "S1 · Explorer II" (rank cao nhất mùa cũ) và Lifetime XP không giảm.
+11. [ ] Start lại với cùng id → "0 students reset, N already done", XP không đổi thêm. Thả sớm → hiện câu nhắc, không làm gì.
 12. [ ] (Site thật) Một học sinh đang mở app lúc reset: sau reset làm một bài → XP hiện là XP mùa mới (cộng thêm), không quay về XP cũ của mùa trước; tải lại trang vẫn đúng.
 
 ## Bảo mật (10/2026)
@@ -451,7 +451,7 @@ Trên site thật (cần deploy cả `functions/` — Users phải ghi "server 2
 1. [ ] ⚠ Thử trước bằng **tài khoản tester phụ**, không bằng học sinh thật. Kick → hộp ghi "ALL their learning data are deleted for good". Sau đó: tài khoản không còn trong Users, Recent results/Leaderboard/Error Notebook của bạn đó trống; đăng ký lại cùng email = bắt đầu từ 0.
 2. [ ] Classes (admin): lớp có học sinh ở mục chính; lớp chỉ có trong Sheet ở mục "Pending"; một học sinh đăng ký vào lớp Pending → lớp tự thành Active.
 3. [ ] Class settings › Status: chọn Archived → Save → lớp xuống mục "Archived" (gập lại); chọn lại Active → về chỗ cũ. Giáo viên không thấy khối Status / Delete class.
-4. [ ] ⚠ Delete class (thử với một lớp thử nghiệm): gõ DELETE → "Kicking 1 of N…" → toast số học sinh và bài giao đã xóa; lớp biến mất (còn trong Sheet thì hiện lại ở Pending). Gõ sai → không xóa gì.
+4. [ ] ⚠ Delete class (thử với một lớp thử nghiệm): giữ nút "Hold to delete class" 2 giây → "Kicking 1 of N…" → toast số học sinh và bài giao đã xóa; lớp biến mất (còn trong Sheet thì hiện lại ở Pending). Gõ sai → không xóa gì.
 5. [ ] Prizes › Rank frames: rank có khung → nút "Remove frame" cạnh Reset → xác nhận → avatar về vòng màu.
 6. [ ] Prizes › Add a prize: Type "Custom / Other…" → hiện ô "Custom prize"; thêm "Mini Drills T-shirt", tier Real-life, weight 100 → bảng có dòng "Custom: Mini Drills T-shirt", Chance tính lại. Gõ weight ở một dòng → cột Chance và "total weight" đổi ngay khi gõ.
 
@@ -626,7 +626,7 @@ Deploy `index.html` (Diagnostics: "app 2026-10-31d"); học sinh tải lại tra
 
 ## Rà UI/UX toàn web (11/2026)
 Deploy `index.html` (Diagnostics: "app 2026-11-01a").
-1. [ ] Mọi câu hỏi xác nhận (xóa lớp gõ DELETE, hủy bài giao, bỏ link, đóng modal chấm chưa lưu, Generate lại Reading…) hiện trong hộp của app, đọc được ở dark mode và điện thoại; Esc / Cancel không làm gì.
+1. [ ] Mọi câu hỏi xác nhận (xóa lớp phải giữ nút "Hold to delete class" 2 giây, hủy bài giao, bỏ link, đóng modal chấm chưa lưu, Generate lại Reading…) hiện trong hộp của app, đọc được ở dark mode và điện thoại; Esc / Cancel không làm gì.
 2. [ ] Học sinh có bài chưa xong: "Let's lock in" ở trên Daily practice; chưa làm đủ bài thì không có "I'm done!" mà có dòng "N of M exercises to do"; làm đủ thì nút xanh hiện ra.
 3. [ ] Writing sau khi AI chữa: Corrections mở sẵn, Corrected essay và Vocabulary upgrades bấm Show để mở.
 4. [ ] Giáo viên: Library là các thẻ sách giống học sinh; Dashboard cuộn xuống thì bộ lọc vẫn ở trên (máy tính); Class settings có thanh mục, Delete class gập lại; modal chấm cuộn dài vẫn thấy Close và nút lưu.
@@ -763,7 +763,7 @@ Deploy `index.html` **và** `functions/` (Diagnostics: "app 2026-11-06b · serve
 
 ## Dictation — xóa bài (12/2026)
 - [ ] Admin: Create > Listening > Dictation > Lessons: mỗi thẻ có nút Delete (đỏ, ≥44px); cạnh Unpublish không dính nhau; 390px không tràn.
-- [ ] Bấm Delete: hộp hỏi yêu cầu gõ DELETE; gõ sai báo lỗi; Cancel/nền mờ mở lại nút. (Esc: xem lỗi đã báo, nút có thể vẫn khóa.)
+- [ ] Bấm Delete: hộp hỏi có nút "Hold to delete" (giữ 2 giây mới xóa; thả sớm có câu nhắc); Cancel/nền mờ mở lại nút. (Esc: xem lỗi đã báo, nút có thể vẫn khóa.)
 - [ ] Bài đã Publish + có bài giao còn hạn: hộp cảnh báo số bài giao đang dùng; sau xóa bài biến khỏi Lessons và Library.
 - [ ] Học sinh đã nộp bài đó: Results/Marking/lịch sử vẫn còn; HS mở bài giao cũ báo "not set up as homework".
 - [ ] Đang sửa đúng bài vừa xóa: form về trạng thái bài mới; bài khác: chỉ đóng popup.
@@ -904,3 +904,14 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 - [ ] Mạng chậm (DevTools › Slow 3G): thấy "Signing out…" rồi trang đăng nhập.
 - [ ] Đang viết Writing dở, bấm Sign out: hỏi một lần; Cancel thì ở lại, OK thì ra luôn, không hỏi lần hai.
 - [ ] Đăng nhập lại ngay sau đó, và tải lại trang khi đang đăng nhập: chạy như trước.
+
+## Hiệu ứng chuyển động và Hold to delete — app 2026-12-31a (chưa xem trên trình duyệt)
+- [ ] ⚠ (dữ liệu thử) Xóa lớp / category / bài Dictation: thả sớm, Esc, Cancel thì không xóa; giữ đủ 2 giây xóa đúng một lần. Thử chuột, cảm ứng, bút, Enter, Space.
+- [ ] ⚠ Giữ nút, trượt ra ngoài (hoặc Alt+Tab), chờ 1 giây, quay lại rồi mới thả: không được xóa.
+- [ ] Mọi hộp xác nhận (nộp còn câu trống, nộp Dictation, rời bài, late pass, MOVE/RETIRE, Kick) phải giữ nút (0,9 giây; việc lớn 2 giây), chạy đúng một lần; chữ trên nút đọc rõ ở sáng và TỐI; Edit class / Change password bấm thường.
+- [ ] Đang giữ nút "Delete all" (Error Notebook) / "Delete?" bài Library mà dữ liệu live vẽ lại: không xóa; VoiceOver/TalkBack vẫn kích hoạt được.
+- [ ] Đổi sáng/tối: một núm trượt, không bóng đôi; 390px thấy công tắc có trăng. Library/Dashboard/sidebar/tốc độ Dictation: pill lướt.
+- [ ] Nộp ảnh và ghi âm (mạng chậm, cả lỗi mạng): thanh tiến độ chạy, hàng không nhảy, lỗi còn nút thử lại.
+- [ ] Lưu từ (popup, Daily, AI, Save all kể cả đã lưu một phần): tim đầy, "Saved ✓" đúng.
+- [ ] Admin/Classes: ô tìm nở khi gõ (≥641px), menu mọc từ nút; thanh chấm điểm có bong bóng; nút đăng nhập hút chuột nhẹ.
+- [ ] Bật reduced motion: giữ nút vẫn đậm dần đúng thời gian, hiệu ứng khác tắt. Mạng chậm: khung chờ, tab đứng yên khi dữ liệu về.

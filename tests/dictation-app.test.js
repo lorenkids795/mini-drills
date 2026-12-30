@@ -44,7 +44,7 @@ t('write-the-script result: Writing feedback (numbered corrections at the exact 
   const R = Object.assign({ script, ai: { corrections: r.corrections, vocabulary_upgrades: [{ original: '', upgraded: 'blue bag', example: 'I want the red bag and the blue bag.', note: 'túi xanh', vi: 'túi xanh' }] }, added: 1 }, r);
   const B = boot({ hooks: HOOKS + ',dlResultHTML:dlResultHTML,fixSpans:fixSpans,aiItems:aiItems', user: { name: 'Lan', email: 'lan@x.com', role: 'student', cls: 'A' } });
   const h = B.T.dlResultHTML(R, null, script, 'hw');
-  assert.ok(h.includes('>Corrections<') && h.includes('Corrected essay') && h.includes('New vocabulary') && h.includes('+ Flashcard') && h.includes('Script of the recording') && h.includes('Error Notebook'));
+  assert.ok(h.includes('>Corrections<') && h.includes('Corrected essay') && h.includes('New vocabulary') && /data-act="ai-card" data-i="0"><svg class="lqh"(?:(?!<\/button>)[\s\S])*<\/svg>Add flashcard<\/button>/.test(h) && h.includes('Script of the recording') && h.includes('Error Notebook'));
   assert.ok(h.includes('✗ Not passed') === !r.passed && h.includes(r.pct + '%'));
   const sp = B.T.fixSpans(text, B.T.aiItems(R.ai)); assert.strictEqual(sp.length, 1); assert.strictEqual(sp[0].i, text.lastIndexOf('blu'), 'the second "bag" area, not the first match');
   const x = B.T.dlResultHTML(Object.assign({}, R, { text: '<img src=x onerror=1>', ai: { corrections: [], vocabulary_upgrades: [] } }), null, '<b>s</b>', 'pr');

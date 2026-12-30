@@ -742,3 +742,11 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - `.claude/agents/pentester.md` (Opus): rà phân quyền `/api`, đăng nhập, `firestore.rules`, XSS, gian lận XP/voucher, lạm dụng AI, lộ thông tin; vá và viết test hồi quy. Chỉ thử cục bộ, không tấn công production/staging.
    - Đổi rules, đăng nhập, schema: chờ chủ dự án duyệt. Lỗ hổng chưa vá không ghi chi tiết vào repo. Bản vá vẫn qua `qa-reviewer`.
    - Nối vào `/team` (đội "Bảo mật", quyền giữ file khi vá), bảng vai CLAUDE.md và hook `team-gate.js` (không đóng task khi `check.js` lỗi).
+
+145. **10 chuyển động nhỏ và giữ để xác nhận (31/12/2026)** (`APP_VERSION` `2026-12-31a`; không đổi server, rules, dữ liệu). Spec: `docs/specs/2026-12-31-transitions.md`. Bảng 10 hiệu ứng: DESIGN.md, mục "Chuyển động và bóng".
+   - Hiệu ứng: công tắc sáng/tối nén (`.thsw`, `#themeBtn`); giữ để xác nhận (`.btn.hold`, việc xóa `.btn.bad.hold`, `uiGate`/`uiAsk` `hold`; có cả nút trong trang: late pass, bag-extgo, bag-vipgo); nút từ tính chỉ chuột (CTA đăng nhập, thẻ homework); pill lướt cho thanh tab, sidebar (`glPlay`, `GL_BAR`, 220ms); khung chờ shimmer (`skHTML`, `skHand`, `.ux-skel`); nút → thanh tiến độ upload (`upBarHTML`, `.upb`); menu mọc từ nút (`.admenu`, `.fxpop`, `.rmfsm`, `.rmtip`); ô tìm nở ra (`.sxw`, `#adQ`, `#rstQ`, từ 641px); bong bóng nghiêng khi chấm điểm và zoom bìa; tim đầy dần khi lưu từ (`heartHTML`).
+   - Đổi cách xác nhận theo yêu cầu chủ dự án: mọi hộp xác nhận dùng `uiGate`/`uiAsk` với nút giữ 0,9s; việc lớn không hoàn tác được giữ 2s (xóa lớp, category, Dictation, season, MOVE, RETIRE, Kick, xóa dữ liệu, gỡ giáo viên). Bỏ hẳn các ô gõ DELETE/RESET/MOVE/RETIRE. Hộp chỉ thông báo và form (Edit class, Change password) bấm bình thường. Nhả sớm thì hiện câu nhắc, không thực hiện.
+   - Trong lúc làm bài nội dung đứng yên; chỉ đổi câu, bước, bài mới có hiệu ứng (DESIGN.md quy tắc 2).
+   - Reduced motion: tắt mọi chuyển động; nút giữ vẫn đậm dần bằng màu theo thời gian giữ (`--hold`: 0,9 giây hoặc 2 giây).
+   - Sửa kèm theo: `.upb` không đổi chiều cao khi nộp ảnh/ghi âm; `skHand` không làm mờ thanh tab; `ls-saveall`/`rm-saveall` khi mọi từ đã có trong bộ thẻ thì khóa nút, hiện "Saved ✓" (tim không đầy giả); nút `ai-card` đổi thành "Add flashcard".
+   - Test: `tests/transitions.test.js` (mới). QA đạt (đọc code, 70/70 file test); chưa xem trên trình duyệt thật.

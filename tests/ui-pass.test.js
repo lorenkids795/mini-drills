@@ -10,14 +10,14 @@ function t(name, fn) { try { fn(); pass++; out.push('PASS ' + name); } catch (e)
 const HOOKS = 'uiAsk:uiAsk,get UIA(){return UIA},renderLib:renderLib,setAsg:function(a){localAsg=a},setRoster:function(r){rosterDocs=r},get HWA(){return HWA},tabsFor:tabsFor,renderAdmin:renderAdmin,get AD(){return AD},settingsHTML:settingsHTML,correctedBlockHTML:correctedBlockHTML,aiHTML:aiHTML';
 const now = Date.now(), DAY = 864e5;
 
-t('confirm box: alertdialog with title, text and two clear buttons; Cancel / Esc do nothing; "type DELETE" is checked', () => {
+t('confirm box: alertdialog with title, text and two clear buttons; Cancel / Esc do nothing; every action is held, a box that only informs is not', () => {
   const B = boot({ hooks: HOOKS }); let done = 0;
   B.T.uiAsk({ title: 'Remove it?', text: 'Cannot be undone.', ok: 'Remove', danger: true, onOk: () => { done++; } });
-  const h = B.el('uiDlg').innerHTML; assert.ok(/role="alertdialog" aria-modal="true" aria-labelledby="uiDT" aria-describedby="uiDD"/.test(h) && h.includes('>Remove it?<') && /class="btn bad" type="button" data-act="ui-ok">Remove</.test(h) && /data-act="ui-cancel">Cancel</.test(h));
+  const h = B.el('uiDlg').innerHTML; assert.ok(/role="alertdialog" aria-modal="true" aria-labelledby="uiDT" aria-describedby="uiDD"/.test(h) && h.includes('>Remove it?<') && /class="btn bad hold" type="button" data-act="ui-ok">Hold to remove</.test(h) && /data-act="ui-cancel">Cancel</.test(h));
   B.cancel(); assert.ok(!done && !B.asking());
-  B.T.uiAsk({ title: 'Delete class?', ok: 'Delete class', danger: true, must: 'DELETE', onOk: () => { done++; } });
-  B.el('uiIn').value = 'delete'; B.ok(); assert.ok(!done && /Type DELETE exactly/.test(B.el('uiErr').textContent), 'wrong word refused');
-  B.el('uiIn').value = 'DELETE'; B.ok(); assert.ok(done === 1 && !B.asking());
+  B.T.uiAsk({ title: 'Send it?', ok: 'Submit', onOk: () => { done++; } });
+  assert.ok(/class="btn pri hold" type="button" data-act="ui-ok">Hold to submit</.test(B.el('uiDlg').innerHTML)); B.ok(); assert.ok(done === 1 && !B.asking());
+  B.T.uiAsk({ title: 'Class link', ok: 'OK' }); assert.ok(/class="btn pri" type="button" data-act="ui-ok">OK</.test(B.el('uiDlg').innerHTML), 'information only: no hold'); B.ok();
 });
 t('browser dialogs only where the browser must answer at once (unsaved recording, sign out with unsaved work, Admin fallback)', () => {
   const code = html.replace(/\/\*[\s\S]*?\*\//g, '').replace(/:!confirm\(/g, ':FALLBACK('); // comments and the no-button fallbacks do not count

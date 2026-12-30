@@ -166,7 +166,7 @@ async function openEx(page, exId) {
     await page.click('#submit'); await page.waitForTimeout(600);
     const ask = await page.locator('#uiDlg').textContent().catch(() => '');
     rec('Tester', 'blank answers: warning before submit', 'Submit with 2 blank answers? … Submitted · Incomplete', clean(ask).slice(0, 160), /Submit with 2 blank answers/.test(ask) && /Incomplete/.test(ask));
-    await page.click('#uiDlg [data-act="ui-ok"]'); await page.waitForTimeout(2500);
+    await page.click('#uiDlg [data-act="ui-ok"]', { delay: 2300 }); await page.waitForTimeout(2500);
     let res = await page.locator('#result').textContent();
     rec('Tester', '3/5 answered → Submitted · Incomplete (3/5), and Passed / Not passed shown apart', 'Submitted · Incomplete (3/5 answered) + Not passed', clean(res).slice(0, 200), /Submitted · Incomplete \(3\/5 answered\)/.test(res) && /Not passed/.test(res), await shot(page, 'tester-r5-incomplete'));
     await page.reload({ waitUntil: 'load' }); await page.waitForTimeout(3000); await tab(page, 'library'); home = await page.locator('#libBody').textContent();
@@ -309,7 +309,7 @@ async function openEx(page, exId) {
     if (await lateCard.locator('[data-act="needtime"]').count()) {
       await lateCard.locator('[data-act="needtime"]').click(); await page.waitForTimeout(600);
       const wk = lateCard.locator('[data-act="pass-ask"][data-kind="week"]:not([disabled])');
-      if (await wk.count()) { await wk.click(); await page.waitForTimeout(400); await page.click('[data-act="pass-use"]'); await page.waitForTimeout(2500); passNote = 'week pass used now'; }
+      if (await wk.count()) { await wk.click(); await page.waitForTimeout(400); await page.click('[data-act="pass-use"]', { delay: 1200 }); await page.waitForTimeout(2500); passNote = 'week pass used now'; }
       else passNote = 'no week pass left this month';
     } else passNote = 'pass already on this homework (earlier run)';
     await page.click('[data-act="nav"][data-asg="qa_hw_late"][data-ex="c_qa_r5"]').catch(() => {}); await page.waitForTimeout(1200);
@@ -340,7 +340,7 @@ async function openEx(page, exId) {
     await login(page, 'stg.student@example.test', PW['stg.student@example.test']); await envGate(page, 'student submission');
     const home = await page.locator('#libBody').textContent();
     rec('Student', 'sees STG-A homework only (no tester / class Test homework)', 'STG-A QA homework, no "(tester)"', clean(home).slice(0, 160), /STAGING\/QA this week \(STG-A\)/.test(home) && !/\(tester\)/.test(home), await shot(page, 'student-home'));
-    await openEx(page, 'c_qa_r5'); await answer(page, EX.qa_r5, 3, [3, 4]); await page.click('#submit'); await page.waitForTimeout(500); await page.click('#uiDlg [data-act="ui-ok"]').catch(() => {}); await page.waitForTimeout(2500);
+    await openEx(page, 'c_qa_r5'); await answer(page, EX.qa_r5, 3, [3, 4]); await page.click('#submit'); await page.waitForTimeout(500); await page.click('#uiDlg [data-act="ui-ok"]', { delay: 2300 }).catch(() => {}); await page.waitForTimeout(2500);
     const other = await api(page, 'hwa/data', { days: 60 }); rec('Student', 'a student cannot open the assistant API', '403', other.status, other.status === 403);
     await ctx.close();
   }
@@ -407,7 +407,7 @@ async function openEx(page, exId) {
     const em = fx.d.email, sl = em.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     const { ctx, page } = await newCtx(b); await login(page, em, fx.d.password); await envGate(page, 'fresh student work');
     await openEx(page, 'c_qa_r5'); await answer(page, EX.qa_r5, 3, [3, 4]); await page.click('#submit'); await page.waitForTimeout(600);
-    await page.click('#uiDlg [data-act="ui-ok"]'); await page.waitForTimeout(2500);
+    await page.click('#uiDlg [data-act="ui-ok"]', { delay: 2300 }); await page.waitForTimeout(2500);
     await page.reload({ waitUntil: 'load' }); await page.waitForFunction(() => !!(window.MD_USER && window.MD_USER.email), null, { timeout: 30000 }); await page.waitForTimeout(3000); await tab(page, 'library');
     const home = clean(await page.locator('#libBody').textContent());
     rec('Fresh student', 'after reload: still Incomplete 3/5, not silently complete', 'Incomplete · 3/5 answered', (home.match(/Incomplete · \d\/\d answered/) || ['not found'])[0], /Incomplete · 3\/5 answered/.test(home), await shot(page, 'fresh-after-reload'));

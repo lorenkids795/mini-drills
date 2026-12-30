@@ -198,20 +198,20 @@ const kicks = (B) => B.W.calls.filter((c) => /\/api\/admin\/kick$/.test(c.url));
     const B = cls(); B.T.setU({ name: 'T', email: 't@x.com', role: 'teacher', adm: false, cls: '' }); B.press({ act: 'cls-set', cls: '17h' }); const v = B.el('v-asg').innerHTML;
     assert.ok(!v.includes('id="csStatus"') && !v.includes('data-act="cs-del"'));
   });
-  await t('Delete class: type DELETE → kicks each non-tester student one by one, then admin/classdel', async () => {
-    const B = cls({ answer: 'DELETE' }); B.W.reply = (u) => (/classdel$/.test(u) ? { status: 200, body: { ok: true, assignments: 2, remaining: 1 } } : { status: 200, body: { ok: true, role: 'student' } });
-    B.press({ act: 'cls-set', cls: '17h' }); B.W.calls.length = 0; B.press({ act: 'cs-del' }); assert.ok(/Delete the class/.test(B.asking())); B.el('uiIn').value = 'DELETE'; B.ok(); await B.flush(); await B.flush();
+  await t('Delete class: hold to delete → kicks each non-tester student one by one, then admin/classdel', async () => {
+    const B = cls(); B.W.reply = (u) => (/classdel$/.test(u) ? { status: 200, body: { ok: true, assignments: 2, remaining: 1 } } : { status: 200, body: { ok: true, role: 'student' } });
+    B.press({ act: 'cls-set', cls: '17h' }); B.W.calls.length = 0; B.press({ act: 'cs-del' }); assert.ok(/Delete the class/.test(B.asking())); assert.ok(/data-hold="2000"[^>]*>Hold to delete class</.test(B.el('uiDlg').innerHTML)); B.ok(); await B.flush(); await B.flush();
     const seq = B.W.calls.map((c) => c.url.replace('/api/', '') + (c.opt && c.opt.body ? ' ' + JSON.parse(c.opt.body).email || '' : ''));
     assert.deepStrictEqual(B.W.calls.map((c) => c.url), ['/api/admin/kick', '/api/admin/kick', '/api/admin/classdel'], seq.join(' | '));
     assert.deepStrictEqual(B.W.calls.slice(0, 2).map((c) => JSON.parse(c.opt.body).email), ['a@x.com', 'b@x.com']); assert.strictEqual(JSON.parse(B.W.calls[2].opt.body).cls, '17h');
     assert.ok(/deleted: 2 student\(s\) kicked, 2 assignment/.test(B.toast()), B.toast()); assert.strictEqual(B.T.AG.cur, null);
   });
-  await t('Delete class: anything but DELETE (or Cancel) sends nothing', async () => {
-    for (const ans of ['delete', false]) { const B = cls({ answer: ans }); B.press({ act: 'cls-set', cls: '17h' }); B.W.calls.length = 0; B.press({ act: 'cs-del' }); await B.flush(); assert.strictEqual(B.W.calls.length, 0, String(ans)); }
+  await t('Delete class: Cancel sends nothing', async () => {
+    const B = cls(); B.press({ act: 'cls-set', cls: '17h' }); B.W.calls.length = 0; B.press({ act: 'cs-del' }); B.cancel(); await B.flush(); assert.strictEqual(B.W.calls.length, 0); assert.strictEqual(B.asking(), '');
   });
   await t('Delete class: a failed kick stops and says how far it got', async () => {
-    const B = cls({ answer: 'DELETE' }); let n = 0; B.W.reply = () => (++n === 2 ? { status: 500, body: { error: 'KV busy.' } } : { status: 200, body: { ok: true } });
-    B.press({ act: 'cls-set', cls: '17h' }); B.W.calls.length = 0; B.press({ act: 'cs-del' }); assert.ok(/Delete the class/.test(B.asking())); B.el('uiIn').value = 'DELETE'; B.ok(); await B.flush(); await B.flush();
+    const B = cls(); let n = 0; B.W.reply = () => (++n === 2 ? { status: 500, body: { error: 'KV busy.' } } : { status: 200, body: { ok: true } });
+    B.press({ act: 'cls-set', cls: '17h' }); B.W.calls.length = 0; B.press({ act: 'cs-del' }); assert.ok(/Delete the class/.test(B.asking())); assert.ok(/data-hold="2000"[^>]*>Hold to delete class</.test(B.el('uiDlg').innerHTML)); B.ok(); await B.flush(); await B.flush();
     assert.ok(!B.W.calls.some((c) => /classdel$/.test(c.url))); assert.ok(/Stopped: KV busy\. 1 of 2/.test(B.el('csDelMsg').textContent), B.el('csDelMsg').textContent);
   });
   await t('Live Avatar Preview: "Remove frame" next to Reset only when a frame exists; removing clears it', () => {
