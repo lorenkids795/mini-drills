@@ -771,3 +771,11 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - Library là mục riêng trên menu (biến `LIBV`, `TAB` giữ nguyên `library`/`books`); nút quay lại đưa về đúng nơi đã mở bài (`crumbs`, `onHome`).
    - Learning Materials ẩn với học sinh khi không có bài mở được (`lmOn`, `libTabsHTML`, `lmVisible`); tester và nhân viên vẫn thấy. Lưu ý: `lmSkillLocked` đang khóa cả 4 kỹ năng, nên bài đã xuất bản cũng chưa hiện với học sinh thường.
    - Test: `tests/redesign-3.test.js` (mới).
+
+149. **Thiết kế lại đợt 4: màn giáo viên, Homework Assistant, Library bìa sách (31/12/2026)** (`APP_VERSION` `2026-12-31f`; không đổi server, rules, schema). Spec: `docs/specs/2026-12-31-redesign-lat4.md`. Kết quả QA: đạt (74/74 file test; Chrome headless 390 và 1280: bấm liên tiếp, mạng chậm, Library 4 vai, 15 màu bìa ≥ 4,59:1; Homework Assistant chỉ dữ liệu giả; chưa thử máy thật).
+   - Lớp (`classCard`, `asgRow`, `asgOweHTML`, `shownAsg`): thẻ hiện bài vừa đóng trong 14 ngày, kèm số người còn thiếu và nút chép danh sách.
+   - Chấm bài (`wModalHTML`, `spModalHTML`, `modalHTML`, `mkFootHTML`, `wcCardsHTML`): band và nhận xét lên đầu; nhận xét từng câu ghi là Private; nút Save rồi Next submission; chống bấm liên tiếp. Lần chấm đầu mà trống thì không lưu (trước đây tính là đã chấm).
+   - Chip đếm bài chờ ở tab Marking (`mkTodo`, `tabsCount`), mặc định lọc "To mark".
+   - Dashboard (`renderDash`) và Homework Assistant (`hwaReport`): báo cáo mặc định mở ở bài còn người thiếu.
+   - Library (`bookCoverHTML`): mọi vai dùng bìa sách; học sinh và giáo viên chỉ thấy cuốn có bài, Admin vẫn thấy cuốn trống; tiến độ học sinh hiện trên bìa.
+   - Test: `tests/redesign-4.test.js` (mới).

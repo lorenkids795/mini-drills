@@ -31,7 +31,7 @@ Hàm thêm ở đợt 122 (xem CHANGELOG 122):
 |---|---|---|---|---|
 | Helpers (không có marker) | 1860–1879 | idTok, authHdr, safeImg, safeColor, esc, lsGet/lsSet, pad, fmtD, monthKey, fmtT | CFG, $, $$, MONTHS | |
 | Weeks and deadlines | 1880 | weekStartDate, iso, fromISO, dueOf, thisWk, shiftWk, fmtDue | | |
-| Library data | 1894 | exName, exOf, qOf, tagOf, exSub | BOOKS, TESTS, SKILLS, LIBMAP, EXS, customEx, SAMPLE_IDS | |
+| Library data | 1894 | exName, exOf, qOf, tagOf, exSub, bookCoverHTML (bìa sách, 149) | BOOKS, TESTS, SKILLS, LIBMAP, EXS, customEx, SAMPLE_IDS | |
 | Extra practice | 1976 | xKey, xCats, catName, testsOf, tName, bookOf, exIds, locOf, rebuildCustom, exJSON | XTRA, LIB_HIDE | |
 | Roster | 2029 | allRoster, meFromToken, findUser, classCfg, joinNew, joinLink, coverImgHTML, clsStatus, acctMap, liveEmails, myCls, clsOk | CLS, rosterDocs, classDocs, JOIN_RE | |
 | State | 2107 | setStatus | dbh, U, F, realAttempts | |
@@ -51,8 +51,8 @@ Hàm thêm ở đợt 122 (xem CHANGELOG 122):
 | Writing/Speaking + biểu đồ T1 | 3763–4197 | chartHTML, chLineHTML, writingTask, marksHTML, correctedHTML, fxPopOpen, aiHTML, aiRun, renderWriting, submitWriting, renderSpeaking, submitSpeaking, renderSubmittedWriting | AIR, WNEW, WVER, CH_EXAMPLE | fx-tip, cx-copy, ai-card, ai-retry, w-new, w-view, sub-w, sub-s, sp-new |
 | Teacher dashboard | 4198 | dRing, dCard, dLine, dRank, renderDash | DRC | dtab, stu |
 | Assignments (teacher) | 4319 | pickBooks, treeHTML, agCollect, openForm, formHTML, hwRows, hwSubCell, hwCompCell, dlAssignable | AG, MKI | pk-*, ax-add/rm, asg-cancel, save-asg |
-| Attempts loaded by need + Classes | 4419 | attMerge, attNeed, attCapHTML, hwMatrixHTML, classCard, saveClass, saveDoc, asgOweHTML, ceHTML, settingsHTML, clsDelete, renderAsg, saveAsg | ATT, CE | att-older, asg-open/edit, cls-*, ce-*, cs-* |
-| Marking | 4604 | gradeOf, subsAll, mkCls, showFb, mkSheet, mkAct | CRIT | mk-word, mk-close, fb-close |
+| Attempts loaded by need + Classes | 4419 | attMerge, attNeed, attCapHTML, hwMatrixHTML, classCard, shownAsg (149), saveClass, saveDoc, asgOweHTML, ceHTML, settingsHTML, clsDelete, renderAsg, saveAsg | ATT, CE | att-older, asg-open/edit, cls-*, ce-*, cs-* |
+| Marking | 4604 | gradeOf, subsAll, mkCls, showFb, mkSheet, mkAct, mkTodo, tabsCount (chip đếm, 149), mkFootHTML (nút Save/Next, 149) | CRIT | mk-word, mk-close, fb-close |
 | Speaking marking v4 | 4687 | spInit, spAuto, spOverall, spModalHTML, spDraw, spAct, spGrade | SP_RB, SPG | sp-*, save-grade |
 | Writing marking | 4811 | wcInit, wcSel, wcDraw, wcAct, wModalHTML, modalHTML, mkList, renderMark, saveGrade | MK_TST, MK (`MK.dirty` cờ chưa lưu) | wc-*, stk-*, mclose, mk-filter, mk-next |
 | Roster (CSV) | 4978 | parseCSV, importCSV (hỏi trước khi bỏ người không có trong CSV), rosterStudents, renderRoster | | |

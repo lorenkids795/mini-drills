@@ -61,7 +61,7 @@ t('T1 a typed note (writing, read-aloud, speaking) makes backdrop, Close and Esc
 t('T1 marked words and link count as changes; a saved grade is clean again', async () => {
   const x = await marking(); x.open('r'); x.B.T.MK.pw = 1; x.B.press({ act: 'mk-set', t: '1' }); assert.ok(x.B.T.mkDirty());
   x.open('r'); assert.ok(!x.B.T.mkDirty()); x.type('mkLink', 'https://vocaroo.com/zz'); assert.ok(x.B.T.mkDirty());
-  x.B.el('mkLink').value = ''; x.B.press({ act: 'save-grade' }); assert.ok(x.B.T.mkDirty(), 'still unsaved while waiting');
+  x.B.el('mkLink').value = ''; x.type('mkFb', 'Good'); x.B.press({ act: 'save-grade' }); /* a note: a blank first save is refused */ assert.ok(x.B.T.mkDirty(), 'still unsaved while waiting');
   await answerAll(x, 'ok'); assert.ok(!x.B.T.mkDirty());
   assert.ok(/beforeunload',function\(e\)\{if\(!OUT&&MK\.open&&mkDirty\(\)\)/.test(html));
 });
@@ -185,7 +185,7 @@ t('T7 "To mark" counts down and "Next unmarked" opens the next one without closi
   x.open('w'); assert.ok(!/data-act="mk-next"/.test(v()));
   const seen = [B.T.MK.sel];
   for (let n = 2; n >= 0; n--) {
-    B.press({ act: 'save-grade' }); await answerAll(x, 'ok');
+    x.type('mkFb', 'Good'); B.press({ act: 'save-grade' }); await answerAll(x, 'ok');
     const d = x.F.L.attempts;
     const docs = [SUB('w', 'w1', { text: 'One two three four.' }), SUB('r', 'ra1', { link: 'https://vocaroo.com/abc' }), SUB('s', 's1', { link: 'https://vocaroo.com/abd' })].map((a) => (seen.indexOf(a.id) >= 0 ? Object.assign(a, { grade: { overall: 6, scores: [6, 6, 6, 6] } }) : a));
     d.ok(docs); if (x.F.L['attempts:subs']) x.F.L['attempts:subs'].ok(docs); B.press({ act: 'mk-filter', v: 'todo' });

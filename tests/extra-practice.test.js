@@ -52,7 +52,7 @@ t('Create: choose Extra practice, add a new category, add an exercise → saved 
 t('Create: switching back to a book returns to Test 1 and slots; no category without a name', () => {
   const B = boot({ hooks: HOOKS }); B.T.setCustom(DOCS); B.T.showTab('create');
   B.change({ id: 'cBook', value: 'xtra' }); B.el('cpXCat').value = ' !!! '; B.press({ act: 'cp-xcat' }); assert.ok(/category name/.test(B.toast()));
-  B.change({ id: 'cBook', value: 'cam14' }); assert.strictEqual(B.T.CP.test, 't1'); assert.strictEqual(B.el('cpSlotH').textContent, 'Pick a free slot');
+  B.change({ id: 'cBook', value: 'cam14' }); assert.strictEqual(B.T.CP.test, 't1'); assert.strictEqual(B.el('cpSlotH').textContent, 'Pick a slot');
 });
 t('× next to a category: an empty new one goes at once; one with exercises asks (hold to delete) and deletes them; Dictation blocks it', () => {
   const B = boot({ hooks: HOOKS }); B.T.setCustom(DOCS); B.T.showTab('create'); B.T.CP.skill = 'reading'; B.change({ id: 'cBook', value: 'xtra' });

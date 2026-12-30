@@ -1,6 +1,6 @@
 // Staging QA fixture (11/2026): real STAGING/QA exercises a learner can open and submit (Cam 21 · Test 4, staging Firestore only),
 // assignments for the tester (class Test) and STG-A; dry run; never overwrites records not made by the fixture; refused off staging.
-// Also: Marking says "Submitted" (not "Done") before marking; the assistant shows partial progress of mixed homework.
+// Also: Marking says "To mark" (not "Done") before marking; the assistant shows partial progress of mixed homework.
 // Real server + real app code, in-memory Firestore / KV. No network. Run: node tests/staging-qa.test.js
 'use strict';
 const assert = require('assert'), fs = require('fs'), path = require('path'), vm = require('vm');
@@ -62,9 +62,9 @@ const run = async (S, op) => JSON.parse((await S.T.adminStaging(env(), { op })).
     assert.ok(/STAGING\/QA this week \(tester\)/.test(h) && /STAGING\/QA · Reading · 10 questions/.test(h) && /STAGING\/QA overdue/.test(h) && !/STG-A/.test(h), 'tester sees only class Test homework');
     const q = B.T.qHTML(B.T.exOf('c_qa_r10')); assert.strictEqual((q.match(/class="qn"/g) || []).length, 10);
   });
-  await t('Marking: an unmarked submission says "Submitted", never "Done"', () => {
+  await t('Marking: an unmarked submission says "To mark", never "Done"', () => {
     const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-    assert.ok(/'<span class="pill pend" title="Waiting for the teacher to mark it">Submitted<\/span>'/.test(html) && !/<span class="pill">Done<\/span>/.test(html));
+    assert.ok(/'<span class="pill pend" title="Waiting for the teacher to mark it">To mark<\/span>'/.test(html) && !/<span class="pill">Done<\/span>/.test(html));
   });
   await t('assistant: partial progress of mixed homework is shown ("1/2 parts done · missing: external task"), never as complete', () => {
     const B = boot({ hooks: 'hwaPart:hwaPart' });

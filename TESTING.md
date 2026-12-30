@@ -935,3 +935,12 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 - [ ] Home không có sách; hết bài / học sinh mới thấy "You are all caught up" và nút "Practise in Library"; mạng chậm chỉ thấy "Loading…", mất mạng có "Try again".
 - [ ] Bấm "I need more time" rồi chọn thẻ: ở bước xác nhận chỉ một nút xanh đặc. Học sinh thường không thấy tab Learning Materials, tester thấy.
 - [ ] Giáo viên, Admin: menu và Library như cũ.
+
+## Thiết kế lại đợt 4 (màn giáo viên + Homework Assistant), app 2026-12-31f
+- [ ] Marking: chọn đủ band, Save, Next submission; bấm đúp "Next submission" và "Save grade" trên điện thoại: bài sau KHÔNG bị lưu, hộp không tự nhảy bài.
+- [ ] Sửa sau khi lưu (nhận xét, band, sticker, ghi âm) thì nút về lại Save; tắt mạng rồi Save: báo lỗi, đóng hộp thì được hỏi.
+- [ ] Chip số ở menu Marking khớp "To mark (N)", đổi khi có bài mới và sau khi chấm.
+- [ ] "Copy missing list" (thẻ lớp, Dashboard) dán ra đúng người thiếu; thử cả trình duyệt chặn clipboard.
+- [ ] Đăng nhập tài khoản Homework Assistant thật: thẻ Missing / To follow up, Open reminder, copy báo cáo (mới chỉ thử bằng dữ liệu giả).
+- [ ] Bài chưa chấm, để trống, bấm Save (Writing, Speaking, Read aloud): không lưu, báo "Add a band or a comment first."; bài đã chấm vẫn sửa được.
+- [ ] Library học sinh / tester / giáo viên chỉ thấy bìa sách có bài (Admin thấy cả bìa trống); học sinh thấy "% done"; mở cuốn, vào bài rồi quay lại đúng test.

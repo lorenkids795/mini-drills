@@ -213,18 +213,11 @@ body.lg .shell{margin-top:0}
 .sechead h2{font-size:var(--fs-lg)}
 .pad>.sechead h2{font-size:var(--fs-xl)} /* page titles: one step above the logo and the block titles */
 .sechead .meta{font-size:var(--fs-body);color:var(--muted)}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.tile{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-sm);padding:14px;text-align:left;display:flex;flex-direction:column;gap:10px;min-width:0}
-.tile:hover{border-color:var(--muted)}
-.tile b{font-size:var(--fs-md)}
-.tile small{color:var(--muted);font-size:var(--fs-xs);display:block}
-.tile.empty{opacity:.65}
 .prog{height:6px;border-radius:var(--r-xs);background:var(--line);overflow:hidden}
 .prog i{display:block;height:100%;background:var(--accent)}
 .prog.done i{background:var(--good)}
 .lrows{display:flex;flex-direction:column;border-top:1px solid var(--line)}
 .lrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,170px);gap:6px 20px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;padding:.85rem .5rem}
-.tile.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.tile.e{background:transparent;border-style:dashed}.tile.e b{color:var(--muted)}
 .lpanel{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-4);box-shadow:var(--sh-1),var(--edge)}
 .lts{display:flex;flex-direction:column;gap:10px;margin-top:12px}
 .ltc{border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--surface);transition:border-color .2s}
@@ -254,7 +247,7 @@ body.lg .shell{margin-top:0}
 .lpv.done{color:var(--good)}
 .lsn .act{display:flex;gap:2px;padding-right:8px}.lsn .act .ib{padding:8px}.lsn .act .ib:disabled{opacity:.35;cursor:default}
 .lnone{text-align:center;color:var(--muted);font-size:var(--fs-sm);padding:22px 8px;border:1px dashed var(--line);border-radius:var(--r-md)}
-@media (max-width:520px){.ltbar{width:60px}.lth{padding:12px;gap:10px}.lth .t{font-size:var(--fs-md)}.ltb{padding:0 10px 12px}.lsnb{gap:10px;padding:10px}.lico{width:32px;height:32px}.ltabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;overflow:visible}.ltab{padding:8px 2px;font-size:var(--fs-sm);overflow:hidden;text-overflow:ellipsis}.lsnb .n{font-size:var(--fs-sm)}.lsnb .d{font-size:.72rem}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lpv{min-width:36px;font-size:var(--fs-sm)}.lsn .act .ib{padding:6px}}.lpanel h3{font-size:1.05rem;margin-bottom:6px}
+@media (max-width:520px){.ltbar{width:60px}.lth{padding:12px;gap:10px}.lth .t{font-size:var(--fs-md)}.ltb{padding:0 10px 12px}.lsnb{gap:10px;padding:10px}.lico{width:32px;height:32px}.ltabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;overflow:visible}.ltab{padding:8px 2px;font-size:var(--fs-sm);overflow:hidden;text-overflow:ellipsis}.lsnb .n{font-size:var(--fs-sm)}.lsnb .d{font-size:.72rem}.lpv{min-width:36px;font-size:var(--fs-sm)}.lsn .act .ib{padding:6px}}.lpanel h3{font-size:1.05rem;margin-bottom:6px}
 .libtabs{margin:6px 0 18px}
 .lmwrap{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 .lmwrap>*{max-width:100%}.lmshell,.lmempty{width:100%}
@@ -391,13 +384,16 @@ body.lg .shell{margin-top:0}
 .u0draft{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
 @media (max-width:640px){.u0notes{grid-template-columns:1fr}.u0grow{grid-template-columns:1fr}}
 .covers{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:14px}
-.bk{position:relative;aspect-ratio:3/4;border:0;border-radius:var(--r-sm) 14px 14px 6px;padding:14px 12px 12px 20px;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px;overflow:hidden;text-align:left;font:inherit;cursor:pointer;background:linear-gradient(145deg,hsl(var(--h) 65% 52%),hsl(var(--h) 65% 36%));box-shadow:0 4px 12px rgba(0,0,0,.14)}
+.bk{position:relative;aspect-ratio:3/4;border:0;border-radius:var(--r-sm) 14px 14px 6px;padding:14px 12px 12px 20px;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:10px;overflow:hidden;text-align:left;font:inherit;cursor:pointer;background:linear-gradient(145deg,hsl(var(--h) 65% var(--l,46%)),hsl(var(--h) 65% calc(var(--l,46%) - 12%)));box-shadow:0 4px 12px rgba(0,0,0,.14)}
 .bk::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:rgba(0,0,0,.22)}
 @media (prefers-reduced-motion:no-preference){.bk{transition:transform .15s}.bk:hover{transform:translateY(-3px)}}
-.bk small{font-size:.58rem;letter-spacing:.12em;opacity:.88;font-weight:600}.bk b{font-size:2.6rem;line-height:1;font-weight:700}
-.bk .bkn{font-size:var(--fs-xs);background:rgba(255,255,255,.22);padding:3px 9px;border-radius:var(--r-pill);font-weight:600}
+.bk small{font-size:.58rem;letter-spacing:.12em;opacity:1;font-weight:600}.bk b{font-size:2.6rem;line-height:1;font-weight:700}
+.bk .bkn{font-size:var(--fs-xs);background:rgba(0,0,0,.3);padding:3px 9px;border-radius:var(--r-pill);font-weight:600}
 .bk.e{background:var(--line);color:var(--muted);box-shadow:none}.bk.e::before{background:rgba(0,0,0,.07)}.bk.e .bkn{background:var(--surface)}
 .bk.sel{outline:3px solid var(--accent);outline-offset:3px}
+.bk.pg{gap:var(--sp-2);padding-top:var(--sp-2);padding-bottom:var(--sp-2)}.bk.pg small{letter-spacing:.04em}.bk.pg b{font-size:2rem}
+.bkp{display:flex;flex-direction:column;gap:var(--sp-1);align-self:stretch;background:rgba(0,0,0,.58);color:#fff;border-radius:var(--r-sm);padding:var(--sp-1) var(--sp-2);font-size:var(--fs-xs);font-weight:600;line-height:var(--lh-tight)}
+.bkbar{display:block;height:4px;border-radius:var(--r-pill);background:rgba(255,255,255,.3);overflow:hidden}.bkbar i{display:block;height:100%;background:#fff}
 @media (max-width:520px){.covers{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.bk{padding:10px 8px 10px 16px;gap:6px}.bk b{font-size:1.9rem}.bk small{font-size:.5rem}.bk .bkn{font-size:.62rem;padding:2px 6px}}
 .lrow.open{background:var(--bg)}
 .xed .xf{border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 10px;margin:8px 0;background:var(--surface)}.xed .xf .xf{background:var(--bg)}
@@ -505,6 +501,10 @@ body.lg .shell{margin-top:0}
 
 .filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;padding-block:18px 8px}
 .filters .field select{min-width:8.5rem}
+.fmore{display:none}
+@media (max-width:640px){.filters .fmore{display:inline-flex;align-items:center}.filters:not(.open) .fx{display:none}}
+.todos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--sp-3);margin:var(--sp-4) 0}
+.todocard{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-4);box-shadow:var(--sh-1),var(--edge)}.todocard b{font-size:var(--fs-2xl)}.todocard span{flex:1 1 auto}
 .filters label.ck{display:flex;gap:8px;align-items:center;font-size:var(--fs-sm);color:var(--muted);padding-bottom:.55rem}
 .filters input[type=checkbox]{accent-color:var(--accent)}
 .subtabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:var(--sp-2) 0 var(--sp-4);min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
@@ -561,11 +561,12 @@ td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:now
 .cprdy{color:var(--ok);font-weight:600}
 body.cppvlock{overflow:hidden}
 @media (max-width:640px){.cpPv{padding:0}.cpPvBox{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:none;border-radius:0;border:0}.cpPvHd{padding:var(--sp-4)}.cpPvBody{padding:var(--sp-4)}.cpPvFt{padding:var(--sp-4)}}
-/* Create › Pick a free slot (Book select + Test 1-4 + one row of Part / Passage / Task slots) */
+/* Create › Pick a slot (Book select + Test 1-4 + one row of Part / Passage / Task slots) */
 .cpslot{background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-lg);padding:16px;margin-top:6px}
 .cpslot h3{margin:0 0 12px}
 .cptests{display:flex;gap:8px;flex-wrap:wrap}
 .cptp{min-height:44px;padding:10px 16px;font:inherit;font-size:14px;font-weight:500;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);color:var(--ink);cursor:pointer}
+.cpsb.f{background:var(--bg)}
 .cptp.on,.cpsb.on{border-color:var(--accent);background:var(--hl-soft);color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent);font-weight:600}
 .cpsl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
 .cpsb{border:1.5px solid var(--line);border-radius:var(--r-md);padding:12px;background:var(--surface);color:var(--ink);text-align:left;font:inherit;cursor:pointer;min-width:0}
@@ -642,6 +643,9 @@ button.lsstep{background:none;font:inherit;font-size:var(--fs-sm);cursor:pointer
 .pill.pend{border-color:var(--warn);color:var(--warn)}
 .pill.ok{border-color:var(--good);color:var(--good)}
 .note-foot{margin-top:28px;font-size:var(--fs-sm);color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+.side .tabs button{position:relative}
+.pill.ncount{position:absolute;top:2px;left:30px;min-width:20px;height:20px;padding:0 5px;border:0;justify-content:center;background:var(--accent);color:var(--accent-ink);font:700 var(--fs-xs)/20px var(--font);text-align:center}
+button.hwa-num{font:inherit;color:var(--ink);text-align:left;cursor:pointer}button.hwa-num:hover{border-color:var(--accent)}button.hwa-num small::after{content:" →"}
 .btn.done{background:var(--done);border-color:var(--done);color:var(--done-ink)}
 .btn.more{background:var(--more);border-color:var(--more);color:var(--more-ink)}
 .hwact{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
@@ -793,6 +797,7 @@ body.locked #who,body.locked .crumbs{visibility:hidden}
 .cfoot{display:block;padding:12px 14px;font-size:var(--fs-sm);color:var(--muted);min-height:64px}
 .cgear{position:absolute;right:8px;top:8px;border:1px solid rgba(255,255,255,.7);background:rgba(10,15,30,.5);color:#fff;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;cursor:pointer}
 .cset{display:grid;gap:22px;max-width:760px;margin-top:14px}
+.ccard>.asgowe{margin:0;padding:0 14px 12px}
 .cset .ccard{max-width:280px}
 .srow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:.5rem 0;border-bottom:1px solid var(--line);font-size:var(--fs-body)}
 .admade{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3)}.admade input{min-width:0;flex:1 1 160px;max-width:260px;min-height:44px;padding:0 var(--sp-2);border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface);color:var(--ink)}.admade .iconbtn{margin-left:auto;min-width:44px;min-height:44px}
@@ -1240,7 +1245,8 @@ mark.rmhl.y{background:var(--mk-y)}mark.rmhl.g{background:var(--mk-g)}mark.rmhl.
 .wcmx .s{font-size:var(--fs-sm);color:var(--muted)}
 .wcmx .sec{border:1px solid var(--line);border-radius:var(--r-md);padding:14px;min-width:0;background:var(--surface);margin-bottom:12px}
 .wcg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:12px}
-.wcr{position:sticky;top:70px} /* below the sticky student line of the box */
+.wcr{position:static}
+.wcextra>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:var(--sp-2);font-weight:600;font-size:var(--fs-sm)}
 .wchint{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:var(--fs-sm);color:var(--muted);margin:0 0 8px}
 .wclg{display:inline-flex;align-items:center;gap:6px}.wclg i{font-style:normal;font-size:.7rem;font-weight:700;border-radius:var(--r-sm);padding:1px 7px}
 .wclg .a,.wcsum .a,.wctb .a{background:var(--ta);color:var(--tal)}.wclg .c,.wcsum .c,.wctb .c{background:var(--cc);color:var(--ccl)}
@@ -1321,10 +1327,17 @@ mark.wch.act,mark.wch:focus-visible{outline:2px solid var(--accent);outline-offs
 .spmx .nr{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:14px;align-items:start}
 .spmx .nr textarea{min-height:176px;margin:0}
 .spmx .skc{display:flex;flex-direction:column;gap:6px;width:120px}.spmx .skc .btn{width:100%}.spmx .skc .stk{width:120px;height:96px}
+.mkfoot{display:inline-flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--sp-2);align-items:center}
 .spft{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 /* marking boxes (Speaking and Writing keep their own layout): the student / task line with Close stays on top and the save button stays at the bottom while the box scrolls */
 .spmx>.sechead,.wcmx>.sechead{position:sticky;top:-18px;z-index:5;background:var(--surface);margin:-18px -18px 12px;padding:14px 18px 10px;border-bottom:1px solid var(--line)}
 .spmx>.spft,.wcmx>.spft{position:sticky;bottom:-18px;z-index:5;background:var(--surface);margin:14px -18px -18px;padding:12px 18px}
+#mkModal .mbox>.sechead{position:sticky;top:-18px;z-index:5;background:var(--surface);margin:-18px -18px 12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);flex-wrap:nowrap;align-items:flex-start}
+#mkModal .mbox>.spft{position:sticky;bottom:-18px;z-index:5;background:var(--surface);margin:14px -18px -18px;padding:12px 18px}
+#mkModal .sechead>div{flex:1;min-width:0}
+#mkModal .sechead .iconbtn{width:44px;height:44px;flex:none;font-size:var(--fs-lg)}
+@media (max-width:640px){#mkModal{padding:0;place-items:stretch}#mkModal .mbox{width:100%;height:100vh;height:100dvh;max-height:none;border:0;border-radius:0}
+  #mkModal .spft{flex-wrap:wrap}#mkModal #mkMsg{flex:1 1 100%}}
 .fbsv{margin:10px 0}
 .mau{display:flex;align-items:center;gap:6px;background:var(--bg);border-radius:var(--r-pill);padding:6px 12px;font-size:var(--fs-xs);color:var(--muted);margin:4px 0 10px}
 .mab{border:0;background:none;color:var(--ink);font:inherit;font-size:var(--fs-lg);width:34px;height:34px;border-radius:50%;cursor:pointer;display:grid;place-items:center;padding:0;flex:none}
@@ -1704,10 +1717,14 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 /* Admin › Users / Teachers: toolbar, balanced table, ⋯ menu, form card (namespaced .adt / .adtool / .adform / .admenu) */
 .adtool{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:0 0 14px}.adtool .field{margin:0}.adtool .adq{flex:1 1 260px;max-width:420px}.adtool select{min-width:150px}
 .adcount{margin-left:auto;padding-bottom:10px;font-size:var(--fs-body);color:var(--muted);white-space:nowrap}
+@media (min-width:641px){.adpg{display:none}.adt.people .adtbl{table-layout:fixed}.adt.people .adtbl th.c-nm{width:30%}.adt.people .adtbl th.c-sm{width:130px}.adt.people .adtbl th.c-ac{width:64px}.adt.people td.c-sm{white-space:normal}}
+@media (max-width:640px){.adt.people td[data-l]::before{content:none}.adt.people tr{display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--sp-2)}.adt.people td.c-nm,.adt.people td.c-em{flex:1 1 100%}
+  .adgrp[aria-labelledby="adG_admin"] td[data-l="Class"],.adgrp[aria-labelledby="adG_teacher"] td[data-l="Class"],.adgrp[aria-labelledby="adG_assistant"] td[data-l="Class"]{display:none}}
 .adtbl{width:100%;border-collapse:collapse}.adtbl th{text-align:left;font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line)}
 .adtbl td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle;line-height:1.4}.adtbl tbody tr:last-child td{border-bottom:0}
 .adgrp{margin:0 0 18px}.adgh{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:var(--fs-md)}.adgn{font-size:var(--fs-sm);font-weight:600;color:var(--muted);font-family:var(--mono)}
 .adtbl .c-nm{min-width:150px}.adtbl .c-em{font-size:var(--fs-sm);overflow-wrap:anywhere;min-width:180px}.adtbl .c-sm{width:1%;white-space:nowrap}.adtbl .c-ac{width:1%;text-align:right;white-space:nowrap}
+.adtbl th.c-em{font-size:var(--fs-xs)}
 .admt{width:40px;height:40px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--r-md);color:var(--muted)}.admt:hover,.admt[aria-expanded="true"]{color:var(--ink);background:var(--line)}
 .adprot{font-size:var(--fs-sm)}
 .admenu{position:fixed;z-index:80;min-width:190px;padding:6px;background:var(--elev);border:1px solid var(--line-strong);border-radius:var(--r-md);box-shadow:var(--elev-shadow,0 10px 28px rgba(15,20,40,.16));display:flex;flex-direction:column}
@@ -1762,9 +1779,8 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .top{position:relative}
 .top::after{content:"";position:absolute;left:0;bottom:-1px;width:200px;height:2px;border-radius:var(--r-pill);background:linear-gradient(90deg,var(--sk-l),var(--sk-w),var(--sk-p),var(--sk-s),transparent)}
 /* resting cards */
-.hw,.lucard,.hwcard,.dcard,.rs,.strip,.ens,.tile,.alist,.ltc{box-shadow:var(--sh-1),var(--edge)}
-.tile.e{box-shadow:none}
-.lucard.cur,.tile.sel,.ens.on{box-shadow:0 0 0 1px var(--accent),var(--sh-1)}
+.hw,.lucard,.hwcard,.dcard,.rs,.strip,.ens,.alist,.ltc{box-shadow:var(--sh-1),var(--edge)}
+.lucard.cur,.ens.on{box-shadow:0 0 0 1px var(--accent),var(--sh-1)}
 .lrow:hover{background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
 /* buttons */
 .btn.pri{background-image:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0));box-shadow:0 1px 2px rgba(10,15,30,.2),inset 0 1px 0 rgba(255,255,255,.18)}
@@ -1809,10 +1825,6 @@ body.nav-on .side .tabs button:focus-visible,.sbout:focus-visible{outline-offset
 @media (max-width:560px){.lrow.lrsk,.lrow.hwxr{grid-template-columns:auto minmax(0,1fr)}.lrow.lrsk>.pc,.lrow.hwxr>.pc{grid-column:2}}
 @media (max-width:520px){.lrow.hwxr::before{width:32px;height:32px}}
 .dtask:not(.dn) .dico{color:var(--c,var(--accent));background:color-mix(in srgb,var(--c,var(--accent)) var(--tn-2),var(--surface));border-color:transparent}
-.tiles>.tile:nth-child(6n+1){--c:var(--sk-l)}.tiles>.tile:nth-child(6n+2){--c:var(--sk-r)}.tiles>.tile:nth-child(6n+3){--c:var(--sk-s)}.tiles>.tile:nth-child(6n+4){--c:var(--sk-w)}.tiles>.tile:nth-child(6n+5){--c:var(--sk-p)}.tiles>.tile:nth-child(6n){--c:var(--sk-y)}
-.tiles>.tile:not(.e):not(.empty){background:color-mix(in srgb,var(--c) var(--tn-1),var(--surface))}
-.tiles>.tile:not(.e):not(.empty):not(.sel){border-color:color-mix(in srgb,var(--c) var(--tn-b),var(--line))}
-.tiles>.tile .prog:not(.done) i{background-color:var(--c)}
 .ltab[data-v="listening"]{--c:var(--sk-l)}.ltab[data-v="reading"]{--c:var(--sk-r)}.ltab[data-v="writing"]{--c:var(--sk-w)}.ltab[data-v="speaking"]{--c:var(--sk-s)}
 .ltab[aria-selected="true"]{color:var(--c,var(--accent))}.lsn:hover{border-color:var(--c,var(--accent))}
 .cstats div:nth-child(1){--c:var(--sk-l)}.cstats div:nth-child(2){--c:var(--sk-s)}.cstats div:nth-child(3){--c:var(--sk-r)}
@@ -1969,15 +1981,15 @@ body.nav-on .side .tabs button:focus-visible,.sbout:focus-visible{outline-offset
   .btn:not(:disabled):active,.iconbtn:not(:disabled):active{transform:translateY(1px)}
   .tbi{transition:background-color var(--t-med) var(--ease),color var(--t-med) var(--ease)}
   .side .tabs button,.sbout{transition:background-color var(--t-med) var(--ease),color var(--t-med) var(--ease)}
-  .tile,.ens,.alist{transition:transform var(--t-med) var(--ease),box-shadow var(--t-med) var(--ease),border-color var(--t-med) var(--ease)}
+  .ens,.alist{transition:transform var(--t-med) var(--ease),box-shadow var(--t-med) var(--ease),border-color var(--t-med) var(--ease)}
   .ltc{transition:border-color var(--t-med) var(--ease),box-shadow var(--t-med) var(--ease)}
   .bk{transition:transform var(--t-med) var(--ease),box-shadow var(--t-med) var(--ease)}
   /* screen entrance: only while showTab holds .ux-in */
   .ux-in{animation:uxRise var(--t-slow) var(--ease) backwards}
-  .ux-in .hw,.ux-in .rs,.ux-in .tiles>.tile{animation:uxRise var(--t-med) var(--ease) backwards}
-  .ux-in .hw:nth-child(3),.ux-in .rs:nth-child(2),.ux-in .tile:nth-child(2){animation-delay:40ms}
-  .ux-in .hw:nth-child(4),.ux-in .rs:nth-child(3),.ux-in .tile:nth-child(3){animation-delay:80ms}
-  .ux-in .hw:nth-child(n+5),.ux-in .rs:nth-child(n+4),.ux-in .tile:nth-child(n+4){animation-delay:120ms}
+  .ux-in .hw,.ux-in .rs,.ux-in .covers>.bk{animation:uxRise var(--t-med) var(--ease) backwards}
+  .ux-in .hw:nth-child(3),.ux-in .rs:nth-child(2),.ux-in .bk:nth-child(2){animation-delay:40ms}
+  .ux-in .hw:nth-child(4),.ux-in .rs:nth-child(3),.ux-in .bk:nth-child(3){animation-delay:80ms}
+  .ux-in .hw:nth-child(n+5),.ux-in .rs:nth-child(n+4),.ux-in .bk:nth-child(n+4){animation-delay:120ms}
   .ux-in .prog i,.ux-in .bar i{transform-origin:left;animation:uxGrow .28s var(--ease) 60ms backwards}
   .ux-in .rs-bars .rb{transform-origin:bottom;animation:uxGrowY .28s var(--ease) 60ms backwards}
   /* overlays drawn once (not redrawn by live data) */
@@ -1991,11 +2003,11 @@ body.nav-on .side .tabs button:focus-visible,.sbout:focus-visible{outline-offset
   .ux-load::before{animation:uxSpin .8s linear infinite}
 }
 @media (hover:hover){
-  .tile:not(.sel):not(.e):not(.empty):hover,.ens:not(.on):hover,.alist:hover{box-shadow:var(--sh-2),var(--edge);border-color:var(--line-strong)}
+  .ens:not(.on):hover,.alist:hover{box-shadow:var(--sh-2),var(--edge);border-color:var(--line-strong)}
   .bk:not(.e):hover{box-shadow:var(--sh-2)}
   .ltc:hover{box-shadow:var(--sh-2),var(--edge)}
 }
-@media (hover:hover) and (prefers-reduced-motion:no-preference){.tile:not(.e):not(.empty):hover,.ens:hover,.alist:hover{transform:translateY(-2px)}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.ens:hover,.alist:hover{transform:translateY(-2px)}}
 /* ---------- fixes 2026-12-24: offline bar, Offline label, waiting screen, iOS zoom, touch targets ---------- */
 .netbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2);margin:var(--sp-5) 0 0}
 .netbar.bad{background:var(--bad-bg);color:var(--bad)}
@@ -2149,7 +2161,7 @@ body.bye .app{pointer-events:none}
 
   <section id="v-create" hidden>
     <div class="cpslot" id="cpSlotCard">
-      <div class="cpslhd"><h3 id="cpSlotH">Pick a free slot</h3><div id="cpAddTop"></div></div>
+      <div class="cpslhd"><h3 id="cpSlotH">Pick a slot</h3><div id="cpAddTop"></div></div>
       <div class="cpt cpskills" id="cpSkills" role="tablist" aria-label="Skill"></div>
       <div class="book-test-row"><select id="cBook" class="book-test-select" aria-label="Book"></select><div class="cptests" id="cpTests" role="group" aria-label="Test"></div></div>
       <div id="cpSlots"></div>
@@ -3647,6 +3659,10 @@ document.addEventListener('input',function(e){var t=e.target,k=t&&t.getAttribute
   if(t.style&&t.scrollHeight){t.style.height='auto';t.style.height=t.scrollHeight+'px'}
   if(k==='gsum'){var rs=$('#u0RevSt');if(rs)rs.textContent=luU(u,u0RevState(U0S.gsum,U0S.gsum0)==='changed'?'u0.g.revChanged':'u0.g.revSame')}
   u0Save(u);var nb=document.querySelector('[data-act="u0-go"][data-s="independent"]');if(nb)nb.disabled=!u0Unlocked(u,'independent')});
+/* one Cambridge book as a cover, the same for every role; students also get their progress on a dark plate (readable on any cover colour) */
+function bookCoverHTML(b,dm,stu){var ids=allIdsBook(b.id),n=ids.length,num=b.id.replace(/\D/g,''),on=LIBX.book===b.id,p=stu?prog(ids,dm).p:0,cnt=n?n+' exercise'+(n>1?'s':''):'no exercises yet',h=num*47%360,l=h<40?39:h<=190?29:h<=215?39:46; // l: light hues darkened so the white text reads
+  return '<button class="bk'+(n?'':' e')+(on?' sel':'')+(stu?' pg':'')+'" type="button" data-act="lx" data-l="book" data-v="'+b.id+'" aria-expanded="'+on+'" aria-label="'+esc(b.title)+', '+cnt+(stu?', '+p+'% completed':'')+'" style="--h:'+h+';--l:'+l+'%"><small>CAMBRIDGE IELTS</small><b>'+num+'</b><span class="bkn">'+(n?cnt:'Empty')+'</span>'+
+    (stu?'<span class="bkp" aria-hidden="true"><span class="bkbar"><i style="width:'+p+'%"></i></span><span>'+(p===100?'✓ ':'')+p+'% done</span></span>':'')+'</button>'}
 function renderLib(){
   stopAudio();clearTimer();WL.on=false;setLock(false);crumbs();
   if(!NAV.ex&&!NAV.daily){recClearAll();REC_EX=null} // left the exercise: drop its recorders (microphone off)
@@ -3661,18 +3677,12 @@ function renderLib(){
   h='<div class="pagehd"><h1>Library</h1></div>'+libTabsHTML();
   if(LIBT==='lm'&&lmOn()){$('#libBody').innerHTML=h+lmHTML();return}
   if(LIBT==='xtra'){$('#libBody').innerHTML=h+xLibHTML(dm,stu);return}
-  if(stu&&!BOOKS.some(function(b){return allIdsBook(b.id).length}))h+=liveHTML(['exercises'],'<p class="lmempty"><b>No Cambridge books yet.</b><span>Books appear here when your teacher adds exercises to them.</span></p>');
-  else if(stu)h+='<div class="tiles">'+BOOKS.filter(function(b){return allIdsBook(b.id).length}).map(function(b){
-    var ids=allIdsBook(b.id),pr=prog(ids,dm);
-    return '<button class="tile'+(LIBX.book===b.id?' sel':'')+'" data-act="lx" data-l="book" data-v="'+b.id+'" aria-expanded="'+(LIBX.book===b.id)+'"><div><b>'+b.short+'</b><small>'+ids.length+' exercises</small></div><div class="prog'+(pr.p===100?' done':'')+'"><i style="width:'+pr.p+'%"></i></div><small>'+pr.p+'% completed</small></button>';
-  }).join('')+'</div>';
-  // teachers and admin: book covers (each book its own colour; grey = no exercises yet)
-  else h+='<div class="covers">'+BOOKS.map(function(b){
-    var n=allIdsBook(b.id).length,num=b.id.replace(/\D/g,''),on=LIBX.book===b.id;
-    return '<button class="bk'+(n?'':' e')+(on?' sel':'')+'" type="button" data-act="lx" data-l="book" data-v="'+b.id+'" aria-expanded="'+on+'" aria-label="'+esc(b.title)+', '+(n?n+' exercise'+(n>1?'s':''):'no exercises yet')+'" style="--h:'+(num*47%360)+'"><small>CAMBRIDGE IELTS</small><b>'+num+'</b><span class="bkn">'+(n?n+' exercise'+(n>1?'s':''):'Empty')+'</span></button>';
-  }).join('')+'</div>';
-  var bk=LIBX.book&&BOOKS.filter(function(b){return b.id===LIBX.book})[0];
-  if(bk)h+='<div class="lpanel"><h3>'+esc(bk.title)+'</h3><div class="lts">'+TESTS.filter(function(t){return !stu||allIdsTest(bk.id,t).length}).map(function(t){return libTestHTML(bk,t,dm,stu)}).join('')+'</div></div>';
+  // only books with exercises; the admin also sees the empty ones (grey)
+  var shown=BOOKS.filter(function(b){return U.adm||allIdsBook(b.id).length});
+  if(!shown.length)h+=liveHTML(['exercises'],'<p class="lmempty"><b>No Cambridge books yet.</b><span>'+(stu?'Books appear here when your teacher adds exercises to them.':'Books appear here once exercises are added to them.')+'</span></p>');
+  else h+='<div class="covers">'+shown.map(function(b){return bookCoverHTML(b,dm,stu)}).join('')+'</div>';
+  var bk=LIBX.book&&shown.filter(function(b){return b.id===LIBX.book})[0]; // a book that has just lost its last exercise closes
+  if(bk)h+='<div class="lpanel"><h3>'+esc(bk.title)+'</h3><div class="lts">'+TESTS.filter(function(t){return U.adm||allIdsTest(bk.id,t).length}).map(function(t){return libTestHTML(bk,t,dm,stu)}).join('')+'</div></div>';
   $('#libBody').innerHTML=h;
 }
 
@@ -4923,7 +4933,7 @@ function dLine(wks,wm){
   if(pts.length>1){var pl=pts.map(function(q){return X(q.j)+','+Y(q.p)}).join(' ');
     s+='<polygon class="ar" points="'+X(pts[0].j)+','+Y(lo)+' '+pl+' '+X(pts[pts.length-1].j)+','+Y(lo)+'"/><polyline class="ln" points="'+pl+'"/>'}
   pts.forEach(function(q){s+='<circle class="pt" cx="'+X(q.j)+'" cy="'+Y(q.p)+'" r="4"/><text class="v" x="'+X(q.j)+'" y="'+(Y(q.p)-10)+'" text-anchor="middle">'+q.p+'</text>'});
-  wks.forEach(function(k,j){var d=fromISO(k);s+='<text x="'+X(j)+'" y="'+(H-6)+'" text-anchor="middle">'+d.getDate()+'/'+(d.getMonth()+1)+'</text>'});
+  wks.forEach(function(k,j){var d=fromISO(k);s+='<text x="'+X(j)+'" y="'+(H-6)+'" text-anchor="'+(j===wks.length-1?'end':'middle')+'">'+d.getDate()+'/'+(d.getMonth()+1)+'</text>'});
   return s+'</svg>'; // no points = an empty chart, no sentence
 }
 /* Homework of one class for the Dashboard: sent, has something to do, due inside the Month / Year filter; newest deadline first */
@@ -4978,12 +4988,14 @@ function dashDraw(){
   var studs=uniq(TS?P.map(function(x){return [x.email,x.student]}):SS.filter(inF).map(function(x){return [nEm(x.email),x.name]})).sort(function(a,b){return a[1]<b[1]?-1:1});
   var months=uniq(P.filter(function(x){return F.year==='all'||String(new Date(x.ts).getFullYear())===F.year}).map(function(x){return [monthKey(x.ts),monthLabel(monthKey(x.ts))]})).sort(function(a,b){return a[0]<b[0]?1:-1});
   var years=uniq(P.map(function(x){var y=String(new Date(x.ts).getFullYear());return [y,y]}));
-  var h=myClsNote()+'<div class="dbar"><div class="filters">'+
-   '<label class="field" for="fCourse">Course<select id="fCourse" data-f="course">'+selOpts(courses,F.course,'All')+'</select></label>'+
+  var nHid=['course','stu','month','year'].filter(function(k){return F[k]!=='all'}).length;
+  var h=myClsNote()+'<div class="dbar"><div class="filters'+(F.more?' open':'')+'">'+
+   '<label class="field fx" for="fCourse">Course<select id="fCourse" data-f="course">'+selOpts(courses,F.course,'All')+'</select></label>'+
    '<label class="field" for="fCls">Class<select id="fCls" data-f="cls">'+selOpts(classes,F.cls,'All')+(hasT?'<option value="'+MK_TST+'"'+(TS?' selected':'')+'>Tester accounts</option>':'')+'</select></label>'+
-   '<label class="field" for="fStu">Student<select id="fStu" data-f="stu">'+selOpts(studs,F.stu,'All')+'</select></label>'+
-   '<label class="field" for="fMonth">Month<select id="fMonth" data-f="month">'+selOpts(months,F.month,'All')+'</select></label>'+
-   '<label class="field" for="fYear">Year<select id="fYear" data-f="year">'+selOpts(years,F.year,'All')+'</select></label>'+
+   '<button id="fMore" class="btn sm fmore" type="button" data-act="dmore" aria-expanded="'+!!F.more+'">More filters'+(nHid?' ('+nHid+')':'')+'</button>'+
+   '<label class="field fx" for="fStu">Student<select id="fStu" data-f="stu">'+selOpts(studs,F.stu,'All')+'</select></label>'+
+   '<label class="field fx" for="fMonth">Month<select id="fMonth" data-f="month">'+selOpts(months,F.month,'All')+'</select></label>'+
+   '<label class="field fx" for="fYear">Year<select id="fYear" data-f="year">'+selOpts(years,F.year,'All')+'</select></label>'+
    (['course','cls','stu','month','year'].some(function(k){return F[k]!=='all'})?'<button class="btn sm" type="button" data-act="dclr">Clear filters</button>':'')+'</div>';
   h+='<div class="subtabs" role="tablist">'+[['overview','Overview'],['hw','Homework'],['students','Students'],['mistakes','Mistakes']].map(function(t){return '<button role="tab" data-act="dtab" data-t="'+t[0]+'" aria-selected="'+(F.tab===t[0])+'">'+t[1]+'</button>'}).join('')+'</div>';
   h+='</div>'; // filters + tabs = one bar (sticky on wide screens)
@@ -4992,21 +5004,28 @@ function dashDraw(){
     var avg=tt?Math.round(tp/tt*100):0,wks=[],past=F.month!=='all'||F.year!=='all',lastT=past?A.reduce(function(m,x){return Math.max(m,x.ts)},0):0,cur=lastT?iso(weekStartDate(new Date(lastT))):thisWk(),i,wm={}; /* an older month: the 8 weeks end there, not today */
     for(i=7;i>=0;i--){var k=shiftWk(cur,-i);wks.push(k);wm[k]={n:0,sc:0,tot:0}}
     A.forEach(function(x){var k=iso(weekStartDate(new Date(x.ts))),o=wm[k];if(o){o.n++;o.sc+=x.score;o.tot+=x.total}});
-    h+='<div class="dcard dhero"><div>'+dRing(A.length?avg:null,'xl')+'<div class="dchips"><span class="dpl">'+A.length+' attempt'+(A.length===1?'':'s')+'</span><span class="dpl">'+(TS||F.stu!=='all'?S.length+' student'+(S.length===1?'':'s')+' active':S.length+' of '+studs.length+' students active')+'</span></div></div>'+
+    var hero='<div class="dcard dhero"><div>'+dRing(A.length?avg:null,'xl')+'<div class="dchips"><span class="dpl">'+A.length+' attempt'+(A.length===1?'':'s')+'</span><span class="dpl">'+(TS||F.stu!=='all'?S.length+' student'+(S.length===1?'':'s')+' active':S.length+' of '+studs.length+' students active')+'</span></div></div>'+
       '<div><h3>Average score per week</h3>'+dLine(wks,wm)+'</div></div>';
+    var owe=0,noOwe=false; /* a class whose missing work cannot be counted hides the to-do cards */
     var ct=Object.keys(byCls).sort();
     var tbl=ct.length?'<div class="dscr"><table class="dtbl dtc"><thead><tr><th>Class</th><th>Attempts</th><th>Avg score</th></tr></thead><tbody>'+ct.map(function(c){var b=byCls[c],p=Math.round(b.sc/b.tot*100);return '<tr><td>'+(TS||!c?'<b>'+esc(classTitle(c))+'</b>':'<button class="linkish" type="button" data-act="dcls" data-k="'+esc(c)+'">'+esc(classTitle(c))+'</button>')+'</td><td class="mono">'+b.n+'</td><td>'+dScore(p)+'</td></tr>'}).join('')+'</tbody></table></div>':'';
-    h+='<div class="dg2">'+dCard('Classes','Across the filtered attempts.',tbl)+dCard('Hardest exercises','Share of answers that were wrong.',dRank(hardEx.slice(0,5)))+'</div>';
+    var lower='<div class="dg2">'+dCard('Classes','Across the filtered attempts.',tbl)+dCard('Hardest exercises','Share of answers that were wrong.',dRank(hardEx.slice(0,5)))+'</div>';
     var hwc=uniq(SS.filter(inF).filter(function(x){return F.stu==='all'||nEm(x.email)===F.stu}).map(function(x){return [x.cls,x.cls]}));
     var hw=hwc.map(function(c){
       var as=dashAsgs(c[0]).filter(function(x){return !x.tOnly}),now=Date.now(),a=as.filter(function(x){return x.due>=now}).sort(function(x,y){return y.start-x.start})[0]||as[0];
       var nm='<button class="linkish" type="button" data-act="dcls" data-k="'+esc(c[0])+'" data-t="hw">'+esc(classTitle(c[0]))+'</button>';
       if(!a)return '<div class="dhw"><span>'+nm+'</span><span class="muted">No homework'+(past?' in this period':' yet')+'</span></div><div class="dseg"></div>';
+      var ow=asgOweN(a);if(ow)owe+=ow.n;else if(a.start<=Date.now())noOwe=true;
       var L=hwRows(a,F.stu).rows.map(function(r){return dashSt(r,a)}),n=L.length||1,cnt=function(v){return L.filter(function(x){return x===v}).length},ok=cnt(1),no=cnt(0),wip=cnt(-1),unk=cnt(null),inc=cnt(3)+cnt(4);if(unk)hwOld=true;
       return '<div class="dhw"><span>'+nm+' · '+esc(asgName(a))+' <small class="muted">'+(a.due>=now?'due ':'was due ')+esc(fmtShort(a.due))+'</small></span><span class="muted"><i class="dt" style="background:var(--good)"></i>'+ok+' done<i class="dt" style="background:var(--bad)"></i>'+no+' missed'+(inc?'<i class="dt" style="background:var(--more)"></i>'+inc+' incomplete':'')+'<i class="dt wip"></i>'+wip+' not finished yet'+(unk?' · '+unk+' not loaded':'')+'</span></div>'+
-        '<div class="dseg"><i style="width:'+ok/n*100+'%;background:var(--good)"></i><i style="width:'+no/n*100+'%;background:var(--bad)"></i><i style="width:'+inc/n*100+'%;background:var(--more)"></i><i class="wip" style="width:'+wip/n*100+'%"></i></div>';
+        '<div class="dseg"><i style="width:'+ok/n*100+'%;background:var(--good)"></i><i style="width:'+no/n*100+'%;background:var(--bad)"></i><i style="width:'+inc/n*100+'%;background:var(--more)"></i><i class="wip" style="width:'+wip/n*100+'%"></i></div>'+(F.stu==='all'?asgOweHTML(a,true):'');
     }).join('');
-    if(!TS)h+=dCard('Homework, current or latest per class','Choose a class to see who did what.',hwBad?liveHTML(HWK,''):hw);
+    if(!TS){var mk=mkTodo(F.cls);
+      if(mk!==null&&!hwBad&&!noOwe){var todo=function(n,label,btn,none){return '<div class="card todocard">'+(n?'<b class="mono">'+n+'</b><span>'+label+'</span>'+btn:'<span>✓ '+none+'</span>')+'</div>'};
+        h+='<div class="todos">'+todo(mk,'submission'+(mk===1?'':'s')+' to mark','<button class="btn sm" type="button" data-act="tab" data-tab="mark">Open marking</button>','Nothing to mark')+
+          (F.stu==='all'?todo(owe,'student'+(owe===1?'':'s')+' not finished','<button class="btn sm" type="button" data-act="dtab" data-t="hw">See homework</button>','Everyone has finished'):'')+'</div>'}
+      h+=dCard('Homework, current or latest per class','Choose a class to see who did what.',hwBad?liveHTML(HWK,''):hw)}
+    h+=hero+lower;
   }else if(F.tab==='hw'&&hwBad){
     h+=dCard('Homework','',liveHTML(HWK,''));
   }else if(F.tab==='hw'){
@@ -5211,29 +5230,34 @@ function asgOwe(a){a=normAsg(a);var o={missing:[],part:[],soon:[],n:0,m:0};
   return o}
 function asgOweText(a){var o=asgOwe(a),sec=function(lead,L){return L.length?'\n\n'+lead+'\n'+L.slice().sort(function(x,y){return x.localeCompare(y,'vi')}).map(function(n,i){return (i+1)+'. '+n}).join('\n'):''};
   return 'LỚP '+String(a.cls).toUpperCase()+' — '+asgName(a)+sec('Danh sách các bạn còn thiếu bài:',o.missing)+sec('Các bạn đã nộp nhưng chưa đủ bài:',o.part)+sec('Nhắc trước hạn nộp — các bạn chưa nộp bài (hạn '+hwaDue(new Date(a.due))+'):',o.soon)+'\n\nNếu có gặp vấn đề gì trong quá trình làm bài, các bạn nhắn anh nhé.'}
-function asgOweHTML(a){a=normAsg(a);if(liveState(['att','hwdone','roster'])!=='ok'||a.start>Date.now()||!attHas(a.start))return '';var o=asgOwe(a);if(!o.m)return '';
-  return '<div class="asgowe"><span role="status">'+(o.n?o.n+' of '+o.m+' not finished':'Everyone has finished')+'</span>'+(o.n?'<button class="btn sm" type="button" data-act="asg-copy" data-id="'+esc(a.id)+'">Copy missing list</button>':'')+
+// null = cannot be said yet (loading, not started, or its work is not loaded)
+function asgOweN(a){a=normAsg(a);if(liveState(['att','hwdone','roster'])!=='ok'||a.start>Date.now()||!attHas(a.start))return null;return asgOwe(a)}
+// bare = only the button (the Dashboard bar above it already counts)
+function asgOweHTML(a,bare){a=normAsg(a);var o=asgOweN(a);if(!o||!o.m||bare&&!o.n)return '';
+  return '<div class="asgowe">'+(bare?'':'<span role="status">'+(o.n?o.n+' of '+o.m+' not finished':'Everyone has finished')+'</span>')+(o.n?'<button class="btn sm" type="button" data-act="asg-copy" data-id="'+esc(a.id)+'">Copy missing list</button>':'')+
     (AG.copy&&AG.copy.id===a.id?'<textarea class="hwa-txt" rows="8" readonly aria-label="Missing list: select and copy">'+esc(AG.copy.text)+'</textarea>':'')+'</div>'}
 function asgCopy(id){var a=allAsgs().filter(function(x){return x.id===id})[0];if(!a)return;var txt=asgOweText(normAsg(a));
-  var no=function(){AG.copy={id:id,text:txt};toast('Copy is blocked in this browser: select the text and copy it.');renderAsg()};
+  var no=function(){AG.copy={id:id,text:txt};toast('Copy is blocked in this browser: select the text and copy it.');if(TAB==='dash')renderDash();else renderAsg()};
   try{navigator.clipboard.writeText(txt).then(function(){AG.copy=null;toast('Copied. Nothing was sent.')},no)}catch(e){no()}}
 function asgRow(a){
-  var hs=hwStatus(a),st=asgStatus(a),open=AG.open===a.id;
-  var r='<div><button class="alist" data-act="asg-open" data-id="'+esc(a.id)+'" aria-expanded="'+open+'"><span><b>'+esc(asgName(a))+'</b>'+(a.demo?' <small class="muted" style="display:inline">(demo)</small>':'')+'<small class="dts">Sent '+fmtShort(a.start)+' · Due '+fmtDue(new Date(a.due))+'</small></span><span class="muted">'+esc(asgSummary(a))+'</span><div class="pct"><div class="bar"><i style="width:'+hs.pct+'%;background:var(--accent)"></i></div><span class="mono">'+hs.pct+'%</span></div><span class="pill'+(st==='Active'?' ok':'')+'">'+st+'</span></button>'+
+  var hs=hwStatus(a),st=asgStatus(a),open=AG.open===a.id,ow=asgOweN(a);
+  var r='<div><button class="alist" data-act="asg-open" data-id="'+esc(a.id)+'" aria-expanded="'+open+'"><span><b>'+esc(asgName(a))+'</b>'+(a.demo?' <small class="muted" style="display:inline">(demo)</small>':'')+'<small class="dts">Sent '+fmtShort(a.start)+' · Due '+fmtDue(new Date(a.due))+(ow&&ow.n?' · '+ow.n+' not finished':'')+'</small></span><span class="muted">'+esc(asgSummary(a))+'</span><div class="pct"><div class="bar"><i style="width:'+hs.pct+'%;background:var(--accent)"></i></div><span class="mono">'+hs.pct+'%</span></div><span class="pill'+(st==='Active'?' ok':'')+'">'+st+'</span></button>'+
     (a.demo?'':'<button class="iconbtn aedit" type="button" data-act="asg-edit" data-id="'+esc(a.id)+'" aria-label="Edit assignment: '+esc(asgName(a))+'" title="Edit assignment">'+ICO_EDIT+'</button>');
   r='<div><div class="arow">'+r.slice(5); // the header row: the open / close button, then the pencil next to the status
   r+='</div>';
   if(open)r+='<div class="adet">'+asgOweHTML(a)+hwMatrixHTML(a)+'</div>';
   return r+'</div>';
 }
+/* the assignment a class card speaks about: the running one, else the newest one that closed within the last 14 days (its missing list still matters) */
+function shownAsg(cls){var c=currentAsg(cls);if(c)return c;var n=Date.now();return allAsgs().filter(function(a){return a.cls===cls&&a.due<n&&a.due>=n-14*DAYMS}).sort(function(a,b){return b.due-a.due})[0]||null}
 function classCard(c,bare){
-  var cf=classCfg(c),n=students().filter(function(s){return s.cls===c}).length,cur=currentAsg(c);
+  var cf=classCfg(c),n=students().filter(function(s){return s.cls===c}).length,cur=shownAsg(c);
   var cc=safeColor(cf.color),cv=safeImg(cf.cover);
   var head='<span class="chead" style="background-color:'+cc+'"'+(bare?' id="csPrev"':'')+'>'+(cv?coverImgHTML(cv,cf.coverPos):'')+'<span class="covl" style="background:'+cc+';opacity:'+(cv?.62:1)+'"></span><span class="cn">'+esc(cf.title)+'</span></span>';
   var cst=clsStatus(c),pill=cst==='active'?'':'<span class="pill cst '+cst+'">'+(cst==='pending'?'Pending':'Archived')+'</span> ';
-  var foot='<span class="cfoot">'+pill+n+' student'+(n===1?'':'s')+'<br>'+(cur?'Active: '+esc(asgName(cur)):'No active assignment')+'</span>';
+  var foot='<span class="cfoot">'+pill+n+' student'+(n===1?'':'s')+'<br>'+(cur?(cur.due>=Date.now()?'Active: ':'Closed: ')+esc(asgName(cur)):'No active assignment')+'</span>';
   if(bare)return '<div class="ccard">'+head+foot+'</div>';
-  return '<div class="ccard"><button class="cmain" data-act="cls-open" data-cls="'+esc(c)+'" type="button">'+head+foot+'</button><button class="cgear" data-act="cls-set" data-cls="'+esc(c)+'" type="button" aria-label="Class settings">'+ICO_GEAR+'</button></div>';
+  return '<div class="ccard"><button class="cmain" data-act="cls-open" data-cls="'+esc(c)+'" type="button">'+head+foot+'</button><button class="cgear" data-act="cls-set" data-cls="'+esc(c)+'" type="button" aria-label="Class settings">'+ICO_GEAR+'</button>'+(cur?asgOweHTML(cur):'')+'</div>';
 }
 var SAVE_FAIL='Could not save. Check your internet and try again.';
 /* success is told only after the write; the demo (no database) keeps the change in this tab */
@@ -5552,9 +5576,9 @@ function spModalHTML(a){
       '<details class="vocalt"'+(MK.link?' open':'')+'><summary>Or paste a Vocaroo link</summary><input class="linkin" id="mkLink" aria-label="Vocaroo link" placeholder="https://vocaroo.com/..." autocomplete="off" inputmode="url" value="'+esc(MK.link||'')+'"><div id="mkLinkPrev">'+(VOCRE.test(MK.link||'')?vocEmbed(MK.link):'')+'</div></details></section>'+
     '<section class="sec spm-nt"><div class="nr"><div><label class="lab" for="mkFb">Written note (optional)</label><textarea class="wbox" id="mkFb">'+esc(g?g.feedback||'':'')+'</textarea></div>'+
       '<div class="skc"><span class="lab">Sticker (optional)</span><div class="stk" id="stkBox" tabindex="0" role="button" aria-label="Paste a sticker image"></div><button class="btn sm" data-act="stk-file" type="button">Choose picture</button><button class="btn sm" data-act="stk-clear" type="button">Remove</button><input type="file" id="stkFile" accept="image/*" hidden></div></div></section>';
-  return '<div class="modal" id="mkModal" role="dialog" aria-modal="true" aria-label="Mark speaking"><div class="mbox spmx"><div class="sechead"><div><h3 style="font-size:var(--fs-lg)">'+esc(a.student)+'</h3><span class="muted" style="font-size:var(--fs-sm)">'+esc(a.cls)+' · '+esc(e.title)+' · '+fmtD(a.ts)+(a.sample?' · sample':'')+'</span></div><button class="iconbtn" data-act="mclose" type="button" aria-label="Close the marking box">Close</button></div>'+
+  return '<div class="modal" id="mkModal" role="dialog" aria-modal="true" aria-label="Mark speaking"><div class="mbox spmx"><div class="sechead"><div><h3 style="font-size:var(--fs-lg)">'+esc(a.student)+'</h3><span class="muted" style="font-size:var(--fs-sm)">'+esc(a.cls)+' · '+esc(e.title)+' · '+fmtD(a.ts)+(a.sample?' · sample':'')+'</span></div><button class="iconbtn" data-act="mclose" type="button" aria-label="Close the marking box">×</button></div>'+
     '<div class="spm"><div class="spm-l">'+L+'</div><div class="spm-r">'+R+'</div></div>'+
-    '<div class="spft"><span class="saved" id="mkMsg" aria-live="polite"></span>'+mkNextHTML()+'<button class="btn pri" data-act="save-grade" type="button">'+(g?'Update grade':'Save grade')+'</button></div></div></div>';
+    '<div class="spft"><span class="saved" id="mkMsg" aria-live="polite"></span><span class="mkfoot" id="mkFoot">'+mkFootHTML(g)+'</span></div></div></div>';
 }
 function spAct(a,t){
   if(a.indexOf('sp-')!==0||!MK.sp)return false;var S=MK.sp,cur=curSub();if(!cur)return true;var G=spGoals(cur.ex),k=t.dataset.k;
@@ -5611,7 +5635,7 @@ function wcAnsHTML(){var W=MK.wc,o='',pos=0;wcSorted().forEach(function(x,i){o+=
 function wcCardsHTML(){
   var L=wcSorted();if(!L.length)return '<div class="wcempty">Select a phrase or a whole sentence in the answer, then choose '+wcTag('ta')+' or CC. Your comment card appears here.</div>';
   return L.map(function(x,i){return '<div class="wccd t-'+x.t+(x.id===MK.wc.act?' act':'')+'" data-wcc="'+x.id+'"><div class="ch"><span class="n">'+(i+1)+'</span><span class="tg">'+wcTag(x.t)+'</span><button type="button" class="x" data-act="wc-del" data-id="'+x.id+'" aria-label="Delete comment '+(i+1)+'">×</button></div>'+
-    '<p class="q">“'+esc(x.q)+'”</p><textarea data-wcm="'+x.id+'" aria-label="Comment '+(i+1)+'" placeholder="Comment for the student…">'+esc(x.c)+'</textarea></div>'}).join('');
+    '<p class="q">“'+esc(x.q)+'”</p><textarea data-wcm="'+x.id+'" aria-label="Comment '+(i+1)+'" placeholder="Private comment…">'+esc(x.c)+'</textarea></div>'}).join('');
 }
 function wcSumHTML(){var ta=MK.wc.A.filter(function(x){return x.t==='ta'}).length,n=MK.wc.A.length;return '<div class="wcsum"><span>'+n+' comment'+(n===1?'':'s')+'</span><span class="a">'+wcTag('ta')+' '+ta+'</span><span class="c">CC '+(n-ta)+'</span></div>'}
 function wcDraw(focusId){var a=$('#wcAns'),c=$('#wcCards'),m=$('#wcSum');if(a)a.innerHTML=wcAnsHTML();if(c)c.innerHTML=wcCardsHTML();if(m)m.innerHTML=wcSumHTML();
@@ -5680,18 +5704,20 @@ function wModalHTML(a){
     '<section class="sec"><span class="lab">Student answer</span><div class="wchint"><span>Select a phrase or sentence to comment on</span><span class="wclg"><i class="a">'+t1+'</i>'+(t1==='TR'?'Task Response':'Task')+'</span><span class="wclg"><i class="c">CC</i>Coherence &amp; Cohesion</span></div>'+
     '<div id="wcAns" class="wcans">'+wcAnsHTML()+'</div><div id="wcMsg" class="wcmsg" aria-live="polite"></div><div class="s">'+(a.words||wordCount(a.text))+' words</div>'+
     (ai.length?'<details class="wcai"><summary>AI already checked grammar and word choice ('+ai.length+')</summary><ul>'+ai.map(function(f){return '<li><del>'+esc(f.from)+'</del> → <ins>'+esc(f.to)+'</ins>'+(f.cat?'<small>'+esc(f.cat)+'</small>':'')+'</li>'}).join('')+'</ul></details>':'')+'</section>';
-  var R='<section class="sec"><span class="lab">Comments (optional)</span><div id="wcSum">'+wcSumHTML()+'</div><div class="wccs" id="wcCards">'+wcCardsHTML()+'</div></section>'+
-    '<section class="sec"><label class="lab" for="wcOv">Overall comment (optional)</label><textarea class="wcov" id="wcOv" placeholder="Overall feedback for the student…">'+esc(W.ov)+'</textarea><p class="s" style="margin:6px 0 0">Comments are saved for teachers. Students do not see them yet.</p></section>'+
-    '<details class="sec wcgrade"'+(g?' open':'')+'><summary>Band and feedback for the student (optional)</summary>'+
+  var more=!!(MK.sticker||MK.link||(g&&(g.voice||g.sticker||g.link))||REC['fb_'+a.id]&&REC['fb_'+a.id].st!=='idle');
+  var R='<details class="sec wcgrade" open><summary>Band and feedback · the student sees this</summary>'+
       cr.map(function(c,i){return rubHTML(c,i,g,9,1)}).join('')+
       '<div class="rub"><span>Overall band</span><span class="band" id="mkOverall">'+(hasScore(g)?fmtS(g.overall):'–')+'</span></div>'+
       '<label class="lbl" for="mkFb">Written note (students see it)</label><textarea class="wbox" id="mkFb" style="min-height:70px">'+esc(g?g.feedback||'':'')+'</textarea>'+
+      '<details class="wcextra"'+(more?' open':'')+'><summary>Sticker, voice note or link</summary>'+
       '<div class="stkrow"><div class="stk" id="stkBox" tabindex="0" role="button" aria-label="Paste a sticker image"></div><div class="stkbtn"><span class="lbl" style="margin:0">Sticker</span><button class="btn sm" data-act="stk-file" type="button">Choose image</button><button class="btn sm" data-act="stk-clear" type="button">Remove</button><input type="file" id="stkFile" accept="image/*" hidden></div></div>'+
       '<span class="lbl">Voice feedback</span>'+recorderHTML('fb_'+a.id,{max:180,kind:'feedback',saved:g&&g.voice,mini:true})+
-      '<details class="vocalt"'+(MK.link?' open':'')+'><summary>Or paste a Vocaroo link</summary><input class="linkin" id="mkLink" aria-label="Vocaroo link" placeholder="https://vocaroo.com/..." autocomplete="off" inputmode="url" value="'+esc(MK.link||'')+'"><div id="mkLinkPrev">'+(VOCRE.test(MK.link||'')?vocEmbed(MK.link):'')+'</div></details></details>';
-  return '<div class="modal" id="mkModal" role="dialog" aria-modal="true" aria-label="Mark writing"><div class="mbox wcmx"><div class="sechead"><div><h3 style="font-size:var(--fs-lg)">'+esc(a.student)+'</h3><span class="muted" style="font-size:var(--fs-sm)">'+esc(a.cls)+' · '+esc(e.title)+' · '+fmtD(a.ts)+(a.sample?' · sample':'')+'</span></div><button class="iconbtn" data-act="mclose" type="button" aria-label="Close the marking box">Close</button></div>'+
+      '<details class="vocalt"'+(MK.link?' open':'')+'><summary>Or paste a Vocaroo link</summary><input class="linkin" id="mkLink" aria-label="Vocaroo link" placeholder="https://vocaroo.com/..." autocomplete="off" inputmode="url" value="'+esc(MK.link||'')+'"><div id="mkLinkPrev">'+(VOCRE.test(MK.link||'')?vocEmbed(MK.link):'')+'</div></details></details></details>'+
+    '<section class="sec"><span class="lab">Private comments (optional)</span><p class="s" style="margin:0 0 var(--sp-2)">Private · students do not see these.</p><div id="wcSum">'+wcSumHTML()+'</div><div class="wccs" id="wcCards">'+wcCardsHTML()+'</div></section>'+
+    '<section class="sec"><label class="lab" for="wcOv">Private overall comment (optional)</label><textarea class="wcov" id="wcOv" placeholder="Private note for teachers…">'+esc(W.ov)+'</textarea></section>';
+  return '<div class="modal" id="mkModal" role="dialog" aria-modal="true" aria-label="Mark writing"><div class="mbox wcmx"><div class="sechead"><div><h3 style="font-size:var(--fs-lg)">'+esc(a.student)+'</h3><span class="muted" style="font-size:var(--fs-sm)">'+esc(a.cls)+' · '+esc(e.title)+' · '+fmtD(a.ts)+(a.sample?' · sample':'')+'</span></div><button class="iconbtn" data-act="mclose" type="button" aria-label="Close the marking box">×</button></div>'+
     '<div class="wcg"><div class="wcl">'+L+'</div><div class="wcr">'+R+'</div></div>'+
-    '<div class="spft"><span class="saved" id="mkMsg" aria-live="polite"></span>'+mkNextHTML()+'<button class="btn pri" data-act="save-grade" type="button">'+(g?'Update grade':'Save grade')+'</button></div></div></div>';
+    '<div class="spft"><span class="saved" id="mkMsg" aria-live="polite"></span><span class="mkfoot" id="mkFoot">'+mkFootHTML(g)+'</span></div></div></div>';
 }
 /* anything typed, moved, marked or recorded in the open box that is not saved yet */
 var mkDirty=function(){if(MK.dirty||(MK.sp&&MK.sp.dirty)||(MK.wc&&MK.wc.dirty))return true;
@@ -5706,7 +5732,7 @@ function modalHTML(a){
   if(isSpk(exOf(a.ex)))return spModalHTML(a);
   if(exOf(a.ex).skill==='writing')return wModalHTML(a);
   var e=exOf(a.ex),g=gradeOf(a),cr=CRIT[critKey(e)],mx=gMax(e),st=gStep(e),ms=markSrc(a,e),rd=e.kind==='readaloud';
-  var h='<div class="modal" id="mkModal" role="dialog" aria-modal="true" aria-label="Submission"><div class="mbox"><div class="sechead"><div><h3 style="font-size:var(--fs-lg)">'+esc(a.student)+'</h3><span class="muted" style="font-size:var(--fs-sm)">'+esc(a.cls)+' · '+esc(e.title)+' · '+fmtD(a.ts)+(a.sample?' · sample':'')+'</span></div><button class="iconbtn" data-act="mclose" type="button" aria-label="Close the marking box">Close</button></div>';
+  var h='<div class="modal" id="mkModal" role="dialog" aria-modal="true" aria-label="Submission"><div class="mbox"><div class="sechead"><div><h3 style="font-size:var(--fs-lg)">'+esc(a.student)+'</h3><span class="muted" style="font-size:var(--fs-sm)">'+esc(a.cls)+' · '+esc(e.title)+' · '+fmtD(a.ts)+(a.sample?' · sample':'')+'</span></div><button class="iconbtn" data-act="mclose" type="button" aria-label="Close the marking box">×</button></div>';
   if(rd)h+=(e.focus?'<p class="banner"><b>Focus:</b> '+esc(e.focus)+'</p>':'')+'<h4 class="tk">Student recording</h4><div style="margin:6px 0 10px">'+subAudioHTML(a)+'</div>';
   else if(e.skill==='writing')h+='<h4 class="tk">Task</h4>'+writingTask(e);
   else h+='<h4 class="tk">Student recording</h4><div style="margin:6px 0 10px">'+subAudioHTML(a)+'</div><h4 class="tk">Transcript</h4><div class="subtext" style="max-height:170px">'+(a.transcript?esc(a.transcript):'<span class="muted">No transcript yet. On the live site it appears here automatically from the recording.</span>')+'</div>'+(a.notes?'<p class="saved" style="margin:0 0 8px">Student notes: '+esc(a.notes)+'</p>':'');
@@ -5718,7 +5744,7 @@ function modalHTML(a){
   h+='<div class="stkrow"><div class="stk" id="stkBox" tabindex="0" role="button" aria-label="Paste a sticker image"></div><div class="stkbtn"><span class="lbl" style="margin:0">Sticker</span><button class="btn sm" data-act="stk-file" type="button">Choose image</button><button class="btn sm" data-act="stk-clear" type="button">Remove</button><input type="file" id="stkFile" accept="image/*" hidden></div></div>';
   h+='<h4 class="tk">Voice feedback (optional)</h4>'+recorderHTML('fb_'+a.id,{max:180,kind:'feedback',saved:g&&g.voice})+
     '<details class="vocalt"'+(MK.link?' open':'')+'><summary>Or paste a Vocaroo link</summary><input class="linkin" id="mkLink" aria-label="Vocaroo link" placeholder="https://vocaroo.com/..." autocomplete="off" inputmode="url" value="'+esc(MK.link||'')+'"><div id="mkLinkPrev">'+(VOCRE.test(MK.link||'')?vocEmbed(MK.link):'')+'</div></details>';
-  h+='<label class="lbl" for="mkFb">Written note (optional)</label><textarea class="wbox" id="mkFb" style="min-height:80px">'+esc(g?g.feedback||'':'')+'</textarea><div class="actions"><button class="btn pri" data-act="save-grade" type="button">'+(g?'Update grade':'Save grade')+'</button><span class="saved" id="mkMsg" aria-live="polite"></span>'+mkNextHTML()+'</div></div></div>';
+  h+='<label class="lbl" for="mkFb">Written note (optional)</label><textarea class="wbox" id="mkFb" style="min-height:80px">'+esc(g?g.feedback||'':'')+'</textarea><div class="actions spft"><span class="saved" id="mkMsg" aria-live="polite"></span><span class="mkfoot" id="mkFoot">'+mkFootHTML(g)+'</span></div></div></div>';
   return h;
 }
 // Marking filter: tester submissions (account email with roster.tester === true, or results the server seeded for a tester)
@@ -5727,31 +5753,56 @@ var MK_TST='__tester';
 // Tester scope = every submission of a tester account (whatever class the old submission says); All / a class = real students only, by their current class
 function mkIsTester(a,TE){return !!(a&&(a.seeded===true||TE[nEm(a.email)]))}
 function mkList(all,cls,TE,M){return cls===MK_TST?all.filter(function(a){return mkIsTester(a,TE)}):all.filter(function(a){return !mkIsTester(a,TE)&&(cls==='all'||mkCls(a,M)===cls)})}
+/* submissions without a mark, filtered like Marking itself; null while the lists are still loading (never a false 0) */
+function mkTodo(cls){if(liveState(['roster','att','subs'])!=='ok')return null;var TE=testerEm(),M=acctMap(),all=subsAll().filter(function(a){return mkIsTester(a,TE)?!!(U&&U.adm):clsOk(mkCls(a,M))});
+  return mkList(all,cls||'all',TE,M).filter(function(x){return !gradeOf(x)}).length}
+/* the count on the Marking item of the side menu */
+function tabsCount(){var b=U&&document.querySelector('#tabs [data-tab="mark"]');if(!b)return;var n=mkTodo()||0;if(b.getAttribute('data-n')===String(n))return;b.setAttribute('data-n',String(n));
+  b.innerHTML=tabIco('mark')+'<span>Marking</span>'+(n?'<b class="pill ncount" aria-hidden="true">'+n+'</b>':'');if(n)b.setAttribute('aria-label','Marking, '+n+' to mark');else b.removeAttribute('aria-label')}
 function renderMark(){
   var TE=testerEm(),M=acctMap(),all=subsAll().filter(function(a){return mkIsTester(a,TE)?!!(U&&U.adm):clsOk(mkCls(a,M))}) /* tester submissions: the admin only (never in a teacher's reports) */,real=all.filter(function(a){return !mkIsTester(a,TE)}),classes=uniq(real.map(function(a){var c=mkCls(a,M);return [c,classTitle(c)]}));
   var hasT=!!(U&&U.adm)&&(Object.keys(TE).length>0||all.length>real.length);
   if(MK.cls!=='all'&&!(MK.cls===MK_TST&&hasT)&&!classes.some(function(c){return c[0]===MK.cls}))MK.cls='all';
-  var L=mkList(all,MK.cls,TE,M);
+  if(MK.f===null&&mkTodo()!==null)MK.f=mkTodo(MK.cls)?'todo':'all'; // opened on "To mark" while something waits
+  var L=mkList(all,MK.cls,TE,M),loading=liveState(['roster','att','subs'])==='load';
   var opts=selOpts(classes,MK.cls,'All')+(hasT?'<option value="'+MK_TST+'"'+(MK.cls===MK_TST?' selected':'')+'>Tester accounts</option>':'');
   var todo=L.filter(function(x){return !gradeOf(x)}).length,old=MK.f==='todo',Q=old?L.slice().reverse():L,show=old?Q.filter(function(x){return !gradeOf(x)}):L;MK.list=Q; /* To mark: the longest wait first; "Next unmarked" follows the order on screen */
   var seg=function(v,label){return '<button type="button" data-act="mk-filter" data-v="'+v+'" aria-pressed="'+((MK.f==='todo')===(v==='todo'))+'">'+label+'</button>'};
-  var h=myClsNote()+'<div class="filters"><label class="field" for="mCls">Class<select id="mCls" data-m="cls">'+opts+'</select></label><div class="seg" role="group" aria-label="Show">'+seg('todo','To mark ('+todo+')')+seg('all','All')+'</div><span class="saved" style="padding-bottom:.6rem">'+L.length+' submitted · '+(L.length-todo)+' marked'+(old&&todo>1?' · longest wait first':'')+'</span></div>';
+  var h=myClsNote()+'<div class="filters"><label class="field" for="mCls">Class<select id="mCls" data-m="cls">'+opts+'</select></label><div class="seg" role="group" aria-label="Show">'+seg('todo','To mark'+(loading?'':' ('+todo+')'))+seg('all','All')+'</div>'+(loading?'':'<span class="saved" style="padding-bottom:.6rem">'+L.length+' submitted · '+(L.length-todo)+' marked'+(old&&todo>1?' · longest wait first':'')+'</span>')+'</div>';
   h+=show.length?'<div class="mtiles">'+show.map(function(a){
     var e=exOf(a.ex),g=gradeOf(a);
-    return '<button class="mtile" data-act="msel" data-id="'+esc(a.id)+'" type="button"><span class="av">'+esc(initials(a.student))+'</span><span><b>'+esc(acctOfA(a,M).name||a.student)+'</b><small>'+esc(mkIsTester(a,TE)?'Tester':classTitle(mkCls(a,M)))+'</small></span><span class="mt">'+esc(exName(a.ex))+'<small>'+(e?SNAME[e.skill]:'')+' · '+fmtD(a.ts)+'</small></span><span class="mst">'+(g?'<span class="pill ok">'+gLabel(g)+'</span>'+(safeImg(g.sticker)?'<img loading="lazy" class="stk-s" src="'+esc(safeImg(g.sticker))+'" alt="">':''):'<span class="pill pend" title="Waiting for the teacher to mark it">Submitted</span>')+'</span></button>';
+    return '<button class="mtile" data-act="msel" data-id="'+esc(a.id)+'" type="button"><span class="av">'+esc(initials(a.student))+'</span><span><b>'+esc(acctOfA(a,M).name||a.student)+'</b><small>'+esc(mkIsTester(a,TE)?'Tester':classTitle(mkCls(a,M)))+'</small></span><span class="mt">'+esc(exName(a.ex))+'<small>'+(e?SNAME[e.skill]:'')+' · '+fmtD(a.ts)+'</small></span><span class="mst">'+(g?'<span class="pill ok">'+gLabel(g)+'</span>'+(safeImg(g.sticker)?'<img loading="lazy" class="stk-s" src="'+esc(safeImg(g.sticker))+'" alt="">':''):'<span class="pill pend" title="Waiting for the teacher to mark it">To mark</span>')+'</span></button>';
   }).join('')+'</div>':L.length?'<div class="empty">All marked.</div>':'<div class="scroll">'+liveHTML(['roster','att','subs'],'<div class="empty">'+(MK.cls===MK_TST?'No tester submissions.':'No submissions yet.')+'</div>')+'</div>';
   var a=MK.open?L.filter(function(x){return x.id===MK.sel})[0]:null;
   if(MK.open&&!a&&!subsAll().some(function(x){return x.id===MK.sel})){MK.open=false;MK.sel=null;toast('That submission is no longer available: the student was removed.')}
   if(a)h+=modalHTML(a);
   $('#v-mark').innerHTML=h+attCapHTML();
   if(a)setStk();
+  tabsCount();
 }
+/* A second press (double click or tap, a held Enter) must never act on the box that has just been drawn. A real press on Save,
+   Next submission or the backdrop counts only if it STARTED on that very button, half a second or more after the box was opened or
+   saved, and is not the second click of a double click. An activation with no press at all (screen readers) counts after the same pause. */
+var MK_HOLD=500;
+function mkHit(t){if(!t)return null;return t.id==='mkModal'?t:t.closest?t.closest('#mkModal [data-act="save-grade"],#mkModal [data-act="mk-next"]'):null}
+['pointerdown','keydown'].forEach(function(ev){document.addEventListener(ev,function(e){if(!MK.open)return;
+  if(ev==='keydown'){if(e.key!=='Enter'&&e.key!==' ')return;if(e.repeat){if(e.target&&e.target.closest&&e.target.closest('#mkModal button'))e.preventDefault();return}}
+  var h=mkHit(e.target);MK.down=h?{el:h,at:Date.now()}:null},true)});
+document.addEventListener('click',function(e){if(!MK.open||!e.isTrusted)return;var h=mkHit(e.target);if(!h)return;var d=MK.down,at=MK.at||0;MK.down=null;
+  if(d&&d.el===h&&d.at-at>=MK_HOLD&&!(e.detail>1))return;if(!d&&e.detail===0&&Date.now()-at>=MK_HOLD)return;
+  e.preventDefault();e.stopImmediatePropagation()},true);
 function mkOpen(id){
+  MK.at=Date.now();
   MK.sel=id;MK.open=true;var sb=subsAll().filter(function(x){return x.id===MK.sel})[0],gg=sb&&gradeOf(sb);MK.sticker=gg&&gg.sticker||'';MK.marks=Object.assign({},gg&&gg.marks||{});MK.link=gg&&gg.link||'';MK.sp=sb&&isSpk(exOf(sb.ex))?spInit(gg):null;MK.wc=sb&&exOf(sb.ex)&&exOf(sb.ex).skill==='writing'?wcInit(sb):null;MK.wgt=false;MK.dirty=false;MK.saved=null;return renderMark()}
 // the next submission without a mark, after the open one (then from the top)
 function mkNextSub(){var L=MK.list||[],n=L.length,i=0,k;for(k=0;k<n;k++)if(L[k].id===MK.sel)i=k;for(k=1;k<=n;k++){var x=L[(i+k)%n];if(x.id!==MK.sel&&!gradeOf(x))return x}return null}
-function mkNextHTML(){if(MK.saved!==MK.sel)return '';return mkNextSub()?'<button class="btn sm" type="button" data-act="mk-next">Next unmarked</button>':'<span class="saved">All marked</span>'}
-function setStk(){var b=$('#stkBox');if(b)b.innerHTML=safeImg(MK.sticker)?'<img loading="lazy" src="'+esc(safeImg(MK.sticker))+'" alt="Sticker">':'<span>Click, then paste an image (Ctrl+V)</span>'}
+/* the buttons at the foot of a marking box: Save, and only once the grade is saved and nothing has changed since, the way to the next one */
+function mkFootHTML(g){var done=MK.saved===MK.sel&&!mkDirty(),next=done&&!!mkNextSub(),save='<button data-id="'+esc(MK.sel)+'"'+(MK.saving&&MK.saving===MK.sel?' disabled':'')+' class="btn'+(next?'':' pri')+'" data-act="save-grade" type="button">'+(g?'Update grade':'Save grade')+'</button>';
+  return next?save+'<button class="btn pri" type="button" data-act="mk-next">Next submission</button>':(done&&g?'<span class="saved">All marked</span>':'')+save}
+function mkFootPaint(){var f=$('#mkFoot'),c=curSub();if(f&&c)f.innerHTML=mkFootHTML(gradeOf(c))}
+// something changed after the save: back to Save (the next one is not offered over unsaved work)
+function mkFootSync(){if(!MK.open||MK.saved!==MK.sel||!mkDirty())return;MK.saved=null;var m=$('#mkMsg');if(m)m.textContent='';mkFootPaint()}
+function setStk(){mkFootSync();var b=$('#stkBox');if(b)b.innerHTML=safeImg(MK.sticker)?'<img loading="lazy" src="'+esc(safeImg(MK.sticker))+'" alt="Sticker">':'<span>Click, then paste an image (Ctrl+V)</span>'}
 function stickerFrom(file){
   if(!file||!/^image\//.test(file.type))return;
   var rd=new FileReader();
@@ -5769,9 +5820,9 @@ function updBand(){
   var o=$('#mkOverall');if(o&&r.length)o.textContent=unset?'–':fmtS(roundFor(sum/r.length,e));
 }
 // the database refused the grade: keep the box, its text and the unsaved mark
-function gradeFail(a){var c=curSub(),m=$('#mkMsg');if(m&&c&&c.id===a.id)m.textContent='Could not save. Try again.';else toast('Could not save the grade. Open the submission and try again.',true)}
+function gradeFail(a){MK.saving=null;mkFootPaint();var c=curSub(),m=$('#mkMsg');if(m&&c&&c.id===a.id)m.textContent='Could not save. Try again.';else toast('Could not save the grade. Open the submission and try again.',true)}
 function saveGrade(){
-  var a=curSub();if(!a)return;var e=exOf(a.ex),msg=$('#mkMsg'),link=($('#mkLink').value||'').trim();
+  var a=curSub();if(!a||MK.saving===a.id)return; /* one write at a time */var e=exOf(a.ex),msg=$('#mkMsg'),link=($('#mkLink').value||'').trim();
   if(link&&!VOCRE.test(link)){if(msg)msg.textContent='The link must be a Vocaroo link, for example https://vocaroo.com/abc123.';return}
   var sp=isSpk(e),X=sp?[]:$$('#v-mark [data-crit]'),miss=X.filter(critUnset),scored=X.length>0&&!miss.length;
   if(miss.length&&miss.length<X.length){var cr=e.skill==='writing'?CRIT.writing:CRIT[critKey(e)];if(msg)msg.textContent='Not saved. Choose all the bands or none. Still missing: '+miss.map(function(x){return cr[+x.dataset.crit]}).join(', ')+'.';return}
@@ -5784,6 +5835,10 @@ function saveGrade(){
     if(!MK.wgt&&hasScore(old)){g.overall=old.overall;if(old.scores)g.scores=old.scores} /* sliders untouched: the saved score stays as it was */
   }
   if(e.kind==='readaloud'&&hasScore(g))g.max=10;
+  /* never marked before and nothing at all put in: nothing is written (a graded work keeps the old rules) */
+  var any=function(o){return Object.keys(o||{}).some(function(k){var v=o[k];return !!v&&(typeof v!=='object'||Object.keys(v).length>0)})},S0=sp&&MK.sp,W0=e.skill==='writing'&&MK.wc;
+  if(!gradeOf(a)&&!hasScore(g)&&!g.feedback&&!g.sticker&&!g.link&&!g.voice&&!any(MK.marks)&&!(S0&&(any(S0.t)||any(S0.o)||any(S0.ch)||any(S0.ss)))&&
+    !(W0&&(W0.A.length||W0.ov||(a.annotations&&a.annotations.length)||a.overallComment))){if(msg)msg.textContent='Add a band or a comment first.';return}
   var savedSay=function(){return hasScore(g)?'Saved. The student sees '+gLabel(g)+'.':hasFb(g)||g.sticker?'Saved. No band: the student sees your feedback.':'Saved as marked, with no band or note.'};
   var snap=function(){var v=function(id){var x=$('#'+id);return x?x.value:''},r=REC['fb_'+a.id],S=MK.sp,w=MK.wc;
     return JSON.stringify([v('mkFb'),v('mkLink'),$$('#v-mark [data-crit]').map(function(x){return x.value}),MK.sticker,MK.marks,S&&[S.mode,S.t,S.o,S.ch,S.ss],w&&[w.A,w.ov],r&&[r.st,r.saved&&r.saved.id]])},sent=snap();
@@ -5793,16 +5848,16 @@ function saveGrade(){
     var W=MK.wc,ann=wcSorted().map(function(x){return {id:x.id,start:x.s,end:x.e,type:x.t,comment:x.c||'',quote:x.q}}),upd={annotations:ann,overallComment:W.ov||''};
     var keepG=!!gradeOf(a)||!!MK.wgt||!!(g.feedback||g.sticker||g.link||g.voice); // no band is given just because comments were saved
     if(keepG)upd.grade=g;
-    var finW=function(){a.annotations=ann;a.overallComment=upd.overallComment;if(MK.open&&MK.sel!==a.id){W.dirty=false;toast('Saved.');return}if(MK.open&&more())return;W.dirty=false;MK.dirty=false;MK.saved=a.id;MK.wgt=false;renderMark();var m=$('#mkMsg');if(m)m.textContent=keepG?savedSay():'Comments saved.'};
+    var finW=function(){MK.saving=null;a.annotations=ann;a.overallComment=upd.overallComment;if(MK.open&&MK.sel!==a.id){W.dirty=false;toast('Saved.');return}if(MK.open&&more()){mkFootPaint();return}W.dirty=false;MK.dirty=false;MK.saved=a.id;MK.wgt=false;MK.at=Date.now();renderMark();var m=$('#mkMsg');if(m)m.textContent=keepG?savedSay():'Comments saved.'};
     var locW=function(){if(keepG)gradesLocal[a.id]=g;finW()};
-    if(a.sample||String(a.id).indexOf('local-')===0||(!dbh&&!DBON))locW();else if(!dbh)gradeFail(a);else{if(msg)msg.textContent='Saving…';dbh.doc('attempts/'+a.id).update(upd).then(finW,function(){gradeFail(a)})}
+    if(a.sample||String(a.id).indexOf('local-')===0||(!dbh&&!DBON))locW();else if(!dbh)gradeFail(a);else{if(msg)msg.textContent='Saving…';MK.saving=a.id;mkFootPaint();dbh.doc('attempts/'+a.id).update(upd).then(finW,function(){gradeFail(a)})}
     return;
   }
-  var fin=function(){if(MK.open&&MK.sel!==a.id){toast('Saved.');return} /* another box is open now: leave it alone */
-    if(MK.open&&more())return;
-    if(MK.sp)MK.sp.dirty=false;MK.dirty=false;MK.saved=a.id;renderMark();var m=$('#mkMsg');if(m)m.textContent=savedSay()};
+  var fin=function(){MK.saving=null;if(MK.open&&MK.sel!==a.id){toast('Saved.');return} /* another box is open now: leave it alone */
+    if(MK.open&&more()){mkFootPaint();return}
+    if(MK.sp)MK.sp.dirty=false;MK.dirty=false;MK.saved=a.id;MK.at=Date.now();renderMark();var m=$('#mkMsg');if(m)m.textContent=savedSay()};
   var loc=function(){gradesLocal[a.id]=g;fin()};
-  if(a.sample||String(a.id).indexOf('local-')===0||(!dbh&&!DBON))loc();else if(!dbh)gradeFail(a);else{if(msg)msg.textContent='Saving…';dbh.doc('attempts/'+a.id).update({grade:g}).then(fin,function(){gradeFail(a)})}
+  if(a.sample||String(a.id).indexOf('local-')===0||(!dbh&&!DBON))loc();else if(!dbh)gradeFail(a);else{if(msg)msg.textContent='Saving…';MK.saving=a.id;mkFootPaint();dbh.doc('attempts/'+a.id).update({grade:g}).then(fin,function(){gradeFail(a)})}
 }
 
 /* ---------- Roster (CSV) ---------- */
@@ -5996,13 +6051,13 @@ function cpWarnHTML(){
 }
 function renderSlotMap(){
   var b=$('#cBook');if(b&&b.value!==CP.book)b.value=CP.book;
-  var sh=$('#cpSlotH');if(sh)sh.textContent=CP.book===XTRA?'Pick a category':'Pick a free slot';
+  var sh=$('#cpSlotH');if(sh)sh.textContent=CP.book===XTRA?'Pick a category':'Pick a slot';
   if(CP.book===XTRA)return renderXSlot();
   var tb=$('#cpTests');if(tb)tb.innerHTML=TESTS.map(function(t){var on=CP.test===t;return '<button type="button" class="cptp'+(on?' on':'')+'" data-act="cp-test" data-t="'+t+'" aria-pressed="'+on+'">'+tName(t)+'</button>'}).join('');
   var box=$('#cpSlots');if(!box)return;
   var S=slotsOf(CP.book,CP.test,CP.skill),pf=CP_PF[CP.skill]||'Part',h='<div class="cpsl">';
   for(var i=1;i<S.length;i++){var id=S[i],on=CP.slot===i,tt=id?String(exOf(id).title||''):'';
-    h+='<button type="button" class="cpsb'+(id?' f':'')+(on?' on':'')+'" data-act="cp-slot" data-p="'+i+'" aria-pressed="'+on+'" aria-label="'+esc(pf+' '+i+': '+(id?'Taken: '+tt:'empty'))+'"><b>'+esc(pf+' '+i)+'</b><span>'+(id?esc(tt):'+ Add here')+'</span></button>'}
+    h+='<button type="button" class="cpsb'+(id?' f':'')+(on?' on':'')+'" data-act="cp-slot" data-p="'+i+'" aria-pressed="'+on+'" aria-label="'+esc(pf+' '+i+': '+(id?'Taken: '+tt:'empty'))+'"><b>'+esc(pf+' '+i)+(id?' · Taken':'')+'</b><span>'+(id?esc(tt):'+ Add here')+'</span></button>'}
   box.innerHTML=h+'</div><div id="cpWarn" aria-live="polite">'+cpWarnHTML()+'</div>';
   renderAddTop();
 }
@@ -6021,7 +6076,7 @@ function renderXSlot(){
   renderAddTop();
 }
 function cpWarnUpdate(){var w=$('#cpWarn');if(w)w.innerHTML=cpWarnHTML();renderAddTop()}
-// the ONLY Add / Replace button lives at the top of "Pick a free slot" (#cpAddTop); previews no longer draw one, so it cannot be pressed twice
+// the ONLY Add / Replace button lives at the top of "Pick a slot" (#cpAddTop); previews no longer draw one, so it cannot be pressed twice
 function cpOk(){return !!(CP.last&&!CP.last.errs.length&&parsed)}
 function cpValid(){return cpOk()&&!(CP.skill==='reading'&&(RD.busy||RV.busy||(RD.job&&!rdApproved())))}
 function cpHasPrev(){return !!CP.last}
@@ -6946,8 +7001,8 @@ function tabI(k){return k==='library'&&U.role!=='student'?['y',SKSVG.reading]:TA
 function tabIco(k){var x=tabI(k);
   return x?'<span class="tbi" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+x[1]+'</svg></span>':''}
 var TABK='';function tabsDraw(t){if(t==='library'&&U.role==='student'&&LIBV==='lib')t='books';var L=tabsFor(),k=L.map(function(x){return x[0]}).join(),B=$$('#tabs [data-tab]');
-  if(k===TABK&&B.length===L.length){B.forEach(function(b){b.setAttribute('aria-selected',String(b.getAttribute('data-tab')===t))});return} /* same tabs: only move the mark, so it fades and keeps the focus */
-  TABK=k;$('#tabs').innerHTML=L.map(function(x){return '<button role="tab" data-act="tab" data-tab="'+x[0]+'"'+(tabI(x[0])?' style="--c:var(--sk-'+tabI(x[0])[0]+')"':'')+' aria-selected="'+(x[0]===t)+'">'+tabIco(x[0])+'<span>'+x[1]+'</span></button>'}).join('')}
+  if(k===TABK&&B.length===L.length){B.forEach(function(b){b.setAttribute('aria-selected',String(b.getAttribute('data-tab')===t))});tabsCount();return} /* same tabs: only move the mark, so it fades and keeps the focus */
+  TABK=k;$('#tabs').innerHTML=L.map(function(x){return '<button role="tab" data-act="tab" data-tab="'+x[0]+'"'+(tabI(x[0])?' style="--c:var(--sk-'+tabI(x[0])[0]+')"':'')+' aria-selected="'+(x[0]===t)+'">'+tabIco(x[0])+'<span>'+x[1]+'</span></button>'}).join('');tabsCount()}
 /* The mark of the chosen tab glides to the new one (all tab bars and joined buttons). A copy of the mark (.glp) moves for GL_MS while the real one is
    hidden; the bar itself never moves. Listens after scrWatch, so the two never see each other's changes. */
 var GL_BAR='.seg,.subtabs,.ptabs,.mode,.tabs,.ltabs,.dl-seg',GL_MS=220;
@@ -7010,6 +7065,7 @@ function uxStop(){clearTimeout(uxT);if(uxEl&&uxEl.classList)uxEl.classList.remov
 function uxEnter(id,key){if(key===UXK)return;UXK=key;uxStop();var el=$('#v-'+id);if(!el||!el.classList)return;el.classList.add('ux-in');uxEl=el;uxT=setTimeout(uxStop,400)}
 function showTab(t){
   if(t==='books'){LIBV='lib';t='library'}
+  if(t==='mark')MK.f=null;
   TAB=t;stopAudio();clearTimer();MK.open=false;recClearAll();if(t!=='create')cpPvClose();
   if(t!=='admin'){AD.made=null;AD.modal=null;var amr=document.getElementById('adModalRoot');if(amr)amr.innerHTML=''} // leaving Admin closes its confirm box
   ['login','lib','cards','errors','ranks','wheel','bag','set','prize','xps','dash','asg','mark','roster','create','admin','hwa'].forEach(function(n){$('#v-'+n).hidden=true});
@@ -7070,6 +7126,7 @@ function skHand(draw){var W=null;if(!reducedMotion()&&skSecs().length)try{W=scrS
 function liveDraw(){
   if(!U)return;uxStop();updMarq();
   if(TABK&&tabsFor().map(function(x){return x[0]}).join()!==TABK)tabsDraw(TAB); /* e.g. the tester flag arrived with the roster */
+  tabsCount();
   if(TAB==='dash'){if(dashBusy())DASHD=true;else renderDash()} /* an open filter is not redrawn: redrawn when it is left */
   else if(TAB==='admin'&&AD.sub==='students')renderRoster();
   else if(TAB==='library'&&!NAV.ex&&!NAV.daily){if(libTyping())LIBD=true;else renderLib()}
@@ -7138,6 +7195,7 @@ document.addEventListener('click',function(e){
   if(a==='dclr'){F.course=F.cls=F.stu=F.month=F.year='all';return renderDash()}
   if(a==='dasg'){if(agDrop(t))return;AG.cur=t.dataset.k;AG.sub='list';AG.form=null;AG.open=t.dataset.id;showTab('asg');var da=actBtn('asg-open','id',t.dataset.id);return reveal(da,da)}
   if(a==='dtab'){F.tab=t.dataset.t;return renderDash()}
+  if(a==='dmore'){F.more=!F.more;return renderDash()}
   if(a==='toast-x'){$('#toast').hidden=true;return}
   if(a==='theme')return themeFade();
   if(a==='logout'){keyDrop('md-akey');keyDrop('md-skey');dropDrafts();U=null;LIBV='home';VP=null;showPop();lsSet('md-email','');return DEMO?showTab('library'):outGo()}
@@ -7189,7 +7247,7 @@ document.addEventListener('click',function(e){
     return true}
   if(a==='pk-rm'){AS.sel[t.dataset.id]=0;renderAsg();return}
   if(a==='pk-all'||a==='pk-none'){pickIds().forEach(function(g){g.ids.forEach(function(i){AS.sel[i]=a==='pk-all'?1:0})});return renderAsg()}
-  if(a==='save-grade')return saveGrade();
+  if(a==='save-grade'){if(t.dataset.id&&t.dataset.id!==MK.sel)return;return saveGrade()} // a button saves only the work it was drawn for
   if(a==='save-asg')return saveAsg();
   if(a==='import-csv')return importCSV();
   if(a==='cp-skill')return cpSkill(t.dataset.v);
@@ -8585,7 +8643,7 @@ function xSave(){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-31d'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-31f'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;
@@ -10050,7 +10108,8 @@ function renderAdmin(){
   if(AD.sub==='sheet'&&!AD.locked&&!AD.sheet&&!AD.shErr)adSheetLoad();
   // Students = the old Students tab (section #v-roster, shown under this one); XP = the old Settings tab. Neither needs the admin key.
   var body=AD.sub==='guide'?adGuideHTML():AD.sub==='students'?'':AD.sub==='xp'?xpsHTML():AD.locked?adUnlockHTML():AD.sub==='teachers'?adTeachersHTML():AD.sub==='sheet'?adSheetHTML():AD.sub==='aitest'?adAiTestHTML():AD.sub==='rdcheck'?adRdCheckHTML():AD.sub==='samples'?adSamplesHTML():AD.sub==='vouchers'?adVouchersHTML():AD.sub==='season'?adSeasonHTML():AD.sub==='me'?adMeHTML():AD.sub==='assist'?adAssistHTML():adUsersHTML();
-  el.innerHTML='<div class="pad adm"><div class="sechead"><h2>Admin</h2></div>'+
+  var page=(subs.filter(function(x){return x[0]===AD.sub})[0]||['',''])[1];
+  el.innerHTML='<div class="pad adm"><div class="sechead"><h2>Admin'+(page?'<span class="adpg"> · '+page+'</span>':'')+'</h2></div>'+
     (DEMO?'<p class="adm-demo" role="note">Demo: changes are not saved.</p>':'')+
     adNavHTML(subs)+adMadeHTML()+
     body+'<p class="msg" id="adMsg" aria-live="polite">'+esc(AD.err)+'</p></div>';
@@ -10205,7 +10264,7 @@ function adListHTML(){
     var all=AD.users.filter(function(u){return adGroupOf(u)===g[0]}),G=L.filter(function(u){return adGroupOf(u)===g[0]});if(!G.length)return '';
     var stu=g[0]==='student',hid='adG_'+g[0];
     return '<section class="adgrp" aria-labelledby="'+hid+'"><h3 class="adgh" id="'+hid+'">'+g[1]+' <span class="adgn">'+(on&&G.length!==all.length?G.length+' of '+all.length:G.length)+'</span></h3>'+
-      '<div class="scroll adt"><table class="adtbl"><thead><tr><th class="c-nm" scope="col">Name</th><th class="c-em" scope="col">Email</th><th class="c-sm" scope="col">Class</th><th class="c-sm" scope="col">Status</th><th class="c-ac" scope="col"><span class="sr">Actions</span></th></tr></thead><tbody>'+G.map(function(u){
+      '<div class="scroll adt people"><table class="adtbl"><thead><tr><th class="c-nm" scope="col">Name</th><th class="c-em" scope="col">Email</th><th class="c-sm" scope="col">Class</th><th class="c-sm" scope="col">Status</th><th class="c-ac" scope="col"><span class="sr">Actions</span></th></tr></thead><tbody>'+G.map(function(u){
       return '<tr><td data-l="Name" class="c-nm"><b>'+esc(u.name||'—')+'</b>'+(u.src==='env'&&u.role==='teacher'?'<small>Listed in Cloudflare (TEACHERS)</small>':'')+'</td>'+
         '<td data-l="Email" class="c-em mono">'+esc(u.email)+'</td>'+
         '<td data-l="Class" class="c-sm">'+(stu&&u.cls?esc(classTitle(u.cls)):'—')+'</td>'+ // Class only for students (a tester's "Test" class is kept, just not shown)
@@ -10221,7 +10280,7 @@ function adTeachersHTML(){
     '<p class="adform-n">Give the email and password to the teacher. They use “Teacher sign in”; teachers cannot create their own password.</p></section>';
   var st=adListState();if(st)return h+st;
   var T=AD.users.filter(function(u){return u.role!=='student'});
-  return h+'<div class="scroll adt"><table class="adtbl"><thead><tr><th class="c-nm">Name</th><th class="c-em">Email</th><th class="c-sm">Role</th><th class="c-sm">Status</th><th class="c-ac"><span class="sr">Actions</span></th></tr></thead><tbody>'+T.map(function(u){
+  return h+'<div class="scroll adt people"><table class="adtbl"><thead><tr><th class="c-nm">Name</th><th class="c-em">Email</th><th class="c-sm">Role</th><th class="c-sm">Status</th><th class="c-ac"><span class="sr">Actions</span></th></tr></thead><tbody>'+T.map(function(u){
     var e=esc(u.email);
     return '<tr><td data-l="Name" class="c-nm"><b>'+esc(u.name||'—')+'</b>'+(u.src==='env'&&u.role==='teacher'?'<small>Listed in Cloudflare (TEACHERS)</small>':'')+'</td>'+
       '<td data-l="Email" class="c-em mono">'+e+'</td><td data-l="Role" class="c-sm">'+adRoleHTML(u)+'</td><td data-l="Status" class="c-sm">'+adStatusHTML(u)+'</td>'+
@@ -10233,7 +10292,7 @@ function adTeachersHTML(){
    marks homework as submitted. Report text is plain and has no emails, grades or notes. */
 function hwaDue(d){d=new Date(+d);return DAYS[d.getDay()]+' '+fmtD(+d)+' '+pad(d.getHours())+':'+pad(d.getMinutes())}
 function hwaDay(ts){return fmtD(ts)}
-var HWA={data:null,loading:false,err:'',view:'overview',cls:'all',asg:'',st:'all',rep:{asg:'',mode:'overdue'},stu:null,msg:'',newCls:'',draft:{},busy:{}}; /* draft: unsent notes by student, memory only */
+var HWA={data:null,loading:false,err:'',view:'overview',cls:'all',asg:'',st:'owed',rep:{asg:'',mode:'overdue'},stu:null,msg:'',newCls:'',draft:{},busy:{}}; /* draft: unsent notes by student, memory only */
 var HWA_ST={done:'Submitted on time',late:'Submitted late',incomplete:'Submitted · Incomplete',unverified:'Legacy · Unverified',missing:'Missing — overdue',pending:'Not submitted — before deadline',upcoming:'Not sent yet',none:'No exercises'};
 // still owed (shared rule md-hw.js): 'over' = missing, or blank answers after the deadline; 'soon' = not in yet, or blank answers before it
 // partial progress of one student's homework (shared rules: every part must be in): "1/2 parts done · missing: external task"
@@ -10271,12 +10330,12 @@ function hwaCopy(txt){var ok=function(){HWA.msg='Copied. Paste it into the class
 function hwaOverviewHTML(){var D=HWA.data,now=D.now,cs=hwaSel(HWA.cls),stu=D.students.filter(cs),A=D.assignments.filter(cs);
   var due=A.filter(function(a){return a.start<=now}),pairs={sub:0,miss:0,open:0};due.forEach(function(a){var c=hwaCnt(a);pairs.sub+=c.done+c.late;pairs.miss+=c.missing;pairs.open+=c.pending});
   var fu=stu.filter(function(s){var w=hwaWatch(s);return w.lab==='attention'||w.lab==='watch'}).length;
-  var card=function(n,l,d){return '<div class="hwa-num"><b>'+n+'</b><span>'+l+'</span><small>'+d+'</small></div>'};
+  var card=function(n,l,d,tab){var in_='<b>'+n+'</b><span>'+l+'</span><small>'+d+'</small>';return tab?'<button type="button" class="hwa-num" data-act="hwa-go" data-tab="'+tab+'">'+in_+'</button>':'<div class="hwa-num">'+in_+'</div>'};
   var up=A.filter(function(a){return a.start<=now&&a.due>now}).sort(function(x,y){return x.due-y.due}),rec=A.filter(function(a){return a.due<=now}).sort(function(x,y){return y.due-x.due}).slice(0,8),soon=A.filter(function(a){return a.start>now});
   var row=function(a){var c=hwaCnt(a);return '<li><span><b>'+esc(asgName(a))+'</b> <span class="muted">· '+esc(a.cls)+' · '+esc(asgSummary(a))+'</span></span><span class="muted">Due '+esc(hwaDue(new Date(a.due)))+'</span><span>'+(c.done+c.late)+' / '+c.n+' submitted'+(c.partly?' · '+c.partly+' partly done':'')+(c.missing?' · <b class="hwa-bad">'+c.missing+' missing</b>':'')+'</span>'+
-    (a.due<=now&&c.missing?'<button type="button" class="btn sm" data-act="hwa-rep" data-id="'+esc(a.id)+'">Open missing report</button>':'')+'</li>'};
-  return '<div class="hwa-sum">'+card(stu.length,'Students','in '+(HWA.cls==='all'?'your classes':esc(HWA.cls)))+card(pairs.sub,'Homework handed in','pieces of homework')+card(pairs.miss,'Homework missing','pieces, deadline passed')+card(fu,'Students to follow up','Needs attention or Watch')+'</div>'+
-    '<p class="muted hwa-def">Homework due since '+esc(hwaDay(D.from))+' and upcoming. One piece = one student’s homework.</p>'+
+    (a.due<=now&&c.missing?'<button type="button" class="btn sm" data-act="hwa-rep" data-id="'+esc(a.id)+'">Open missing report</button>':'')+(a.due>now&&c.pending?'<button type="button" class="btn sm" data-act="hwa-rem" data-id="'+esc(a.id)+'">Open reminder</button>':'')+'</li>'};
+  return '<div class="hwa-sum">'+card(stu.length,'Students','in '+(HWA.cls==='all'?'your classes':esc(HWA.cls)))+card(pairs.sub,'Submitted','per student, per assignment')+card(pairs.miss,'Missing','deadline passed','hwa-miss')+card(fu,'To follow up','Needs attention or Watch','hwa-watch')+'</div>'+
+    '<p class="muted hwa-def">Homework due since '+esc(hwaDay(D.from))+' and upcoming.</p>'+
     '<section class="hwa-sec"><h3>Upcoming deadlines</h3>'+(up.length?'<ul class="hwa-list">'+up.map(row).join('')+'</ul>':'<p class="muted">No open assignment.</p>')+(soon.length?'<p class="muted">'+soon.length+' scheduled (not sent yet).</p>':'')+'</section>'+
     '<section class="hwa-sec"><h3>Recently due</h3>'+(rec.length?'<ul class="hwa-list">'+rec.map(row).join('')+'</ul>':'<p class="muted">No assignment was due in this period.</p>')+'</section>'}
 function hwaAssignHTML(){var D=HWA.data,now=D.now,A=D.assignments.filter(hwaSel(HWA.cls)).sort(function(x,y){return y.due-x.due}),cl=HWA.cls!=='all'?HWA.cls:(HWA.newCls||D.classes[0]||'');
@@ -10285,22 +10344,28 @@ function hwaAssignHTML(){var D=HWA.data,now=D.now,A=D.assignments.filter(hwaSel(
   return h+(A.length?'<ul class="hwa-list hwa-asgs">'+A.map(function(a){var c=hwaCnt(a),st=now<a.start?'Upcoming':now>a.due?'Closed':'Active';
     return '<li><span><b>'+esc(asgName(a))+'</b> <span class="muted">· '+esc(a.cls)+' · '+esc(asgSummary(a))+'</span><small class="muted">Sent '+esc(hwaDay(a.start))+' · Due '+esc(hwaDue(new Date(a.due)))+'</small></span><span>'+(c.done+c.late)+' / '+c.n+' submitted</span><span class="pill'+(st==='Active'?' ok':'')+'">'+st+'</span>'+
       '<span class="hwa-acts"><button type="button" class="iconbtn aedit" data-act="hwa-edit" data-id="'+esc(a.id)+'" aria-label="Edit assignment: '+esc(asgName(a))+'" title="Edit assignment">'+ICO_EDIT+'</button><button type="button" class="linkish hwa-del" data-act="hwa-cancel" data-id="'+esc(a.id)+'">Cancel assignment</button></span></li>'}).join('')+'</ul>':'<p class="muted">No assignments in this period.</p>')}
+// the report opens on a homework that has someone to list: a chosen one that is still in the list, else the newest closed one with missing
+// work (reminder: the open one with the nearest deadline and someone still to submit). due = sent homework, latest deadline first.
+function hwaRepPick(due,rp){if(due.some(function(a){return a.id===rp.asg}))return rp.asg;var now=HWA.data.now,rem=rp.mode==='reminder';
+  var L=due.filter(function(a){return rem?a.due>now&&hwaCnt(a).pending>0:a.due<=now&&hwaCnt(a).missing>0}),a=(rem?L[L.length-1]:L[0])||due[0];return a?a.id:''}
 function hwaMissingHTML(){var D=HWA.data,cs=hwaSel(HWA.cls),A=D.assignments.filter(cs).filter(function(a){return !HWA.asg||a.id===HWA.asg}).sort(function(x,y){return y.due-x.due}),rows=[];
-  A.forEach(function(a){var m=(D.status||{})[a.id]||{};D.students.filter(function(s){return s.cls===a.cls}).forEach(function(s){var r=m[s.key];if(!r||r.st==='upcoming'||r.st==='none')return;if(HWA.st!=='all'&&r.st!==HWA.st)return;rows.push({s:s,a:a,r:r})})});
+  A.forEach(function(a){var m=(D.status||{})[a.id]||{};D.students.filter(function(s){return s.cls===a.cls}).forEach(function(s){var r=m[s.key];if(!r||r.st==='upcoming'||r.st==='none')return;if(HWA.st==='owed'?!hwaOwe(r):HWA.st!=='all'&&r.st!==HWA.st)return;rows.push({s:s,a:a,r:r})})});
   var aopts=D.assignments.filter(cs).sort(function(x,y){return y.due-x.due});
   var h='<div class="hwa-bar"><label class="field" for="hwaAsg">Assignment<select id="hwaAsg"><option value="">All assignments</option>'+aopts.map(function(a){return '<option value="'+esc(a.id)+'"'+(a.id===HWA.asg?' selected':'')+'>'+esc(asgName(a)+' · '+a.cls)+'</option>'}).join('')+'</select></label>'+
-    '<label class="field" for="hwaSt">Status<select id="hwaSt">'+[['all','All']].concat(['missing','pending','incomplete','late','done','unverified'].map(function(k){return [k,HWA_ST[k]]})).map(function(o){return '<option value="'+o[0]+'"'+(o[0]===HWA.st?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select></label></div>';
+    '<label class="field" for="hwaSt">Status<select id="hwaSt">'+[['owed','Still owed'],['all','All']].concat(['missing','pending','incomplete','late','done','unverified'].map(function(k){return [k,HWA_ST[k]]})).map(function(o){return '<option value="'+o[0]+'"'+(o[0]===HWA.st?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select></label></div>';
+  var bar=h;
   h+=rows.length?'<div class="scroll"><table class="hwa-t"><thead><tr><th scope="col">Student</th><th scope="col">Homework</th><th scope="col">Due</th><th scope="col">Status</th><th scope="col">Submitted</th></tr></thead><tbody>'+rows.map(function(x){var r=x.r,bad=hwaOwe(r)==='over';
     return '<tr><td>'+esc(x.s.name)+' <span class="muted">· '+esc(x.s.cls)+'</span></td><td>'+esc(asgName(x.a))+'</td><td class="mono">'+esc(hwaDue(new Date(r.due)))+(r.ext?' <span class="muted">(extended)</span>':'')+'</td><td><span class="pill'+(bad?' bad':r.st==='done'?' ok':r.st==='late'||r.st==='incomplete'?' pend':'')+'">'+esc(HWA_ST[r.st]||r.st)+'</span>'+(hwaPart(r)?' <span class="muted">'+esc(hwaPart(r))+'</span>':'')+'</td><td class="mono">'+(r.at?esc(hwaDue(new Date(r.at))):'—')+
-      (r.shots||(r.shot?[r.shot]:[])).map(function(u,j,L){return ' <a href="'+esc(u)+'" target="_blank" rel="noopener">screenshot'+(L.length>1?' '+(j+1):'')+'</a>'}).join('')+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="muted">Nothing matches these filters.</p>';
+      (r.shots||(r.shot?[r.shot]:[])).map(function(u,j,L){return ' <a href="'+esc(u)+'" target="_blank" rel="noopener">screenshot'+(L.length>1?' '+(j+1):'')+'</a>'}).join('')+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="muted">'+(HWA.st==='owed'?'Nobody owes homework here.':'Nothing matches these filters.')+'</p>';
+  var table=h.slice(bar.length);h=bar;
   // group report (copy, never sent)
-  var rp=HWA.rep,due=aopts.filter(function(a){return a.start<=D.now}),cur=rp.asg||(due[0]&&due[0].id)||'',R=cur?hwaReport(cur,rp.mode):null;
+  var rp=HWA.rep,due=aopts.filter(function(a){return a.start<=D.now}),cur=hwaRepPick(due,rp),R=cur?hwaReport(cur,rp.mode):null;
   h+='<section class="hwa-sec hwa-rep" aria-labelledby="hwaRepH"><h3 id="hwaRepH" tabindex="-1">Copy report for the class group</h3><div class="hwa-bar"><label class="field" for="hwaRepAsg">Homework<select id="hwaRepAsg">'+due.map(function(a){return '<option value="'+esc(a.id)+'"'+(a.id===cur?' selected':'')+'>'+esc(asgName(a)+' · '+a.cls)+'</option>'}).join('')+'</select></label>'+
     '<div class="seg" role="group" aria-label="Report type"><button type="button" data-act="hwa-mode" data-v="overdue" aria-pressed="'+(rp.mode!=='reminder')+'">Missing after deadline</button><button type="button" data-act="hwa-mode" data-v="reminder" aria-pressed="'+(rp.mode==='reminder')+'">Reminder before deadline</button></div></div>'+
     (!R?'<p class="muted">No sent homework in this period.</p>':R.empty?'<p class="muted" role="status">'+(rp.mode==='reminder'?'Everybody has submitted or the deadline has passed.':'Nobody is missing this homework.')+'</p>':
-      '<label class="sr" for="hwaRepTxt">Report text</label><textarea id="hwaRepTxt" class="hwa-txt" rows="'+(R.n+6)+'" readonly>'+esc(R.text)+'</textarea><div class="actions"><button type="button" class="btn pri" data-act="hwa-copy" data-id="'+esc(cur)+'">Refresh and copy</button></div>')+
+      '<label class="sr" for="hwaRepTxt">Report text</label><textarea id="hwaRepTxt" class="hwa-txt" rows="'+Math.min(R.n+6,10)+'" readonly>'+esc(R.text)+'</textarea><div class="actions"><button type="button" class="btn pri" data-act="hwa-copy" data-id="'+esc(cur)+'">Refresh and copy</button></div>')+
     '<p class="saved" role="status" aria-live="polite">'+esc(HWA.msg||'')+'</p></section>';
-  return h}
+  return h+table}
 function hwaWatchHTML(){var D=HWA.data,S=D.students.filter(hwaSel(HWA.cls)).map(function(s){return {s:s,w:hwaWatch(s)}});
   var ord={attention:0,watch:1,history:2,ok:3};S.sort(function(x,y){return ord[x.w.lab]-ord[y.w.lab]||y.w.miss-x.w.miss||y.w.late-x.w.late||(x.w.last-y.w.last)});
   var h='<p class="muted hwa-def">Based on the last 4 homework deadlines (extensions counted). About homework only, never shown to students.</p>';
@@ -10329,7 +10394,8 @@ function hwaAct(a,t){if(a.indexOf('hwa-')!==0)return false;
   if(a==='hwa-edit'){var ea=hwaA(t.dataset.id);if(ea&&!(AG.form&&AG.form.id===ea.id)&&!agDrop(t)){openForm(ea.cls,ea);renderHwa();afReveal()}return true}
   if(a==='hwa-cancel'){var ca=hwaA(t.dataset.id);if(!ca||uiGate(t,{title:'Cancel “'+asgName(ca)+'” for '+ca.cls+'?',text:'Students will no longer see it. This cannot be undone.',ok:'Cancel assignment',danger:true,cancel:'Keep it'}))return true;
     hwaApi('hwa/asg',{op:'cancel',id:ca.id}).then(function(){toast('Assignment cancelled.');hwaLoad()},function(e){HWA.err=e.message;renderHwa()});return true}
-  if(a==='hwa-rep'){HWA.rep.asg=HWA.asg=t.dataset.id;HWA.rep.mode='overdue';HWA.st='all';HWA.msg='';showTab('hwa-miss');reveal($('.hwa-rep'),$('[data-act="hwa-copy"]')||$('#hwaRepH'));return true}
+  if(a==='hwa-go'){HWA.asg='';HWA.st='owed';HWA.rep={asg:'',mode:'overdue'};HWA.msg='';showTab(t.dataset.tab);return true}
+  if(a==='hwa-rep'||a==='hwa-rem'){HWA.rep.asg=HWA.asg=t.dataset.id;HWA.rep.mode=a==='hwa-rem'?'reminder':'overdue';HWA.st='owed';HWA.msg='';showTab('hwa-miss');reveal($('.hwa-rep'),$('[data-act="hwa-copy"]')||$('#hwaRepH'));return true}
   if(a==='hwa-mode'){HWA.rep.mode=t.dataset.v==='reminder'?'reminder':'overdue';HWA.msg='';renderHwa();return true}
   if(a==='hwa-copy'){var id=t.dataset.id,mode=HWA.rep.mode;HWA.msg='Refreshing…';renderHwa();
     hwaLoad(function(){var R=hwaReport(id,mode);if(!R||R.empty){HWA.msg='After refreshing, nobody is on this list any more. Nothing was copied.';renderHwa();return}hwaCopy(R.text)});return true}
@@ -10630,6 +10696,7 @@ sbInit(); // before the first showTab: closed on phones / tablets, closed (icon 
 (function(){var dd=document.querySelector('.demo-ids'),lf=$('#loginForm'),nf=document.querySelector('.note-foot');if(dd)dd.hidden=!DEMO;if(lf)lf.hidden=!DEMO;if(nf&&!DEMO)nf.hidden=true})(); /* hidden in the HTML too, so the real site never shows the demo form for a moment */
 var prev=lsGet('md-email');
 // real site: wait for the login token (md-backend.js) so the role is right; the roster snapshot below signs in
+['click','input','change','keyup','pointerup'].forEach(function(ev){document.addEventListener(ev,mkFootSync)}); // registered last: after the handlers that change the box
 if(prev&&(DEMO||window.MD_USER)&&findUser(prev)){signIn(prev)}else showTab('library');
 populateBookTest();
 (function(){

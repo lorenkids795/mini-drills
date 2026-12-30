@@ -74,9 +74,11 @@ Xóa câu "Comments are saved for teachers. Students do not see them yet." Đổ
 ### S7. F5 + F9 (Homework Assistant)
 - `HWA.st` mặc định `'owed'`; option đầu "Still owed" (lọc `hwaOwe(r)` khác rỗng), rồi "All" và các trạng thái cũ. `hwa-rep` đặt `'owed'`. Rỗng khi owed: "Nobody owes homework here."
 - `hwaMissingHTML`: khối `.hwa-rep` lên **trên** bảng (id, `data-act` giữ).
+- Khối report mặc định đang chọn bài mới nhất chưa đóng → đầu trang ghi "Nobody is missing this homework." dù còn 14 bài thiếu. Chọn `cur`: `rp.asg` nếu **có trong `due`** (đổi lớp thì bỏ); không thì mode overdue = bài đã đóng mới nhất có `hwaCnt(a).missing>0`; mode reminder = bài còn mở, hạn gần nhất, có `pending>0`; không có thì `due[0]`.
+- `#hwaRepTxt`: `rows="'+Math.min(R.n+6,10)+'"` để nút copy và đầu bảng không bị đẩy xa.
 - Thẻ số: "Students" / "Submitted" + "per student, per assignment" / "Missing" + "deadline passed" / "To follow up" + "Needs attention or Watch". Bỏ câu "One piece = one student’s homework."
-- "Missing" và "To follow up" là `<button type="button" class="hwa-num" data-act="hwa-go" data-tab="hwa-miss|hwa-watch">` (đặt `HWA.asg=''`, `HWA.st='owed'`, `showTab`). CSS `button.hwa-num{font:inherit;color:var(--ink);text-align:left;cursor:pointer}button.hwa-num:hover{border-color:var(--accent)}button.hwa-num small::after{content:" →"}`.
-- Dòng "Upcoming deadlines" còn người chưa nộp: `.btn.sm` **"Open reminder"** (như `hwa-rep` nhưng `HWA.rep.mode='reminder'`). Đang tải: `skHTML` sẵn có.
+- "Missing" và "To follow up" là `<button type="button" class="hwa-num" data-act="hwa-go" data-tab="hwa-miss|hwa-watch">` (đặt `HWA.asg=''`, `HWA.st='owed'`, `HWA.rep={asg:'',mode:'overdue'}`, `showTab`). CSS `button.hwa-num{font:inherit;color:var(--ink);text-align:left;cursor:pointer}button.hwa-num:hover{border-color:var(--accent)}button.hwa-num small::after{content:" →"}`.
+- Dòng "Upcoming deadlines" có `hwaCnt(a).pending>0`: `.btn.sm` **"Open reminder"** (như `hwa-rep` nhưng `HWA.rep.mode='reminder'`). Đang tải: `skHTML` sẵn có.
 
 ### S8. F21 + F22 (Admin, chỉ bảng tài khoản: thêm class `people` vào `.scroll.adt` của `adListHTML` và `adTeachersHTML`)
 - F21: `renderAdmin` h2 = `Admin<span class="adpg"> · Users</span>` (tên trang con đang mở); `.adpg` ẩn từ 641px. ≤640:
@@ -93,4 +95,6 @@ Sửa: `staging-qa`, `data-cleanup`, `extra-practice`. Chạy lại: `ui-staff` 
 3. Hộp chấm 390: toàn màn hình, `×` cùng hàng tên, chân nút luôn thấy; khối band nằm ngay sau bài viết, có chữ "Private" ở nhận xét.
 4. Dashboard: thẻ việc và khối homework đứng đầu; 390 một hàng lọc; nhãn "28/12" không bị cắt; đủ 4 tab.
 5. Create: ô có bài ghi "Taken". Admin 390: tiêu đề "Admin · Users", mỗi tài khoản 3 dòng; 1280: cột ba bảng thẳng nhau.
-HWA không có tài khoản demo nên không có ảnh: kiểm bằng test.
+6. HWA (ảnh `shots/b4base/hwa*`): Missing mở ra có khối copy ở trên, đã có chữ báo cáo (không phải "Nobody is missing"), lọc "Still owed"; Dashboard thẻ "Missing"/"To follow up" bấm được.
+## Để đợt 6 (thấy trên ảnh HWA, KHÔNG làm ở đợt 4)
+Bảng Missing ở 390 bị cắt cột Status/Submitted (cần `.tbl.cards`, nhãn trạng thái ngắn hơn); Assignments có 2 ô cùng nhãn "Class" và chữ đỏ "Cancel assignment" lặp mỗi thẻ; tên ở header bị cụt "Hwa Assi...".

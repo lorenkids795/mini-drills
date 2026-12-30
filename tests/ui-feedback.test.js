@@ -43,7 +43,7 @@ t('a message about something NOT saved stays until it is closed', async () => {
 t('Assistant: "Open missing report" opens the report of that homework, after the deadline, for every status', async () => {
   const B = boot({ hooks: HOOKS, db: db().db, user: { name: 'As', email: 'as@x.com', role: 'assistant' } }); await B.flush(); const now = Date.now(), H = B.T.HWA;
   H.data = { now, from: now - 9e8, classes: ['7h30'], students: [{ key: 'k1', name: 'An', cls: '7h30' }], assignments: [{ id: 'a1', cls: '7h30', name: 'HW1', start: now - 5e8, due: now - 1e8, ex: ['w1'], ext: [], ts: now }], status: { a1: { k1: { st: 'missing', due: now - 1e8 } } }, notes: {} };
-  H.rep.mode = 'reminder'; H.st = 'done'; B.press({ act: 'hwa-rep', id: 'a1' }); assert.deepStrictEqual([H.rep.asg, H.asg, H.rep.mode, H.st], ['a1', 'a1', 'overdue', 'all']); assert.ok(/id="hwaRepH" tabindex="-1"/.test(B.el('v-hwa').innerHTML));
+  H.rep.mode = 'reminder'; H.st = 'done'; B.press({ act: 'hwa-rep', id: 'a1' }); assert.deepStrictEqual([H.rep.asg, H.asg, H.rep.mode, H.st], ['a1', 'a1', 'overdue', 'owed']); assert.ok(/id="hwaRepH" tabindex="-1"/.test(B.el('v-hwa').innerHTML));
   assert.ok(html.includes('>Open missing report<') && !/btn sm bad" data-act="hwa-cancel"/.test(html));
 });
 t('where the code tells the result: exercise, lesson stage, Reading dock, forms', () => {

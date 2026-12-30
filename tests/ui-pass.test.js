@@ -53,7 +53,7 @@ t('Tester: "Tester mode" pill in the header; an ordinary student has none', () =
 });
 t('Library (teacher): coloured book covers, one per book; empty books grey "Empty"', () => {
   const B = boot({ hooks: HOOKS }); B.T.showTab('library'); const h = B.el('libBody').innerHTML;
-  assert.ok(h.includes('<div class="covers">') && /class="bk[^"]*"[^>]*style="--h:\d+"><small>CAMBRIDGE IELTS<\/small><b>14<\/b>/.test(h) && /class="bk e"[^>]*>[\s\S]*?Empty</.test(h));
+  assert.ok(h.includes('<div class="covers">') && /class="bk[^"]*"[^>]*style="--h:\d+;--l:\d+%"><small>CAMBRIDGE IELTS<\/small><b>14<\/b>/.test(h) && /class="bk e"[^>]*>[\s\S]*?Empty</.test(h));
 });
 t('Class settings: section links; Delete class folded; no made-up join link', () => {
   const B = boot({ hooks: HOOKS }); const h = B.T.settingsHTML('7h30');
@@ -67,7 +67,8 @@ t('design tokens: one type scale and one radius scale; the old near-duplicate si
 });
 t('marking boxes keep their layout; header and save bar stay visible while scrolling; Writing says "Save grade" before the first save', () => {
   assert.ok(/\.spmx>\.sechead,\.wcmx>\.sechead\{position:sticky/.test(html) && /\.spmx>\.spft,\.wcmx>\.spft\{position:sticky/.test(html));
-  assert.strictEqual((html.match(/data-act="save-grade" type="button">'\+\(g\?'Update grade':'Save grade'\)\+'/g) || []).length, 3);
+  assert.strictEqual((html.match(/data-act="save-grade" type="button">'\+\(g\?'Update grade':'Save grade'\)\+'/g) || []).length, 1);
+  assert.strictEqual((html.match(/mkFootHTML\(g\)\+'/g) || []).length, 3);
   assert.strictEqual((html.match(/data-act="mclose" type="button" aria-label="Close the marking box"/g) || []).length, 3);
 });
 t('Writing AI result: Corrections open; Corrected essay and Vocabulary upgrades folded with their counts', () => {
