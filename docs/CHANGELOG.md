@@ -795,3 +795,11 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - Listening: chặng 3 bấm Check không đưa audio về 0:00 (lỗi có từ trước).
    - Độ rộng dòng giới hạn theo đoạn; nút chọn từ có `aria-pressed` (`ls-hw`).
    - Test: `tests/redesign-5b.test.js` (mới).
+
+152. **Thiết kế lại đợt 6a: màn học sinh (31/12/2026)** (`APP_VERSION` `2026-12-31i`; không đổi XP, quà, dữ liệu, server). Spec: `docs/specs/2026-12-31-redesign-lat6-student.md` (phần A). Kết quả QA: đạt (77/77 file test; lịch ôn, XP, lượt quay, quà giống bản trước sau cùng thao tác; Chrome headless 390 và 1280; chưa thử máy thật, đăng nhập thật).
+   - Số bấm được (Flashcards, Inventory, Error Notebook) có khung nhìn khác số không bấm. Flashcards: mỗi thẻ có "n/3" mức nhớ; "Next review" khi chưa đến hạn; trống dùng khung trạng thái.
+   - Error Notebook: đang ôn chỉ hiện tiêu đề và hộp ôn, không hiện các hộp số; khi không có lỗi hiện khung trạng thái; "Delete all errors" là link đỏ.
+   - Leaderboard: bỏ dòng "Ranked by" và chữ lặp; trống dùng khung trạng thái.
+   - Settings: nút Save nằm ngay dưới form; thẻ rank ghi "from 0 XP".
+   - Quà đã dùng vẫn đọc rõ; kho trống có gợi ý; vòng quay báo lý do khi bị khóa. Đăng nhập: chỉnh cỡ chữ và viền nút.
+   - Test: `tests/redesign-6a.test.js` (mới).

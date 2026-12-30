@@ -23,7 +23,7 @@ const SRV = fs.readFileSync(path.join(ROOT, 'functions', 'api', '[[path]].js'), 
   await t('Leaderboard Top 3: #1 only in the hero, cards = #2 and #3; 2 users = one card; 0 and 1 user do not break', () => {
     const h = lb(5); const hero = h.slice(h.indexOf('lbhero'), h.indexOf('lbcards')); const cards = h.slice(h.indexOf('lbcards'), h.indexOf('lblist'));
     assert.ok(hero.includes('Student 0') && !cards.includes('Student 0')); assert.ok(/lb2[\s\S]*Student 1/.test(cards) && /lb3[\s\S]*Student 2/.test(cards));
-    const h2 = lb(2); assert.ok(h2.includes('lbcards one') && !h2.includes('3rd place')); assert.ok(lb(1).includes('lbhero') && !lb(1).includes('lbcards')); assert.ok(lb(0).includes('lbempty'));
+    const h2 = lb(2); assert.ok(h2.includes('lbcards one') && !h2.includes('3rd place')); assert.ok(lb(1).includes('lbhero') && !lb(1).includes('lbcards')); assert.ok(lb(0).includes('<div class="state"><h3>No one on the leaderboard yet'));
   });
   await t('Library: the tab is named "Cambridge"', () => { assert.ok(/tab\('cam','Cambridge'\)\+tab\('xtra','Extra practice'\)\+\(on\?tab\('lm','Learning Materials'\):''\)/.test(html)); });
   await t('Admin › Users: no "Edit class" button any more (other buttons stay)', () => {

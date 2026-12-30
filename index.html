@@ -180,17 +180,17 @@ body.lg .shell{margin-top:0}
 @media (prefers-reduced-motion:reduce){.lgart>.lgshoot{display:none}.lgart::after{animation:none}}
 .lgform{display:flex;align-items:center;justify-content:center;padding:32px 20px}
 .lgform .login{width:100%;max-width:440px;margin:0;gap:0}
-.lgform .login h1{margin:0 0 24px;font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.15}.lgform .login .msg:empty{display:none}
+.lgform .login h1{margin:0 0 24px;font-size:var(--fs-2xl);font-weight:700;letter-spacing:-.02em;line-height:1.15}.lgform .login .msg:empty{display:none}
 /* even spacing between every field and button of the form, whatever classes the buttons have (old and new md-backend.js) */
 .lgform .login form{gap:16px}.lgform .login form>button{margin-top:8px}.lgform .login form>button+button{margin-top:0}
-.lgform .field{display:block;margin:0;font-size:13px;font-weight:700;color:var(--muted);text-transform:none;letter-spacing:0}
+.lgform .field{display:block;margin:0;font-size:var(--fs-sm);font-weight:600;color:var(--muted);text-transform:none;letter-spacing:0}
 .lgform .field input,.lgform .field select{display:block;width:100%;margin-top:8px;font:inherit;font-size:16px;font-weight:400;padding:14px 16px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);min-height:0}
 .lgform .field select:disabled{opacity:.55}
 .lgform input:focus-visible,.lgform select:focus-visible,.lgform button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.lgbtn{width:100%;margin-top:8px;font:inherit;font-weight:700;font-size:17px;padding:15px;border-radius:10px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.lgbtn{width:100%;margin-top:8px;font:inherit;font-weight:700;font-size:var(--fs-md);padding:15px;border-radius:10px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer}
 .lgbtn:disabled{opacity:var(--dis-op);cursor:default}
-.lgalt{width:100%;margin-top:12px;font:inherit;font-weight:600;font-size:15px;padding:13px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-.lglink{display:block;margin:18px auto 0;font:inherit;font-size:13px;font-weight:500;color:var(--muted);background:none;border:0;text-decoration:underline;cursor:pointer}
+.lgalt{width:100%;margin-top:12px;font:inherit;font-weight:600;font-size:var(--fs-md);padding:13px;border-radius:10px;border:1px solid var(--line-2);background:transparent;color:var(--ink);cursor:pointer}
+.lglink{display:block;margin:18px auto 0;min-height:44px;font:inherit;font-size:var(--fs-sm);font-weight:500;color:var(--muted);background:none;border:0;text-decoration:underline;cursor:pointer}
 .lglink+.lglink{margin-top:8px}
 .lgform .login .msg{margin-top:14px}
 .lgform .demo-ids{margin-top:22px}
@@ -198,7 +198,7 @@ body.lg .shell{margin-top:0}
   .lgsplit{grid-template-columns:1fr;min-height:0}
   .lgart{gap:18px;padding:calc(24px + env(safe-area-inset-top,0px)) 20px 28px}
   .lgart h2{font-size:19px;line-height:1.35;font-weight:600;letter-spacing:0;max-width:20em}
-  .lgform .login h1{font-size:28px}
+  .lgform .login h1{font-size:var(--fs-2xl)}
   .lgtheme{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff}
 }
 .login h1{font-size:1.7rem;letter-spacing:-.01em}
@@ -525,7 +525,7 @@ body.lg .shell{margin-top:0}
 .sec{min-width:0}
 .sec h3{font-size:var(--fs-md);margin-bottom:4px}
 .sec .sub{margin:0 0 12px;font-size:var(--fs-sm);color:var(--muted)}
-.sec+.sec{margin-top:26px}
+.sec+.sec{margin-top:26px}#v-set .sec{margin-top:var(--sp-5)}
 .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface)}
 table{border-collapse:collapse;width:100%;min-width:520px;font-size:var(--fs-sm);line-height:var(--lh-ui)}
 th{text-align:left;font-size:var(--fs-sm);color:var(--muted);font-weight:600;padding:var(--sp-2) var(--sp-3);border-bottom:1px solid var(--line);white-space:nowrap}
@@ -880,17 +880,17 @@ h4.tk.sect{font-size:1.3rem;font-weight:700;text-transform:none;letter-spacing:-
 .fbtns .btn{min-width:130px}
 .btn.bad{background:var(--bad);border-color:var(--bad);color:var(--bad-ink)}
 .btn.good{background:var(--done);border-color:var(--done);color:var(--done-ink)}
-.cstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 16px}
-.cstats div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:12px;display:flex;flex-direction:column}
-.cstats b{font-family:var(--mono);font-size:1.5rem;font-weight:500}
+.cstats{display:flex;flex-wrap:wrap;gap:var(--sp-3) var(--sp-6);margin:var(--sp-2) 0 var(--sp-4)}
+.cstats div{display:flex;flex-direction:column}
+.cstats b{font-family:var(--mono);font-size:var(--fs-xl);font-weight:500;line-height:var(--lh-tight)}
 .cstats span{font-size:var(--fs-xs);color:var(--muted)}
 .enhead{align-items:flex-start;gap:10px}
 .enstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 12px}
-.ens{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px;display:flex;flex-direction:column;gap:2px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;min-width:0}
+.ens{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px;display:flex;flex-direction:column;gap:2px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;min-width:0;min-height:44px}
 .ens b{font-family:var(--mono);font-size:1.7rem;font-weight:500;line-height:1.15}
-.ens span{font-size:.72rem;font-weight:600}
+.ens span{font-size:var(--fs-xs);font-weight:600}
 .ens.due{background:var(--bad-bg);color:var(--bad)}.ens.mast{background:var(--good-bg);color:var(--good)}
-.ens.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.ens.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.linkish.endel{color:var(--bad)}
 .enbar{margin:0 0 14px;flex-wrap:wrap}
 .enbar select{border:1px solid var(--line-2);border-radius:var(--r-sm);padding:.45rem .6rem;background:var(--surface);color:var(--ink);font:inherit;font-size:var(--fs-body);max-width:100%}
 .errc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;min-width:0}
@@ -979,9 +979,9 @@ h4.tk.sect{font-size:1.3rem;font-weight:700;text-transform:none;letter-spacing:-
 @media (prefers-reduced-motion:reduce){.enin.shake{animation:none}}
 @media (max-width:640px){.engbr{display:block;flex-basis:100%;height:0}.engh .btn{margin-left:18px}}
 .enprog{height:6px;background:var(--line);border-radius:var(--r-xs);overflow:hidden;margin:6px 0 12px}.enprog i{display:block;height:100%;background:var(--accent)}
-@media (max-width:640px){.ens{padding:10px}.ens b{font-size:1.35rem}.ens span{font-size:.64rem}}
+@media (max-width:640px){.ens{padding:10px}.ens b{font-size:1.35rem}}
 .cdots{display:inline-flex;gap:3px;vertical-align:middle}
-.cdots i{width:8px;height:8px;border-radius:50%;background:var(--line);display:inline-block}
+.cdots i{width:8px;height:8px;border-radius:50%;background:var(--line-2);display:inline-block}
 .cdots i.on{background:var(--good)}
 .toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:var(--r-md);z-index:80;font-weight:600;font-size:var(--fs-body);max-width:calc(100% - 24px);box-shadow:0 10px 24px -8px rgba(0,0,0,.5)}
 /* ---- daily practice + gamification ---- */
@@ -1027,11 +1027,10 @@ h4.tk.sect{font-size:1.3rem;font-weight:700;text-transform:none;letter-spacing:-
 .seg button+button{border-left:1px solid var(--line)}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
 .lb{max-width:1040px;margin:0 auto}
-.lbtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.lbtop h2{margin:0}.lbby{font-size:12px;color:var(--muted)}
+.lbtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.lbtop h2{margin:0}
 .lb .rkbar{margin:8px 0 22px}.lb .subtabs button{border-bottom-width:2px}
 .lbseg{border-radius:10px}.lbseg button{font-size:13px;padding:7px 14px}
 .lbseg button[aria-pressed="true"]{background:var(--nav);color:var(--nav-ink)}
-.lbempty{display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;padding:40px 16px;border:1px dashed var(--line-strong);border-radius:18px;color:var(--muted)}.lbempty b{color:var(--ink);font-size:1.05rem}
 .lbbadge{position:relative;margin:0 auto;display:flex;justify-content:center;align-items:flex-start;isolation:isolate} /* isolation: the glow (z -1) stays above the card background */
 .lbav .av2{font-weight:700;color:#2a2330}
 /* hero #1: night-sky spotlight (decorations are pointer-events:none; content sits above them) */
@@ -1099,8 +1098,8 @@ h4.tk.sect{font-size:1.3rem;font-weight:700;text-transform:none;letter-spacing:-
 .item b{font-size:var(--fs-body);line-height:1.3}
 .item small{color:var(--muted);font-size:var(--fs-xs);display:block}
 .item .ia{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.item.used{opacity:.6}
-.tb{display:inline-block;font-size:.66rem;font-weight:700;border-radius:var(--r-xs);padding:.05rem .35rem;margin-right:6px;color:#fff}
+.item.used{background:var(--bg);box-shadow:none}
+.tb{display:inline-block;font-size:var(--fs-xs);font-weight:700;border-radius:var(--r-xs);padding:.05rem .35rem;margin-right:6px;color:#fff}
 .tb.t1{background:#64748b}.tb.t2{background:#0f766e}.tb.t3{background:#7c3aed}.tb.t4{background:#b45309}
 .marq{overflow:hidden;white-space:nowrap;background:var(--hl);color:#14213d;border-radius:var(--r-sm);margin:0 0 12px;font-weight:600;font-size:var(--fs-body);font-style:italic}
 .marq span{display:inline-block;padding:.45rem 0;padding-left:100%;animation:mq 10s linear 1 forwards}
@@ -1831,7 +1830,7 @@ body.nav-on .side .tabs button:focus-visible,.sbout:focus-visible{outline-offset
 .ltab[data-v="listening"]{--c:var(--sk-l)}.ltab[data-v="reading"]{--c:var(--sk-r)}.ltab[data-v="writing"]{--c:var(--sk-w)}.ltab[data-v="speaking"]{--c:var(--sk-s)}
 .ltab[aria-selected="true"]{color:var(--c,var(--accent))}.lsn:hover{border-color:var(--c,var(--accent))}
 .cstats div:nth-child(1){--c:var(--sk-l)}.cstats div:nth-child(2){--c:var(--sk-s)}.cstats div:nth-child(3){--c:var(--sk-r)}
-.cstats div,.ens:not(.due):not(.mast){background:color-mix(in srgb,var(--c,var(--sk-l)) var(--tn-1),var(--surface))}
+.ens:not(.due):not(.mast){background:color-mix(in srgb,var(--c,var(--sk-l)) var(--tn-1),var(--surface))}
 .cstats b,.ens:not(.due):not(.mast) b{color:var(--c,var(--sk-l))}
 /* ---------- Wide screens (12/2026): use the width. Text blocks keep their own 72ch limit; phones and tablets are unchanged. */
 .wwide #fixes,.wwide #result{max-width:1080px;margin-inline:auto}.ls .lsseg,.ls .lsc .ex{max-width:80ch}.lmfocus{max-width:1180px;margin-inline:auto}
@@ -1960,7 +1959,7 @@ body.wtaskopen{overflow:hidden}
 @media (min-width:900px){.dyq .opt{min-height:112px;font-size:1.2rem}}
 .dybd>p.muted,.dybd>.saved{text-align:center}
 .pane .result{scroll-margin:96px 0 var(--sp-4)}
-.rmdock #rmMsg{flex:1 0 100%;margin:0;text-align:right}.rmdock #rmMsg:empty{display:none}.lbempty .btn{margin-top:var(--sp-3)}
+.rmdock #rmMsg{flex:1 0 100%;margin:0;text-align:right}.rmdock #rmMsg:empty{display:none}
 /* Flashcard review, Error Notebook review */
 .fcard{max-width:960px;min-height:min(calc(100vh - 300px),560px);display:flex;flex-direction:column;justify-content:center;padding:var(--sp-5);border-top:4px solid var(--sk-y)}
 .fcard .big{font-size:clamp(2rem,5.5vw,3.6rem);line-height:1.2;overflow-wrap:anywhere}.fcard .ipa{font-size:1.1rem}
@@ -7590,17 +7589,19 @@ function rvRate(ok){
   if(CV.i>=CV.q.length&&!CV.done){CV.done=true;if(CV.where==='daily'&&CV.q.length)markDaily('review',xpv('review'))}
   rerenderReview();
 }
+/* nothing due: say when the next card comes back */
+function cardsNext(L){var d=Math.ceil((Math.min.apply(null,L.map(function(c){return c.due||0}))-Date.now())/DAYMS);return 'Next review: '+(d<=1?'tomorrow':'in '+d+' days')}
 function renderCards(){
   var el=$('#v-cards');if(!U||U.role!=='student'){el.innerHTML='<p class="saved pad">Flashcards belong to students.</p>';return}
   if(CV&&CV.where==='tab'){el.innerHTML='<div class="pad"><button class="linkish" data-act="rv-end" type="button">← Back to my cards</button>'+reviewHTML()+'</div>';return}
   var L=cardList(U.email),due=dueCards(U.email).length,mast=L.filter(function(c){return c.box>=3}).length;
-  if(!L.length){el.innerHTML='<div class="pad"><div class="sechead"><h2>Flashcards</h2></div>'+liveHTML(['cards'],'<div class="lbempty"><b>No cards yet.</b><span>Double-click (or long-press) a word in an exercise to save it.</span><button class="btn pri" data-act="tab" data-tab="library" type="button">Go to Home</button></div>')+'</div>';return}
+  if(!L.length){el.innerHTML='<div class="pad"><div class="sechead"><h2>Flashcards</h2></div>'+liveHTML(['cards'],stateHTML('No cards yet','Double-click (or long-press) a word in an exercise to save it.','<button class="btn pri" data-act="tab" data-tab="library" type="button">Go to Home</button>'))+'</div>';return}
   var h='<div class="pad"><div class="sechead"><h2>Flashcards</h2><span class="meta">Double-click (or long-press) any word in an exercise to save it</span></div>'+
   '<div class="cstats"><div><b>'+L.length+'</b><span>Saved words</span></div><div><b>'+due+'</b><span>Due today</span></div><div><b>'+mast+'</b><span>Well known</span></div></div>'+
-  '<div class="actions" style="margin:0 0 14px"><button class="btn pri" data-act="rv-start" type="button"'+(due?'':' disabled')+'>Review due cards ('+due+')</button><span class="saved">Reviews come back after 1 day, 3 days, then every week.</span></div>';
+  '<div class="actions" style="margin:0 0 14px"><button class="btn pri" data-act="rv-start" type="button"'+(due?'':' disabled')+'>Review due cards ('+due+')</button><span class="saved">'+(due?'Reviews come back after 1 day, 3 days, then every week.':cardsNext(L))+'</span></div>';
   h+='<div class="scroll"><table class="cardt"><thead><tr><th>Word</th><th>Meaning</th><th>Level</th><th>Next review</th><th></th></tr></thead><tbody>'+L.map(function(c){
     var e=c.data||{},d=Math.ceil((c.due-Date.now())/DAYMS),nx=c.due<=Date.now()?'<b style="color:var(--warn)">Due now</b>':(d<=1?'Tomorrow':'In '+d+' days');
-    return '<tr><td><b>'+esc(c.word)+'</b><small class="mono">'+esc(e.ipa||'')+'</small></td><td>'+esc(e.vi||e.en||'')+'<small>'+esc(e.en||'')+'</small></td><td><span class="cdots">'+[0,1,2].map(function(k){return '<i class="'+(c.box>k?'on':'')+'"></i>'}).join('')+'</span></td><td>'+nx+'</td><td><button class="linkish" data-act="card-del" data-id="'+esc(c.id)+'" type="button">Remove</button></td></tr>';
+    return '<tr><td><b>'+esc(c.word)+'</b><small class="mono">'+esc(e.ipa||'')+'</small></td><td>'+esc(e.vi||e.en||'')+'<small>'+esc(e.en||'')+'</small></td><td><span class="cdots" aria-hidden="true">'+[0,1,2].map(function(k){return '<i class="'+(c.box>k?'on':'')+'"></i>'}).join('')+'</span><span class="mono"> '+Math.min(+c.box||0,3)+'/3</span></td><td>'+nx+'</td><td><button class="linkish" data-act="card-del" data-id="'+esc(c.id)+'" type="button">Remove</button></td></tr>';
   }).join('')+'</tbody></table></div>';
   el.innerHTML=h+'</div>';
 }
@@ -7798,12 +7799,14 @@ function renderErrors(){
   if(!U||U.role!=='student'){el.innerHTML='<p class="saved pad">The Error Notebook belongs to students.</p>';return}
   var L=errList(U.email),due=L.filter(errDue),mast=L.filter(function(e){return e.mastered});
   if(!L.length&&liveState(['errors'])!=='ok'){el.innerHTML='<div class="pad"><div class="sechead enhead"><div><h2>Error Notebook</h2></div></div>'+liveHTML(['errors'],'')+'</div>';return}
+  var title='<div class="pad"><div class="sechead enhead"><div><h2>Error Notebook</h2><span class="meta">Practise each mistake until you remember it</span></div></div>';
+  /* W15: while practising only the question is on screen, so no other card can give an answer away */
+  if(EN.rv){el.innerHTML=title+'<section class="enrvbox" id="enRv" aria-label="Review">'+rvHTML()+'</section></div>';return}
+  if(!L.length){el.innerHTML=title+stateHTML('No errors yet','Submit a Writing task and AI will collect your mistakes here.','')+'</div>';return}
   var st=function(k,lbl,n,c){return '<button type="button" class="ens'+c+(EN.f===k?' on':'')+'" data-act="en-f" data-f="'+k+'" aria-pressed="'+(EN.f===k)+'"><b>'+n+'</b><span>'+lbl+'</span></button>'};
-  var h='<div class="pad"><div class="sechead enhead"><div><h2>Error Notebook</h2><span class="meta">Practise each mistake until you remember it</span></div></div>'+
+  var h=title+
     '<div class="enstats">'+st('all','Total errors',L.length,'')+st('due','Due today',due.length,' due')+st('mastered','Mastered',mast.length,' mast')+'</div>';
-  if(!L.length){el.innerHTML=h+'<p class="saved">No errors yet. Submit a Writing task and AI will collect your mistakes here.</p></div>';return}
-  if(EN.rv)h+='<section class="enrvbox" id="enRv" aria-label="Review">'+rvHTML()+'</section>';
-  else if(due.length)h+='<div class="actions enbar"><button class="btn pri" data-act="en-rv" type="button">Review all due ('+due.length+')</button></div>';
+  if(due.length)h+='<div class="actions enbar"><button class="btn pri" data-act="en-rv" type="button">Review all due ('+due.length+')</button></div>';
   // 2 tiers: GRAMMAR / VOCABULARY -> sub-category -> error cards. Only sub-categories that have cards after the filter are shown.
   var G=errGroups(L);
   var body=ERR_TAX.map(function(t){
@@ -7819,7 +7822,7 @@ function renderErrors(){
     return '<details class="eng1" data-cat="'+esc(k1)+'"'+(EN.gopen[k1]?' open':'')+'><summary class="engh1"><span class="engn1">'+esc(t[0])+'</span></summary><div class="eng1b">'+subs+'</div></details>';
   }).join('');
   h+=body||'<p class="saved">Nothing here with this filter.</p>';
-  if(L.length)h+='<p style="margin:var(--sp-5) 0 0"><button class="linkish" data-act="en-clear" type="button">Delete all errors</button></p>';
+  if(L.length)h+='<p style="margin:var(--sp-5) 0 0"><button class="linkish endel" data-act="en-clear" type="button">Delete all errors</button></p>';
   if(EN.confirm)h+='<div class="modal" id="enModal" role="dialog" aria-modal="true" aria-labelledby="enMt"><div class="mbox" style="width:min(440px,100%)"><h3 id="enMt" style="font-size:var(--fs-lg)">Clear the Error Notebook?</h3><p>This deletes all '+L.length+' errors in your notebook. This cannot be undone.</p><div class="actions"><button class="btn" data-act="en-cancel" type="button" data-enfocus="1">Cancel</button><button class="btn bad hold" data-act="en-clear-go" type="button">Hold to delete all</button></div><p class="err holdmsg" aria-live="polite"></p></div></div>';
   el.innerHTML=h+'</div>';
 }
@@ -7886,11 +7889,12 @@ function enClear(){
 function enStartReview(cat){
   var q=errList(U.email).filter(function(e){return errDue(e)&&(!cat||errSub(e)===cat)}).sort(errSort).map(function(e){return e.id});
   if(!q.length){toast('Nothing is due right now.');return}
+  if(!EN.rv)EN.y=window.pageYOffset||0; // where the list was
   EN.rv={q:q,i:0,ok:0,cat:cat||''};EP={id:q[0],where:'rv',tries:0,res:null};
-  renderErrorsKeep();
+  renderErrors();
   var b=$('#enRv');if(b){if(b.scrollIntoView)b.scrollIntoView({block:'start',behavior:reducedMotion()?'auto':'smooth'});enFocusIn(b)}
 }
-function enEndReview(){EN.rv=null;EP=null;renderErrorsKeep()}
+function enEndReview(){EN.rv=null;EP=null;renderErrors();window.scrollTo(0,EN.y||0)}
 document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.classList&&(d.classList.contains('eng')||d.classList.contains('eng1')))EN.gopen[d.getAttribute('data-cat')]=d.open},true);
 function enAct(a,t){
   if(a.indexOf('en-')!==0)return false;
@@ -8261,15 +8265,15 @@ function renderRanks(){
   var A=lbList(),me=-1;A.forEach(function(x,i){if(x.s.email===U.email)me=i});
   var tab=function(v,l){return '<button role="tab" data-act="rk-set" data-v="'+v+'" aria-selected="'+(RK===v)+'">'+l+'</button>'};
   var seg=function(v,l){return '<button type="button" data-act="rk-mode" data-v="'+v+'" aria-pressed="'+(RKM===v)+'">'+l+'</button>'};
-  var h='<div class="pad"><div class="lb"><div class="lbtop"><h2>Leaderboard</h2><span class="lbby">Ranked by '+(RKM==='streak'?'streak':'XP')+'</span></div>'+
+  var h='<div class="pad"><div class="lb"><div class="lbtop"><h2>Leaderboard</h2></div>'+
     '<div class="rkbar"><div class="subtabs" role="tablist">'+tab('class','My class')+tab('all','Everyone')+'</div><div class="seg lbseg" role="group" aria-label="Rank by">'+seg('xp','XP')+seg('streak','Streak')+'</div></div>';
   if(liveState(['roster','profiles'])!=='ok'){el.innerHTML=h+liveHTML(['roster','profiles'],'')+'</div></div>';return} /* half the data = everyone at 0 XP */
-  if(!A.length){el.innerHTML=h+'<div class="lbempty"><b>No one on the leaderboard yet.</b><span>Finish an exercise or a daily task to be the first.</span></div></div></div>';return}
+  if(!A.length){el.innerHTML=h+stateHTML('No one on the leaderboard yet','Finish an exercise or a daily task to be the first.','')+'</div></div>';return}
   var top=lbNum(A[0]),x0=A[0];
   if(me>2)h+='<p class="lbyou"><b>You</b><span>#'+(me+1)+' of '+A.length+'</span><span>'+lbVal(A[me])+'</span></p>'; /* the first three see themselves at once */
   h+='<section class="lbhero" aria-label="1st place"><span class="lbshoot" aria-hidden="true"></span><span class="lbshoot s2" aria-hidden="true"></span>'+lbAvHTML(x0.s.email,260)+
     '<h3 class="lbhn">'+lbName(x0,me===0)+'</h3><div class="lbhv">'+lbNum(x0)+' '+(RKM==='streak'?(x0.st===1?'day':'days'):'XP')+'</div>'+
-    '<small class="lbhl">'+esc(lvOf(x0.xp).name)+' · Top of the leaderboard</small><br><span class="lbchip">Champion</span></section>';
+    '<small class="lbhl">'+esc(lvOf(x0.xp).name)+'</small><br><span class="lbchip">Champion</span></section>';
   var card=function(i){var x=A[i];if(!x)return '';var m=i===me;
     return '<div class="lbcard lb'+(i+1)+(m?' me':'')+'"><span class="lbrib" aria-hidden="true"></span><span class="sr">'+(i===1?'2nd':'3rd')+' place</span>'+lbAvHTML(x.s.email,124)+
       '<b class="lbcn">'+lbName(x,m)+'</b><small class="lbcl">'+esc(lvOf(x.xp).name)+'</small><div class="lbcv"><span>'+lbVal(x)+'</span></div></div>'};
@@ -8405,7 +8409,7 @@ function renderWheel(){
   if(!wheelOn()){el.innerHTML='<p class="saved pad">The Lucky Wheel is not available right now.</p>';return}
   var p=myProf(),mk=monthKey(Date.now()),e=p.earn[mk]||{s:0,h:0,p:0};
   var h='<div class="pad"><div class="sechead"><h2>Lucky Wheel</h2><span class="meta">'+p.spins+' spin'+(p.spins===1?'':'s')+' · '+p.xp+' XP</span></div><div class="wheelbox"><div class="wwrap">'+wheelSVG()+'</div>'+
-  '<div class="actions" style="margin:0;justify-content:center"><button class="btn pri" data-act="wh-spin" type="button"'+((p.spins<1||WH.busy)?' disabled':'')+'>Spin (uses 1)</button><button class="btn" data-act="wh-spinxp" type="button"'+((p.xp<SPIN_XP||WH.busy)?' disabled':'')+'>Spin for '+SPIN_XP+' XP</button></div><div id="wRes" aria-live="polite">'+(WH.res?resHTML(WH.res):'')+'</div></div>'+
+  '<div class="actions" style="margin:0;justify-content:center"><button class="btn pri" data-act="wh-spin" type="button"'+((p.spins<1||WH.busy)?' disabled':'')+'>Spin (uses 1)</button><button class="btn" data-act="wh-spinxp" type="button"'+((p.xp<SPIN_XP||WH.busy)?' disabled':'')+'>Spin for '+SPIN_XP+' XP</button></div>'+(p.spins<1?'<p class="saved">No spins left. Earn one below.</p>':p.xp<SPIN_XP?'<p class="saved">You need '+(SPIN_XP-p.xp)+' more XP to buy a spin.</p>':'')+'<div id="wRes" aria-live="polite">'+(WH.res?resHTML(WH.res):'')+'</div></div>'+
   '<div class="sec" style="margin-top:20px"><h3>How to earn spins</h3><p class="sub">There are no free daily spins. Monthly limits reset on the 1st.</p>'+
   [['Daily practice 4 days in a row','s',4],['Finish 100% of the week\'s homework','h',5],['Full marks on an exercise, first try','p',3]].map(function(r){return '<div class="srow"><span>'+r[0]+'</span><span class="mono">'+(e[r[1]]||0)+'/'+r[2]+' this month</span></div>'}).join('')+
   '<div class="srow"><span>Spend XP</span><span class="mono">'+SPIN_XP+' XP</span></div></div></div>';
@@ -8477,7 +8481,7 @@ function renderBag(){
     else if(it.kind==='vip'){act=it.used?'<span class="saved">Sent to your teacher</span>':(BAG.vip===it.id?vipPick(it):'<button class="btn pri sm" data-act="bag-vip" data-id="'+it.id+'" type="button">Use VIP correction</button>')}
     else act=it.used?'<span class="saved">'+(it.kind==='peek'?'Used':'Claimed')+'</span>':'<button class="btn pri sm" data-act="bag-use" data-id="'+it.id+'" type="button">'+(it.kind==='peek'?'Use':'Claim')+'</button>';
     return '<div class="item'+(it.used?' used':'')+'"><span class="ii">'+iconOf(it.kind)+'</span><span><b><span class="tb t'+it.tier+'">'+TIERNAME[it.tier]+'</span>'+esc(prizeName(it))+'</b><small>'+esc(it.kind==='mat'?d.d:(d?d.d:''))+'</small>'+(invCode(it)?'<small class="mono">Code: <b>'+esc(invCode(it))+'</b></small>':((it.tier===4)?'<small>Your teacher will send the code.</small>':''))+'</span><div class="ia">'+act+'</div></div>';
-  }).join('')+'</div>':'<p class="saved">Nothing here yet. '+(wheelOn()?'Win prizes on the Lucky Wheel.':'Prizes you receive show up here.')+'</p>';
+  }).join('')+'</div>':stateHTML('Nothing here yet',wheelOn()?'Win prizes on the Lucky Wheel.':'Prizes you receive show up here.','');
   if(p.peek)h+='<p class="dsum">👀 Answer Peek is ready for your next failed submit ('+p.peek+').</p>';
   h+='</div>';
   el.innerHTML=h;
@@ -8605,18 +8609,18 @@ function redrawSettings(){var ids=['stName','stPhone','stTarget','stExam'],v=ids
 function renderSettings(){
   var el=$('#v-set');if(!U||U.role!=='student'){el.innerHTML='<p class="saved pad">Settings are for students.</p>';return}
   var p=myProf(),lv=lvOf(p.xp),bands=['','5.0','5.5','6.0','6.5','7.0','7.5','8.0','8.5','9.0'];
-  var h='<div class="pad"><div class="sechead"><h2>Settings</h2></div><div class="stkrow" style="gap:18px;margin-bottom:8px">'+avatarHTML(U.email,84,true)+'<div class="stkbtn"><button class="btn sm" data-act="st-avfile" type="button">Choose photo</button>'+(p.avatar?'<button class="btn sm" data-act="st-avclr" type="button">Remove</button>':'')+'<input type="file" id="avFile" accept="image/*" hidden></div></div>'+
+  var h='<div class="pad"><div class="sechead"><h2>Settings</h2></div><div class="stkrow" style="gap:18px;margin-bottom:8px">'+avatarHTML(U.email,84,true)+'<div class="stkbtn"><button class="btn sm" data-act="st-avfile" type="button">Choose photo</button>'+(p.avatar?'<button class="btn sm" data-act="st-avclr" type="button">Remove</button>':'')+'<input type="file" id="avFile" accept="image/*" hidden></div></div><small class="saved">Photo saves right away.</small>'+
   '<div class="stform"><label class="field" for="stName">Display name<input type="text" id="stName" maxlength="30" value="'+esc(p.dname||U.name)+'"></label><label class="field" for="stPhone">Phone<input type="tel" id="stPhone" maxlength="20" value="'+esc(p.phone||'')+'"></label><label class="field" for="stTarget">Target band<select id="stTarget">'+bands.map(function(b){return '<option value="'+b+'"'+((p.target||'')===b?' selected':'')+'>'+(b||'Not set')+'</option>'}).join('')+'</select></label><label class="field" for="stExam">Exam date<input type="date" id="stExam" value="'+esc(p.exam||'')+'"></label></div>'+
-  '<div class="srow"><span>Email<small>'+esc(U.email)+'</small></span></div><div class="srow"><span>Password</span><button class="btn sm" type="button" data-act="pw-open">Change password</button></div><div class="srow"><span>Class<small>'+esc(classTitle(U.cls))+(U.course?' · '+esc(U.course):'')+'</small></span></div>'+
   '<div class="actions"><button class="btn pri" data-act="st-save" type="button">Save</button><span class="saved" id="stMsg" aria-live="polite"></span></div>'+
-  '<div class="sec" style="margin-top:26px"><h3>Ranks and avatar frames</h3><p class="sub">Your frame changes when you reach a new rank.</p><div class="rkl">'+LV.map(function(r,i){if(i>lv.i)return '';return '<div class="rkc'+(i===lv.i?' me':'')+'">'+avatarRaw(i,p.avatar,nameOf(U.email),52)+'<b>'+r[0]+'</b><small>'+r[1]+' XP</small></div>'}).join('')+'</div></div>'+seasonBadgesHTML(p)+'</div>';
+  '<div class="sec"><h3>Account</h3><div class="srow"><span>Email<small>'+esc(U.email)+'</small></span></div><div class="srow"><span>Password</span><button class="btn sm" type="button" data-act="pw-open">Change password</button></div><div class="srow"><span>Class<small>'+esc(classTitle(U.cls))+(U.course?' · '+esc(U.course):'')+'</small></span></div></div>'+
+  '<div class="sec"><h3>Ranks and avatar frames</h3><p class="sub">Your frame changes when you reach a new rank.</p><div class="rkl">'+LV.map(function(r,i){if(i>lv.i)return '';return '<div class="rkc'+(i===lv.i?' me':'')+'">'+avatarRaw(i,p.avatar,nameOf(U.email),52)+'<b>'+r[0]+'</b><small>from '+r[1]+' XP</small></div>'}).join('')+'</div></div>'+seasonBadgesHTML(p)+'</div>';
   el.innerHTML=h;
 }
 // one chip per finished season: "S3 · Explorer II" (peak rank of that season)
 function seasonBadgesHTML(p){
   var c=curSeason(),L=(p.seasons||[]).filter(function(x){return x&&x.peak});
   var cur='<p class="sub">'+(c&&c.id?'Season '+esc(c.name||c.id)+' · ':'')+'This season: <b>'+esc(lvOf(p.xp).name)+'</b> ('+(+p.xp||0)+' XP) · Lifetime '+(p.xpLife!=null?+p.xpLife:(+p.xp||0))+' XP</p>';
-  return '<div class="sec" style="margin-top:22px"><h3>Seasons</h3>'+cur+(L.length?'<div class="sbadges">'+L.map(function(x){var sh=/S\d+$/i.test(x.id)?String(x.id).match(/S\d+$/i)[0].toUpperCase():(x.name||x.id);
+  return '<div class="sec"><h3>Seasons</h3>'+cur+(L.length?'<div class="sbadges">'+L.map(function(x){var sh=/S\d+$/i.test(x.id)?String(x.id).match(/S\d+$/i)[0].toUpperCase():(x.name||x.id);
     return '<span class="chip sbadge" title="'+esc((x.name||x.id)+': peak '+x.peak+' · '+(x.peakXp||0)+' XP')+'">'+esc(sh)+' · '+esc(x.peak)+'</span>'}).join('')+'</div>':'<p class="sub">Badges of your best rank in each past season appear here.</p>')+'</div>';
 }
 function saveSettings(){
@@ -8699,7 +8703,7 @@ function xSave(){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-31h'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-31i'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;

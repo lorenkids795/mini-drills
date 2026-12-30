@@ -958,3 +958,9 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 - [ ] Reading lesson: đổi Passage/Questions giữ vị trí cuộn, câu trả lời, highlight.
 - [ ] Speaking thật: "Not uploaded yet" hiện khi chưa lên máy chủ, mất khi "Saved".
 - [ ] "Review mistakes" (cả Listening điền chỗ trống): câu sai không nằm dưới thanh audio; Dictation chặng 3 bấm Check audio vẫn phát.
+
+## Đợt 6a: màn học sinh (app 2026-12-31i)
+- [ ] Flashcards: mỗi thẻ có "n/3"; không còn thẻ đến hạn thì ghi "Next review: …"; ôn một lượt Got it/Forgot, mở lại thấy lịch đổi đúng.
+- [ ] Error Notebook: đang ôn chỉ còn tiêu đề + câu hỏi; End review về đúng chỗ đang xem; Delete all errors vẫn phải giữ; trên máy thật bàn phím ảo không che ô gõ.
+- [ ] Settings: Save ngay dưới form, mục Account ở sau; Leaderboard không lặp chữ; màn đăng nhập thật (bản có mật khẩu) nhìn chữ và link "quên mật khẩu".
+- [ ] Tài khoản tester: hết lượt quay/thiếu XP có dòng giải thích; quay một lần chỉ trừ một lượt; kho có quà đã dùng vẫn đọc rõ.

@@ -108,7 +108,7 @@ t('S14 Remove on a flashcard asks; S15 no Wheel words for students without the W
 t('S17 changing the photo keeps what was typed; S18 S19 wording and the delete link', () => {
   const x = app(); x.B.T.showTab('set'); x.B.el('stName').value = 'Typed name'; x.B.el('stPhone').value = '090'; x.B.press({ act: 'st-avclr' });
   assert.strictEqual(x.B.el('stName').value, 'Typed name'); assert.strictEqual(x.B.el('stPhone').value, '090');
-  assert.ok(/class="linkish" data-act="en-clear"[^>]*>Delete all errors</.test(html) && !/Spaced Repetition System/.test(html) && /hidden until you pass\./.test(html));
+  assert.ok(/class="linkish endel" data-act="en-clear"[^>]*>Delete all errors</.test(html) && !/Spaced Repetition System/.test(html) && /hidden until you pass\./.test(html));
 });
 t('S16 touch: header buttons 44px wide, keyboard shortcuts hidden; ui.js version bumped', () => {
   const ui = fs.readFileSync(path.join(ROOT, 'dictation', 'ui.js'), 'utf8'), br = fs.readFileSync(path.join(ROOT, 'dictation', 'bridge.js'), 'utf8');
