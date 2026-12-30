@@ -803,3 +803,14 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - Settings: nút Save nằm ngay dưới form; thẻ rank ghi "from 0 XP".
    - Quà đã dùng vẫn đọc rõ; kho trống có gợi ý; vòng quay báo lý do khi bị khóa. Đăng nhập: chỉnh cỡ chữ và viền nút.
    - Test: `tests/redesign-6a.test.js` (mới).
+
+153. **Thiết kế lại đợt 6b: màn nhân viên (31/12/2026)** (`APP_VERSION` `2026-12-31j`; không đổi quyền, API, dữ liệu, server). Spec: `docs/specs/2026-12-31-redesign-lat6-staff.md`. Kết quả QA: đạt (78/78 file test; Chrome headless 390 và 1280; báo cáo Homework Assistant khớp bản trước; Mark delivered thử 24 ca mạng chậm; chưa thử Firestore thật, Gemini thật, máy thật).
+   - Nút "Kick" đổi chữ thành "Delete account" (hành vi như cũ, vẫn giữ 2 giây); cập nhật hướng dẫn tiếng Việt.
+   - Header Admin và Homework Assistant ở 390 một hàng; tên đầy đủ ở đầu menu.
+   - Homework Assistant: bảng thành thẻ ở 390; trạng thái dùng nhãn ngắn (Done, Late, Missing...); nhãn ô "New assignment for"; "Cancel assignment" chỉ hiện khi đang sửa.
+   - Giáo viên: "Not done" → "Missing", "Submitted" → "Done"/"Late"; menu Admin gọn lại; Prizes đưa phần chờ giao lên đầu.
+   - Create: nút Add hiện "Ready to add" sau khi JSON hợp lệ; lỗi JSON hiện tại chỗ.
+   - Flashcards báo đúng ngày ôn kế tiếp ("later today").
+   - Test: `tests/redesign-6b.test.js` (mới).
+   - Prizes: "Mark delivered" gắn với id của từng claim, khóa khi đang lưu, hàng đứng yên sau khi giao (trước đây có thể đánh dấu nhầm claim kế khi mạng chậm); claim chờ lâu nhất lên trên.
+   - Guide sửa cho đúng app: xóa tài khoản học sinh là xóa hẳn dữ liệu học (câu cũ ghi ngược lại); chưa có nút đổi lớp cho học sinh đã đăng ký (`admin/class` vẫn còn ở server).

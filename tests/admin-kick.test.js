@@ -87,7 +87,7 @@ const kicks = (B) => B.W.calls.filter((c) => /\/api\/admin\/kick$/.test(c.url));
   });
   await t('Users: choosing Kick in the menu runs the same confirm + POST /api/admin/kick as before', async () => {
     const B = boot({ visible: true }); B.press({ act: 'ad-menu', email: '3667@gmail.com', ctx: 'users' }); B.press({ act: 'ad-kick', email: '3667@gmail.com' });
-    assert.ok(/Kick this student\?/.test(B.modal())); B.press({ act: 'ad-ok' }); await B.flush();
+    assert.ok(/Delete this student’s account\?/.test(B.modal())); B.press({ act: 'ad-ok' }); await B.flush();
     assert.strictEqual(B.W.calls.filter((c) => /admin\/kick$/.test(c.url)).length, 1);
   });
   await t('Teachers: form card (Generate next to Password), ⋯ menu with Change password + Remove; the admin row is "Protected" with no menu', () => {
@@ -100,7 +100,7 @@ const kicks = (B) => B.W.calls.filter((c) => /\/api\/admin\/kick$/.test(c.url));
   });
   await t('Kick opens the confirm box with the right name and email', () => {
     const B = boot(); B.press({ act: 'ad-kick', email: '3667@gmail.com' });
-    assert.ok(B.AD.modal && /Kick this student/.test(B.AD.modal.title)); const v = B.modal();
+    assert.ok(B.AD.modal && /Delete this student’s account/.test(B.AD.modal.title)); const v = B.modal();
     assert.ok(v.includes('id="adModal"') && v.includes('TESTER (3667@gmail.com)') && v.includes('data-act="ad-ok"'));
   });
   await t('the confirm box takes the keyboard focus (Cancel, because Kick is dangerous)', () => { const B = boot(); B.press({ act: 'ad-kick', email: '3667@gmail.com' }); assert.ok(B.el('btn:ad-close').focused); });
@@ -117,13 +117,13 @@ const kicks = (B) => B.W.calls.filter((c) => /\/api\/admin\/kick$/.test(c.url));
     const B = boot(); B.W.reply = (u) => (/users$/.test(u) ? { status: 200, body: { users: USERS().filter((x) => x.email !== '3667@gmail.com'), ver: '2026-10-23d' } } : { status: 200, body: { ok: true, role: 'student' } });
     B.press({ act: 'ad-kick', email: '3667@gmail.com' }); B.press({ act: 'ad-ok' }); await B.flush();
     assert.strictEqual(B.AD.modal, null); assert.ok(!B.AD.users.some((x) => x.email === '3667@gmail.com'));
-    assert.ok(B.W.calls.some((c) => /admin\/users$/.test(c.url)), 'list re-read'); assert.ok(/was kicked/.test(B.toast()));
+    assert.ok(B.W.calls.some((c) => /admin\/users$/.test(c.url)), 'list re-read'); assert.ok(/account was deleted/.test(B.toast()));
     ['nghiatucayfai75@gmail.com', 'tester@gmail.com', 'lorenkids795@gmail.com', 'nghiatucayfai@gmail.com'].forEach((e) => assert.ok(B.AD.users.some((x) => x.email === e), e + ' kept'));
   });
   const failCase = (label, reply, re) => t(label, async () => {
     const B = boot(); B.W.reply = () => reply;
     B.press({ act: 'ad-kick', email: 'nghiatucayfai@gmail.com' }); B.press({ act: 'ad-ok' }); await B.flush();
-    assert.ok(B.AD.users.some((x) => x.email === 'nghiatucayfai@gmail.com'), 'row must stay'); assert.ok(!/was kicked/.test(B.toast()), 'no success message');
+    assert.ok(B.AD.users.some((x) => x.email === 'nghiatucayfai@gmail.com'), 'row must stay'); assert.ok(!/account was deleted/.test(B.toast()), 'no success message');
     if (re.lock) { assert.strictEqual(B.AD.locked, true); return; }
     assert.ok(B.AD.modal, 'box stays open'); assert.ok(re.test(B.el('adMMsg').textContent), 'message: ' + B.el('adMMsg').textContent);
     B.W.reply = () => ({ status: 200, body: { ok: true } }); B.press({ act: 'ad-ok' }); await B.flush(); assert.strictEqual(B.AD.modal, null, 'retry works');
@@ -144,7 +144,7 @@ const kicks = (B) => B.W.calls.filter((c) => /\/api\/admin\/kick$/.test(c.url));
     const B = boot({ check: true, visible: false }); B.W.reply = (u) => (/users$/.test(u) ? { status: 200, body: { users: USERS().filter((x) => x.email !== '3667@gmail.com'), ver: '2026-10-23d' } } : { status: 200, body: { ok: true, role: 'student' } });
     B.press({ act: 'ad-kick', email: '3667@gmail.com' }); await B.flush();
     assert.strictEqual(B.W.asked, 1); const k = kicks(B); assert.strictEqual(k.length, 1); assert.deepStrictEqual(JSON.parse(k[0].opt.body), { email: '3667@gmail.com' });
-    assert.ok(!B.AD.users.some((x) => x.email === '3667@gmail.com')); assert.ok(/was kicked/.test(B.toast()));
+    assert.ok(!B.AD.users.some((x) => x.email === '3667@gmail.com')); assert.ok(/account was deleted/.test(B.toast()));
   });
   await t('browser dialog answered Cancel: nothing is sent', async () => { const 
     B = boot({ check: true, visible: false, answer: false }); B.press({ act: 'ad-kick', email: '3667@gmail.com' }); await B.flush(); assert.strictEqual(B.W.asked, 1); assert.strictEqual(kicks(B).length, 0); });
@@ -178,7 +178,7 @@ const kicks = (B) => B.W.calls.filter((c) => /\/api\/admin\/kick$/.test(c.url));
   await t('Kick box says ALL learning data are deleted for good; toast confirms', async () => {
     const B = boot(); B.W.reply = (u) => (/users$/.test(u) ? { status: 200, body: { users: USERS(), ver: 'x' } } : { status: 200, body: { ok: true, role: 'student', purged: { attempts: 3 } } });
     B.press({ act: 'ad-kick', email: '3667@gmail.com' }); assert.ok(/ALL their learning data are deleted for good/.test(B.AD.modal.text) && /cannot be undone/.test(B.AD.modal.text));
-    B.press({ act: 'ad-ok' }); await B.flush(); assert.ok(/was kicked and their data deleted/.test(B.toast()), B.toast());
+    B.press({ act: 'ad-ok' }); await B.flush(); assert.ok(/account was deleted\. Their data was deleted too\./.test(B.toast()), B.toast());
   });
   const ROSTER = [{ email: 'a@x.com', name: 'An', cls: '17h', role: 'student' }, { email: 'b@x.com', name: 'Binh', cls: '17h', role: 'student' }, { email: 'tst@x.com', name: 'Tst', cls: '17h', role: 'student', tester: true }, { email: 'c@x.com', name: 'Chi', cls: '7h30', role: 'student' }];
   const cls = (o) => { const B = boot(o); B.T.setRoster(ROSTER.map((r) => Object.assign({}, r))); B.AD.sheet = { classes: [{ cls: '17h' }, { cls: '7h30' }, { cls: '9h' }] }; B.T.showTab('asg'); return B; };
@@ -204,7 +204,7 @@ const kicks = (B) => B.W.calls.filter((c) => /\/api\/admin\/kick$/.test(c.url));
     const seq = B.W.calls.map((c) => c.url.replace('/api/', '') + (c.opt && c.opt.body ? ' ' + JSON.parse(c.opt.body).email || '' : ''));
     assert.deepStrictEqual(B.W.calls.map((c) => c.url), ['/api/admin/kick', '/api/admin/kick', '/api/admin/classdel'], seq.join(' | '));
     assert.deepStrictEqual(B.W.calls.slice(0, 2).map((c) => JSON.parse(c.opt.body).email), ['a@x.com', 'b@x.com']); assert.strictEqual(JSON.parse(B.W.calls[2].opt.body).cls, '17h');
-    assert.ok(/deleted: 2 student\(s\) kicked, 2 assignment/.test(B.toast()), B.toast()); assert.strictEqual(B.T.AG.cur, null);
+    assert.ok(/deleted: 2 account\(s\) deleted, 2 assignment/.test(B.toast()), B.toast()); assert.strictEqual(B.T.AG.cur, null);
   });
   await t('Delete class: Cancel sends nothing', async () => {
     const B = cls(); B.press({ act: 'cls-set', cls: '17h' }); B.W.calls.length = 0; B.press({ act: 'cs-del' }); B.cancel(); await B.flush(); assert.strictEqual(B.W.calls.length, 0); assert.strictEqual(B.asking(), '');

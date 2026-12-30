@@ -37,11 +37,11 @@ t('homework: missed only when the work of that time is loaded; nothing to do = n
   const x = admin([], [asg({ name: 'Old', start: now - 90 * DAY, due: now - 80 * DAY }), asg({ name: 'New' }), asg({ name: 'Empty', ex: ['c_gone'] })]);
   Object.assign(x.B.T.ATT, { db: {}, more: true, lo: now - 60 * DAY, busy: false }); const h = x.draw({ tab: 'hw', cls: 'A1' });
   assert.ok(!/>Empty</.test(h) && />Old</.test(h)); const an = h.slice(h.indexOf('<td>AN</td>'), h.indexOf('</tr>', h.indexOf('<td>AN</td>')));
-  assert.strictEqual((an.match(/aria-label="Not done"/g) || []).length, 1); assert.strictEqual((an.match(/aria-label="Not loaded"/g) || []).length, 1); assert.ok(/>0\/1</.test(an)); assert.ok(/data-act="att-older"/.test(h));
+  assert.strictEqual((an.match(/aria-label="Missing"/g) || []).length, 1); assert.strictEqual((an.match(/aria-label="Not loaded"/g) || []).length, 1); assert.ok(/>0\/1</.test(an)); assert.ok(/data-act="att-older"/.test(h));
   x.B.T.setAsg([asg({ name: 'Old', start: now - 90 * DAY, due: now - 80 * DAY })]); const o = x.draw(); assert.ok(/2 not loaded/.test(o) && (o.match(/data-act="att-older"/g) || []).length === 1, 'Overview offers the same button');
 });
 t('homework follows the student and month filters', () => {
-  const x = admin([], [asg({ name: 'HWA' }), asg({ name: 'HWB', cls: 'B2' })]); let h = x.draw({ stu: 'an@x.com' }); assert.ok(/HWA/.test(h) && !/HWB/.test(h) && />1 missed</.test(h));
+  const x = admin([], [asg({ name: 'HWA' }), asg({ name: 'HWB', cls: 'B2' })]); let h = x.draw({ stu: 'an@x.com' }); assert.ok(/HWA/.test(h) && !/HWB/.test(h) && />1 missing</.test(h));
   h = x.draw({ tab: 'hw', year: '2001' }); assert.ok(/No homework in this period/.test(h) && !/HWA/.test(h));
 });
 t('students: who has no results, same limits as the rest of the app, removed exercises never "hardest"', () => {
@@ -61,7 +61,7 @@ t('one student with two spellings of the email = one person', () => {
 });
 t('an external task needs no attempts: missed is certain even when old work is not loaded', () => {
   const x = admin([], [asg({ name: 'Ext', ex: [], ext: [{ id: 'x1', link: 'https://a.b/c' }], start: now - 90 * DAY, due: now - 80 * DAY })]);
-  Object.assign(x.B.T.ATT, { db: {}, more: true, lo: now - 60 * DAY, busy: false }); const h = x.draw({ tab: 'hw', cls: 'A1' }), an = h.slice(h.indexOf('<td>AN</td>')); assert.ok(/aria-label="Not done"/.test(an) && !/aria-label="Not loaded"/.test(an) && !/att-older/.test(h));
+  Object.assign(x.B.T.ATT, { db: {}, more: true, lo: now - 60 * DAY, busy: false }); const h = x.draw({ tab: 'hw', cls: 'A1' }), an = h.slice(h.indexOf('<td>AN</td>')); assert.ok(/aria-label="Missing"/.test(an) && !/aria-label="Not loaded"/.test(an) && !/att-older/.test(h));
 });
 t('a big centre (200 students, 120 assignments, 8000 attempts) draws the Homework tab in under 3 s, and nothing stays cached', () => {
   const R = [], A = [], H = []; for (let i = 0; i < 200; i++) R.push({ email: 's' + i + '@x.com', name: 'S' + i, cls: 'C' + (i % 12), course: 'IELTS', role: 'student' });

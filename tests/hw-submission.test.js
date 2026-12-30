@@ -58,9 +58,9 @@ t('6. student: I\'m done! is refused while exercises are left (nothing written);
   B.T.setHw([done('h1')]); B.T.setAttempts([]); // reload with only the stored submission (e.g. exercises changed later): not complete
   assert.ok(/You turned this in<\/b>, but 2 of 2 exercises are not finished yet/.test(B.T.homeworkHTML()) && !B.T.homeworkHTML().includes('All done ✓'));
 });
-t('7. legacy and late data: attempts before the send date do not count; an overdue unfinished, unsubmitted row says Not done', () => {
+t('7. legacy and late data: attempts before the send date do not count; an overdue unfinished, unsubmitted row says Missing', () => {
   const B = tea([OVER]); B.T.setAttempts([att('l1', now - 3 * DAY)]); const h = B.T.hwMatrixHTML(OVER);
-  assert.ok(/Not done \(0\/2\)/.test(h) && !row(B, OVER).fin);
+  assert.ok(/Missing \(0\/2\)/.test(h) && !row(B, OVER).fin);
 });
 t('8. aggregates agree: hwStatus %, hwRows "all" (Dashboard) and the Completion column use the same parts', () => {
   const B = tea(); B.T.setHw([done('h1')]); B.T.setAttempts([att('l1')]);

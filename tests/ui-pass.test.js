@@ -40,9 +40,9 @@ t('Homework Assistant: the 4 pages are sidebar tabs; opening one sets the page (
   B.T.HWA.data = { classes: ['7h30'], now, from: now - 60 * DAY, students: [], assignments: [], status: {}, notes: {} };
   B.T.showTab('hwa-miss'); assert.ok(B.T.HWA.view === 'missing' && B.el('v-hwa').innerHTML.includes('<h2>Missing homework</h2>') && !B.el('v-hwa').innerHTML.includes('data-act="hwa-view"'));
 });
-t('Admin: sub-pages in 4 labelled groups; Prizes linked from Gamification', () => {
+t('Admin: sub-pages in 4 labelled groups; Prizes linked from Rewards', () => {
   const B = boot({ hooks: HOOKS }); B.T.AD.users = []; B.T.showTab('admin'); const h = B.el('v-admin').innerHTML;
-  ['People', 'Classes &amp; data', 'Gamification', 'Tools'].forEach((g) => assert.ok(h.includes('<span class="adngl">' + g + '</span>'), g));
+  ['People', 'Class list', 'Rewards', 'Maintenance'].forEach((g) => assert.ok(h.includes('<span class="adngl">' + g + '</span>'), g));
   assert.ok(h.includes('data-act="tab" data-tab="prize"') && h.includes('data-v="assist"') && h.includes('data-v="season"'));
 });
 t('Tester: "Tester mode" pill in the header; an ordinary student has none', () => {

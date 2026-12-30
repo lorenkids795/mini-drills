@@ -964,3 +964,9 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 - [ ] Error Notebook: đang ôn chỉ còn tiêu đề + câu hỏi; End review về đúng chỗ đang xem; Delete all errors vẫn phải giữ; trên máy thật bàn phím ảo không che ô gõ.
 - [ ] Settings: Save ngay dưới form, mục Account ở sau; Leaderboard không lặp chữ; màn đăng nhập thật (bản có mật khẩu) nhìn chữ và link "quên mật khẩu".
 - [ ] Tài khoản tester: hết lượt quay/thiếu XP có dòng giải thích; quay một lần chỉ trừ một lượt; kho có quà đã dùng vẫn đọc rõ.
+
+## Đợt 6b: màn nhân viên (app 2026-12-31j)
+- [ ] Admin: 4 menu + Guide, My account mở đủ công cụ; "Delete account" phải giữ 2 giây, thả sớm không làm gì (thử với tài khoản nháp).
+- [ ] Prizes (Firestore thật): Mark delivered chỉ đổi một claim khi bấm đúp; mục Delivered vẫn mở; tải lại trang vẫn đúng.
+- [ ] Create: Generate (Gemini thật) xong tự cuộn tới "Ready to add"; slot đã có bài thì ghi lý do; Add chỉ thêm một bài.
+- [ ] Điện thoại thật: header Admin/Homework Assistant một hàng, tên ở đầu menu; Missing homework là dạng thẻ, không cuộn ngang.

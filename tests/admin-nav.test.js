@@ -7,15 +7,16 @@ const { boot, ROOT } = require('./app-harness.js');
 let pass = 0, fail = 0; const out = [];
 function t(name, fn) { try { fn(); pass++; out.push('PASS ' + name); } catch (e) { fail++; out.push('FAIL ' + name + ' -> ' + e.message); } }
 const HOOKS = 'get AD(){return AD},get ADN(){return ADN},renderAdmin:renderAdmin,adNavHTML:adNavHTML,AD_NAV:AD_NAV';
-const SUBS = [['guide', 'Guide'], ['users', 'Users'], ['teachers', 'Teachers'], ['students', 'Students'], ['sheet', 'Google Sheet'], ['xp', 'XP'], ['season', 'Season'], ['aitest', 'AI test'], ['rdcheck', 'Reading check'], ['samples', 'Library samples'], ['assist', 'Assistants'], ['me', 'My account']];
+const SUBS = [['guide', 'Guide'], ['users', 'Users'], ['teachers', 'Teachers'], ['students', 'CSV import'], ['sheet', 'Google Sheet'], ['xp', 'XP'], ['season', 'Season'], ['aitest', 'AI test'], ['rdcheck', 'Reading check'], ['samples', 'Library samples'], ['assist', 'Assistants'], ['me', 'My account']];
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 
 t('four group menu buttons in one nav; each opens a menu with its pages; nothing else is a tab row', () => {
   const B = boot({ hooks: HOOKS }); const h = B.T.adNavHTML(SUBS);
   assert.strictEqual((h.match(/class="adngb"/g) || []).length, 4);
-  ['People', 'Classes &amp; data', 'Gamification', 'Tools'].forEach((g) => assert.ok(h.includes('<span class="adngl">' + g + '</span>'), g));
+  ['People', 'Class list', 'Rewards', 'Maintenance'].forEach((g) => assert.ok(h.includes('<span class="adngl">' + g + '</span>'), g));
   assert.ok(/aria-haspopup="menu" aria-expanded="false" aria-controls="adngm0"/.test(h) && /<ul class="adngm" id="adngm0" role="menu" aria-labelledby="adngb0" hidden>/.test(h));
-  ['users', 'teachers', 'assist', 'students', 'sheet', 'xp', 'season', 'aitest', 'rdcheck', 'samples', 'guide', 'me'].forEach((k) => assert.ok(h.includes('role="menuitem" data-act="ad-sub" data-v="' + k + '"'), k));
+  ['users', 'teachers', 'assist', 'students', 'sheet', 'xp', 'season', 'aitest', 'rdcheck', 'samples'].forEach((k) => assert.ok(h.includes('role="menuitem" data-act="ad-sub" data-v="' + k + '"'), k));
+  ['guide', 'me'].forEach((k) => assert.ok(h.includes('class="adngd" data-act="ad-sub" data-v="' + k + '"'), k + ' is a plain button'));
   assert.ok(h.includes('role="menuitem" data-act="tab" data-tab="prize"'), 'Prizes opens the Prizes page');
   assert.ok(!/subtabs|role="tablist"/.test(h));
 });

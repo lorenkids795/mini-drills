@@ -525,7 +525,7 @@ body.lg .shell{margin-top:0}
 .sec{min-width:0}
 .sec h3{font-size:var(--fs-md);margin-bottom:4px}
 .sec .sub{margin:0 0 12px;font-size:var(--fs-sm);color:var(--muted)}
-.sec+.sec{margin-top:26px}#v-set .sec{margin-top:var(--sp-5)}
+.sec+.sec{margin-top:26px}.pzclaims td:last-child>.btn,.pzclaims td:last-child>.okmsg{min-height:44px;display:inline-flex;align-items:center;margin:0}.pzclaims summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;margin-top:var(--sp-2)}#v-set .sec{margin-top:var(--sp-5)}
 .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface)}
 table{border-collapse:collapse;width:100%;min-width:520px;font-size:var(--fs-sm);line-height:var(--lh-ui)}
 th{text-align:left;font-size:var(--fs-sm);color:var(--muted);font-weight:600;padding:var(--sp-2) var(--sp-3);border-bottom:1px solid var(--line);white-space:nowrap}
@@ -628,6 +628,7 @@ pre.prompt{margin:0 0 10px;background:var(--surface);border:1px solid var(--line
 button.lsstep{background:none;font:inherit;font-size:var(--fs-sm);cursor:pointer}button.lsstep.cur{background:var(--ink)}
 @keyframes cpfade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:no-preference){.cpanim{animation:cpfade .18s ease}}
+#cpRes{display:flex;flex-direction:column;gap:var(--sp-2)}#cpRes>*{margin:0}#cpRes:empty{display:none}
 .okmsg{margin:10px 0 0;color:var(--good);font-size:var(--fs-body);font-weight:600}
 .passes{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px;font-size:var(--fs-body)}
 .passes .prow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -668,26 +669,31 @@ button.hwa-num{font:inherit;color:var(--ink);text-align:left;cursor:pointer}butt
 .alist .bar{flex:1;height:6px;background:var(--line);border-radius:var(--r-xs);overflow:hidden}
 .alist .bar i{display:block;height:100%}
 .adet{border:1px solid var(--line);border-radius:var(--r-sm);padding:14px;margin:-2px 0 10px;background:var(--surface)}
-.afform{border:1px solid var(--line-strong);border-radius:var(--r-md);padding:18px 20px;margin:0 0 16px;background:var(--surface);display:flex;flex-direction:column;gap:18px}
+.afform{max-width:720px;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:18px 20px;margin:0 0 16px;background:var(--surface);display:flex;flex-direction:column;gap:18px}
 .hwa-top{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:0 0 14px}.hwa-top .field{margin:0}
 .hwa-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.hwa-num{border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px;background:var(--surface);display:flex;flex-direction:column;gap:2px}.hwa-num b{font-size:1.6rem;line-height:1.1}.hwa-num small{color:var(--muted);font-size:var(--fs-xs)}
 .hwa-def{font-size:var(--fs-sm);margin:8px 0 14px}.hwa-sec{margin:16px 0}.hwa-sec h3{font-size:var(--fs-md);margin:0 0 8px}
 .hwa-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.hwa-list>li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;border:1px solid var(--line);border-radius:var(--r-md);padding:10px 14px;background:var(--surface)}.hwa-list>li>span:first-child{flex:1 1 220px;min-width:0}.hwa-list small{display:block}
-.hwa-acts{display:flex;gap:6px}.hwa-bad{color:var(--bad)}.hwa-bar{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin:0 0 12px}.hwa-bar .field{margin:0}
+.hwa-acts{display:flex;gap:6px}.hwa-bad{color:var(--bad)}.hwa-bar{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin:0 0 12px}.hwa-bar .field{margin:0;min-width:0;max-width:100%}.hwa-bar select{min-width:0;max-width:100%}
 .hwa-t{width:100%;border-collapse:collapse}.hwa-t th,.hwa-t td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}.hwa-t th{font-size:var(--fs-xs);color:var(--muted)}
 .hwa-txt{width:100%;font-family:var(--font);line-height:1.6}.hwa-drill{flex:1 1 100%;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}.hwa-notes{margin:0 0 8px;padding-left:18px}.hwa-drill textarea{width:100%}
 .hwa-wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.hwa-side{position:sticky;top:12px;border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px;background:var(--surface)}
 .hwa-sideh{display:flex;align-items:center;justify-content:space-between;gap:8px}.hwa-sideh h3{margin:0;font-size:var(--fs-md)}.hwa-side .hwa-drill{border-top:0;margin-top:6px}
 .hwa-stu>li>button[aria-expanded="true"] b{color:var(--accent)}
-@media (max-width:899px){.hwa-wgrid{grid-template-columns:1fr}.hwa-side{position:static;order:-1}}
+@media (max-width:899px){.hwa-wgrid{grid-template-columns:minmax(0,1fr)}.hwa-side{position:static;order:-1}.hwa-wl,.hwa-side{min-width:0}}
 .afform,.hwa-rep,.hwa-side{scroll-margin-top:var(--sp-4)}.alist{scroll-margin-top:var(--sp-6)}
 .hwa-t th:first-child,.hwa-t td:first-child{position:sticky;left:0;background:var(--surface);z-index:1;max-width:42vw}
+@media (max-width:640px){.tcards{border:0;background:none;overflow:visible}
+ .tcards table,.tcards tbody,.tcards tr,.tcards td{display:block;width:auto}.tcards table{min-width:0}.tcards thead{display:none}
+ .tcards tr{border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);padding:var(--sp-3);margin-bottom:var(--sp-2)}
+ .tcards td{border:0;padding:var(--sp-1) 0}.tcards td:first-child{position:static;max-width:none;font-weight:600}
+ .tcards td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font:500 var(--fs-xs) var(--font)}}
 .hwa-acts{gap:var(--sp-4);align-items:center}.hwa-del,.rstb{color:var(--bad);min-height:40px}.rstb{margin-left:auto}.rstrow{margin-top:var(--sp-2)}
 .hmxa{display:block;max-width:100%;margin:0 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;text-transform:none;letter-spacing:0}
 .as-cls{display:flex;flex-wrap:wrap;gap:6px 14px}
 @media (max-width:720px){.hwa-sum{grid-template-columns:1fr 1fr}}
 .afh{margin:0;font-size:var(--fs-lg)}.afsec{display:flex;flex-direction:column;gap:10px}.afsec h4{margin:0;font-size:var(--fs-md);font-weight:700;color:var(--ink)}
-.afgrid{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:12px}.afgrid .field{margin:0;min-width:0}.afgrid input,.afgrid textarea{width:100%}
+.afgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.afgrid .afnm{grid-column:1/-1}.afgrid .field{margin:0;min-width:0}.afgrid input,.afgrid textarea{width:100%}
 .afext{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.afext .afnm:last-child{grid-column:1/-1}.afhelp{margin:0;font-size:var(--fs-body)}
 .afc{border-top:1px solid var(--line);padding-top:16px}.afch{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}.afch .btn{margin-left:auto}.afcn{font-size:var(--fs-sm)}
 .pksum{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.pksum .chips:empty{display:none}.pkclr{font-size:var(--fs-sm);min-height:36px}
@@ -1450,9 +1456,9 @@ mark.wch.act,mark.wch:focus-visible{outline:2px solid var(--accent);outline-offs
 /* Admin navigation (11/2026): one row of four group menus */
 .adnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0 0 10px;border-bottom:1px solid var(--line)}
 .adng{position:relative}
-.adngb{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border:1px solid transparent;border-radius:var(--r-sm);background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-body);font-weight:600;cursor:pointer}
-.adngb:hover{background:var(--line)}.adngb:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.adng.on .adngb{background:var(--hl-soft);border-color:var(--accent);color:var(--ink)}
+.adngb,.adngd{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border:1px solid transparent;border-radius:var(--r-sm);background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-body);font-weight:600;cursor:pointer}
+.adngb:hover,.adngd:hover{background:var(--line)}.adngb:focus-visible,.adngd:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.adng.on .adngb,.adng.on .adngd{background:var(--hl-soft);border-color:var(--accent);color:var(--ink)}
 .adngc{font-weight:500;color:var(--muted)}.adng.on .adngc{color:var(--ink)}
 .adngb[aria-expanded="true"] .adngv{transform:rotate(180deg)}
 .adngm{position:absolute;left:0;top:calc(100% + 4px);z-index:40;min-width:200px;margin:0;padding:6px;list-style:none;background:var(--elev);border:1px solid var(--line-strong);border-radius:var(--r-md);box-shadow:var(--elev-shadow)}
@@ -1461,8 +1467,8 @@ mark.wch.act,mark.wch:focus-visible{outline:2px solid var(--accent);outline-offs
 .adngm button:hover,.adngm button:focus-visible{background:var(--line);outline:none}
 .adngm button.on{font-weight:700;color:var(--accent)}
 .adngk{width:1em}
-@media (pointer:coarse){.adngb,.adngm button{min-height:44px}}
-@media (max-width:640px){.adnav{display:grid;grid-template-columns:1fr 1fr}.adngb{width:100%;justify-content:space-between}.adngc{display:none}.adng:nth-child(2n) .adngm{left:auto;right:0}.adngm{min-width:min(220px,calc(100vw - 40px))}}
+@media (pointer:coarse){.adngb,.adngd,.adngm button{min-height:44px}}
+@media (max-width:640px){.adnav{display:grid;grid-template-columns:1fr 1fr}.adngb,.adngd{width:100%;justify-content:space-between}.adngc{display:none}.adng:nth-child(2n) .adngm{left:auto;right:0}.adngm{min-width:min(220px,calc(100vw - 40px))}}
 .rmslot{width:100%;margin-top:12px;text-align:left;border:1.5px dashed var(--accent);background:var(--surface);border-radius:var(--r-sm);padding:.7rem .85rem;min-height:48px;font:inherit;font-size:var(--fs-md);color:var(--accent);font-weight:600;display:flex;gap:8px;align-items:center}
 .rmslot.has{border-style:solid;color:var(--ink);font-weight:500}
 .rmslot .arr{margin-left:auto;color:var(--muted);flex:none}
@@ -1554,6 +1560,7 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .avf{position:absolute;inset:-4px;border-radius:50%;border:3px solid;pointer-events:none}
 .avfi{position:absolute;left:50%;top:50%;width:140%;height:140%;transform:translate(-50%,-50%);object-fit:contain;pointer-events:none;max-width:none}
 #whoName{display:inline-flex;align-items:center;gap:8px}
+.sbwho{display:none}
 .rkl{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px;margin-top:10px}
 .rkc{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:30px 10px 12px;overflow:visible} /* room for wide frames (wings, crowns) */
 .rkc.me{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
@@ -1565,6 +1572,9 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
   .right{flex-wrap:nowrap;max-width:none;margin-left:auto;gap:6px}
   #whoName>:not(b)+b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   #whoName b{max-width:8ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block}
+  .top{flex-wrap:nowrap}
+  #whoName>b:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .sbwho{display:block;margin:0 0 var(--sp-2);padding:var(--sp-2);font-weight:600;border-bottom:1px solid var(--line)}
   .who{gap:4px}
   .dtask{padding:10px 12px;gap:12px;min-height:62px}
   .dico{width:38px;height:38px}.dico svg{width:20px;height:20px}
@@ -1722,7 +1732,7 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 @media (min-width:641px){.adpg{display:none}.adt.people .adtbl{table-layout:fixed}.adt.people .adtbl th.c-nm{width:30%}.adt.people .adtbl th.c-sm{width:130px}.adt.people .adtbl th.c-ac{width:64px}.adt.people td.c-sm{white-space:normal}}
 @media (max-width:640px){.adt.people td[data-l]::before{content:none}.adt.people tr{display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--sp-2)}.adt.people td.c-nm,.adt.people td.c-em{flex:1 1 100%}
   .adgrp[aria-labelledby="adG_admin"] td[data-l="Class"],.adgrp[aria-labelledby="adG_teacher"] td[data-l="Class"],.adgrp[aria-labelledby="adG_assistant"] td[data-l="Class"]{display:none}}
-.adtbl{width:100%;border-collapse:collapse}.adtbl th{text-align:left;font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line)}
+.adtbl{width:100%;border-collapse:collapse}.adtbl th{text-align:left;font-size:var(--fs-xs);color:var(--muted);font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line)}
 .adtbl td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle;line-height:1.4}.adtbl tbody tr:last-child td{border-bottom:0}
 .adgrp{margin:0 0 18px}.adgh{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:var(--fs-md)}.adgn{font-size:var(--fs-sm);font-weight:600;color:var(--muted);font-family:var(--mono)}
 .adtbl .c-nm{min-width:150px}.adtbl .c-em{font-size:var(--fs-sm);overflow-wrap:anywhere;min-width:180px}.adtbl .c-sm{width:1%;white-space:nowrap}.adtbl .c-ac{width:1%;text-align:right;white-space:nowrap}
@@ -1746,7 +1756,7 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
   .adt thead{display:none}
   .adt tr{display:block;border-bottom:1px solid var(--line);padding:10px 12px}
   .adt td{display:block;border:0;padding:3px 0}
-  .adt td[data-l]::before{content:attr(data-l);display:block;font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .adt td[data-l]::before{content:attr(data-l);display:block;font-size:var(--fs-xs);color:var(--muted)}
   .adt td[data-l="Email"]{overflow-wrap:anywhere}
   .adt .acts{margin-top:4px}.adt .acts .btn{flex:1 1 auto;min-height:38px}
   .adt tr{position:relative;padding-right:56px}.adt td.c-ac{position:absolute;top:8px;right:8px;width:auto;padding:0}.adt td.c-ac::before{display:none}
@@ -2107,6 +2117,7 @@ body.bye .app{pointer-events:none}
   <div class="shell">
   <aside class="side" id="sideNav" aria-label="Menu">
     <div class="sbhead"><span>Menu</span><button class="sbx" type="button" data-act="sb-close" aria-label="Close menu">×</button></div>
+    <p class="sbwho" id="sbWho"></p>
     <nav class="tabs" id="tabs" role="tablist" aria-label="Sections" hidden></nav>
     <button class="sbout" type="button" data-act="logout"><span aria-hidden="true">⎋</span> Sign out</button>
   </aside>
@@ -2165,7 +2176,7 @@ body.bye .app{pointer-events:none}
   <section id="v-roster" hidden>
     <div class="pad">
       <h3>Class list</h3>
-      <p class="h" id="sheetNote" hidden>Class list comes from Google Sheet (managed by Admin). New students pick their class and name from the Sheet on the sign-in page. <button class="btn sm" type="button" data-act="ad-open-sheet" id="sheetNoteBtn" hidden>Open Admin › Google Sheet</button></p>
+      <p class="h" id="sheetNote" hidden>Class list comes from Google Sheet (managed by Admin). New students pick their class and name from the Sheet on the sign-in page. <button class="btn sm" type="button" data-act="ad-open-sheet" id="sheetNoteBtn" hidden>Open Admin › Class list › Google Sheet</button></p>
       <div id="csvBox">
       <p class="h">Paste your class list as CSV. Columns: <span class="mono">name, course, class</span> (course is optional). Importing replaces the whole list: students not in the CSV are removed and cannot sign in (their work is kept). Students without an email pick their class and name on the sign-in page and set their own password. If you know a student's email, add an <span class="mono">email</span> column: you then set that student's first password.</p>
       <textarea class="csv" id="csvIn" spellcheck="false" aria-label="CSV text" placeholder="name,course,class&#10;Nguyen Van An,Foundation,Class 6.0-A&#10;Tran Thi Binh,Foundation,Class 6.0-A"></textarea>
@@ -2191,6 +2202,7 @@ body.bye .app{pointer-events:none}
         <div class="step alstep" id="rdBox" hidden></div>
         <div id="rdRvBox" hidden></div>
         <div class="step alstep" id="wsBox" hidden></div>
+        <div id="cpRes"></div>
       </div>
     </div>
     <div class="modal cpPv" id="cpPv" hidden role="dialog" aria-modal="true" aria-labelledby="cpPvT"><div class="mbox cpPvBox">
@@ -5070,7 +5082,7 @@ function dashDraw(){
       if(!a)return '<div class="dhw"><span>'+nm+'</span><span class="muted">No homework'+(past?' in this period':' yet')+'</span></div><div class="dseg"></div>';
       var ow=asgOweN(a);if(ow)owe+=ow.n;else if(a.start<=Date.now())noOwe=true;
       var L=hwRows(a,F.stu).rows.map(function(r){return dashSt(r,a)}),n=L.length||1,cnt=function(v){return L.filter(function(x){return x===v}).length},ok=cnt(1),no=cnt(0),wip=cnt(-1),unk=cnt(null),inc=cnt(3)+cnt(4);if(unk)hwOld=true;
-      return '<div class="dhw"><span>'+nm+' · '+esc(asgName(a))+' <small class="muted">'+(a.due>=now?'due ':'was due ')+esc(fmtShort(a.due))+'</small></span><span class="muted"><i class="dt" style="background:var(--good)"></i>'+ok+' done<i class="dt" style="background:var(--bad)"></i>'+no+' missed'+(inc?'<i class="dt" style="background:var(--more)"></i>'+inc+' incomplete':'')+'<i class="dt wip"></i>'+wip+' not finished yet'+(unk?' · '+unk+' not loaded':'')+'</span></div>'+
+      return '<div class="dhw"><span>'+nm+' · '+esc(asgName(a))+' <small class="muted">'+(a.due>=now?'due ':'was due ')+esc(fmtShort(a.due))+'</small></span><span class="muted"><i class="dt" style="background:var(--good)"></i>'+ok+' done<i class="dt" style="background:var(--bad)"></i>'+no+' missing'+(inc?'<i class="dt" style="background:var(--more)"></i>'+inc+' incomplete':'')+'<i class="dt wip"></i>'+wip+' not finished yet'+(unk?' · '+unk+' not loaded':'')+'</span></div>'+
         '<div class="dseg"><i style="width:'+ok/n*100+'%;background:var(--good)"></i><i style="width:'+no/n*100+'%;background:var(--bad)"></i><i style="width:'+inc/n*100+'%;background:var(--more)"></i><i class="wip" style="width:'+wip/n*100+'%"></i></div>'+(F.stu==='all'?asgOweHTML(a,true):'');
     }).join('');
     if(!TS){var mk=mkTodo(F.cls);
@@ -5083,7 +5095,7 @@ function dashDraw(){
     h+=dCard('Homework','',liveHTML(HWK,''));
   }else if(F.tab==='hw'){
     var cl2=uniq(SS.filter(inF).filter(function(x){return F.stu==='all'||nEm(x.email)===F.stu}).map(function(x){return [x.cls,x.cls]}));
-    h+='<p class="muted" style="margin:0 0 14px;font-size:var(--fs-body)">'+MKI['1']+' finished everything &nbsp; '+MKI['0']+' missed &nbsp; '+MKI['3']+' blank answers &nbsp; '+MKI['4']+' older attempt, not checked &nbsp; '+MKI['-1']+' not due yet &nbsp; '+DUNK+' not loaded. Choose an assignment name for the exercise-by-exercise view.</p>';
+    h+='<p class="muted" style="margin:0 0 14px;font-size:var(--fs-body)">'+MKI['1']+' finished everything &nbsp; '+MKI['0']+' missing &nbsp; '+MKI['3']+' blank answers &nbsp; '+MKI['4']+' older attempt, not checked &nbsp; '+MKI['-1']+' not due yet &nbsp; '+DUNK+' not loaded. Choose an assignment name for the exercise-by-exercise view.</p>';
     h+=cl2.length?cl2.map(function(c){
       var as=dashAsgs(c[0]).slice(0,10);
       if(!as.length)return '<div class="hwcard"><div class="sechead"><h3>'+esc(classTitle(c[0]))+'</h3></div>'+'<p class="saved">No homework'+(F.month!=='all'||F.year!=='all'?' in this period.':' yet.')+'</p>'+'</div>';
@@ -5215,13 +5227,13 @@ function hwRows(a,only){
     return {name:s.name,email:s.email,cells:cells,P:ids.map(function(i){return S.P[i]||{}}),X:S.X,all:cells.length>0&&cells.every(inn),none:cells.every(function(c){return !inn(c)}),st:S.st,lateAny:S.late,over:S.over,pass:p?p.kind:null,fin:S.fin,sub:S.libSub,hasLib:S.ids.length>0,done:S.done,n:S.n,shot:S.X[0]&&S.X[0].s||null,late:!!(S.X[0]&&S.X[0].late)};
   })};
 }
-var MKI={'2':'<span class="mk ok lt" aria-label="Done late" title="Done late">✓<small>late</small></span>','3':'<span class="mk wn" aria-label="Incomplete: blank answers" title="Submitted with blank answers">!</span>','4':'<span class="mk pd" aria-label="Legacy, unverified" title="Older attempt: cannot check every question was answered">?</span>','1':'<span class="mk ok" aria-label="Done" title="Done">✓</span>','0':'<span class="mk no" aria-label="Not done" title="Not done">✕</span>','-1':'<span class="mk pd" aria-label="Not yet" title="Not yet">–</span>'};
+var MKI={'2':'<span class="mk ok lt" aria-label="Done late" title="Done late">✓<small>late</small></span>','3':'<span class="mk wn" aria-label="Incomplete: blank answers" title="Submitted with blank answers">!</span>','4':'<span class="mk pd" aria-label="Legacy, unverified" title="Older attempt: cannot check every question was answered">?</span>','1':'<span class="mk ok" aria-label="Done" title="Done">✓</span>','0':'<span class="mk no" aria-label="Missing" title="Missing">✕</span>','-1':'<span class="mk pd" aria-label="Not yet" title="Not yet">–</span>'};
 // an assignment with one external task and no Library exercise: one row per student with the screenshot
 // (link, Source and instructions are in the Edit form, not repeated here)
 function extSubsHTML(a){a=normAsg(a);var d=hwRows(a);if(!d.rows.length)return '<p class="saved">No students in this class.</p>';
   return '<div class="scroll"><table class="hmx hwxt"><thead><tr><th scope="col">Student</th><th scope="col">Status</th><th scope="col">Submitted</th><th scope="col">Screenshot</th></tr></thead><tbody>'+
     d.rows.sort(function(x,y){return (x.fin?1:0)-(y.fin?1:0)||x.name.localeCompare(y.name)}).map(function(r){var u=r.shot&&(/^\/api\/image\/[A-Za-z0-9_-]{22}$/.test(r.shot.url)||/^blob:/.test(r.shot.url))?r.shot.url:'';
-      return '<tr><td>'+esc(r.name)+'</td><td>'+(r.fin?'<span class="pill ok">'+(r.late?'Submitted late':'Submitted')+'</span>':'<span class="pill'+(r.over?' bad':'')+'">'+(r.over?'Missing':'Not submitted')+'</span>')+'</td><td class="mono">'+(r.shot?esc(fmtDue(new Date(r.shot.ts))):'—')+'</td>'+
+      return '<tr><td>'+esc(r.name)+'</td><td>'+(r.fin?(r.late?'<span class="pill pend">Late</span>':'<span class="pill ok">Done</span>'):'<span class="pill'+(r.over?' bad':'')+'">'+(r.over?'Missing':'Not yet')+'</span>')+'</td><td class="mono">'+(r.shot?esc(fmtDue(new Date(r.shot.ts))):'—')+'</td>'+
         '<td>'+(u?'<a class="hwthumb sm" href="'+esc(u)+'" target="_blank" rel="noopener" aria-label="Open the screenshot of '+esc(r.name)+'"><img loading="lazy" src="'+esc(u)+'" alt=""></a>':'—')+'</td></tr>'}).join('')+'</tbody></table></div>'}
 // Submitted ("I'm done!") and Completion (n / m parts) of one row, in words with an icon, never by colour alone
 function hwSubCell(r){return r.sub?'<span class="hwst ok">'+MKI['1']+' Submitted</span>':'<span class="hwst">'+MKI['-1']+' Not submitted</span>'}
@@ -5229,7 +5241,7 @@ function hwCompCell(r){var t=r.done+'/'+r.n;
   if(r.fin)return '<span class="hwst ok">'+MKI['1']+' Complete'+(r.lateAny?' · late':'')+' ('+t+')</span>';
   if(r.st==='unverified')return '<span class="hwst">'+MKI['4']+' Legacy · Unverified ('+t+')</span>';
   if(r.st==='incomplete'||r.sub)return '<span class="hwst warn"><span class="mk wn" aria-hidden="true">!</span> '+(r.st==='incomplete'?'Submitted · Incomplete':'Incomplete')+' ('+t+')</span>';
-  return '<span class="hwst'+(r.over?' no':'')+'">'+(r.over?MKI['0']:MKI['-1'])+' '+(r.done?'In progress':r.over?'Not done':'Not started')+' ('+t+')</span>'}
+  return '<span class="hwst'+(r.over?' no':'')+'">'+(r.over?MKI['0']:MKI['-1'])+' '+(r.done?'In progress':r.over?'Missing':'Not started')+' ('+t+')</span>'}
 /* ---------- Attempts loaded by need (D5, 11/2026) ----------
    Teachers no longer get "the newest 500 attempts of the whole centre". Three parts, merged into attemptDocs (newest first, one copy each):
    live = every attempt of the last ATT_DAYS days (live snapshot, no cap) · subs = every Writing / Speaking submission (live, any age:
@@ -5372,7 +5384,7 @@ function settingsHTML(c){
     '<select class="cslv" data-email="'+esc(r.email)+'" aria-label="Reading level of '+esc(r.name)+'"><option value=""'+(lv?'':' selected')+'>Level: not set (Medium)</option>'+['beginner','intermediate','advanced'].map(function(k){return '<option value="'+k+'"'+(lv===k?' selected':'')+'>'+SLV_NAME[k]+'</option>'}).join('')+'</select>'+
     '<button class="btn sm" data-act="cs-rm" data-email="'+esc(r.email)+'" type="button">Remove</button></div>'}).join(''):'<p class="saved">No students in this class.</p>')+
   (gone.length?'<h4 style="margin:18px 0 4px;font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)">Removed</h4>'+gone.map(function(r){return '<div class="srow"><span>'+esc(r.name)+'<small>'+esc(r.email)+'</small></span><button class="btn sm" data-act="cs-restore" data-email="'+esc(r.email)+'" type="button">Restore</button></div>'}).join(''):'')+'</div>'+
-  (U&&U.adm?'<details class="sec csdanger" id="csS_del"><summary><h3>Delete class</h3></summary><p class="saved" style="margin:4px 0 8px">Kicks the '+clsCount(c)+' student(s) of this class and deletes ALL their learning data, the class assignments and these settings (testers are not touched). Cannot be undone. A class still in the Google Sheet comes back as Pending.</p>'+
+  (U&&U.adm?'<details class="sec csdanger" id="csS_del"><summary><h3>Delete class</h3></summary><p class="saved" style="margin:4px 0 8px">Deletes the accounts of the '+clsCount(c)+' student(s) of this class and ALL their learning data, the class assignments and these settings (testers are not touched). Cannot be undone. A class still in the Google Sheet comes back as Pending.</p>'+
     '<div class="actions"><button class="btn sm bad" data-act="cs-del" type="button">Delete this class…</button><span class="saved" id="csDelMsg" aria-live="polite"></span></div></details>':'')+'</div>';
 }
 // Delete class: kick the students one by one (one request each, see adminClassDel), then delete the class's assignments + settings
@@ -5394,12 +5406,12 @@ function clsDeleteRun(c,btn,L,title){
     if(i>=L.length){say('Deleting the assignments and settings…');return adminApi('admin/classdel',{cls:c}).then(function(d){
       if(AD.users)AD.users=AD.users.filter(function(u){return L.indexOf(u.email)<0});
       delete localClasses[slug(c)];AG.cur=null;AG.sub='list';renderAsg();
-      toast('Class "'+title+'" deleted: '+done+' student(s) kicked, '+(d.assignments||0)+' assignment(s) removed.'+(d.remaining?' '+d.remaining+' account(s) are still in this class (testers).':''));
+      toast('Class "'+title+'" deleted: '+done+' account(s) deleted, '+(d.assignments||0)+' assignment(s) removed.'+(d.remaining?' '+d.remaining+' account(s) are still in this class (testers).':''));
     })}
-    var em=L[i++];say('Kicking '+i+' of '+L.length+'…');
+    var em=L[i++];say('Deleting account '+i+' of '+L.length+'…');
     return adminApi('admin/kick',{email:em}).then(function(){done++;return next()});
   };
-  next().then(function(){},function(e){if(btn)btn.disabled=false;say('Stopped: '+(e&&e.message||'Something went wrong.')+' '+done+' of '+L.length+' student(s) were kicked. Press again to continue.')});
+  next().then(function(){},function(e){if(btn)btn.disabled=false;say('Stopped: '+(e&&e.message||'Something went wrong.')+' '+done+' of '+L.length+' account(s) deleted. Press again to continue.')});
 }
 function renderAsg(){if(U&&U.role==='assistant')return renderHwa();
   agCollect();
@@ -5413,7 +5425,7 @@ function renderAsg(){if(U&&U.role==='assistant')return renderHwa();
       (act.length?'<div class="cgrid">'+act.map(function(c){return classCard(c)}).join('')+'</div>':liveHTML(['cls'],'<p class="saved">No active class.</p>'))+
       (pen.length?'<h4 class="cgh">Pending</h4><div class="cgrid">'+pen.map(function(c){return classCard(c)}).join('')+'</div>':'')+
       (arc.length?'<details class="cgarc"><summary>Archived ('+arc.length+')</summary><div class="cgrid">'+arc.map(function(c){return classCard(c)}).join('')+'</div></details>':'')
-      :liveHTML(['cls','roster'],'<p class="saved">No classes yet.'+(U.adm?' Link the Google Sheet in Admin › Google Sheet, or import a list in Admin › Students.':'')+'</p>'));
+      :liveHTML(['cls','roster'],'<p class="saved">No classes yet.'+(U.adm?' Link the Google Sheet in Admin › Class list › Google Sheet, or import a list in Admin › Class list › CSV import.':'')+'</p>'));
   }else if(AG.sub==='settings')h=settingsHTML(AG.cur);
   else{
     var c=AG.cur,list=allAsgs().filter(function(a){return a.cls===c}).sort(function(a,b){return b.due-a.due||b.start-a.start});
@@ -6135,13 +6147,23 @@ function cpValid(){return cpOk()&&!(CP.skill==='reading'&&(RD.busy||RV.busy||(RD
 function cpHasPrev(){return !!CP.last}
 function cpPvBtnHTML(){if(CP.skill==='listening'&&CP.ltype==='dl')return ''; /* Dictation has its own Preview inside its box */
   var h=cpHasPrev(),need=CP.skill==='writing'?'check the JSON first':'generate first';
-  return '<button type="button" class="btn sm" data-act="cp-pv-open" aria-haspopup="dialog"'+(h?'':' disabled title="Nothing to preview yet: '+need+'"')+'>'+(h?'Preview · <span class="cprdy">ready</span>':'Preview ('+need+')')+'</button>'}
-function renderAddTop(){var box=$('#cpAddTop');if(!box)return;var bar=cpAddBarHTML(cpPvBtnHTML());box.innerHTML=bar;
+  var ne=h?CP.last.errs.length:0;
+  return '<button type="button" class="btn sm" data-act="cp-pv-open" aria-haspopup="dialog"'+(h?'':' disabled title="Nothing to preview yet: '+need+'"')+'>'+(h?(ne?'Preview · '+ne+' error'+(ne>1?'s':''):'Preview · <span class="cprdy">ready</span>'):'Preview ('+need+')')+'</button>'}
+function cpErrHTML(r){return '<div class="cperr" role="alert"><b>Invalid format: fix '+r.errs.length+' issue'+(r.errs.length>1?'s':'')+' before adding.</b><ul class="errs">'+r.errs.map(function(e){return '<li>'+esc(e)+'</li>'}).join('')+'</ul></div>'}
+/* #cpRes, right under the box the lesson came from: its problems, or "Ready to add" with Preview and Add. Then the top bar is left empty
+   (one Add button on the page). Dictation and the Reading review panel show their own result, so nothing is drawn here for them. */
+function cpResHTML(){var r=CP.last;if(!r||(CP.skill==='listening'&&CP.ltype==='dl')||(CP.skill==='reading'&&rdRvHTML()))return '';
+  if(r.errs.length)return cpErrHTML(r);
+  if(!cpValid())return '';
+  var o=cpSlotInfo(),why=o.built?'This slot already has a built-in exercise. Pick another slot.':o.ok||CP.adding?'':CP.book===XTRA?'Choose or add a category to add this lesson.':'Pick a slot to add this lesson.';
+  return (why?'<p class="cpwarn" role="status">'+why+'</p>':CP.msg?'':'<p class="okmsg" role="status">✓ Ready to add</p>')+cpAddBarHTML(cpPvBtnHTML()).replace('id="cpAddBar"','')}
+function renderAddTop(){var box=$('#cpAddTop');if(!box)return;var res=cpResHTML(),rb=$('#cpRes');if(rb)rb.innerHTML=res;
+  box.innerHTML=res&&!CP.last.errs.length?'':cpAddBarHTML(cpPvBtnHTML());
   var fb=cpAddBarHTML(''),ft=$('#cpPvFt'),cut=fb.indexOf('<'+'p class="okmsg');if(ft)ft.innerHTML=(cut<0?fb:fb.slice(0,cut)).replace('id="cpAddBar"','');
   if(!cpHasPrev())cpPvClose()}
 var CPPV_BACK=null;
 function cpPvOpen(){var m=$('#cpPv');if(!m||!cpHasPrev())return;CPPV_BACK=document.activeElement;m.hidden=false;document.body.classList.add('cppvlock');pvStart();var x=$('#cpPv [data-act="cp-pv-close"]');if(x){try{x.focus({preventScroll:true})}catch(e){}}}
-function cpPvClose(){var m=$('#cpPv');if(!m||m.hidden){if(PV)pvEnd();return}pvEnd();m.hidden=true;document.body.classList.remove('cppvlock');var b=$('#cpAddTop [data-act="cp-pv-open"]')||CPPV_BACK;CPPV_BACK=null;if(b&&b.focus){try{b.focus({preventScroll:true})}catch(e){}}}
+function cpPvClose(){var m=$('#cpPv');if(!m||m.hidden){if(PV)pvEnd();return}pvEnd();m.hidden=true;document.body.classList.remove('cppvlock');var b=$('#cpAddTop [data-act="cp-pv-open"]')||$('#cpRes [data-act="cp-pv-open"]')||CPPV_BACK;CPPV_BACK=null;if(b&&b.focus){try{b.focus({preventScroll:true})}catch(e){}}}
 document.addEventListener('keydown',function(e){var m=$('#cpPv');if(!m||m.hidden)return;
   if(e.key==='Escape'){if($('#uiDlg')||$('#rmSheet'))return;e.preventDefault();cpPvClose();return}
   if(e.key==='Tab'){if($('#uiDlg')||$('#rmSheet'))return;var q=m.querySelectorAll('button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'),L=[];for(var i=0;i<q.length;i++){if(q[i].offsetParent!==null||q[i]===document.activeElement)L.push(q[i])}
@@ -6158,7 +6180,7 @@ function checkJSON(txt){if(txt!=null)CP.raw=txt;var r=parseAI(CP.raw||'');if(r.d
 function renderPrev(){
   var box=$('#createPrev'),r=CP.last;if(!box)return;
   if(!r)box.innerHTML='';
-  else if(r.errs.length)box.innerHTML='<div class="cperr" role="alert"><b>Invalid format: fix '+r.errs.length+' issue'+(r.errs.length>1?'s':'')+' before adding.</b><ul class="errs">'+r.errs.map(function(e){return '<li>'+esc(e)+'</li>'}).join('')+'</ul></div>';
+  else if(r.errs.length)box.innerHTML=cpErrHTML(r);
   else{
     var d=r.data,warn='',gp=d.lesson?dictGaps(d.lesson.stage_3_dictation.cloze_material):[];
     if(d.rwarn&&d.rwarn.length)warn+='<div class="lswarn"><b>Fixed or left out automatically:</b><ul>'+d.rwarn.map(function(w){return '<li>'+esc(w)+'</li>'}).join('')+'</ul></div>';
@@ -6233,7 +6255,7 @@ function renderCpPrompt(){
 // Create › Writing: a Writing task as JSON (title, prompt, minWords, optional table, optional line chart + writingModule "t1-overview")
 var WSD={json:lsGet('md-ws')||''};
 function wsWriteHTML(){
-  return '<h3>Writing task</h3><p class="muted">Paste the task as JSON.</p>'+
+  return '<h3>Writing task</h3><p class="muted">Paste the task as JSON. Start from the example below.</p>'+
     '<textarea class="csv" id="wsJson" spellcheck="false" aria-label="Writing task JSON" style="min-height:220px" placeholder="{&quot;title&quot;: …, &quot;skill&quot;: &quot;writing&quot;, &quot;prompt&quot;: …}">'+esc(WSD.json)+'</textarea>'+
     '<div class="actions"><button class="btn pri" data-act="ws-check" type="button">Check and preview</button></div><details class="wsx"><summary>Show example</summary><div class="actions"><button class="btn sm" data-act="ws-ex" type="button">Fill in a line-chart example</button></div></details>';
 }
@@ -6306,9 +6328,9 @@ function alGen(){
   var fin=function(o,model){
     AL.busy=false;if(CP.aud)o.audio_url=CP.aud.url;checkJSON(JSON.stringify(o,null,2));
     var r=CP.last;
-    if(r&&r.errs&&r.errs.length){AL.bad=true;AL.msg='The AI lesson has a few problems (listed in the preview). Press Try again.'}
-    else{AL.bad=false;AL.msg='Done'+(model?' ('+model+')':'')+'. Check the preview, choose Book and Test, then press Add.'}
-    alStatus();var pv=$('#createPrev');if(pv&&pv.scrollIntoView)pv.scrollIntoView({behavior:'smooth',block:'start'});
+    if(r&&r.errs&&r.errs.length){AL.bad=true;AL.msg='The AI lesson has a few problems (listed below). Press Try again.'}
+    else{AL.bad=false;AL.msg='Done'+(model?' ('+model+')':'')+'. Preview it, then add it.'}
+    alStatus();reveal($('#cpRes'));
   };
   var no=function(e){AL.busy=false;AL.bad=true;AL.msg=(e&&e.message)||'Something went wrong. Try again.';alStatus()};
   if(DEMO){setTimeout(function(){try{var o=JSON.parse(EXAMPLE_L);if(AL.title)o.title=AL.title;fin(o,'demo: sample lesson, the live site uses Gemini')}catch(e){no(e)}},1200);return}
@@ -6678,7 +6700,7 @@ function rdImport(txt){
   var o=null;try{o=JSON.parse(String(txt||'').trim().replace(/^```(?:json)?/i,'').replace(/```$/,'').trim())}catch(e){}
   var multi=o&&typeof o==='object'&&!isArr(o)&&!o.paras&&!o.deep&&!o.sums&&['medium','easy','hard'].some(function(l){return o[l]&&typeof o[l]==='object'});
   if(!multi){rdApply(txt,pas);var r0=CP.last;RD.imp={medium:r0&&!r0.errs.length?'ok':(r0&&r0.errs[0])||'This is not valid JSON.'};
-    RD.bad=!!(r0&&r0.errs.length)||!r0;RD.msg=RD.bad?'The lesson has problems (listed in the preview). Nothing was saved.':'Checked: Medium only. Pick a slot, then press Add.';rdStatus();rdLvDraw();return}
+    RD.bad=!!(r0&&r0.errs.length)||!r0;RD.msg=RD.bad?'The lesson has problems (listed below). Nothing was saved.':'Checked: Medium only. Pick a slot, then press Add.';rdStatus();rdLvDraw();return}
   var I={},M=o.medium;
   if(!M||typeof M!=='object'||isArr(M)){CP.raw=String(txt||'');CP.last={errs:['The file has no "medium" version. Medium is needed (it is what students without a level get).']};parsed=null;renderPrev();I.medium='missing'}
   else{if(RD.title&&!M.title)M.title=RD.title;rdApply(JSON.stringify(M),pas);I.medium=CP.last&&!CP.last.errs.length?'ok':(CP.last&&CP.last.errs.length?CP.last.errs.length+' problem'+(CP.last.errs.length>1?'s':'')+' (see the preview): '+CP.last.errs[0]:'not valid')}
@@ -7125,12 +7147,12 @@ function showTab(t){
   if(!U){var lv=$('#v-login');lv.hidden=false;lv.setAttribute('data-ready','');if(!DEMO&&lsGet('md-email')&&!window.MD_USER){lv.setAttribute('data-wait','');setTimeout(function(){if(lv.getAttribute('data-wait')==='')lv.setAttribute('data-wait','slow')},10000)}else lv.removeAttribute('data-wait');$('#tabs').hidden=true;$('#who').hidden=true;$('#sbBtn').hidden=true;document.body.classList.remove('nav-on');document.body.classList.add('lg');sbInit();uxStop();UXK='';return}
   $('#v-login').removeAttribute('data-wait');document.body.classList.remove('lg');
   if(t!=='library'&&!tabsFor().some(function(x){return x[0]===t})){t=tabsFor()[0][0];TAB=t} // a tab this role does not have
-  $('#tabs').hidden=tabsFor().length<2;document.body.classList.toggle('nav-on',!$('#tabs').hidden);$('#sbBtn').hidden=$('#tabs').hidden;sbSet(SB.open);/* keeps the open / closed state */$('#who').hidden=false;$('#whoName').innerHTML=(U.role==='student'?avatarHTML(U.email,28,true)+' ':'')+'<b>'+esc(U.role==='student'?nameOf(U.email):U.name)+'</b>'+(lmTester()?' <span class="pill tst" title="Tester account: hidden from class lists, Dashboard and Leaderboard. Work is still saved.">Tester mode</span>':'')+(U.adm||U.role==='student'?'':'<span class="rl"> · '+(U.role==='assistant'?'Homework Assistant':U.role)+'</span>');
+  $('#tabs').hidden=tabsFor().length<2;document.body.classList.toggle('nav-on',!$('#tabs').hidden);$('#sbBtn').hidden=$('#tabs').hidden;sbSet(SB.open);/* keeps the open / closed state */$('#who').hidden=false;$('#sbWho').textContent=U.role==='student'?nameOf(U.email):U.name;$('#whoName').innerHTML=(U.role==='student'?avatarHTML(U.email,28,true)+' ':'')+'<b>'+esc(U.role==='student'?nameOf(U.email):U.name)+'</b>'+(lmTester()?' <span class="pill tst" title="Tester account: hidden from class lists, Dashboard and Leaderboard. Work is still saved.">Tester mode</span>':'')+(U.adm||U.role==='student'?'':'<span class="rl"> · '+(U.role==='assistant'?'Homework Assistant':U.role)+'</span>');
   tabsDraw(t);
   var id={library:'lib',cards:'cards',errors:'errors',ranks:'ranks',wheel:'wheel',bag:'bag',set:'set',prize:'prize',xps:'xps',dash:'dash',asg:'asg',mark:'mark',roster:'roster',create:'create',admin:'admin',hwa:'hwa','hwa-asg':'hwa','hwa-miss':'hwa','hwa-watch':'hwa'}[t];$('#v-'+id).hidden=false;updMarq();
   if(HWA_TABS[t]){HWA.view=HWA_TABS[t];HWA.msg='';renderHwa()}
   if(t==='admin')renderAdmin();
-  if(t==='library')renderLib();if(t==='cards')renderCards();if(t==='errors'){EP=null;EN.rv=null;renderErrors()}if(t==='ranks')renderRanks();if(t==='wheel')renderWheel();if(t==='bag')renderBag();if(t==='set')renderSettings();if(t==='prize')renderPrize();if(t==='xps')renderXps();if(t==='dash')renderDash();if(t==='roster')renderRoster();if(t==='create'){renderCpPrompt();renderPrev()}if(t==='mark')renderMark();
+  if(t==='library')renderLib();if(t==='cards')renderCards();if(t==='errors'){EP=null;EN.rv=null;renderErrors()}if(t==='ranks')renderRanks();if(t==='wheel')renderWheel();if(t==='bag')renderBag();if(t==='set')renderSettings();if(t==='prize'){PZ_KEEP={};renderPrize()};if(t==='xps')renderXps();if(t==='dash')renderDash();if(t==='roster')renderRoster();if(t==='create'){renderCpPrompt();renderPrev()}if(t==='mark')renderMark();
   if(t==='asg'){AG.sub='list';renderAsg()} /* the open class, assignment and form are kept */
   if(t==='library'&&(NAV.ex||NAV.daily||(LIBT==='lm'&&LMV&&!onHome()))){uxStop();UXK=''}else uxEnter(id,t==='library'?t+LIBV:t);
 }
@@ -7307,7 +7329,7 @@ document.addEventListener('click',function(e){
   if(a==='import-csv')return importCSV();
   if(a==='cp-skill')return cpSkill(t.dataset.v);
   if(a==='cp-ltype')return cpLType(t.dataset.v);
-  if(a==='ws-check'){var wj=$('#wsJson');WSD.json=wj?wj.value:'';lsSet('md-ws',WSD.json);checkJSON(WSD.json);var pv=$('#createPrev');if(pv&&pv.scrollIntoView)pv.scrollIntoView({block:'start',behavior:reducedMotion()?'auto':'smooth'});return}
+  if(a==='ws-check'){var wj=$('#wsJson');WSD.json=wj?wj.value:'';lsSet('md-ws',WSD.json);checkJSON(WSD.json);reveal($('#cpRes'));return}
   if(a==='ws-ex'){WSD.json=JSON.stringify(CH_EXAMPLE,null,2);lsSet('md-ws',WSD.json);var wj2=$('#wsJson');if(wj2)wj2.value=WSD.json;return}
   if(a==='cp-xcat'){var xi=$('#cpXCat'),xn=String(xi&&xi.value||'').replace(/\s+/g,' ').trim().slice(0,40),xk=xKey(xn);
     if(!xk){toast('Type a category name with letters or numbers.');if(xi)xi.focus();return}
@@ -7328,13 +7350,13 @@ document.addEventListener('click',function(e){
   if(a==='rd-retry'){rdRetry();return true}
   if(rdRvAct(a,t))return true; // Review Medium: rd-fb, rd-fix, rd-fixall, rd-pacc, rd-prej, rd-undo, rd-appr, rd-der, rd-keep
   if(a==='rd-copy')return rdCopy();
-  if(a==='rd-check'){if(RD.busy)return true;var rj=$('#rdJson');RD.json=rj?rj.value:'';rdSave();if(!String(RD.json).trim()){RD.msg='Paste the JSON first.';RD.bad=true;rdStatus();return}rdImport(RD.json);var pv2=$('#createPrev');if(pv2&&pv2.scrollIntoView)pv2.scrollIntoView({block:'start'});return}
+  if(a==='rd-check'){if(RD.busy)return true;var rj=$('#rdJson');RD.json=rj?rj.value:'';rdSave();if(!String(RD.json).trim()){RD.msg='Paste the JSON first.';RD.bad=true;rdStatus();return}rdImport(RD.json);reveal($('#cpRes'));return}
   if(a==='rd-file'){if(RD.busy)return true;var rf=$('#rdFile');if(rf){rf.value='';rf.click()}return true}
   if(a==='al-gen')return alGen();
   if(a==='al-trn')return alTranscribe();
   if(a==='cp-pv-open')return cpPvOpen();
   if(a==='cp-pv-close')return cpPvClose();
-  if(a==='cp-goadd'){cpPvClose();var sc0=$('#cpSlotCard');if(sc0&&sc0.scrollIntoView)sc0.scrollIntoView({block:'start'});var ab=$('#cpAddTop [data-act="add-ex"]');if(ab){try{ab.focus({preventScroll:true})}catch(x){}}return}
+  if(a==='cp-goadd'){cpPvClose();var sc0=$('#cpSlotCard');if(sc0&&sc0.scrollIntoView)sc0.scrollIntoView({block:'start'});var ab=$('#cpAddTop [data-act="add-ex"]')||$('#cpRes [data-act="add-ex"]');if(ab){try{ab.focus({preventScroll:true})}catch(x){}}return}
   if(a==='cp-lv'){if(!(U&&U.role==='teacher'))return;RM_TLV=t.dataset.v;return renderPrev()}
   if(a==='cp-pv-retry')return pvRender();
   if(a==='add-ex')return addExercise(t);
@@ -7590,7 +7612,9 @@ function rvRate(ok){
   rerenderReview();
 }
 /* nothing due: say when the next card comes back */
-function cardsNext(L){var d=Math.ceil((Math.min.apply(null,L.map(function(c){return c.due||0}))-Date.now())/DAYMS);return 'Next review: '+(d<=1?'tomorrow':'in '+d+' days')}
+function dueWord(t){var day=function(v){var x=new Date(v);return new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime()},d=Math.round((day(t)-day(Date.now()))/DAYMS); /* calendar days on this device's clock */
+  return d<=0?'later today':d===1?'tomorrow':'in '+d+' days'}
+function cardsNext(L){return 'Next review: '+dueWord(Math.min.apply(null,L.map(function(c){return c.due||0})))}
 function renderCards(){
   var el=$('#v-cards');if(!U||U.role!=='student'){el.innerHTML='<p class="saved pad">Flashcards belong to students.</p>';return}
   if(CV&&CV.where==='tab'){el.innerHTML='<div class="pad"><button class="linkish" data-act="rv-end" type="button">← Back to my cards</button>'+reviewHTML()+'</div>';return}
@@ -7600,7 +7624,7 @@ function renderCards(){
   '<div class="cstats"><div><b>'+L.length+'</b><span>Saved words</span></div><div><b>'+due+'</b><span>Due today</span></div><div><b>'+mast+'</b><span>Well known</span></div></div>'+
   '<div class="actions" style="margin:0 0 14px"><button class="btn pri" data-act="rv-start" type="button"'+(due?'':' disabled')+'>Review due cards ('+due+')</button><span class="saved">'+(due?'Reviews come back after 1 day, 3 days, then every week.':cardsNext(L))+'</span></div>';
   h+='<div class="scroll"><table class="cardt"><thead><tr><th>Word</th><th>Meaning</th><th>Level</th><th>Next review</th><th></th></tr></thead><tbody>'+L.map(function(c){
-    var e=c.data||{},d=Math.ceil((c.due-Date.now())/DAYMS),nx=c.due<=Date.now()?'<b style="color:var(--warn)">Due now</b>':(d<=1?'Tomorrow':'In '+d+' days');
+    var e=c.data||{},w=dueWord(c.due),nx=c.due<=Date.now()?'<b style="color:var(--warn)">Due now</b>':w.charAt(0).toUpperCase()+w.slice(1);
     return '<tr><td><b>'+esc(c.word)+'</b><small class="mono">'+esc(e.ipa||'')+'</small></td><td>'+esc(e.vi||e.en||'')+'<small>'+esc(e.en||'')+'</small></td><td><span class="cdots" aria-hidden="true">'+[0,1,2].map(function(k){return '<i class="'+(c.box>k?'on':'')+'"></i>'}).join('')+'</span><span class="mono"> '+Math.min(+c.box||0,3)+'/3</span></td><td>'+nx+'</td><td><button class="linkish" data-act="card-del" data-id="'+esc(c.id)+'" type="button">Remove</button></td></tr>';
   }).join('')+'</tbody></table></div>';
   el.innerHTML=h+'</div>';
@@ -8529,12 +8553,30 @@ function imgFrom(kind,file){
 }
 
 /* teacher: prize setup */
+/* "Mark delivered" works on the claim's own id, never its place in the list. PZ_KEEP = claims marked while this page is open:
+   'saving' | 'done'. Their rows stay where they are (folded into "Delivered" on the next visit), so nothing slides under the finger. */
+var PZ_KEEP={};
+function pzKey(r){return String(r.docId||r.id||'l'+r.ts+'|'+r.email+'|'+r.label)}
+/* claims first: what still has to be handed over (longest waiting first, so a new claim is added at the bottom), then what was delivered */
+function prizeClaimsHTML(R){
+  var head='<div class="sec pzclaims"><h3>Claims from students';
+  if(liveState(['redeems'])!=='ok')return head+'</h3>'+liveHTML(['redeems'],'')+'</div>';
+  var waits=function(r){return !r.done||PZ_KEEP[pzKey(r)]==='saving'},stays=function(r){return !r.done||!!PZ_KEEP[pzKey(r)]};
+  var P=R.filter(stays).reverse(),D=R.filter(function(r){return !stays(r)}),n=R.filter(waits).length,box=$('#pzDone');
+  var cell=function(r){var s=PZ_KEEP[pzKey(r)];if(s==='saving')return '<button class="btn sm" type="button" disabled>Saving…</button>';
+    if(r.done)return s?'<span class="okmsg">✓ Delivered</span>':'<span class="pill ok">Delivered</span>';
+    return '<button class="btn sm" data-act="pr-done" data-k="'+esc(pzKey(r))+'" type="button">Mark delivered</button>'};
+  var table=function(L){return '<div class="scroll tcards"><table><thead><tr><th>Student</th><th>Prize</th><th>Details</th><th></th></tr></thead><tbody>'+L.map(function(r){
+    return '<tr><td>'+esc(r.name)+'<small>'+esc(r.cls)+'</small></td><td data-l="Prize">'+esc(r.label)+'</td><td class="mono" data-l="Details" style="font-size:var(--fs-sm)">'+esc(r.code||r.note||'—')+'</td><td>'+cell(r)+'</td></tr>'}).join('')+'</tbody></table></div>'};
+  return head+(n?' <span class="pill pend">'+n+' to deliver</span>':'')+'</h3>'+(P.length?table(P):'<p class="saved">'+(R.length?'Nothing to deliver.':'No claims yet.')+'</p>')+
+    (D.length?'<details id="pzDone"'+(box&&box.open?' open':'')+'><summary>Delivered ('+D.length+')</summary>'+table(D)+'</details>':'')+'</div>'}
 function renderPrize(){
   var el=$('#v-prize');if(!U||U.role!=='teacher'){el.innerHTML='';return}
   var P=prizeList(),C=allCodes(),R=redDocs.concat(localRed).sort(function(a,b){return b.ts-a.ts});
   var h='<div class="pad"><div class="sechead"><h2>Prizes</h2><span class="meta">Each prize is one slice of the wheel</span></div>';
+  h+=prizeClaimsHTML(R);
   var OD=prizeOdds(P),fmtP=function(v){return (Math.round(v*100)/100).toFixed(2).replace(/\.?0+$/,'')+'%'};
-  h+='<div class="sec"><h3>Prize list</h3><p class="sub">The server picks the tier (Common 50%, Materials 30%, Teacher perk 15%, Real-life 5%, raised by pity), then a prize by weight. Chances below = a student with no pity yet.'+(P.length>WSLOTS?' Only the first '+WSLOTS+' prizes fit on the wheel; the others can still be won.':'')+'</p>'+
+  h+='<div class="sec"><h3>Prize list</h3><p class="sub">The server picks the tier (Common 50%, Materials 30%, Teacher perk 15%, Real-life 5%), then a prize by weight. Rare tiers get more likely the longer a student has not won one. The chances below are the starting chances.'+(P.length>WSLOTS?' Only the first '+WSLOTS+' prizes fit on the wheel; the others can still be won.':'')+'</p>'+
   '<div class="scroll"><table class="pzt"><thead><tr><th>Prize</th><th>Tier</th><th>Type</th><th>Weight</th><th>Chance</th><th></th></tr></thead><tbody>'+[1,2,3,4].map(function(t){var L=P.filter(function(x){return x.tier===t});if(!L.length)return '';
     return '<tr class="pzh"><td colspan="6"><span class="tb t'+t+'" style="margin:0">'+TIERNAME[t]+'</span> <span class="muted" data-pzt="'+t+'">tier '+fmtP(OD.tier[t]||0)+' · total weight '+OD.tw[t]+'</span></td></tr>'+L.map(function(x){return '<tr><td>'+esc(x.label)+(x.url?'<small>'+esc(x.url)+'</small>':'')+(x.rnd?'<small>One random file from the study materials</small>':'')+'</td><td>'+TIERNAME[x.tier]+'</td><td>'+esc(x.kind==='custom'?'Custom'+(x.text?': '+x.text:''):(PZ[x.kind]?PZ[x.kind].n:x.kind))+'</td><td><input type="number" class="pzw" min="1" max="1000" step="1" data-pw="'+esc(x.id)+'" value="'+pW(x)+'" aria-label="Weight of '+esc(x.label)+'"></td><td class="mono" data-pzc="'+esc(x.id)+'">'+fmtP(OD.odds[x.id]||0)+'</td><td><button class="linkish" data-act="pr-rm" data-id="'+esc(x.id)+'" type="button">Remove</button></td></tr>'}).join('')}).join('')+'</tbody></table></div>'+
   '<div class="actions rstrow"><button class="linkish rstb" data-act="pr-reset" type="button">Reset prize list</button></div><h4 class="tk">Add a prize</h4><div class="form-row" style="padding-block:4px 6px"><label class="field" for="prType">Type<select id="prType">'+Object.keys(DEFT).map(function(k){return '<option value="'+k+'">'+esc(k==='custom'?'Custom / Other…':PZ[k].n)+'</option>'}).join('')+'</select></label><label class="field" for="prCustom" id="prCustomL" hidden>Custom prize<input type="text" id="prCustom" maxlength="60" placeholder="e.g. Mini Drills T-shirt"></label><label class="field" for="prTier">Tier<select id="prTier">'+[1,2,3,4].map(function(t){return '<option value="'+t+'"'+(t===1?' selected':'')+'>'+TIERNAME[t]+'</option>'}).join('')+'</select></label><label class="field" for="prName">Name on the wheel<input type="text" id="prName" maxlength="40" placeholder="e.g. Cam 15 audio pack"></label><label class="field" for="prLink">Link (materials, optional)<input type="text" id="prLink" placeholder="https://..."></label><label class="field" for="prW">Weight<input type="number" id="prW" min="1" max="1000" step="1" placeholder="e.g. 20" style="max-width:100px"></label><button class="btn pri sm" data-act="pr-add" type="button">Add prize</button></div>'+
@@ -8543,7 +8585,6 @@ function renderPrize(){
   '<div class="scroll"><table><thead><tr><th>Kind</th><th>Code</th><th>Status</th></tr></thead><tbody>'+C.map(function(c){return '<tr><td>'+esc(PZ[c.kind].n)+'</td><td class="mono">'+esc(c.code)+'</td><td>'+(c.to?'<span class="pill ok">Won by '+esc(nameOf(c.to))+'</span>':'<span class="pill">Available</span>')+'</td></tr>'}).join('')+'</tbody></table></div></div>';
   h+='<div class="sec"><h3>Item pictures</h3><p class="sub">Upload your own artwork for each prize. Without one, an emoji is shown.</p><div class="inv">'+Object.keys(PZ).map(function(k){return '<div class="item">'+imgPickHTML(k,iconOf(k),'Change the picture of '+PZ[k].n)+'<span><b>'+esc(PZ[k].n)+'</b></span></div>'}).join('')+'</div></div>';
   h+='<div class="sec"><h3>Rank frames</h3><div class="inv">'+LV.map(function(r,i){return '<div class="item">'+imgPickHTML('frame'+i,avatarRaw(i,'',r[0],34),'Upload the '+r[0]+' frame','fr')+'<span><b>'+r[0]+'</b><small>from '+r[1]+' XP</small></span></div>'}).join('')+'</div>'+rfPreviewHTML()+'</div>';
-  h+='<div class="sec"><h3>Claims from students</h3>'+(R.length?'<div class="scroll"><table><thead><tr><th>Student</th><th>Prize</th><th>Details</th><th></th></tr></thead><tbody>'+R.map(function(r,i){return '<tr><td>'+esc(r.name)+'<small>'+esc(r.cls)+'</small></td><td>'+esc(r.label)+'</td><td class="mono" style="font-size:var(--fs-sm)">'+esc(r.code||r.note||'—')+'</td><td>'+(r.done?'<span class="pill ok">Delivered</span>':'<button class="btn sm" data-act="pr-done" data-i="'+i+'" type="button">Mark delivered</button>')+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="saved">No claims yet.</p>')+'</div>';
   h+='</div>';
   el.innerHTML=h;
 }
@@ -8703,7 +8744,7 @@ function xSave(){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-31i'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-31j'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;
@@ -8800,7 +8841,10 @@ function extAct(a,t){
     t.disabled=true;saveDoc(function(){return dbh.collection('codes').add(rec)},function(){if(!dbh)localCodes.push(rec);toast('Code added.');renderPrize()},function(){t.disabled=false});
     return true;
   }
-  if(a==='pr-done'){var R=redDocs.concat(localRed).sort(function(x,y){return y.ts-x.ts}),r=R[+t.dataset.i];if(r){var rdone=function(){r.done=true;toast('Marked as delivered.');renderPrize()};if(r.docId)saveDoc(function(){return dbh.doc('redeems/'+r.docId).update({done:true})},rdone);else rdone()}return true}
+  if(a==='pr-done'){var k=t.dataset.k,find=function(){return redDocs.concat(localRed).filter(function(x){return pzKey(x)===k})[0]},r=find();
+    if(!r||r.done||PZ_KEEP[k])return true;PZ_KEEP[k]='saving';
+    var rdone=function(){var x=find();if(x)x.done=true;PZ_KEEP[k]='done';toast('Marked as delivered.');if(TAB==='prize')renderPrize()},rfail=function(){delete PZ_KEEP[k];if(TAB==='prize')renderPrize()};
+    renderPrize();if(r.docId)saveDoc(function(){return dbh.doc('redeems/'+r.docId).update({done:true})},rdone,rfail);else rdone();return true}
   return dyAct(a,t);
 }
 
@@ -9922,45 +9966,45 @@ var ADMIN_GUIDE=[
     'Từ lần đăng nhập đầu tiên, mật khẩu được lưu trong hệ thống. Muốn đổi thì vào Admin → My account. Sửa ADMIN_PASSWORD trên Cloudflare sau đó không còn tác dụng.',
     'Để an toàn, các công cụ admin hỏi lại mật khẩu sau 12 giờ hoặc khi bạn mở tab trình duyệt mới. Bạn vẫn ở trong app, chỉ cần nhập lại mật khẩu.']],
   ['Thêm giáo viên',[
-    'Admin → Teachers → nhập Name, Email, Password (bấm Generate để tạo mật khẩu dễ đọc) → Add teacher.',
+    'Admin → People → Teachers → nhập Name, Email, Password (bấm Generate để tạo mật khẩu dễ đọc) → Add teacher.',
     'Gửi email và mật khẩu cho giáo viên. Giáo viên mở trang, chọn Teacher, đăng nhập và thấy đầy đủ các tab của giáo viên.',
     'Remove: giáo viên không đăng nhập được nữa, thiết bị đang mở bị đăng xuất trong vòng 10 phút. Bài chấm và bài tập họ đã giao vẫn còn.']],
   ['Học sinh hoặc giáo viên quên mật khẩu',[
-    'Admin → Users → tìm theo tên hoặc email → Change password → bấm Generate (hoặc tự gõ) → Copy → Save password.',
+    'Admin → People → Users → tìm theo tên hoặc email → Change password → bấm Generate (hoặc tự gõ) → Copy → Save password.',
     'Gửi mật khẩu mới cho người đó. Mật khẩu cũ hết tác dụng ngay. Nếu họ bị khóa 15 phút vì nhập sai nhiều lần, đổi mật khẩu cũng gỡ khóa.']],
-  ['Học sinh nghỉ học (Kick)',[
-    'Admin → Users → Kick. Tài khoản bị xóa: mật khẩu hết tác dụng, học sinh rời khỏi danh sách lớp và bảng xếp hạng, thiết bị đang mở bị đăng xuất trong vòng 10 phút.',
+  ['Học sinh nghỉ học (Delete account)',[
+    'Admin → People → Users → Delete account. Tài khoản bị xóa: mật khẩu hết tác dụng, học sinh rời khỏi danh sách lớp và bảng xếp hạng, thiết bị đang mở bị đăng xuất trong vòng 10 phút.',
     'Tên của học sinh hiện lại trên form đăng ký. Muốn quay lại, học sinh phải đăng ký lại từ đầu (First time here? → chọn lớp, tên, email, mật khẩu).',
-    'Bài làm, XP và flashcard cũ KHÔNG bị xóa: nếu học sinh đăng ký lại bằng đúng email cũ thì dữ liệu tự quay về; đăng ký bằng email khác thì bắt đầu từ đầu.',
+    'Bài làm, Error Notebook, flashcard, bài về nhà, XP, streak và giải thưởng của học sinh bị XÓA hẳn, không khôi phục được. Đăng ký lại thì bắt đầu từ đầu.',
     'Nếu học sinh nghỉ hẳn, xóa luôn tên trong Google Sheet để không ai đăng ký vào tên đó.']],
   ['Tài khoản bị tạm khóa (Paused)',[
-    'Giáo viên bị Remove sẽ ở trạng thái Paused. Bấm Resume trong Users để mở lại.',
+    'Giáo viên bị Remove sẽ ở trạng thái Paused. Bấm Resume trong Admin → People → Users để mở lại.',
     'Không có dữ liệu nào bị xóa. Bấm Resume để mở lại, mọi bài làm, XP và flashcard vẫn còn nguyên.']],
   ['Google Sheet danh sách lớp',[
     'Form đăng ký của học sinh (chọn lớp → chọn tên) lấy danh sách từ Google Sheet. Chỉ học sinh có tên trong Sheet mới đăng ký được, mỗi tên chỉ đăng ký được một lần.',
     'Sheet cần một dòng tiêu đề có ít nhất cột "Họ và tên" và cột "Lớp" (tên tiếng Anh name, class cũng được). Các dòng tiêu đề phụ phía trên được bỏ qua. Cột tùy chọn: "Giáo viên", "Khối" / "Hiện tại" (hiện thành Grade 11), "id" (mã học sinh).',
     'Lớp đặt theo giờ học: 7H30 → 7h30, 15H → 15h, 17PM → 17h (viết 7:30 hay 5PM cũng được). Các lớp tự sắp theo giờ trong ngày.',
-    'Chia sẻ Sheet: mở Sheet → Share (Chia sẻ) → General access → "Anyone with the link" → Viewer. Rồi copy link trên thanh địa chỉ, dán vào Admin → Google Sheet → Save & check.',
+    'Chia sẻ Sheet: mở Sheet → Share (Chia sẻ) → General access → "Anyone with the link" → Viewer. Rồi copy link trên thanh địa chỉ, dán vào Admin → Class list → Google Sheet → Save & check.',
     'Vì ai có link cũng xem được, Sheet chỉ nên có tên, lớp, khối. KHÔNG ghi email hay số điện thoại vào Sheet.',
     'Sửa Sheet xong, tối đa 5 phút sau form đăng ký tự cập nhật. Muốn thấy ngay thì bấm Refresh now.'],'tpl'],
   ['Học sinh chuyển lớp',[
     'Học sinh CHƯA đăng ký: chỉ cần sửa cột Lớp trong Sheet.',
-    'Học sinh ĐÃ đăng ký: vào Admin → Users → Edit class để đổi lớp trong app, rồi sửa luôn trong Sheet cho khớp. Bài làm, XP và flashcard giữ nguyên.',
+    'Học sinh ĐÃ đăng ký: hiện chưa có nút đổi lớp trong app. Sửa cột Lớp trong Sheet không tự đổi lớp của tài khoản đã đăng ký.',
     'Không đổi tên học sinh đã đăng ký trong Sheet: app sẽ hiểu là một học sinh mới chưa đăng ký.']],
   ['Mùa xếp hạng (Season)',[
-    'Hết mùa (khoảng 3 tháng) → vào Admin › Season để reset.',
+    'Hết mùa (khoảng 3 tháng) → vào Admin → Rewards → Season để reset.',
     'Bấm Preview reset để xem trước: tên → rank hiện tại → rank mùa mới. Chưa có gì thay đổi.',
-    'Start new season → nhập tên mùa mới (ví dụ 2027-S1) → gõ RESET → Start. Mỗi học sinh về bậc I của rank liền dưới (Explorer → Learner I, 760 XP; Learner → Beginner I, 220; Beginner → 0). XP trọn đời và rank cao nhất của mùa cũ được giữ, hiện thành huy hiệu trong Settings của học sinh.',
-    'Nếu báo còn học sinh chưa reset (mạng lỗi, hoặc học sinh đang làm bài đúng lúc đó), bấm Start lại với cùng tên mùa: ai đã reset rồi sẽ được bỏ qua.']],
+    'Bấm Start new season → kiểm tra Season id (ví dụ 2027-S1), thêm Name nếu muốn → giữ nút Start new season 2 giây. Mỗi học sinh về bậc I của rank liền dưới (Explorer → Learner I, 760 XP; Learner → Beginner I, 220; Beginner → 0). XP trọn đời và rank cao nhất của mùa cũ được giữ, hiện thành huy hiệu trong Settings của học sinh.',
+    'Nếu báo còn học sinh chưa reset (mạng lỗi, hoặc học sinh đang làm bài đúng lúc đó), bấm Start new season lại với cùng Season id: ai đã reset rồi sẽ được bỏ qua.']],
   ['Đổi email cho học sinh',[
     'Sắp có (giai đoạn 3): đổi email và chuyển toàn bộ dữ liệu sang email mới, giữ nguyên mật khẩu.']],
   ['Lỗi thường gặp',[
     '"Enter your admin password to continue": phiên admin 12 giờ đã hết hoặc bạn mở tab mới. Nhập mật khẩu admin để tiếp tục.',
     '"Too many tries": nhập sai mật khẩu 10 lần nên bị khóa 15 phút. Admin đổi mật khẩu cho người đó để gỡ khóa ngay.',
-    '"Your account is paused": tài khoản đang bị tạm khóa. Vào Users → Resume.',
+    '"Your account is paused": tài khoản đang bị tạm khóa. Vào Admin → People → Users → Resume.',
     '"Google did not let the app read this Sheet": Sheet chưa chia sẻ. Mở Sheet → Share → "Anyone with the link" → Viewer, rồi bấm Save & check lại.',
     '"The Sheet needs a header row…": thiếu cột Họ và tên hoặc cột Lớp, hoặc dòng tiêu đề nằm dưới dòng 20.',
-    'Học sinh báo không thấy tên mình: kiểm tra tên có trong Sheet, đúng lớp, và chưa bị ai đăng ký. Admin → Google Sheet hiện danh sách tên chưa đăng ký theo từng lớp.',
+    'Học sinh báo không thấy tên mình: kiểm tra tên có trong Sheet, đúng lớp, và chưa bị ai đăng ký. Admin → Class list → Google Sheet hiện danh sách tên chưa đăng ký theo từng lớp.',
     'Giáo viên có nhãn "Listed in Cloudflare (TEACHERS)": được khai báo bằng biến TEACHERS (cách cũ). Remove sẽ tạm khóa họ ở đây; muốn gỡ hẳn thì xóa email khỏi TEACHERS trên Cloudflare.']]
 ];
 // Sheet template shown in the Guide (header row is copyable)
@@ -10030,7 +10074,7 @@ function demoAdminRun(path,b){
     if(em==='admin@demo.vn'){if(!b.oldPassword)err('Your current password is wrong.')}else if(!find(em))err('This email is not a student or teacher in the app.');
     return {ok:true}}
   if(path==='admin/kick'){
-    if(em==='admin@demo.vn')err('The admin account cannot be kicked.');
+    if(em==='admin@demo.vn')err('The admin account cannot be deleted.');
     var ki=-1;DEMO_ROSTER.forEach(function(r,i){if(r.email===em&&r.role==='student')ki=i});
     if(ki>=0){DEMO_ROSTER.splice(ki,1);demoPurge(em);return {ok:true,role:'student'}}
     if(DEMO_ADM.staff[em]){delete DEMO_ADM.staff[em];DEMO_ADM.off[em]='kicked';return {ok:true,role:'teacher'}}
@@ -10179,7 +10223,7 @@ function adAiTestRun(){
 }
 function renderAdmin(){
   adMenuClose(false);var el=$('#v-admin');if(!U||!U.adm){el.innerHTML='';return}
-  var subs=[['guide','Guide'],['users','Users'],['teachers','Teachers'],['students','Students'],['sheet','Google Sheet'],['xp','XP'],['season','Season'],['aitest','AI test'],['rdcheck','Reading check'],['samples','Library samples'],['vouchers','Voucher check'],['assist','Assistants'],['me','My account']];
+  var subs=[['guide','Guide'],['users','Users'],['teachers','Teachers'],['students','CSV import'],['sheet','Google Sheet'],['xp','XP'],['season','Season'],['aitest','AI test'],['rdcheck','Reading check'],['samples','Library samples'],['vouchers','Voucher check'],['assist','Assistants'],['me','My account']];
   if(AD.locked&&keyGet('md-akey')){AD.locked=false;AD.loadErr='';AD.shErr=''} /* unlocked in another tab (a refused key is dropped by adminApi) */
   var needList=AD.sub==='users'||AD.sub==='teachers';
   if(needList&&!AD.locked&&!AD.users&&!AD.loadErr)adLoad();
@@ -10226,7 +10270,7 @@ function adSheetHTML(){
     '<div class="ashbtn"><button class="btn pri" type="button" data-act="ad-sh-save">Save &amp; check</button>'+(s.linked?'<button class="btn" type="button" data-act="ad-sh-refresh">Refresh now</button>':'')+'</div>'+
     '<div class="ashft"><small>'+(s.linked&&s.ts?'Last read '+esc(adWhen(s.ts))+' · every 5 min':'Share the Sheet as "Anyone with the link" → Viewer first.')+'</small>'+(s.linked?'<button class="ashun" type="button" data-act="ad-sh-unlink">Unlink</button>':'')+'</div>'+
     (s.error?'<p class="msg">'+(s.stale?'Could not read the Sheet just now, so the last good copy is used. ':'')+esc(s.error)+'</p>':'')+
-    (!s.linked?'<p class="saved">No Sheet linked yet. Until you link one, the sign-in page uses the old class list (CSV in Admin › Students).</p>':'')+'</div>';
+    (!s.linked?'<p class="saved">No Sheet linked yet. Until you link one, the sign-in page uses the old class list (CSV in Admin › Class list › CSV import).</p>':'')+'</div>';
   // right: Registration, one card per class (click = names)
   var reg='<div class="ascard"><div class="ash">Registration</div><div class="s">'+(tot?(tot-open)+' of '+tot+' students registered. Click a class for names.':'No students read from the Sheet yet.')+'</div>'+
     (C.length?'<div class="asgc">'+C.map(function(c){
@@ -10293,7 +10337,7 @@ function adMenuItems(u,ctx){var I=[];if(!u)return I;
   if(ctx==='users'&&u.role==='student'&&u.tester)I.push(['ad-tseed','Add sample data']);
   if(ctx==='users'&&(u.status==='paused'||u.status==='kicked'))I.push(['ad-on','Resume']);
   if(ctx==='teachers'){if(u.status!=='paused')I.push(['ad-trm','Remove',1])}
-  else if(u.status!=='kicked')I.push(['ad-kick','Kick',1]);
+  else if(u.status!=='kicked')I.push(['ad-kick','Delete account',1]);
   return I}
 function adMenuBtn(u,ctx){if(!adMenuItems(u,ctx).length)return '<span class="muted adprot">'+(u.role==='admin'?'Protected':'—')+'</span>';
   return '<button type="button" class="iconbtn admt" data-act="ad-menu" data-ctx="'+ctx+'" data-email="'+esc(u.email)+'" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for '+esc(u.name||u.email)+'">'+ICO_DOTS+'</button>'}
@@ -10337,7 +10381,7 @@ function adListHTML(){
   if(!AD.users)return '';
   var L=adFiltered(),on=!!AD.q.trim()||AD.cls!=='all';if(!L.length)return '<p class="saved">No one matches.</p>';
   // the version numbers moved to Admin › My account (Diagnostics); the warning about an old server stays
-  var old=!DEMO&&!AD.ver?'<p class="banner" role="note">This site still runs an older server. Push the <b>functions/</b> folder to GitHub and wait for Cloudflare to finish deploying, otherwise Kick and Change password may not work.</p>':'';
+  var old=!DEMO&&!AD.ver?'<p class="banner" role="note">This site still runs an older server. Push the <b>functions/</b> folder to GitHub and wait for Cloudflare to finish deploying, otherwise Delete account and Change password may not work.</p>':'';
   return old+AD_GROUPS.map(function(g){
     var all=AD.users.filter(function(u){return adGroupOf(u)===g[0]}),G=L.filter(function(u){return adGroupOf(u)===g[0]});if(!G.length)return '';
     var stu=g[0]==='student',hid='adG_'+g[0];
@@ -10371,7 +10415,7 @@ function adTeachersHTML(){
 function hwaDue(d){d=new Date(+d);return DAYS[d.getDay()]+' '+fmtD(+d)+' '+pad(d.getHours())+':'+pad(d.getMinutes())}
 function hwaDay(ts){return fmtD(ts)}
 var HWA={data:null,loading:false,err:'',view:'overview',cls:'all',asg:'',st:'owed',rep:{asg:'',mode:'overdue'},stu:null,msg:'',newCls:'',draft:{},busy:{}}; /* draft: unsent notes by student, memory only */
-var HWA_ST={done:'Submitted on time',late:'Submitted late',incomplete:'Submitted · Incomplete',unverified:'Legacy · Unverified',missing:'Missing — overdue',pending:'Not submitted — before deadline',upcoming:'Not sent yet',none:'No exercises'};
+var HWA_ST={done:'Done',late:'Late',incomplete:'Incomplete',unverified:'Unverified',missing:'Missing',pending:'Not yet',upcoming:'Not sent',none:'No exercises'};
 // still owed (shared rule md-hw.js): 'over' = missing, or blank answers after the deadline; 'soon' = not in yet, or blank answers before it
 // partial progress of one student's homework (shared rules: every part must be in): "1/2 parts done · missing: external task"
 function hwaPart(r){if(!r||!r.n||r.st==='done'||r.st==='late'||r.st==='upcoming'||r.st==='none')return '';var L=(r.parts||[]).filter(function(p){return p.st!=='done'&&p.st!=='late'}),ex=L.filter(function(p){return p.k==='ex'}).length,x=L.filter(function(p){return p.k==='ext'}).length;
@@ -10417,11 +10461,11 @@ function hwaOverviewHTML(){var D=HWA.data,now=D.now,cs=hwaSel(HWA.cls),stu=D.stu
     '<section class="hwa-sec"><h3>Upcoming deadlines</h3>'+(up.length?'<ul class="hwa-list">'+up.map(row).join('')+'</ul>':'<p class="muted">No open assignment.</p>')+(soon.length?'<p class="muted">'+soon.length+' scheduled (not sent yet).</p>':'')+'</section>'+
     '<section class="hwa-sec"><h3>Recently due</h3>'+(rec.length?'<ul class="hwa-list">'+rec.map(row).join('')+'</ul>':'<p class="muted">No assignment was due in this period.</p>')+'</section>'}
 function hwaAssignHTML(){var D=HWA.data,now=D.now,A=D.assignments.filter(hwaSel(HWA.cls)).sort(function(x,y){return y.due-x.due}),cl=HWA.cls!=='all'?HWA.cls:(HWA.newCls||D.classes[0]||'');
-  var h='<div class="hwa-bar"><label class="field" for="hwaNewCls">Class<select id="hwaNewCls">'+D.classes.map(function(c){return '<option'+(c===cl?' selected':'')+'>'+esc(c)+'</option>'}).join('')+'</select></label><button class="btn pri" type="button" data-act="hwa-new">Create assignment</button></div>';
-  if(AG.form)h+=formHTML();
+  var h='<div class="hwa-bar"><label class="field" for="hwaNewCls">New assignment for<select id="hwaNewCls">'+D.classes.map(function(c){return '<option'+(c===cl?' selected':'')+'>'+esc(c)+'</option>'}).join('')+'</select></label><button class="btn pri" type="button" data-act="hwa-new">Create assignment</button></div>';
+  if(AG.form)h+=formHTML()+(AG.form.id?'<p><button type="button" class="linkish hwa-del" data-act="hwa-cancel" data-id="'+esc(AG.form.id)+'">Cancel assignment</button></p>':'');
   return h+(A.length?'<ul class="hwa-list hwa-asgs">'+A.map(function(a){var c=hwaCnt(a),st=now<a.start?'Upcoming':now>a.due?'Closed':'Active';
     return '<li><span><b>'+esc(asgName(a))+'</b> <span class="muted">· '+esc(a.cls)+' · '+esc(asgSummary(a))+'</span><small class="muted">Sent '+esc(hwaDay(a.start))+' · Due '+esc(hwaDue(new Date(a.due)))+'</small></span><span>'+(c.done+c.late)+' / '+c.n+' submitted</span><span class="pill'+(st==='Active'?' ok':'')+'">'+st+'</span>'+
-      '<span class="hwa-acts"><button type="button" class="iconbtn aedit" data-act="hwa-edit" data-id="'+esc(a.id)+'" aria-label="Edit assignment: '+esc(asgName(a))+'" title="Edit assignment">'+ICO_EDIT+'</button><button type="button" class="linkish hwa-del" data-act="hwa-cancel" data-id="'+esc(a.id)+'">Cancel assignment</button></span></li>'}).join('')+'</ul>':'<p class="muted">No assignments in this period.</p>')}
+      '<span class="hwa-acts"><button type="button" class="iconbtn aedit" data-act="hwa-edit" data-id="'+esc(a.id)+'" aria-label="Edit assignment: '+esc(asgName(a))+'" title="Edit assignment">'+ICO_EDIT+'</button></span></li>'}).join('')+'</ul>':'<p class="muted">No assignments in this period.</p>')}
 // the report opens on a homework that has someone to list: a chosen one that is still in the list, else the newest closed one with missing
 // work (reminder: the open one with the nearest deadline and someone still to submit). due = sent homework, latest deadline first.
 function hwaRepPick(due,rp){if(due.some(function(a){return a.id===rp.asg}))return rp.asg;var now=HWA.data.now,rem=rp.mode==='reminder';
@@ -10432,8 +10476,8 @@ function hwaMissingHTML(){var D=HWA.data,cs=hwaSel(HWA.cls),A=D.assignments.filt
   var h='<div class="hwa-bar"><label class="field" for="hwaAsg">Assignment<select id="hwaAsg"><option value="">All assignments</option>'+aopts.map(function(a){return '<option value="'+esc(a.id)+'"'+(a.id===HWA.asg?' selected':'')+'>'+esc(asgName(a)+' · '+a.cls)+'</option>'}).join('')+'</select></label>'+
     '<label class="field" for="hwaSt">Status<select id="hwaSt">'+[['owed','Still owed'],['all','All']].concat(['missing','pending','incomplete','late','done','unverified'].map(function(k){return [k,HWA_ST[k]]})).map(function(o){return '<option value="'+o[0]+'"'+(o[0]===HWA.st?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select></label></div>';
   var bar=h;
-  h+=rows.length?'<div class="scroll"><table class="hwa-t"><thead><tr><th scope="col">Student</th><th scope="col">Homework</th><th scope="col">Due</th><th scope="col">Status</th><th scope="col">Submitted</th></tr></thead><tbody>'+rows.map(function(x){var r=x.r,bad=hwaOwe(r)==='over';
-    return '<tr><td>'+esc(x.s.name)+' <span class="muted">· '+esc(x.s.cls)+'</span></td><td>'+esc(asgName(x.a))+'</td><td class="mono">'+esc(hwaDue(new Date(r.due)))+(r.ext?' <span class="muted">(extended)</span>':'')+'</td><td><span class="pill'+(bad?' bad':r.st==='done'?' ok':r.st==='late'||r.st==='incomplete'?' pend':'')+'">'+esc(HWA_ST[r.st]||r.st)+'</span>'+(hwaPart(r)?' <span class="muted">'+esc(hwaPart(r))+'</span>':'')+'</td><td class="mono">'+(r.at?esc(hwaDue(new Date(r.at))):'—')+
+  h+=rows.length?'<div class="scroll tcards"><table class="hwa-t"><thead><tr><th scope="col">Student</th><th scope="col">Homework</th><th scope="col">Due</th><th scope="col">Status</th><th scope="col">Submitted</th></tr></thead><tbody>'+rows.map(function(x){var r=x.r,bad=hwaOwe(r)==='over';
+    return '<tr><td>'+esc(x.s.name)+' <span class="muted">· '+esc(x.s.cls)+'</span></td><td>'+esc(asgName(x.a))+'</td><td class="mono" data-l="Due">'+esc(hwaDue(new Date(r.due)))+(r.ext?' <span class="muted">(extended)</span>':'')+'</td><td><span class="pill'+(bad?' bad':r.st==='done'?' ok':r.st==='late'||r.st==='incomplete'?' pend':'')+'">'+esc(HWA_ST[r.st]||r.st)+'</span>'+(hwaPart(r)?' <span class="muted">'+esc(hwaPart(r))+'</span>':'')+'</td><td class="mono" data-l="Submitted">'+(r.at?esc(hwaDue(new Date(r.at))):'—')+
       (r.shots||(r.shot?[r.shot]:[])).map(function(u,j,L){return ' <a href="'+esc(u)+'" target="_blank" rel="noopener">screenshot'+(L.length>1?' '+(j+1):'')+'</a>'}).join('')+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="muted">'+(HWA.st==='owed'?'Nobody owes homework here.':'Nothing matches these filters.')+'</p>';
   var table=h.slice(bar.length);h=bar;
   // group report (copy, never sent)
@@ -10441,7 +10485,7 @@ function hwaMissingHTML(){var D=HWA.data,cs=hwaSel(HWA.cls),A=D.assignments.filt
   h+='<section class="hwa-sec hwa-rep" aria-labelledby="hwaRepH"><h3 id="hwaRepH" tabindex="-1">Copy report for the class group</h3><div class="hwa-bar"><label class="field" for="hwaRepAsg">Homework<select id="hwaRepAsg">'+due.map(function(a){return '<option value="'+esc(a.id)+'"'+(a.id===cur?' selected':'')+'>'+esc(asgName(a)+' · '+a.cls)+'</option>'}).join('')+'</select></label>'+
     '<div class="seg" role="group" aria-label="Report type"><button type="button" data-act="hwa-mode" data-v="overdue" aria-pressed="'+(rp.mode!=='reminder')+'">Missing after deadline</button><button type="button" data-act="hwa-mode" data-v="reminder" aria-pressed="'+(rp.mode==='reminder')+'">Reminder before deadline</button></div></div>'+
     (!R?'<p class="muted">No sent homework in this period.</p>':R.empty?'<p class="muted" role="status">'+(rp.mode==='reminder'?'Everybody has submitted or the deadline has passed.':'Nobody is missing this homework.')+'</p>':
-      '<label class="sr" for="hwaRepTxt">Report text</label><textarea id="hwaRepTxt" class="hwa-txt" rows="'+Math.min(R.n+6,10)+'" readonly>'+esc(R.text)+'</textarea><div class="actions"><button type="button" class="btn pri" data-act="hwa-copy" data-id="'+esc(cur)+'">Refresh and copy</button></div>')+
+      '<label class="sr" for="hwaRepTxt">Report text</label><textarea id="hwaRepTxt" class="hwa-txt" rows="'+Math.min(R.n+6,10)+'" readonly>'+esc(R.text)+'</textarea><div class="actions"><button type="button" class="btn pri" data-act="hwa-copy" data-id="'+esc(cur)+'">'+(rp.mode==='reminder'?'Copy reminder':'Copy missing list')+'</button></div>')+
     '<p class="saved" role="status" aria-live="polite">'+esc(HWA.msg||'')+'</p></section>';
   return h+table}
 function hwaWatchHTML(){var D=HWA.data,S=D.students.filter(hwaSel(HWA.cls)).map(function(s){return {s:s,w:hwaWatch(s)}});
@@ -10452,7 +10496,7 @@ function hwaWatchHTML(){var D=HWA.data,S=D.students.filter(hwaSel(HWA.cls)).map(
   var sel=HWA.stu&&S.filter(function(x){return x.s.key===HWA.stu})[0];
   return sel?'<div class="hwa-wgrid"><div class="hwa-wl">'+h+'</div><aside class="hwa-side" aria-label="'+esc(sel.s.name)+'"><div class="hwa-sideh"><h3 tabindex="-1">'+esc(sel.s.name)+' <span class="muted">· '+esc(sel.s.cls)+'</span></h3><button type="button" class="iconbtn" data-act="hwa-stu" data-k="'+esc(sel.s.key)+'" aria-label="Close '+esc(sel.s.name)+'">Close</button></div>'+hwaStuHTML(sel.s,sel.w)+'</aside></div>':h}
 function hwaStuHTML(s,w){var D=HWA.data,n=(D.notes||{})[s.key]||{status:'none',notes:[]},H=D.assignments.filter(function(a){return a.cls===s.cls}).map(function(a){return {a:a,r:((D.status||{})[a.id]||{})[s.key]}}).filter(function(x){return x.r&&x.r.st!=='upcoming'}).sort(function(x,y){return y.a.due-x.a.due});
-  return '<div class="hwa-drill"><div class="scroll"><table class="hwa-t"><thead><tr><th scope="col">Homework</th><th scope="col">Due</th><th scope="col">Status</th><th scope="col">Submitted</th></tr></thead><tbody>'+H.map(function(x){return '<tr><td>'+esc(asgName(x.a))+'</td><td class="mono">'+esc(hwaDue(new Date(x.r.due)))+'</td><td>'+esc(HWA_ST[x.r.st])+'</td><td class="mono">'+(x.r.at?esc(hwaDue(new Date(x.r.at))):'—')+'</td></tr>'}).join('')+'</tbody></table></div>'+
+  return '<div class="hwa-drill"><div class="scroll tcards"><table class="hwa-t"><thead><tr><th scope="col">Homework</th><th scope="col">Due</th><th scope="col">Status</th><th scope="col">Submitted</th></tr></thead><tbody>'+H.map(function(x){return '<tr><td>'+esc(asgName(x.a))+'</td><td class="mono" data-l="Due">'+esc(hwaDue(new Date(x.r.due)))+'</td><td>'+esc(HWA_ST[x.r.st])+'</td><td class="mono" data-l="Submitted">'+(x.r.at?esc(hwaDue(new Date(x.r.at))):'—')+'</td></tr>'}).join('')+'</tbody></table></div>'+
     '<div class="hwa-bar"><label class="field" for="hwaFu">Follow-up<select id="hwaFu" data-k="'+esc(s.key)+'">'+HWA_FU.map(function(f){return '<option value="'+f[0]+'"'+(f[0]===n.status?' selected':'')+'>'+f[1]+'</option>'}).join('')+'</select></label></div>'+
     '<p class="lbl">Private notes (only staff can see them)</p>'+(n.notes&&n.notes.length?'<ul class="hwa-notes">'+n.notes.slice().reverse().map(function(x){return '<li><span class="muted">'+esc(hwaDue(new Date(x.ts)))+' · '+esc(x.by)+'</span><br>'+esc(x.t)+'</li>'}).join('')+'</ul>':'<p class="muted">No notes yet.</p>')+
     '<label class="sr" for="hwaNote">New note</label><textarea id="hwaNote" data-k="'+esc(s.key)+'" rows="2" maxlength="1000" placeholder="e.g. Messaged the parent on Zalo.">'+esc(HWA.draft[s.key]||'')+'</textarea><div class="actions"><button type="button" class="btn sm" data-act="hwa-note" data-k="'+esc(s.key)+'"'+(HWA.busy[s.key]?' disabled':'')+'>'+(HWA.busy[s.key]?'Saving…':'Save note')+'</button></div></div>'}
@@ -10471,7 +10515,7 @@ function hwaAct(a,t){if(a.indexOf('hwa-')!==0)return false;
   if(a==='hwa-new'){var nc=$('#hwaNewCls'),cl=nc?nc.value:'';if(!cl||agDrop(t))return true;HWA.newCls=cl;openForm(cl);renderHwa();afReveal();return true}
   if(a==='hwa-edit'){var ea=hwaA(t.dataset.id);if(ea&&!(AG.form&&AG.form.id===ea.id)&&!agDrop(t)){openForm(ea.cls,ea);renderHwa();afReveal()}return true}
   if(a==='hwa-cancel'){var ca=hwaA(t.dataset.id);if(!ca||uiGate(t,{title:'Cancel “'+asgName(ca)+'” for '+ca.cls+'?',text:'Students will no longer see it. This cannot be undone.',ok:'Cancel assignment',danger:true,cancel:'Keep it'}))return true;
-    hwaApi('hwa/asg',{op:'cancel',id:ca.id}).then(function(){toast('Assignment cancelled.');hwaLoad()},function(e){HWA.err=e.message;renderHwa()});return true}
+    hwaApi('hwa/asg',{op:'cancel',id:ca.id}).then(function(){if(AG.form&&AG.form.id===ca.id)AG.form=null;toast('Assignment cancelled.');hwaLoad()},function(e){HWA.err=e.message;renderHwa()});return true}
   if(a==='hwa-go'){HWA.asg='';HWA.st='owed';HWA.rep={asg:'',mode:'overdue'};HWA.msg='';showTab(t.dataset.tab);return true}
   if(a==='hwa-rep'||a==='hwa-rem'){HWA.rep.asg=HWA.asg=t.dataset.id;HWA.rep.mode=a==='hwa-rem'?'reminder':'overdue';HWA.st='owed';HWA.msg='';showTab('hwa-miss');reveal($('.hwa-rep'),$('[data-act="hwa-copy"]')||$('#hwaRepH'));return true}
   if(a==='hwa-mode'){HWA.rep.mode=t.dataset.v==='reminder'?'reminder':'overdue';HWA.msg='';renderHwa();return true}
@@ -10555,8 +10599,8 @@ function adMeHTML(){
     '<label class="field" for="pwNew2">New password again<input type="password" id="pwNew2" autocomplete="new-password"></label></div>'+
     '<div class="actions" style="margin-top:6px"><button class="btn pri" data-act="ad-mypw" type="button">Change password</button></div></div>';
 }
-// Admin sub-pages grouped: People · Classes & data · Gamification · Tools (the ids and pages are the same as before)
-var AD_NAV=[['People',['users','teachers','assist','students']],['Classes & data',['sheet']],['Gamification',['xp','season','*prize']],['Tools',['aitest','rdcheck','samples','vouchers','guide','me']]];
+// Admin sub-pages grouped: People · Class list · Rewards · Maintenance, then Guide and My account as plain buttons (ids and pages unchanged)
+var AD_NAV=[['People',['users','teachers','assist']],['Class list',['sheet','students']],['Rewards',['xp','season','*prize']],['Maintenance',['aitest','rdcheck','samples','vouchers']]],AD_DIRECT=['guide','me'];
 var ADN=-1,ADNKB=false; // index of the open group menu (-1 = none); ADNKB = the last press came from the keyboard
 function e2kb(){var k=ADNKB;ADNKB=false;return k}
 document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.classList&&e.target.classList.contains('adngb'))ADNKB=true},true);
@@ -10566,7 +10610,8 @@ function adNavHTML(subs){var nm={};subs.forEach(function(s){nm[s[0]]=s[1]});nm['
       '<span class="adngl">'+esc(g[0])+'</span>'+(cur?'<span class="adngc"> · '+esc(nm[AD.sub])+'</span>':'')+'<svg class="adngv" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>'+
       '<ul class="adngm" id="adngm'+gi+'" role="menu" aria-labelledby="adngb'+gi+'"'+(op?'':' hidden')+'>'+it.map(function(k){
         var on=AD.sub===k,at=k==='*prize'?'data-act="tab" data-tab="prize"':'data-act="ad-sub" data-v="'+k+'"';
-        return '<li role="none"><button type="button" role="menuitem" '+at+(on?' aria-current="page" class="on"':'')+'>'+(on?'<span class="adngk" aria-hidden="true">✓</span>':'')+esc(nm[k])+'</button></li>'}).join('')+'</ul></div>'}).join('')+'</nav>'}
+        return '<li role="none"><button type="button" role="menuitem" '+at+(on?' aria-current="page" class="on"':'')+'>'+(on?'<span class="adngk" aria-hidden="true">✓</span>':'')+esc(nm[k])+'</button></li>'}).join('')+'</ul></div>'}).join('')+
+    AD_DIRECT.filter(function(k){return nm[k]}).map(function(k){var on=AD.sub===k;return '<div class="adng'+(on?' on':'')+'"><button type="button" class="adngd" data-act="ad-sub" data-v="'+k+'"'+(on?' aria-current="page"':'')+'>'+esc(nm[k])+'</button></div>'}).join('')+'</nav>'}
 function adNavSet(gi,focusItem){ADN=gi;$$('.adnav .adngb').forEach(function(b){var g=+b.getAttribute('data-g'),o=g===gi;b.setAttribute('aria-expanded',String(o));var m=document.getElementById('adngm'+g);if(m)m.hidden=!o});
   if(gi>=0&&focusItem){var m=document.getElementById('adngm'+gi),L=m?m.querySelectorAll('[role="menuitem"]'):[],c=m&&m.querySelector('[aria-current]');var f=focusItem==='last'?L[L.length-1]:(c||L[0]);if(f)f.focus()}}
 document.addEventListener('click',function(e){if(ADN>=0&&!(e.target.closest&&e.target.closest('.adnav')))adNavSet(-1)});
@@ -10724,12 +10769,12 @@ function adAct(a,t){
     renderAdmin();var pi=$('#adNewPw');if(pi)pi.focus();adModalCheck();return true}
   if(a==='ad-kick'){
     var tch=u.role==='teacher';
-    AD.modal={title:tch?'Kick this teacher?':'Kick this student?',
-      text:tch?'The teacher account of '+nm+' ('+who+') is deleted: the password stops working, they leave the teacher list, and devices that are signed in are signed out within 10 minutes. Their marking and assignments stay in the app. To bring them back, add them again in Admin › Teachers.'+(u.src==='env'?' This email is also listed in TEACHERS on Cloudflare: delete it there too, or it stays in Users as "Removed".':'')
+    AD.modal={title:tch?'Delete this teacher’s account?':'Delete this student’s account?',
+      text:tch?'The teacher account of '+nm+' ('+who+') is deleted: the password stops working, they leave the teacher list, and devices that are signed in are signed out within 10 minutes. Their marking and assignments stay in the app. To bring them back, add them again in Admin › People › Teachers.'+(u.src==='env'?' This email is also listed in TEACHERS on Cloudflare: delete it there too, or it stays in Users as "Removed".':'')
         :'The account of '+nm+' ('+who+') and ALL their learning data are deleted for good: results, Error Notebook, flashcards, homework, late passes, XP, streak and prizes. The password stops working and devices that are signed in are signed out within 10 minutes. This cannot be undone. To come back, they register again on the sign-in page and start from zero.',
-      ok:'Kick',busy:'Kicking…',danger:true,hold:2000,
+      ok:'Delete account',busy:'Deleting…',danger:true,hold:2000,
       run:function(){return adminApi('admin/kick',{email:who}).then(function(d){
-        return adDone(nm+' was kicked'+(d&&d.role==='student'?' and their data deleted':'')+'.',d&&d.envTeacher?adSet(who,{status:'kicked',hasPassword:false}):function(L){return L.filter(function(x){return x.email!==who})});
+        return adDone(nm+'’s account was deleted.'+(d&&d.role==='student'?' Their data was deleted too.':''),d&&d.envTeacher?adSet(who,{status:'kicked',hasPassword:false}):function(L){return L.filter(function(x){return x.email!==who})});
       })}};
     renderAdmin();adModalCheck();return true}
   if(a==='ad-on'){adBusy(t,true);adminApi('admin/active',{email:who,active:true}).then(function(){return adDone(nm+' can sign in again.',adSet(who,{status:'active'}))},function(e){adBusy(t,false);adSay(e.message)});return true}

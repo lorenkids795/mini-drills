@@ -48,7 +48,7 @@ const tea = () => { const B = boot({ samples: true, hooks: HOOKS }); B.T.setRost
   });
   await t('teacher: per student Submitted / Not submitted / Missing, time, screenshot link; progress = submitted students', () => {
     const B = tea(); B.T.setAsg([EXT]); B.T.setHw([{ email: 'lan@x.com', asgId: 'e1', ts: now, shot: { id: 'a'.repeat(22), url: '/api/image/' + 'a'.repeat(22), ts: now } }]);
-    const h = B.T.extSubsHTML(EXT); assert.ok(!/students submitted|https:\/\/forms\.example\.com|Do all 20/.test(h), 'no link / instructions / summary line here'); assert.ok(/Lan<\/td><td><span class="pill ok">Submitted</.test(h) && /Minh<\/td><td><span class="pill">Not submitted</.test(h) && h.includes('href="/api/image/' + 'a'.repeat(22)));
+    const h = B.T.extSubsHTML(EXT); assert.ok(!/students submitted|https:\/\/forms\.example\.com|Do all 20/.test(h), 'no link / instructions / summary line here'); assert.ok(/Lan<\/td><td><span class="pill ok">Done</.test(h) && /Minh<\/td><td><span class="pill">Not yet</.test(h) && h.includes('href="/api/image/' + 'a'.repeat(22)));
     assert.strictEqual(B.T.hwStatus(EXT).pct, 50); const R = B.T.hwRows(EXT).rows; assert.ok(R.find((r) => r.email === 'lan@x.com').all && !R.find((r) => r.email === 'minh@x.com').all);
     const over = Object.assign({}, EXT, { due: now - DAY }); assert.ok(/Minh<\/td><td><span class="pill bad">Missing</.test(B.T.extSubsHTML(over)));
   });

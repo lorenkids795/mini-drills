@@ -89,7 +89,7 @@
 | Mã | Yêu cầu | Vai trò | Trạng thái | Test phủ |
 |---|---|---|---|---|
 | FR-AD1 | Thao tác admin (kick, xóa lớp, xóa Dictation) cần mật khẩu admin; hết hạn thì hỏi ngay và thử lại một lần | Admin | Có | `admin-kick.test.js`, `extra-practice.test.js` (DELETE) |
-| FR-AD2 | Admin kick học sinh, xóa lớp; dữ liệu Dictation bị xóa cùng | Admin | Có | `admin-kick.test.js`, `dictation-retention.test.js` |
+| FR-AD2 | Admin xóa tài khoản học sinh (nút Delete account, trước là Kick), xóa lớp; dữ liệu Dictation bị xóa cùng | Admin | Có | `admin-kick.test.js`, `dictation-retention.test.js` |
 | FR-AD3 | Dữ liệu thử QA được xóa mà không đụng dữ liệu học sinh thật | Admin | Test tay | Test tay |
 | FR-AD4 | Assistant chỉ gọi được `/api/hwa/*` | Assistant | Có | `hw-assistant.test.js` |
 
