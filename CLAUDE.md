@@ -79,11 +79,12 @@ Phiên chính = **Tech Lead** (Opus): nhận yêu cầu, hỏi khi mơ hồ, chi
 | `ai-prompt-engineer` | Sonnet | prompt + schema Gemini, parse/validate |
 | `ui-designer` | Sonnet | spec UI (Figma nếu có), không sửa code |
 | `qa-reviewer` | Sonnet | rà sau MỌI lần sửa, cập nhật TESTING.md |
+| `pentester` | Opus | rà lỗ hổng (chỉ thử cục bộ), vá, viết test hồi quy; gọi khi chạm đăng nhập/quyền/rules/route mới |
 | `docs-writer` | Haiku | CLAUDE.md (≤ 150 dòng), docs/*, CHANGELOG |
 
 **Luồng**: (1) Phân loại S (< 30 dòng, 1 file) / M (vài hàm, 1–2 file) / L (nhiều file, dữ liệu, đăng nhập/quyền, XP, AI schema). (2) `code-scout` định vị. (3) Thiết kế: S = task ngắn trong lời giao; M = spec ≤ 30 dòng trong lời giao; L = `architect`; có giao diện/ảnh/Figma → `ui-designer` trước. (4) **L: DỪNG, gửi người dùng tóm tắt spec ≤ 15 dòng để duyệt**; S/M làm tiếp. (5) Thi công: dev chạy song song chỉ khi sửa file khác nhau; **mỗi lúc chỉ MỘT agent sửa `index.html`**. (6) `qa-reviewer`; FAIL → giao lại đúng dev kèm lỗi, tối đa 2 vòng rồi báo người dùng. (7) `docs-writer`. (8) Báo cáo ≤ 20 dòng: đã làm gì → file/hàm → việc trên Cloudflare/Firebase → cách test (TESTING.md) → rủi ro.
 
-**Lời giao việc** phải tự đủ: mục tiêu người dùng, file/hàm/dòng (từ scout), hiện trạng + vấn đề cụ thể (ảnh → khối nào sai gì), ràng buộc, tiêu chí xong kiểm được, định dạng trả về; việc giao diện kèm đường dẫn spec UI + DESIGN.md mục Spacing. **Tiết kiệm token**: subagent chỉ trả tóm tắt; Haiku đọc/tài liệu, Sonnet code/QA/UI, Opus chỉ Tech Lead + architect; không đọc lại file đã được tóm tắt. Việc S có thể tự làm nhưng **vẫn qua `qa-reviewer`**. Subagent không gọi subagent (`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1`).
+**Lời giao việc** phải tự đủ: mục tiêu người dùng, file/hàm/dòng (từ scout), hiện trạng + vấn đề cụ thể (ảnh → khối nào sai gì), ràng buộc, tiêu chí xong kiểm được, định dạng trả về; việc giao diện kèm đường dẫn spec UI + DESIGN.md mục Spacing. **Tiết kiệm token**: subagent chỉ trả tóm tắt; Haiku đọc/tài liệu, Sonnet code/QA/UI, Opus chỉ Tech Lead + architect + pentester; không đọc lại file đã được tóm tắt. Việc S có thể tự làm nhưng **vẫn qua `qa-reviewer`**. Subagent không gọi subagent (`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1`).
 
 ### 7b. Agent team (`/team <việc>`, quy trình ở `.claude/skills/team`)
 - **Mặc định cho việc M/L** (chủ dự án chọn agent team, không phải subagent): mỗi thành viên là một phiên riêng, nhắn thẳng nhau, chung danh sách task. Bảng vai và luồng ở mục 7 vẫn dùng; chỉ đổi cách gọi. Việc S lẻ hoặc chỉ cần định vị code: subagent.

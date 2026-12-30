@@ -6,7 +6,7 @@ let raw = '';
 process.stdin.on('data', (d) => { raw += d; }).on('end', () => {
   let who = '';
   try { who = String(JSON.parse(raw).teammate_name || ''); } catch (e) { return; }
-  if (!/^(frontend|backend|ai-prompt)/.test(who)) return;
+  if (!/^(frontend|backend|ai-prompt|pentester)/.test(who)) return;
   const root = path.join(__dirname, '..', '..');
   const r = cp.spawnSync(process.execPath, [path.join(root, 'tests', 'check.js')], { cwd: root, encoding: 'utf8', timeout: 60000 });
   if (r.status === 1) {

@@ -25,7 +25,10 @@ Tạo teammate từ agent type cùng tên, **đặt tên đúng bằng vai** (ho
 | Chỉ giao diện | `ui-designer` → `frontend-dev` → `qa-reviewer` |
 | AI (prompt/schema) | `ai-prompt-engineer` → `frontend-dev` → `qa-reviewer` |
 | Lỗi khó tìm nguyên nhân | 2–3 `code-scout` (`code-scout-1`, `-2`…), mỗi người một giả thuyết, phản biện nhau; tìm ra rồi mới gọi dev |
+| Bảo mật (rà và vá lỗ hổng) | `pentester` rà trước, chỉ báo cáo → lead chốt danh sách vá (đổi rules, đăng nhập, schema: chờ người dùng duyệt) → `pentester` vá → `qa-reviewer` |
 | Rà soát, không sửa code | 3 `qa-reviewer` (`qa-security`, `qa-ui`, `qa-logic`), chỉ báo cáo; riêng lần này không ai ghi TESTING.md |
+
+Việc khác có chạm đăng nhập, quyền, `firestore.rules` hoặc route `/api` mới: thêm `pentester` (chỉ rà) sau dev, trước hoặc cùng lúc với `qa-reviewer`; lỗi thì nhắn chủ file.
 
 Teammate nhắn thẳng nhau: dev hỏi `ui-designer` khi spec thiếu, `qa-reviewer` gửi lỗi cho đúng dev; lead chỉ nhận kết quả và gỡ vướng. `docs-writer` thêm vào sau khi QA đạt.
 
@@ -35,6 +38,7 @@ Teammate nhắn thẳng nhau: dev hỏi `ui-designer` khi spec thiếu, `qa-revi
 | `index.html`, `md-*.js`, `lm-*.js`, `dictation/` | `frontend-dev` (**luôn chỉ một người**) |
 | `functions/`, `dictation-server.js`, `firestore.rules`, `build.js` | `backend-dev` |
 | hằng prompt/schema trong server | `ai-prompt-engineer`; xong mới giao `backend-dev` sửa cùng file |
+| bản vá bảo mật | `pentester` tạm giữ file lead giao trong lượt vá; dev không sửa file đó cho tới khi vá xong |
 | `tests/` | dev sửa vùng nào thì sửa test vùng đó; một file test một người |
 | `docs/specs/` | `architect`, `ui-designer` |
 | `TESTING.md` | `qa-reviewer` |

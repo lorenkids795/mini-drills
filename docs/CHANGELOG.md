@@ -737,3 +737,8 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - `outGo` (`index.html`): màn đang xem đứng yên và khóa bấm tới khi trang đăng nhập mới có; quá 0,7 giây thì hiện "Signing out…", chậm hơn nữa có nút Reload. Cờ `OUT` chặn tự đăng nhập lại, thanh báo lỗi mạng, thông báo "Connection lost" và hộp "Leave site?" (đã xác nhận trước đó).
    - Trang đăng nhập hiện một lần, đủ form: `<body class="lg">`, form demo ẩn sẵn trong HTML, khung chỉ hiện khi có `data-ready`; `md-backend.js` dựng form ngay, không chờ hết script; email cũ còn sót không gây tải lại lần hai.
    - Test: `tests/sign-out.test.js` (mới). Chưa xem trên trình duyệt.
+
+144. **Thêm vai `pentester` vào team (30/12/2026)** (không đổi app, server, rules, dữ liệu).
+   - `.claude/agents/pentester.md` (Opus): rà phân quyền `/api`, đăng nhập, `firestore.rules`, XSS, gian lận XP/voucher, lạm dụng AI, lộ thông tin; vá và viết test hồi quy. Chỉ thử cục bộ, không tấn công production/staging.
+   - Đổi rules, đăng nhập, schema: chờ chủ dự án duyệt. Lỗ hổng chưa vá không ghi chi tiết vào repo. Bản vá vẫn qua `qa-reviewer`.
+   - Nối vào `/team` (đội "Bảo mật", quyền giữ file khi vá), bảng vai CLAUDE.md và hook `team-gate.js` (không đóng task khi `check.js` lỗi).
