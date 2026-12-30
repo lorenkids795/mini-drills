@@ -31,7 +31,7 @@ t('Home: homework comes first while something is still to do; "I\'m done!" only 
   B.T.setAsg([{ id: 'a1', cls: '7h30', start: now - DAY, due: now + DAY, ex: ['l1', 'r1'] }]); B.T.renderLib();
   let h = B.el('libBody').innerHTML; assert.ok(h.indexOf('class="lock"') >= 0 && h.indexOf('class="lock"') < h.indexOf('class="daily"'), 'homework first');
   assert.ok(!/data-act="imdone"/.test(h) && /2 of 2 exercises to do/.test(h) && /class="btn more sec" data-act="needtime"/.test(h));
-  B.T.setAsg([]); B.T.renderLib(); h = B.el('libBody').innerHTML; assert.ok(h.indexOf('class="daily"') < h.indexOf('class="lock"'), 'nothing due: Daily practice first');
+  B.T.setAsg([]); B.T.renderLib(); h = B.el('libBody').innerHTML; assert.ok(h.indexOf('class="daily"') < h.indexOf('You are all caught up') && h.indexOf('class="lock"') < h.indexOf('class="daily"'), 'nothing due: Daily practice first, under the page title');
   assert.ok(/class="flame[^"]*" aria-hidden="true"><svg/.test(h) && !/🔥|🕯️/.test(h.split('class="daily"')[1].slice(0, 600)), 'line icon, no emoji');
 });
 t('Homework Assistant: the 4 pages are sidebar tabs; opening one sets the page (no small tabs inside)', () => {

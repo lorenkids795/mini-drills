@@ -422,7 +422,7 @@ body.lg .shell{margin-top:0}
 .hw .due b{color:var(--ink)}
 .hw .empty{padding:6px 0;color:var(--muted)}
 .recent{margin-top:30px}
-.recent h3{font-size:var(--fs-md);color:var(--ink);margin-bottom:6px;font-weight:700}
+.recent h2{font-size:var(--fs-lg);color:var(--ink);margin-bottom:var(--sp-2);font-weight:700}
 .recent ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:var(--fs-body)}
 .recent li{display:flex;justify-content:space-between;gap:10px}
 
@@ -706,7 +706,10 @@ button.lsstep{background:none;font:inherit;font-size:var(--fs-sm);cursor:pointer
 .mtile .mt{grid-column:1/-1;font-size:var(--fs-body)}
 .mtile .mst{grid-column:1/-1;display:flex;align-items:center;gap:8px}
 .modal{position:fixed;inset:0;background:rgba(10,15,30,.55);display:grid;place-items:center;padding:16px;z-index:50;overflow:auto}
-.hwleft{flex:1 1 220px;align-self:center;font-size:var(--fs-body)}.hwact .btn.more.sec{flex:0 1 auto;background:transparent;color:var(--ink);border:1px solid var(--line-2)}
+.hwleft{flex:1 1 220px;align-self:center;font-size:var(--fs-body)}.hwact .btn.more.sec{flex:0 1 auto;border:0;background:none;color:var(--accent);padding-inline:0;margin-left:auto}
+.hwnext{max-width:100%;margin:0 0 var(--sp-3);text-align:left;overflow-wrap:anywhere}
+@media (max-width:640px){.hwnext{display:block;width:100%}}
+.hgw>.state,.hgw>[role="alert"]{margin-bottom:var(--sp-5)}
 .flame{display:inline-grid;place-items:center;color:var(--muted)}.flame.on{color:var(--warn)}
 .csnav{display:flex;flex-wrap:wrap;gap:4px 16px;margin:4px 0 2px}.csnav .linkish{min-height:40px}
 .csdanger>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px}.csdanger>summary::-webkit-details-marker{display:none}.csdanger>summary h3{margin:0;color:var(--bad)}.csdanger>summary::after{content:'›';color:var(--muted);transition:transform .15s}.csdanger[open]>summary::after{transform:rotate(90deg)}
@@ -978,7 +981,8 @@ h4.tk.sect{font-size:1.3rem;font-weight:700;text-transform:none;letter-spacing:-
 /* ---- daily practice + gamification ---- */
 .daily{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-4);box-shadow:var(--sh-1),var(--edge);margin:0 0 var(--sp-5)}
 .dtop{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-bottom:14px}
-.dstat{display:flex;align-items:baseline;gap:0}.dstat .flame{margin-right:-.12em}
+.dstat{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0;max-width:6rem}
+.dstat small{flex:1 0 100%;text-align:center;font-size:var(--fs-xs)}.dstat .flame{margin-right:-.12em}
 .dstat .flame{font-size:1.6rem}
 .dstat b{font-family:var(--mono);font-size:1.7rem;font-weight:500}
 .dstat small{color:var(--muted)}
@@ -1482,12 +1486,12 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .msheet button small{display:block;color:var(--muted);font-weight:400;font-size:var(--fs-sm)}
 .rmsheet button{display:block}
 .drout{margin:0 0 6px;padding:8px 10px;background:var(--bg);border-radius:var(--r-sm);font-size:var(--fs-body);overflow-wrap:anywhere}
-.dstat .flame{font-size:3.2rem;line-height:1}
-.dstat b{font-size:3.2rem;line-height:1}
+.dstat .flame{font-size:var(--fs-2xl);line-height:1}
+.dstat b{font-size:var(--fs-2xl);line-height:1}
 /* ---- Recent results by skill ---- */
 .rs-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
 .rs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.rs{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-4);box-shadow:var(--sh-1),var(--edge);display:flex;flex-direction:column;gap:14px;min-width:0;aspect-ratio:3/2;min-height:220px}
+.rs{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-4);box-shadow:var(--sh-1),var(--edge);display:flex;flex-direction:column;gap:14px;min-width:0;min-height:0}
 .rs-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:center}
 .rs-top .sq{width:34px;height:34px;border-radius:var(--r-sm);color:#fff;display:grid;place-items:center;font-weight:700;font-size:var(--fs-body);grid-column:1;grid-row:1/3;align-self:center}.rs-top>b{grid-column:2;grid-row:1/3;font-size:1.22rem;align-self:center}
 .rs-top>small{grid-column:2;grid-row:2;color:var(--muted);font-size:var(--fs-xs);align-self:start}
@@ -1547,7 +1551,6 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
   #whoName>:not(b)+b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   #whoName b{max-width:8ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block}
   .who{gap:4px}
-  .dstat .flame,.dstat b{font-size:2.6rem}
   .dtask{padding:10px 12px;gap:12px;min-height:62px}
   .dico{width:38px;height:38px}.dico svg{width:20px;height:20px}
 }
@@ -1821,7 +1824,6 @@ body.nav-on .side .tabs button:focus-visible,.sbout:focus-visible{outline-offset
   html:has(body.nav-on){scrollbar-gutter:stable}} /* room for the scrollbar on every tab: short pages no longer shift the layout */
 @media (min-width:1280px){
   .pane.single.wwide{max-width:none}
-  .hgrid>.daily{margin-top:calc(1.45rem*1.25 + 22px)} /* level with the first homework card, under its heading */
   .hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--sp-5);align-items:start}
   .hgrid.todo{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
   .wsplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--sp-5);align-items:start}
@@ -1832,6 +1834,7 @@ body.nav-on .side .tabs button:focus-visible,.sbout:focus-visible{outline-offset
   .mq .opts:not(.h),.ls .lsc .opts:not(.h){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .player .mq .opts:not(.h){grid-template-columns:minmax(0,1fr)}
 }
+.rs-grid>.rs:only-child{grid-column:1/-1;aspect-ratio:auto}
 @media (min-width:1024px){.card,.hw,.daily,.lpanel,.rs{padding:var(--sp-5)}}
 @media (min-width:1500px){.rs-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.rs{aspect-ratio:auto}.rs-top>b{font-size:var(--fs-md)}}
 /* ---------- Exercise screens (12/2026): --ex = the colour of the skill, on the title band, question numbers, chosen answers and progress.
@@ -2443,7 +2446,7 @@ function myClsNote(){return U&&U.role==='teacher'&&!U.adm&&!myCls()?'<p class="b
 
 /* ---------- State ---------- */
 var dbh=null,dbReady=false,attemptDocs=[],localAttempts=[],sampleData=[],asgDocs=[],localAsg=[],passDocs=[],localPass=[],samplePass=[],gradesLocal={},PASSCONF=null,hwdoneDocs=[],hwSeen=null,localHwdone=[],NEEDTIME={},DONEMSG={};
-var U=null,TAB='library',NAV={book:null,test:null,skill:null,ex:null};
+var U=null,LIBV='home' /* students: the 'library' tab shows 'home' or 'lib' (the Library menu item); staff always see the Library */,TAB='library',NAV={book:null,test:null,skill:null,ex:null};
 var done=false,PANE='q',timerId=null,demoWav=null;
 var F={course:'all',cls:'all',stu:'all',month:'all',year:'all',sample:DEMO,sel:null,tab:'overview'};
 var AS={cls:null,wk:null,sel:{}},MK={sel:null,cls:'all',open:false,sticker:''};
@@ -2456,7 +2459,7 @@ var LIVE={},DBON=false,NETOFF=false;
 function liveState(ks){var i,w=false;for(i=0;i<ks.length;i++){if(LIVE[ks[i]]===-1)return 'err';if(!LIVE[ks[i]])w=true}return w&&DBON?'load':'ok'}
 function skHTML(t){return '<div class="ux-skel" role="status"><p class="ux-load muted">'+(t||'Loading…')+'</p><i></i><i></i></div>'}
 function stateHTML(title,line,btn){return '<div class="state"><h3>'+esc(title)+'</h3><p>'+esc(line)+'</p>'+(btn||'')+'</div>'}
-function liveHTML(ks,empty){var s=liveState(ks);return s==='ok'?empty:s==='load'?skHTML():'<div role="alert"><p class="muted">Could not load your data. Check your internet.</p><button class="btn sm" type="button" data-act="ux-reload">Try again</button></div>'}
+function liveHTML(ks,empty){var s=liveState(ks);return s==='ok'?empty:s==='load'?skHTML():'<div role="alert">'+stateHTML('Could not load your data','Check your internet.','<button class="btn sm" type="button" data-act="ux-reload">Try again</button>')+'</div>'}
 /* Listeners ask for metadata changes so that an EMPTY answer from the cache (offline) is not taken for "there is nothing": the server's
    confirmation of the same empty result only arrives as a metadata-only change. Once received, such changes are ignored (no redraw). */
 var SNAPOPT={includeMetadataChanges:true};
@@ -2625,7 +2628,7 @@ function asgState(a,email,now){a=normAsg(a);now=now||Date.now();var p=passFor(em
 function stopAudio(){var a=$('#aud');if(a)try{a.pause()}catch(e){}}
 function clearTimer(){if(timerId){clearInterval(timerId);timerId=null}}
 function crumbs(){
-  var c=[['Home',{}]],cr0=$('#crumbs');if(cr0)cr0.hidden=false;
+  var lib=U&&U.role==='student'&&LIBV==='lib',c=[[lib?'Library':'Home',lib?'books':{}]],cr0=$('#crumbs');if(cr0)cr0.hidden=false;
   if(NAV.book)c.push([(bookOf(NAV.book)||{title:NAV.book}).title,{book:NAV.book}]);
   if(NAV.test)c.push([tName(NAV.test),{book:NAV.book,test:NAV.test}]);
   if(NAV.skill)c.push([SNAME[NAV.skill],{book:NAV.book,test:NAV.test,skill:NAV.skill}]);
@@ -2633,7 +2636,7 @@ function crumbs(){
   if(c.length===1){$('#crumbs').innerHTML='';return}
   $('#crumbs').innerHTML=c.map(function(x,i){
     var last=i===c.length-1;
-    return (last?'<b>'+esc(x[0])+'</b>':'<button class="linkish" data-act="nav" data-book="'+(x[1].book||'')+'" data-test="'+(x[1].test||'')+'" data-skill="'+(x[1].skill||'')+'">'+esc(x[0])+'</button>')+(last?'':'<span class="sep">›</span>');
+    return (last?'<b>'+esc(x[0])+'</b>':x[1]==='books'?'<button class="linkish" data-act="tab" data-tab="books">'+esc(x[0])+'</button>':'<button class="linkish" data-act="nav" data-book="'+(x[1].book||'')+'" data-test="'+(x[1].test||'')+'" data-skill="'+(x[1].skill||'')+'">'+esc(x[0])+'</button>')+(last?'':'<span class="sep">›</span>');
   }).join('');
 }
 function hwStatus(a){
@@ -2642,29 +2645,46 @@ function hwStatus(a){
   var pairs=rows.reduce(function(x,r){return x+r.done},0),tot=rows.reduce(function(x,r){return x+r.n},0);
   return {ids:a.ex.filter(exOf),ext:a.ext,rows:rows,pct:tot?Math.round(pairs/tot*100):0};
 }
+function onHome(){return !!U&&U.role==='student'&&LIBV==='home'}
+var HWK=['roster','exercises','asg','hwdone','passes','att']; // what Home needs before it may say anything
 var HWTODO=0; // assignments on Home that are not complete yet (set by homeworkHTML)
 function homeworkHTML(){
   var now=Date.now();HWTODO=0;
   var items=allAsgs().filter(function(a){return a.cls===U.cls&&a.start<=now&&!a.tOnly}).map(function(a){return asgState(a,U.email,now)})
     .filter(function(x){if(!x.n)return false;if(!x.over)return true;return !x.fin&&((x.ids.length&&x.pr.d<x.pr.t)||!x.extFin)})
     .sort(function(a,b){return ((a.over?1:0)-(b.over?1:0))||(a.due-b.due)});
-  var h='<h1 class="lock">Let\'s lock in</h1>';
-  var HWK=['roster','exercises','asg','hwdone','passes','att'];if(liveState(HWK)!=='ok'){HWTODO=0;return h+'<div class="hw">'+liveHTML(HWK,'')+'</div>'}
+  if(liveState(HWK)!=='ok'){HWTODO=0;return liveState(HWK)==='load'?'<div class="hw">'+skHTML()+'</div>':liveHTML(HWK,'')}
   HWTODO=items.filter(function(x){return !x.turned}).length;
-  if(!items.length)return h+'<div class="hw"><p class="empty">You are all caught up. Nothing is due.</p></div>';
-  items.forEach(function(x){h+=hwCardHTML(x)});
+  if(!items.length){var had=allAsgs().some(function(a){return a.cls===U.cls&&a.start<=now&&!a.tOnly});
+    return stateHTML('You are all caught up',had?'Nothing is due.':'Homework from your teacher will appear here.','<button class="btn pri" type="button" data-act="tab" data-tab="books">Practise in Library</button>')}
+  var step=nextStep(items),h='';
+  items.forEach(function(x){h+=hwCardHTML(x,step)});
   return h;
 }
+/* The one next thing to do on Home, taken from the first assignment still open (nearest deadline): an exercise to start or finish, then a
+   screenshot to upload ('open' = its row is already open, the button in it is the one), then turning in. Work being sent or locked is passed over. */
+function nextStep(items){
+  for(var i=0;i<items.length;i++){var x=items[i],a=x.a.id,j,id,t,k,up;if(x.over||x.turned)continue;
+    for(j=0;j<x.ids.length;j++){id=x.ids[j];if(!x.dm[id]&&!x.wait[id]&&!exCtx(id,a).lock)return {asg:a,kind:'ex',id:id,half:!!(x.P[id]&&x.P[id].st==='incomplete')}}
+    for(j=0;j<x.X.length;j++){t=x.X[j];k=a+'|'+t.x.id;up=HWUP[k]||{};if(!t.s&&!t.wait&&!up.busy)return {asg:a,kind:HWX[k]||up.err?'open':'ext',key:k,name:t.x.src||'External task'}}
+    if(x.ids.length&&!x.libSub&&x.pr.d>=x.pr.t)return {asg:a,kind:'done'};
+  }
+  return null}
+function nextHTML(n){var cls='btn'+(PASSCONF?'':' pri')+' hwnext'; // while a late pass is being confirmed, that box holds the one solid button
+  if(n.kind==='ex'){var l=locOf(n.id);return '<button type="button" class="'+cls+'" data-act="nav" data-book="'+l.book+'" data-test="'+l.test+'" data-skill="'+l.skill+'" data-ex="'+esc(n.id)+'" data-asg="'+esc(n.asg)+'">'+(n.half?'Finish: ':'Start next: ')+esc(exOf(n.id).title)+'</button>'}
+  if(n.kind==='ext')return '<button type="button" class="'+cls+'" data-act="hw-xopen" data-k="'+esc(n.key)+'">Upload screenshot: '+esc(n.name)+'</button>';
+  return ''}
 // one card per assignment: Library exercises and / or external tasks, then the turn-in buttons
-function hwCardHTML(x){var a=x.a,p=passFor(U.email,a.id),miss=x.over&&!x.fin,shown=x.over?x.ids.filter(function(i){return !x.dm[i]}):x.ids;
+function hwCardHTML(x,step){var mine=step&&step.asg===x.a.id?step:null,a=x.a,p=passFor(U.email,a.id),miss=x.over&&!x.fin,shown=x.over?x.ids.filter(function(i){return !x.dm[i]}):x.ids;
   var xs=x.X.map(function(t,i){return {t:t,i:i}}).filter(function(o){return !x.over||!o.t.s}); // after the deadline: only what is still missing (like the exercises)
   var h='<div class="hw'+(x.X.length?' hwext':'')+(miss?' late':'')+'"><div class="sechead"><span class="chips2"><span class="chip">'+esc(asgName(a))+'</span>'+(miss?'<span class="chip" style="background:var(--bad-bg);color:var(--bad)">Missing</span>':'')+'</span><span class="meta hwdue">'+(x.over?'<span class="hwdate">Was due </span><b>'+fmtDue(x.due)+'</b>':'<span class="hwdate">Due '+fmtDue(x.due)+' · </span><b>'+leftOf(x.due)+'</b>')+'</span></div>';
+  if(mine)h+=nextHTML(mine);
   if(shown.length||xs.length)h+='<div class="lrows">'+shown.map(function(id){
       var e=exOf(id),l=locOf(id),d=x.dm[id],q=x.P&&x.P[id]||{},bad=!d&&x.over;
       return '<button class="lrow lrsk" style="--c:'+(SKC[l.skill]||'var(--accent)')+'" data-act="nav" data-book="'+l.book+'" data-test="'+l.test+'" data-skill="'+l.skill+'" data-ex="'+id+'" data-asg="'+esc(a.id)+'">'+skIco(l.skill)+'<span><b>'+esc(e.title)+'</b>'+(q.st==='late'?'<small>Done late (late pass)</small>':'')+'</span>'+(!d&&x.wait[id]?waitHTML(x.wait[id]):pcHTML(e,d,bad,partLabel(q,bad)))+'</button>';
-    }).join('')+xs.map(function(o){return extHwHTML(x,o.t,o.i)}).join('')+'</div>';
+    }).join('')+xs.map(function(o){return extHwHTML(x,o.t,o.i,!!step&&!(mine&&mine.kind==='open'&&mine.key===a.id+'|'+o.t.x.id))}).join('')+'</div>';
   if(p)h+='<p class="due" style="margin:10px 0 0">Extended with your '+PASS[p.kind].label+'.</p>';
-  h+=x.ids.length?actionsHTML(x):(x.turned?'<p class="okline">All done ✓ Nice work.</p>':'');
+  h+=x.ids.length?actionsHTML(x,!step||!!(mine&&mine.kind==='done')):(x.turned?'<p class="okline">All done ✓ Nice work.</p>':'');
   var wk=Object.keys(x.wait),nl=wk.filter(function(i){return x.wait[i]==='unsent'}).length,nw=wk.length-nl+x.X.filter(function(t){return t.wait}).length;
   if(nl)h+='<p class="muted hwleft" role="status">'+nl+(nl>1?' exercises':' exercise')+' not saved. Open '+(nl>1?'them':'it')+' and try again when you are online.</p>';
   if(nw)h+='<p class="muted hwleft" role="status">'+nw+(nw>1?' exercises':' exercise')+' not sent yet. Keep this tab open. '+(nw>1?'They count once they are sent.':'It counts once it is sent.')+'</p>';
@@ -2678,7 +2698,7 @@ function waitHTML(kind){return '<div class="pc wait"><div class="prog"><i style=
 function upBarHTML(id,p){p=p||0;return '<div class="upb'+(p?'':' new')+'" data-up="'+esc(id)+'" role="progressbar" aria-label="Uploading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+p+'"><span class="upt"><i style="width:'+p+'%"></i></span><span class="upn">Uploading… '+p+'%</span></div>'}
 function upSet(id,p){$$('.upb').forEach(function(b){if(b.getAttribute('data-up')!==id)return;b.setAttribute('aria-valuenow',p);b.querySelector('i').style.width=p+'%';b.querySelector('.upn').textContent='Uploading… '+p+'%'})}
 var HWX={},HWUP={}; // HWX = open task rows, HWUP = upload state per 'assignment|task'
-function extHwHTML(x,t,i){var a=x.a,k=a.id+'|'+t.x.id,up=HWUP[k]||{},r=t.s,img=r?hwImg(r.url):'',open=!!(HWX[k]||up.busy||up.err),pid='hwxd_'+a.id+'_'+t.x.id,nm=t.x.src||'External task',bad=!r&&x.over;
+function extHwHTML(x,t,i,plain){var a=x.a,k=a.id+'|'+t.x.id,up=HWUP[k]||{},r=t.s,img=r?hwImg(r.url):'',open=!!(HWX[k]||up.busy||up.err),pid='hwxd_'+a.id+'_'+t.x.id,nm=t.x.src||'External task',bad=!r&&x.over;
   var st=r?'<div class="pc"><div class="prog"><i style="width:100%;background:var(--good)"></i></div><span class="best">'+(t.st==='unverified'?'After deadline · not counted':t.late?'Submitted late':'Submitted')+'</span></div>':t.wait?waitHTML('sending'):'<div class="pc'+(bad?' bad':'')+'"><div class="prog"><i style="width:0"></i></div><span>'+(bad?'Missed':'Waiting')+'</span></div>';
   var h='<button type="button" class="lrow hwxr'+(open?' open':'')+'" data-act="hw-xopen" data-k="'+esc(k)+'" aria-expanded="'+open+'" aria-controls="'+esc(pid)+'"><span><b>'+esc(nm)+'</b>'+(t.x.src?'<small>External task</small>':'')+'</span>'+st+'</button>';
   if(!open)return h;
@@ -2687,7 +2707,7 @@ function extHwHTML(x,t,i){var a=x.a,k=a.id+'|'+t.x.id,up=HWUP[k]||{},r=t.s,img=r
     '<span class="pill'+(r?' ok':t.wait?' pend':'')+'" role="status">'+(r?(t.st==='unverified'?'After deadline · not counted':t.late?'Submitted late':'Submitted')+' · '+esc(fmtDue(new Date(r.ts))):t.wait?'Not sent yet':'Not submitted')+'</span></div>';
   if(r&&img)h+='<a class="hwthumb" href="'+esc(img)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+esc(img)+'" alt="Your screenshot for '+esc(nm)+'"></a>';
   if(x.over){h+='<p class="muted hwhelp" role="status">'+(t.st==='unverified'?'This screenshot came after the deadline, so it does not count. ':'')+'The deadline has passed. '+(passFor(U.email,a.id)?'Your late pass has ended too.':'Only a late pass can reopen it.')+'</p>';return h+'</div>'}
-  h+='<div class="hwact">'+(up.busy?upBarHTML(k,up.pct):'<button class="btn'+(r?'':' pri')+(Date.now()-(up.ok||0)<1000?' upok':'')+'" type="button" data-act="hw-shot" data-asg="'+esc(a.id)+'" data-x="'+esc(t.x.id)+'">'+(r?'Replace screenshot':'Upload screenshot')+'</button>')+
+  h+='<div class="hwact">'+(up.busy?upBarHTML(k,up.pct):'<button class="btn'+(r||plain?'':' pri')+(Date.now()-(up.ok||0)<1000?' upok':'')+'" type="button" data-act="hw-shot" data-asg="'+esc(a.id)+'" data-x="'+esc(t.x.id)+'">'+(r?'Replace screenshot':'Upload screenshot')+'</button>')+
     '<input type="file" accept="image/*" hidden id="hwShot_'+esc(a.id)+'_'+esc(t.x.id)+'" data-hwshot="'+esc(a.id)+'" data-x="'+esc(t.x.id)+'" aria-label="Screenshot for '+esc(nm)+'"></div>'+
     (up.err?'<p class="err" role="alert">'+esc(up.err)+'</p>':'')+(r?'':'<p class="muted hwhelp">Do the task at the link, take a screenshot of your result, then upload it here.</p>');
   return h+'</div>'}
@@ -2725,13 +2745,13 @@ function passFor(email,asgId){return passesOf(email).filter(function(p){return p
 function vnMonth(ts){var d=new Date(ts+7*36e5);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)}
 function passUsed(email,kind){var mk=vnMonth(Date.now());return passesOf(email).some(function(p){return p.kind===kind&&p.month===mk})}
 function effDue(a,email){var p=passFor(email,a.id);return new Date(a.due+(p?PASS[p.kind].days*864e5:0))}
-function actionsHTML(x){
+function actionsHTML(x,solid){
   var a=x.a,p=passFor(U.email,a.id);
   if(x.turned)return '<p class="okline">All done ✓ Nice work.</p>';
   if(x.libFin&&!x.extFin)return '<p class="okline">Library exercises done ✓ Upload a screenshot for each external task to finish.</p>';
   if(x.libSub&&!x.libComp)return '<p class="hwinc" role="status"><b>You turned this in</b>, but '+(x.pr.t-x.pr.d)+' of '+x.pr.t+' exercise'+(x.pr.t>1?'s are':' is')+' not finished yet. Finish '+(x.pr.t-x.pr.d>1?'them':'it')+' to complete the homework.</p>';
   var ready=x.pr&&x.pr.d>=x.pr.t,h='<div class="hwact">';
-  if(!x.over)h+=ready?'<span class="hwleft">All exercises done. Turn in your homework:</span><button class="btn done" data-act="imdone" data-asg="'+a.id+'" type="button">I\'m done!</button>':'<span class="muted hwleft">'+(x.pr.t-x.pr.d)+' of '+x.pr.t+' exercise'+(x.pr.t>1?'s':'')+' to do. “I\'m done!” appears when they are finished.</span>';
+  if(!x.over)h+=ready?'<span class="hwleft">All exercises done. Turn in your homework:</span><button class="btn'+(solid===false?'':' done')+'" data-act="imdone" data-asg="'+a.id+'" type="button">I\'m done!</button>':'<span class="muted hwleft">'+(x.pr.t-x.pr.d)+' of '+x.pr.t+' exercise'+(x.pr.t>1?'s':'')+' to do. “I\'m done!” appears when they are finished.</span>';
   if(!p)h+='<button class="btn more sec" data-act="needtime" data-asg="'+a.id+'" type="button">I need more time</button>';
   h+='</div>';
   if(DONEMSG[a.id])h+='<p class="err">'+esc(DONEMSG[a.id])+'</p>';
@@ -2837,8 +2857,10 @@ function recentHTML(){
   attemptsOf(U.email).filter(function(a){return a.total>0||a.kind==='submission'}).sort(function(a,b){return b.ts-a.ts}).forEach(function(a){
     var e=exOf(a.ex),sk=e&&by[e.skill]?e.skill:'reading';by[sk].push(a);
   });
-  return '<section class="recent" aria-label="Recent results"><div class="rs-head"><h3>Recent results by skill</h3></div><div class="rs-grid">'+
-    SKORDER.map(function(sk){return rsCell(sk,by[sk])}).join('')+'</div></section>';
+  var has=SKORDER.filter(function(sk){return by[sk].length>0});
+  if(!has.length)return '';
+  return '<section class="recent" aria-label="Recent results"><div class="rs-head"><h2>Recent results</h2></div><div class="rs-grid">'+
+    has.map(function(sk){return rsCell(sk,by[sk])}).join('')+'</div></section>';
 }
 function setLock(b){try{document.body.classList.toggle('locked',b)}catch(e){}}
 /* Library book panel: one card per test (open / close), skill tabs with counts, exercise rows with a line icon. */
@@ -2900,8 +2922,9 @@ var LM_CH=lmSv('<polyline points="9 18 15 12 9 6"/>',14),LM_AR=lmSv('<polyline p
 var LM_ICO={writing:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>',listening:'<path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z"/>',
   reading:'<path d="M2 4h6a4 4 0 014 4v13a3 3 0 00-3-3H2z"/><path d="M22 4h-6a4 4 0 00-4 4v13a3 3 0 013-3h7z"/>',speaking:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10a7 7 0 01-14 0M12 17v5"/>'};
 function lmIco(id){return lmSv(LM_ICO[id]||LM_ICO.writing,22)}
-function libTabsHTML(){var tab=function(v,l){return '<button type="button" role="tab" data-act="lib-tab" data-v="'+v+'" aria-selected="'+(LIBT===v)+'">'+l+'</button>'};
-  return '<div class="subtabs libtabs" role="tablist" aria-label="Library">'+tab('cam','Cambridge')+tab('xtra','Extra practice')+tab('lm','Learning Materials')+'</div>'}
+function lmOn(){return U.role!=='student'||lmData().lessons.some(lmVisible)} // students: no tab that only says "Coming soon"
+function libTabsHTML(){var on=lmOn(),cur=LIBT==='lm'&&!on?'cam':LIBT,tab=function(v,l){return '<button type="button" role="tab" data-act="lib-tab" data-v="'+v+'" aria-selected="'+(cur===v)+'">'+l+'</button>'};
+  return '<div class="subtabs libtabs" role="tablist" aria-label="Library">'+tab('cam','Cambridge')+tab('xtra','Extra practice')+(on?tab('lm','Learning Materials'):'')+'</div>'}
 // Library › Extra practice: one card per category (same cards as a Cambridge test: skills inside, progress for students)
 function xLibHTML(dm,stu){var cats=xCats();
   if(!cats.length)return '<p class="lmempty"><b>No extra exercises yet.</b><span>'+(U&&U.adm?'Make one in Create: choose “Extra practice” instead of a book, then pick or add a category.':'Exercises outside the Cambridge books appear here when your teacher adds them.')+'</span></p>';
@@ -3630,13 +3653,14 @@ function renderLib(){
   if(NAV.daily)return renderDailyTask();
   if(NAV.ex)return renderPlayer();
   if(XED)return renderEditor();
-  if(LIBT==='lm'&&LMV){var lcur=lmLesson(LMV);if(lcur&&lmVisible(lcur)){$('#libBody').innerHTML='<div class="lmfocus">'+lmLessonHTML(lcur)+'</div>';return}LMV=null}
-  var dm=doneMap(U.email),h='',stu=U.role==='student';
-  if(stu){h+=pwNoteHTML();var hwh=homeworkHTML();hwh='<div class="hgw">'+hwh+'</div>';h+='<div class="hgrid'+(HWTODO?' todo':'')+'">'+(HWTODO?hwh+dailyHTML():dailyHTML()+hwh)+'</div>'} // homework first while something is still to do
-  if(stu)h+='<div class="sechead" style="margin-top:26px"><h2>Library</h2></div>'+libTabsHTML();
-  else h+='<div class="sechead"><h2>Library</h2></div>'+libTabsHTML(); // the tabs below already say Cambridge / Learning Materials
-  if(LIBT==='lm'){h+=lmHTML();if(stu)h+=recentHTML();$('#libBody').innerHTML=h;return}
-  if(LIBT==='xtra'){h+=xLibHTML(dm,stu);if(stu)h+=recentHTML();$('#libBody').innerHTML=h;return}
+  var stu=U.role==='student';
+  if(LIBT==='lm'&&LMV&&!onHome()){var lcur=lmLesson(LMV);if(lcur&&lmVisible(lcur)){$('#libBody').innerHTML='<div class="lmfocus">'+lmLessonHTML(lcur)+'</div>';return}LMV=null}
+  var dm=doneMap(U.email),h='';
+  if(onHome()){var hwh='<div class="hgw">'+homeworkHTML()+'</div>',first=HWTODO>0||liveState(HWK)!=='ok'; // homework first while something is still to do (or not known yet)
+    $('#libBody').innerHTML=pwNoteHTML()+'<h1 class="lock">Let\'s lock in</h1><div class="hgrid'+(first?' todo':'')+'">'+(first?hwh+dailyHTML():dailyHTML()+hwh)+'</div>'+recentHTML();return}
+  h='<div class="pagehd"><h1>Library</h1></div>'+libTabsHTML();
+  if(LIBT==='lm'&&lmOn()){$('#libBody').innerHTML=h+lmHTML();return}
+  if(LIBT==='xtra'){$('#libBody').innerHTML=h+xLibHTML(dm,stu);return}
   if(stu&&!BOOKS.some(function(b){return allIdsBook(b.id).length}))h+=liveHTML(['exercises'],'<p class="lmempty"><b>No Cambridge books yet.</b><span>Books appear here when your teacher adds exercises to them.</span></p>');
   else if(stu)h+='<div class="tiles">'+BOOKS.filter(function(b){return allIdsBook(b.id).length}).map(function(b){
     var ids=allIdsBook(b.id),pr=prog(ids,dm);
@@ -3649,7 +3673,6 @@ function renderLib(){
   }).join('')+'</div>';
   var bk=LIBX.book&&BOOKS.filter(function(b){return b.id===LIBX.book})[0];
   if(bk)h+='<div class="lpanel"><h3>'+esc(bk.title)+'</h3><div class="lts">'+TESTS.filter(function(t){return !stu||allIdsTest(bk.id,t).length}).map(function(t){return libTestHTML(bk,t,dm,stu)}).join('')+'</div></div>';
-  if(stu)h+=recentHTML();
   $('#libBody').innerHTML=h;
 }
 
@@ -6909,20 +6932,20 @@ if(window.addEventListener)window.addEventListener('click',function(e){
 function curDark(){var t=document.documentElement.getAttribute('data-theme');if(t)return t==='dark';return !!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)}
 // Admin: everything (Students and XP live inside Admin). Teacher: only their classes (see myCls). Student: unchanged.
 var HWA_TABS={hwa:'overview','hwa-asg':'assign','hwa-miss':'missing','hwa-watch':'watch'};
-function tabsFor(){return U.role==='assistant'?[['hwa','Dashboard'],['hwa-asg','Assignments'],['hwa-miss','Missing homework'],['hwa-watch','Students to watch']]:U.adm?[['dash','Dashboard'],['asg','Classes'],['mark','Marking'],['library','Library'],['create','Create'],['prize','Prizes'],['wheel','Lucky Wheel'],['admin','Admin']]:U.role==='teacher'?[['asg','Classes'],['mark','Marking'],['dash','Dashboard'],['library','Library'],['wheel','Lucky Wheel']]:[['library','Home'],['cards','Flashcards'],['errors','Error Notebook'],['ranks','Leaderboard']].concat(wheelOn()?[['wheel','Lucky Wheel']]:[]).concat([['bag','Inventory'],['set','Settings']])}
+function tabsFor(){return U.role==='assistant'?[['hwa','Dashboard'],['hwa-asg','Assignments'],['hwa-miss','Missing homework'],['hwa-watch','Students to watch']]:U.adm?[['dash','Dashboard'],['asg','Classes'],['mark','Marking'],['library','Library'],['create','Create'],['prize','Prizes'],['wheel','Lucky Wheel'],['admin','Admin']]:U.role==='teacher'?[['asg','Classes'],['mark','Marking'],['dash','Dashboard'],['library','Library'],['wheel','Lucky Wheel']]:[['library','Home'],['books','Library'],['cards','Flashcards'],['errors','Error Notebook'],['ranks','Leaderboard']].concat(wheelOn()?[['wheel','Lucky Wheel']]:[]).concat([['bag','Inventory'],['set','Settings']])}
 /* Lucky Wheel is hidden from regular students for now (owner, 11/2026): WHEEL_STUDENTS=true shows it again. Testers keep it; staff get a preview. */
 var WHEEL_STUDENTS=false;function wheelOn(){return WHEEL_STUDENTS||lmTester()}
 /* sidebar icons: [colour --sk-*, line icon on a 24 grid] */
 var I_HOME='<path d="M3 11l9-8 9 8M5 9.5V20h14V9.5M10 20v-6h4v6"/>',I_BARS='<path d="M5 20v-7M12 20V4M19 20v-10"/>',I_LIST='<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
   I_WHEEL='<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/>',I_GIFT='<path d="M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7c-5 0-5-5-2-4 1.5.5 2 4 2 4s.5-3.5 2-4c3-1 3 4-2 4"/>';
-var TABI={library:['l',I_HOME],cards:['y','<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 012 2v12"/>'],errors:['p','<path d="M6 3h13v18H6a2 2 0 01-2-2V5a2 2 0 012-2zM10 9l5 5M15 9l-5 5"/>'],ranks:['s','<path d="M7 4h10v6a5 5 0 01-10 0zM7 6H4c0 3 1 5 3 5M17 6h3c0 3-1 5-3 5M12 15v5M8 20h8"/>'],
+var TABI={library:['l',I_HOME],books:['r',SKSVG.reading],cards:['y','<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 012 2v12"/>'],errors:['p','<path d="M6 3h13v18H6a2 2 0 01-2-2V5a2 2 0 012-2zM10 9l5 5M15 9l-5 5"/>'],ranks:['s','<path d="M7 4h10v6a5 5 0 01-10 0zM7 6H4c0 3 1 5 3 5M17 6h3c0 3-1 5-3 5M12 15v5M8 20h8"/>'],
   wheel:['w',I_WHEEL],bag:['r',I_GIFT],set:['w','<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'],
   dash:['l',I_BARS],asg:['r','<circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0112 0M16 5a3.5 3.5 0 010 6.5M18 14.5a6 6 0 013 5.5"/>'],mark:['p','<path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>'],create:['s','<path d="M12 5v14M5 12h14"/>'],
   prize:['y',I_GIFT],admin:['w','<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>'],hwa:['l',I_BARS],'hwa-asg':['r',I_LIST],'hwa-miss':['s','<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.01"/>'],'hwa-watch':['w','<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>']};
 function tabI(k){return k==='library'&&U.role!=='student'?['y',SKSVG.reading]:TABI[k]}
 function tabIco(k){var x=tabI(k);
   return x?'<span class="tbi" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+x[1]+'</svg></span>':''}
-var TABK='';function tabsDraw(t){var L=tabsFor(),k=L.map(function(x){return x[0]}).join(),B=$$('#tabs [data-tab]');
+var TABK='';function tabsDraw(t){if(t==='library'&&U.role==='student'&&LIBV==='lib')t='books';var L=tabsFor(),k=L.map(function(x){return x[0]}).join(),B=$$('#tabs [data-tab]');
   if(k===TABK&&B.length===L.length){B.forEach(function(b){b.setAttribute('aria-selected',String(b.getAttribute('data-tab')===t))});return} /* same tabs: only move the mark, so it fades and keeps the focus */
   TABK=k;$('#tabs').innerHTML=L.map(function(x){return '<button role="tab" data-act="tab" data-tab="'+x[0]+'"'+(tabI(x[0])?' style="--c:var(--sk-'+tabI(x[0])[0]+')"':'')+' aria-selected="'+(x[0]===t)+'">'+tabIco(x[0])+'<span>'+x[1]+'</span></button>'}).join('')}
 /* The mark of the chosen tab glides to the new one (all tab bars and joined buttons). A copy of the mark (.glp) moves for GL_MS while the real one is
@@ -6986,6 +7009,7 @@ var UXK='',uxT=null,uxEl=null;
 function uxStop(){clearTimeout(uxT);if(uxEl&&uxEl.classList)uxEl.classList.remove('ux-in');uxEl=null}
 function uxEnter(id,key){if(key===UXK)return;UXK=key;uxStop();var el=$('#v-'+id);if(!el||!el.classList)return;el.classList.add('ux-in');uxEl=el;uxT=setTimeout(uxStop,400)}
 function showTab(t){
+  if(t==='books'){LIBV='lib';t='library'}
   TAB=t;stopAudio();clearTimer();MK.open=false;recClearAll();if(t!=='create')cpPvClose();
   if(t!=='admin'){AD.made=null;AD.modal=null;var amr=document.getElementById('adModalRoot');if(amr)amr.innerHTML=''} // leaving Admin closes its confirm box
   ['login','lib','cards','errors','ranks','wheel','bag','set','prize','xps','dash','asg','mark','roster','create','admin','hwa'].forEach(function(n){$('#v-'+n).hidden=true});
@@ -6999,7 +7023,7 @@ function showTab(t){
   if(t==='admin')renderAdmin();
   if(t==='library')renderLib();if(t==='cards')renderCards();if(t==='errors'){EP=null;EN.rv=null;renderErrors()}if(t==='ranks')renderRanks();if(t==='wheel')renderWheel();if(t==='bag')renderBag();if(t==='set')renderSettings();if(t==='prize')renderPrize();if(t==='xps')renderXps();if(t==='dash')renderDash();if(t==='roster')renderRoster();if(t==='create'){renderCpPrompt();renderPrev()}if(t==='mark')renderMark();
   if(t==='asg'){AG.sub='list';renderAsg()} /* the open class, assignment and form are kept */
-  if(t==='library'&&(NAV.ex||NAV.daily||(LIBT==='lm'&&LMV))){uxStop();UXK=''}else uxEnter(id,t);
+  if(t==='library'&&(NAV.ex||NAV.daily||(LIBT==='lm'&&LMV&&!onHome()))){uxStop();UXK=''}else uxEnter(id,t==='library'?t+LIBV:t);
 }
 // Class join link (?join=CODE): membership comes from the class list (Google Sheet / names) and the usual sign-up, so a signed-in
 // account is only told whether this is its class; nothing is written here (a student in another class asks the teacher to move them).
@@ -7024,7 +7048,7 @@ function signIn(email){
   if(OUT)return false;
   var u=findUser(email),m=$('#lgMsg');
   if(!u){$('#v-login').removeAttribute('data-wait');m.textContent=(dbh&&!dbReady)?'Still loading the class list. Try again in a moment.':'This email is not on your class list.';return false}
-  m.textContent='';dropDrafts();U=u;DONEMSG={};lsSet('md-email',u.email);AD.sub='users';AD.users=null;AD.loadErr='';AD.err='';AD.modal=null;AD.locked=false;AD.sheet=null;AD.shErr='';NAV={book:null,test:null,skill:null,ex:null};PANE='q';
+  m.textContent='';dropDrafts();U=u;LIBV='home';DONEMSG={};lsSet('md-email',u.email);AD.sub='users';AD.users=null;AD.loadErr='';AD.err='';AD.modal=null;AD.locked=false;AD.sheet=null;AD.shErr='';NAV={book:null,test:null,skill:null,ex:null};PANE='q';
   showTab(tabsFor()[0][0]);joinCheck();return true;
 }
 /* live data never redraws the Library while someone types in it (focus would be lost): LIBD remembers it and libFlush redraws after the
@@ -7079,8 +7103,8 @@ document.addEventListener('click',function(e){
   if((ru||wd)&&uiGate(t,ru?{title:'Leave without saving the recording?',text:REC_LEAVE,ok:'Leave',danger:true,cancel:'Stay'}:LEAVE_Q))return;
   // an error inside a handler must never look like "the button does nothing": show it, keep it in the Console
   try{if(extAct(a,t))return}catch(err){actFail(a,err);return}
-  if(a==='tab'){if(SB.open)sbSet(false,!!t.closest('#sideNav'));DY=null;if(CV&&CV.where==='daily')CV=null;if(TAB==='library'&&t.dataset.tab==='library'){LMV=null;XED=null}NAV={book:null,test:null,skill:null,ex:null};showTab(t.dataset.tab);window.scrollTo&&window.scrollTo(0,0);return}
-  if(a==='nav'){var was=!!(NAV.ex||NAV.daily);if(t.dataset.ex&&!was)HOMEY=window.pageYOffset||0;XED=null;var nb=t.dataset.book||null,nt=t.dataset.test||null,ns=t.dataset.skill||null,ne=t.dataset.ex||null;LIBX={book:nb,test:nt,skill:ns};NAV={book:ne?nb:null,test:ne?nt:null,skill:ne?ns:null,ex:ne,asg:ne&&t.dataset.asg||null};PANE='q';showTab('library');if(ne)window.scrollTo&&window.scrollTo(0,0);else if(was)window.scrollTo&&window.scrollTo(0,HOMEY);return}
+  if(a==='tab'){if(SB.open)sbSet(false,!!t.closest('#sideNav'));DY=null;if(CV&&CV.where==='daily')CV=null;if(TAB==='library'&&t.dataset.tab===(U&&U.role==='student'&&LIBV==='lib'?'books':'library')){LMV=null;XED=null}if(t.dataset.tab==='library')LIBV='home';NAV={book:null,test:null,skill:null,ex:null};showTab(t.dataset.tab);window.scrollTo&&window.scrollTo(0,0);return}
+  if(a==='nav'){var was=!!(NAV.ex||NAV.daily);if(t.dataset.ex&&!was)HOMEY=window.pageYOffset||0;XED=null;var nb=t.dataset.book||null,nt=t.dataset.test||null,ns=t.dataset.skill||null,ne=t.dataset.ex||null;LIBX={book:nb,test:nt,skill:ns};if(!ne)LIBV=nb?'lib':'home'; /* an exercise keeps the view it was opened from */NAV={book:ne?nb:null,test:ne?nt:null,skill:ne?ns:null,ex:ne,asg:ne&&t.dataset.asg||null};PANE='q';showTab('library');if(ne)window.scrollTo&&window.scrollTo(0,0);else if(was)window.scrollTo&&window.scrollTo(0,HOMEY);return}
   if(a==='ctx-pick'){ // another assignment = other recorders: never while recording, and ask before dropping one that could not be kept
     if(t.dataset.asg&&t.dataset.asg===PCTX)return; /* the homework already chosen: nothing to do */
     if(RECV){toast('Stop the recording first.');return}
@@ -7116,7 +7140,7 @@ document.addEventListener('click',function(e){
   if(a==='dtab'){F.tab=t.dataset.t;return renderDash()}
   if(a==='toast-x'){$('#toast').hidden=true;return}
   if(a==='theme')return themeFade();
-  if(a==='logout'){keyDrop('md-akey');keyDrop('md-skey');dropDrafts();U=null;VP=null;showPop();lsSet('md-email','');return DEMO?showTab('library'):outGo()}
+  if(a==='logout'){keyDrop('md-akey');keyDrop('md-skey');dropDrafts();U=null;LIBV='home';VP=null;showPop();lsSet('md-email','');return DEMO?showTab('library'):outGo()}
   if(a==='demo'){$('#lgEmail').value=t.dataset.email;return signIn(t.dataset.email)}
   if(a==='imdone')return imDone(t.dataset.asg);
   if(a==='needtime'){NEEDTIME={};NEEDTIME[t.dataset.asg]=true;PASSCONF=null;return renderLib()}
@@ -7923,8 +7947,9 @@ var ICO_FLAME='<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" str
 function dailyHTML(){
   var p=myProf(),lv=lvOf(p.xp),done=p.days[todayKey()]||[],tt=todaysTypes(U.email),due=dueCards(U.email).length,edue=errList(U.email).filter(errDue).length;
   if(due||done.indexOf('review')>=0)tt.push('review');
-  return '<section class="daily" aria-label="Daily practice"><div class="dtop"><div class="dstat"><span class="flame'+(p.streak?' on':'')+'" aria-hidden="true">'+ICO_FLAME+'</span><b aria-label="'+p.streak+' day streak">'+p.streak+'</b></div>'+
-  '<div class="dlv"><b>'+esc(lv.name)+(p.title?' <span class="ttl">'+esc(p.title)+'</span>':'')+'</b><div class="prog"><i style="width:'+lv.pct+'%"></i></div><div class="lad">'+LV.map(function(r,i){return '<span class="'+(i===lv.i?'on':(i<lv.i?'past':''))+'">'+(i<lv.i?'✓ ':'')+r[0]+'</span>'}).join('')+'</div></div></div>'+
+  var known=liveState(['profiles'])==='ok'; // not loaded: no zeros that look real
+  return '<section class="daily" aria-label="Daily practice"><div class="dtop"><div class="dstat"><span class="flame'+(p.streak?' on':'')+'" aria-hidden="true">'+ICO_FLAME+'</span><b>'+(known?p.streak:'–')+'</b><small>day streak</small></div>'+
+  '<div class="dlv"><b>'+esc(lv.name)+(p.title?' <span class="ttl">'+esc(p.title)+'</span>':'')+'</b><div class="prog"><i style="width:'+(known?lv.pct:0)+'%"></i></div>'+(known?'<small>'+(lv.max?'Top rank':(lv.next-p.xp)+' XP to '+esc(TIERS[lv.idx+1].name))+'</small>':'')+'<div class="lad">'+LV.map(function(r,i){return '<span class="'+(i===lv.i?'on':(i<lv.i?'past':''))+'">'+(i<lv.i?'✓ ':'')+r[0]+'</span>'}).join('')+'</div></div></div>'+
   '<h2>Daily practice<small>5–10 min</small></h2><div class="dlist">'+tt.map(function(k){
     var d=DTYPES[k],dn=done.indexOf(k)>=0;
     return dcardHTML('dstart',k,d.t,k==='review'&&!dn?due+' card'+(due===1?'':'s')+' due':d.s,d.i,dn);
@@ -8560,7 +8585,7 @@ function xSave(){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-31c'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-31d'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;
@@ -8571,13 +8596,13 @@ function extAct(a,t){
   if(adAct(a,t))return true;
   if(enAct(a,t))return true;
   if(mkAct(a,t))return true;
-  if(a==='lib-tab'){LIBT=t.dataset.v==='lm'||t.dataset.v==='xtra'?t.dataset.v:'cam';LMV=null;try{lsSet('md-libt',LIBT)}catch(e){}renderLib();return true}
-  if(a==='lm-open'){var lo=lmLesson(t.dataset.id);LMV=lmVisible(lo)?lo.id:null;if(LMV)LMY=window.scrollY||0;renderLib();if(LMV&&window.scrollTo)window.scrollTo(0,0);return true} // the lesson view starts at the top
-  if(a==='lm-back'){var by=LMV?LMY:0;LMV=null;renderLib();if(window.scrollTo)window.scrollTo(0,by);return true} // back to where the list was
+  if(a==='lib-tab'){LIBV='lib';LIBT=t.dataset.v==='lm'||t.dataset.v==='xtra'?t.dataset.v:'cam';LMV=null;try{lsSet('md-libt',LIBT)}catch(e){}renderLib();return true}
+  if(a==='lm-open'){LIBV='lib';var lo=lmLesson(t.dataset.id);LMV=lmVisible(lo)?lo.id:null;if(LMV)LMY=window.scrollY||0;renderLib();if(LMV&&window.scrollTo)window.scrollTo(0,0);return true} // the lesson view starts at the top
+  if(a==='lm-back'){LIBV='lib';var by=LMV?LMY:0;LMV=null;renderLib();if(window.scrollTo)window.scrollTo(0,by);return true} // back to where the list was
   if(a==='lm-tg'){var lk=t.dataset.k;LMO[lk]=!LMO[lk];renderLib();var nb=document.querySelector('[data-act="lm-tg"][data-k="'+lk+'"]');if(nb)nb.focus({preventScroll:true});return true}
   if(a.indexOf('lu-')===0&&luAct(a,t))return true;
   if(a.indexOf('u0-')===0&&u0Act(a,t))return true;
-  if(a==='lx'){var lv=t.dataset.l,v=t.dataset.v;
+  if(a==='lx'){LIBV='lib';var lv=t.dataset.l,v=t.dataset.v;
     if(lv==='book')LIBX=LIBX.book===v?{}:{book:v};
     else if(lv==='test')LIBX={book:LIBX.book,test:LIBX.test===v?null:v};
     else LIBX={book:LIBX.book,test:LIBX.test,skill:v}; // skill tabs: select, never close
@@ -9360,7 +9385,7 @@ function rmPsgToggleHTML(){var L=rmExIdx();if(!L)return '';var full=RM.full;retu
 function rmSubText(){var l=RM.ex&&locOf(RM.ex.id);if(l)return bookShort(l.book)+' · '+tName(l.test)+' · Reading';if(RM.root&&CP&&CP.book&&tName(CP.test))return bookShort(CP.book)+' · '+tName(CP.test)+' · Reading · preview';return 'Reading'}
 function rmDone(){return RM.fin?RST.length:RM.chk.filter(Boolean).length}
 function rmHeadHTML(){var l=!RM.root&&RM.ex&&locOf(RM.ex.id),pct=Math.round(rmDone()/RST.length*100),title=(RM.ex&&RM.ex.title)||RM.D.title||'Reading';
-  return '<div class="rmhd2"><div class="rmhl">'+(l?'<button type="button" class="rmback" data-act="nav" data-book="'+esc(l.book)+'" data-test="'+esc(l.test)+'" data-skill="'+esc(l.skill)+'" aria-label="Back to '+esc(bookShort(l.book)+' · '+tName(l.test))+'" title="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 18l-6-6 6-6"/></svg></button>':'')+
+  return '<div class="rmhd2"><div class="rmhl">'+(l?'<button type="button" class="rmback" data-act="nav"'+(onHome()?' aria-label="Back to Home"':' data-book="'+esc(l.book)+'" data-test="'+esc(l.test)+'" data-skill="'+esc(l.skill)+'" aria-label="Back to '+esc(bookShort(l.book)+' · '+tName(l.test))+'"')+' title="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 18l-6-6 6-6"/></svg></button>':'')+
     '<div class="rmht"><h2>'+esc(title)+'</h2><p>'+esc(rmSubText())+'</p></div></div>'+rmToolsHTML()+'</div>'}
 // step menu: the preview can open any step (as before); a student only sees where they are (steps open in order, as before)
 function rmStepSelHTML(){var pv=!!RM.root;

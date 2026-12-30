@@ -11,7 +11,7 @@ const HOOKS = 'u0HTML:u0HTML,u0StageHTML:u0StageHTML,u0Act:u0Act,get U0S(){retur
 const STU = { name: 'S', email: 's@x.com', role: 'student', cls: 'A' };
 // student flows run as if the lesson were already published (only inside this test); the real file stays unpublished
 // student flows: a hidden tester account (the only students who may open Writing before it launches)
-const mk = (user) => { const B = boot({ hooks: HOOKS, user }); if (user && user.role === 'student') { B.W.MD_LM.lessons.find((x) => x.id === LID).status = 'published'; B.T.setRoster([{ email: user.email, name: user.name, cls: user.cls, role: 'student', tester: true }]); } B.T.setLIBT('lm'); B.T.setLMV(LID); const u = B.W.MD_LM_U0, l = B.T.lmLesson(LID);
+const mk = (user) => { const B = boot({ hooks: HOOKS, user }); if (user && user.role === 'student') { B.W.MD_LM.lessons.find((x) => x.id === LID).status = 'published'; B.T.setRoster([{ email: user.email, name: user.name, cls: user.cls, role: 'student', tester: true }]); } B.T.showTab('books'); B.T.setLIBT('lm'); B.T.setLMV(LID); const u = B.W.MD_LM_U0, l = B.T.lmLesson(LID);
   B.T.u0HTML(l, u); const act = (a, ds, extra) => B.T.u0Act(a, Object.assign({ dataset: ds || {} }, extra || {})); return { B, T: B.T, u, l, act, S: () => B.T.U0S, st: (s) => B.T.u0StageHTML(u, s), full: () => B.T.u0HTML(l, u) }; };
 const B_WORDS = [U0.charts.B.id, U0.charts.B.chart.title, 'Brennick'].concat(U0.charts.B.chart.series.map((s) => s.label), U0.charts.B.chart.series.map((s) => s.id));
 const noB = (h, where) => B_WORDS.forEach((w) => assert.ok(h.indexOf(w) < 0, where + ': found "' + w + '"'));

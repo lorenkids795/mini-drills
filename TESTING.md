@@ -928,3 +928,10 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 - [ ] Library: ba tab đọc đủ chữ ở 390px. Bài Reading: đọc được "Step 1/4 · Deep reading", hộp tip nằm trọn trong màn, bấm Got it thì tắt.
 - [ ] Mặt flashcard và câu hỏi Daily to như trước; kết quả bài: điểm màu chữ thường, đạt/chưa đạt nhìn ở nhãn.
 - [ ] Giáo viên, 390px: thấy đủ bốn tab Dashboard (tới "Mistakes"); thanh "not finished yet" là sọc xám; Admin, Create, Marking không vỡ.
+
+## Thiết kế lại đợt 3 (Home + mục Library) — app 2026-12-31d
+- [ ] Học sinh còn bài, điện thoại: thấy ngay một nút xanh "Start next: …" (hoặc Finish / Upload screenshot), bấm vào đúng bài; mẩu đầu đường dẫn và nút lùi bài Reading về Home.
+- [ ] Menu có Home và Library; mở bài từ Library thì đường dẫn bắt đầu bằng "Library" và quay lại đúng test; tải lại trang hoặc đăng nhập lại thì về Home.
+- [ ] Home không có sách; hết bài / học sinh mới thấy "You are all caught up" và nút "Practise in Library"; mạng chậm chỉ thấy "Loading…", mất mạng có "Try again".
+- [ ] Bấm "I need more time" rồi chọn thẻ: ở bước xác nhận chỉ một nút xanh đặc. Học sinh thường không thấy tab Learning Materials, tester thấy.
+- [ ] Giáo viên, Admin: menu và Library như cũ.

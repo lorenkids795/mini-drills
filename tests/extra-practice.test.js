@@ -23,10 +23,10 @@ t('an Extra practice exercise is found by its category, outside every Cambridge 
   assert.strictEqual(B.T.xKey('Từ vựng & Grammar!'), 'k_tu-vung-grammar');
 });
 t('Library has a third tab; a student sees the category card; empty state when there is nothing', () => {
-  const B = boot({ hooks: HOOKS, user: STU }); B.T.setCustom(DOCS); B.T.setLibt('xtra'); B.T.renderLib(); const h = B.el('libBody').innerHTML;
+  const B = boot({ hooks: HOOKS, user: STU }); B.T.setCustom(DOCS); B.T.setLibt('xtra'); B.T.showTab('books'); const h = B.el('libBody').innerHTML;
   assert.ok(/tab\b[^>]*data-v="xtra"[^>]*aria-selected="true">Extra practice</.test(h), 'tab selected');
   assert.ok(h.includes('Grammar') && h.includes('data-v="k_grammar"'), 'category card'); assert.ok(!h.includes('Cambridge passage'));
-  const E = boot({ hooks: HOOKS, user: STU }); E.T.setCustom(DOCS.slice(1)); E.T.setLibt('xtra'); E.T.renderLib(); assert.ok(E.el('libBody').innerHTML.includes('No extra exercises yet'));
+  const E = boot({ hooks: HOOKS, user: STU }); E.T.setCustom(DOCS.slice(1)); E.T.setLibt('xtra'); E.T.showTab('books'); assert.ok(E.el('libBody').innerHTML.includes('No extra exercises yet'));
 });
 t('opening the exercise from the card works and the breadcrumb names Extra practice (no crash on the pseudo book)', () => {
   const B = boot({ hooks: HOOKS, user: STU }); B.T.setCustom(DOCS); B.T.setLibt('xtra');

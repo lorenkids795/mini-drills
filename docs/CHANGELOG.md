@@ -765,3 +765,9 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - Màn hình: `.subtabs` cuộn ngang (Dashboard 390); `.rmtip` ghim đáy ở 390 (`rmtip`); nút cài đặt Reading không ra ngoài màn (W18); tên bước Reading đứng riêng hàng ở 390; tab Library đủ chữ; header học sinh 390 một hàng (ẩn tên, còn avatar, `#whoName`).
    - Điểm chưa đạt không tô xanh (W19); thanh homework Dashboard đoạn chưa xong sọc nhạt (F17).
    - Test: `tests/redesign-2.test.js` (mới); `tests/ui-pass.test.js` đổi giá trị theo thang mới.
+
+148. **Thiết kế lại đợt 3: Home và Library của học sinh (31/12/2026)** (`APP_VERSION` `2026-12-31d`; không đổi server, rules, dữ liệu). Spec: `docs/specs/2026-12-31-redesign-lat2-3.md`. Kết quả QA: đạt (73/73 file test; 80 ảnh và 9 trạng thái Home trên Chrome headless, 0 lỗi, 0 tràn ngang; chưa thử máy thật).
+   - Home: một nút chính theo luật chọn bài kế (`nextStep`); Home không còn sách và tab Library. Trạng thái trống, tải và lỗi dùng `stateHTML`; streak đang tải hiện "–".
+   - Library là mục riêng trên menu (biến `LIBV`, `TAB` giữ nguyên `library`/`books`); nút quay lại đưa về đúng nơi đã mở bài (`crumbs`, `onHome`).
+   - Learning Materials ẩn với học sinh khi không có bài mở được (`lmOn`, `libTabsHTML`, `lmVisible`); tester và nhân viên vẫn thấy. Lưu ý: `lmSkillLocked` đang khóa cả 4 kỹ năng, nên bài đã xuất bản cũng chưa hiện với học sinh thường.
+   - Test: `tests/redesign-3.test.js` (mới).

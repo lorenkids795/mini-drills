@@ -38,7 +38,7 @@ Hàm thêm ở đợt 122 (xem CHANGELOG 122):
 | Sample data | 2123 | mulberry, makeSample | | |
 | Attempts and progress | 2142 | attemptsOf, doneMap, prog, partLabel, doneLabel | | |
 | Assignments (dữ liệu) | 2160 | asgExt, normAsg, isExt, asgSummary, safeLink, hwShots, allAsgs, hwDone, asgSib, **asgState** (→ `MDHW.asgEval`) | DEMO_ASG | |
-| Library views + Home homework | 2215 | crumbs, homeworkHTML, hwCardHTML, extHwHTML, hwShotUpload, passesOf, passFor, effDue, actionsHTML, usePass, imDone | HWTODO, HWX, HWUP, PASS | nav, hw-xopen, hw-shot, imdone, needtime, pass-use/ask/cancel |
+| Library views + Home homework | 2215 | crumbs, onHome, nextStep (CTA Home, 148), LIBV (Home/Library, 148), homeworkHTML, hwCardHTML, extHwHTML, hwShotUpload, passesOf, passFor, effDue, actionsHTML, usePass, imDone | HWTODO, HWX, HWUP, PASS | nav, hw-xopen, hw-shot, imdone, needtime, pass-use/ask/cancel |
 | Recent results + icon kỹ năng | 2360 | passPct, rsInfo, rsCell, recentHTML, skIco, lpvHTML, libTestHTML | PASS_PCT, SKC, SKSVG, ICO_* | fb-open, ex-edit, ex-del, lx |
 | Learning Materials (cây) | 2460 | lmTester, lmSkillLocked, lmDemoOk, lmVisible, libTabsHTML, xLibHTML, lmHTML, lmCrumbHTML, lmLessonHTML | LMO, LIBT | lib-tab, lm-back, lm-open, lm-tg |
 | LM Unit 2 | 2518 | luCtx, luLayout, luLearn, luControlled, luGuided, luIndependent, luReview, luUnlocked, luAutoFill, lmPrecheck, luHTML, **luAct** | LU, LU_SNAP, LU_AFD | lu-* (~40) |
