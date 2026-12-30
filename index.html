@@ -758,6 +758,7 @@ button.lsstep{background:none;font:inherit;font-size:var(--fs-sm);cursor:pointer
 h4.tk{font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 0 6px}
 .banner.lockmsg{background:var(--hl-soft)}
 .banner.lockmsg.bad{background:var(--bad-bg);color:var(--bad)}
+#wWarn{margin:0 0 var(--sp-2)}#wWarn:empty{margin:0}
 body.locked #who,body.locked .crumbs{visibility:hidden}
 .hwcard .tsub{color:var(--muted);font-size:var(--fs-sm)}
 .prow{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
@@ -2528,7 +2529,7 @@ function makeSample(){
    assignments do not each read every attempt again */
 var DC=null;
 function attemptsOf(email){var me=nEm(email),a=DC?(DC.m[me]||[]).slice():realAttempts().filter(function(x){return nEm(x.email)===me});if(isDemoStudent(email))a=a.concat(sampleData.filter(function(x){return x.email===email}));return a}
-function doneMap(email,since,until){var m={};attemptsOf(email).filter(received).forEach(function(a){if(since&&a.ts<since)return;if(until&&a.ts>until)return;var o=m[a.ex]||(m[a.ex]={best:0,total:a.total,n:0,band:null});o.best=Math.max(o.best,a.score);o.total=a.total;o.n++;var g=gradeOf(a);if(g)o.band=g.overall});return m}
+function doneMap(email,since,until){var m={};attemptsOf(email).filter(received).forEach(function(a){if(since&&a.ts<since)return;if(until&&a.ts>until)return;var o=m[a.ex]||(m[a.ex]={best:0,total:a.total,n:0,band:null});o.best=Math.max(o.best,a.score);o.total=a.total;o.n++;var g=gradeOf(a);if(g&&g.overall!=null&&g.overall!=='')o.band=g.overall});return m}
 function prog(ids,dm){var d=ids.filter(function(i){return dm[i]}).length;return {d:d,t:ids.length,p:ids.length?Math.round(d/ids.length*100):0}}
 function allIdsBook(b){var o=[];testsOf(b).forEach(function(t){SKILLS.forEach(function(s){o=o.concat(exIds(b,t,s))})});return o}
 function allIdsTest(b,t){var o=[];SKILLS.forEach(function(s){o=o.concat(exIds(b,t,s))});return o}
@@ -2783,7 +2784,7 @@ var fmtDM=function(ts){var d=new Date(ts);return d.getDate()+' '+MONTHS[d.getMon
 function rsInfo(a){
   // -> {pct:0..100|null, ok:bool, pend:bool, txt:'3/6' | 'Band 6.5' | 'Waiting for grade'}
   if(a.kind==='submission'){
-    var g=gradeOf(a);if(!g||g.overall==null||g.overall==='')return {pct:null,ok:false,pend:true,band:null,txt:'Waiting for grade'};
+    var g=gradeOf(a);if(!g||g.overall==null||g.overall==='')return {pct:null,ok:false,pend:true,band:null,txt:!g?'Waiting for grade':hasFb(g)||g.sticker?'Feedback':'Marked'}; // no score: never counted in an average
     var mx=+g.max||9,b=(+g.overall)/mx*9;
     // Stars (/10, how well taught knowledge was used) is not a band: own label, not in the band average
     if(g.mode==='stars')return {pct:Math.round(+g.overall*10),ok:+g.overall>=7,pend:false,band:null,stars:true,txt:(+g.overall).toFixed(1)+' /10'};
@@ -4625,7 +4626,9 @@ function autoFix(text,ex,how){
   if(how!=='db'||!lastRef){aiSay('Automatic correction needs an internet connection.');return}
   AIR={id:lastRef.id,text:text,ex:ex};aiRun();
 }
-function showWL(msg,bad){var e=$('#wLock');if(e){e.textContent=msg;e.className='banner lockmsg'+(bad?' bad':'')}}
+/* the warning is said twice: in the banner and right above the box the student is typing in (no scroll, no focus change) */
+function showWL(msg,bad){var e=$('#wLock');if(e){e.textContent=msg;e.className='banner lockmsg'+(bad?' bad':'')}var w=$('#wWarn');if(w)w.textContent=msg}
+function wlLeft(n){return 'You left the page ('+n+'/3). The 3rd time deletes your text.'}
 function leaveEvt(){
   if(PV||!WL.on||done||!U||U.role!=='student'||!NAV.ex)return;
   var n=Date.now();if(n-WL.t<1500)return;WL.t=n;WL.n++;
@@ -4633,8 +4636,8 @@ function leaveEvt(){
   if(WL.n>=3){
     WL.n=0;lsSet(key,'0');var t=$('#wText');
     if(t){t.value='';if(!PV)lsSet('md-draft-'+U.email+'-'+NAV.ex,'');updWords()}
-    showWL('You left the page 3 times, so your text was deleted. Start again.',true);
-  }else{lsSet(key,String(WL.n));showWL('You left the page ('+WL.n+'/3). The 3rd time deletes your text.',true)}
+    var gone='You left the page 3 times, so your text was deleted. Start again.';showWL(gone,true);toast(gone,true);
+  }else{lsSet(key,String(WL.n));var left=wlLeft(WL.n);showWL(left,true);toast(left,true)} /* an error toast stays until dismissed, so it is there on return */
 }
 // Student: the newest submission for this exercise (null for teachers, who always get the editor in preview mode)
 // mySubs: every version the student submitted, newest first (Version 1 = the oldest)
@@ -4651,15 +4654,15 @@ function subDate(a){var d=new Date(a.ts||Date.now());return fmtD(a.ts)+'/'+d.get
 function versionsHTML(list,a){
   if(list.length<2)return '';
   return '<div class="wver"><label class="lbl" for="wVer">Version</label><select id="wVer">'+list.map(function(x,i){
-    var g=gradeOf(x),mk=g&&g.overall!=null&&g.overall!=='';
+    var mk=rsInfo(x).txt!=='Waiting for grade';
     return '<option value="'+esc(x.id)+'"'+(x.id===a.id?' selected':'')+'>Version '+(list.length-i)+(i?'':' (latest)')+' · '+subDate(x)+' · '+(mk?esc(rsInfo(x).txt):'not marked yet')+'</option>';
   }).join('')+'</select></div>'+(a.id!==list[0].id?'<p class="banner">You are viewing an older version. Your latest one is Version '+list.length+'.</p>':'');
 }
 function subStatusHTML(a){
   // no "Submitted on …" banner and no "Waiting for your teacher" line (the date is in the Version dropdown); only the mark once there is one
-  var g=gradeOf(a),marked=g&&((g.overall!=null&&g.overall!=='')||g.mode);
+  var g=gradeOf(a),scored=hasScore(g),marked=g&&(scored||g.mode||hasFb(g)||g.sticker);
   if(!marked)return '';
-  return '<p class="subst ok">Marked: <b>'+esc(rsInfo(a).txt)+'</b> · <button class="linkish" data-act="fb-open" data-id="'+esc(a.id)+'" type="button">Open feedback</button></p>'+(g.feedback?'<p class="subfb"><b>Teacher note:</b> '+esc(g.feedback)+'</p>':'')+voiceFbHTML(g);
+  return '<p class="subst ok">'+(scored?'Marked: <b>'+esc(rsInfo(a).txt)+'</b>':'<b>Your teacher left feedback</b>')+' · <button class="linkish" data-act="fb-open" data-id="'+esc(a.id)+'" type="button">Open feedback</button></p>'+(g.feedback?'<p class="subfb"><b>Teacher note:</b> '+esc(g.feedback)+'</p>':'')+voiceFbHTML(g);
 }
 // Review mode: the submitted text (read only) + the saved AI result. The AI is not called again.
 function renderSubmittedWriting(ex,head,ban,a,lk,list){
@@ -4688,7 +4691,7 @@ function renderWriting(ex,head,ban){
   WL.n=lock?(+lsGet('md-wl-'+U.email+'-'+ex.id)||0):0;WL.on=lock;if(lock){setLock(true);$('#crumbs').innerHTML=''}
   var t1=t1On(ex); /* Task 1 with its overview panel already has two columns */
   libHost().innerHTML='<div class="pane single wwide">'+head+ban+(lock?'<p class="banner lockmsg" id="wLock">Stay on this page until you submit. Switching to another app or tab 3 times deletes your text.'+(WL.n?' Left so far: '+WL.n+'/3.':'')+'</p>':'')+(t1?'<div>':'<div class="wsplit"><div class="wtsk">')+writingTask(ex)+(t1?'':'</div><div class="wans">')+
-  (t1?'<div class="t1grid"><div><label class="lbl" for="wText">Your overview</label>':'<label class="lbl" for="wText">Your answer</label>')+'<textarea class="wbox" id="wText" spellcheck="true">'+esc(draft)+'</textarea>'+(t1?'</div>'+t1PanelHTML(ex)+'</div>':'')+(ex.minWords?'<div class="wgoal" aria-hidden="true"><span id="wBar"></span></div>':'')+'<div class="wmeta"><span id="wCount"></span><span id="wDraft">Drafts save automatically on this device.</span></div>'+
+  (t1?'<div class="t1grid"><div><label class="lbl" for="wText">Your overview</label>':'<label class="lbl" for="wText">Your answer</label>')+(lock?'<p class="err" id="wWarn" role="alert">'+(WL.n?wlLeft(WL.n):'')+'</p>':'')+'<textarea class="wbox" id="wText" spellcheck="true">'+esc(draft)+'</textarea>'+(t1?'</div>'+t1PanelHTML(ex)+'</div>':'')+(ex.minWords?'<div class="wgoal" aria-hidden="true"><span id="wBar"></span></div>':'')+'<div class="wmeta"><span id="wCount"></span><span id="wDraft">Drafts save automatically on this device.</span></div>'+
   '<div class="actions"><button class="btn pri" data-act="sub-w" id="submit" type="button">Submit essay</button><span class="saved" id="saveMsg" role="status"></span></div>'+(t1?'</div>':'</div></div>')+'<div id="result"></div></div>';
   updWords();
 }
@@ -5457,9 +5460,16 @@ var isSpk=function(e){return !!(e&&e.skill==='speaking'&&e.kind!=='readaloud')};
 function spInit(g){
   var r=(g&&g.rubric)||{},st=(g&&g.stars)||{},ov=Object.assign({},r.override||{});
   // a grade from the old modal (4 slider scores, no mode): its bands come back as overrides, so nothing is lost
-  if(g&&!g.mode&&g.scores&&g.scores.length===4)SP_CR.forEach(function(c,i){var v=+g.scores[i];if(v>=3&&v<=8&&v%1===0)ov[c[0]]=v});
-  return {mode:g&&g.mode==='stars'?'stars':'rubric',k:'f',t:Object.assign({},r.ticks||{}),o:ov,ch:Object.assign({},st.chips||{}),ss:Object.assign({},st.manual||{}),dirty:false};
+  if(g&&!g.mode&&g.scores&&g.scores.length===4)SP_CR.forEach(function(c,i){if(g.scores[i]!=null&&isFinite(g.scores[i]))ov[c[0]]=+g.scores[i]}); // any saved number, halves too
+  var S={mode:g&&g.mode==='stars'?'stars':'rubric',k:'f',t:Object.assign({},r.ticks||{}),o:ov,ch:Object.assign({},st.chips||{}),ss:Object.assign({},st.manual||{}),dirty:false};
+  if(hasScore(g)){S.old={mode:S.mode,overall:g.overall,scores:g.scores};S.sig=spSig(S)}
+  return S;
 }
+/* the saved score stays number for number until the teacher changes a criterion (or opens the other mode and marks in it) */
+function spSig(S){return JSON.stringify([SP_CR.map(function(c){return spEff(S,c[0])}),S.ch,S.ss])}
+function spKept(S){var o=S.old;if(!o||spSig(S)!==S.sig)return null;
+  if(S.mode!==o.mode&&(S.mode==='stars'?Object.keys(S.ch).length||Object.keys(S.ss).length:SP_CR.some(function(c){return spEff(S,c[0])!=null})))return null;
+  return o}
 // goals of one exercise, shared by the class
 function spGoals(exId){var d=cfgGet('goals_'+slug(exId)),G=SPG[exId]||(d&&d.goals)||{};var o={};SP_CR.forEach(function(c){o[c[0]]=(G[c[0]]||[]).filter(function(x){return x&&x.id&&x.t})});return o}
 function spGoalsSave(exId,G){SPG[exId]=G;if(dbh)dbh.doc('config/goals_'+slug(exId)).set({ex:exId,goals:G}).then(function(){},function(){toast('Could not save the goals to the server. They will be lost if you reload.')})}
@@ -5480,12 +5490,12 @@ function spSvHTML(mode,S,G){
   return SP_CR.map(function(c){var k=c[0],e=spEff(S,k),it=[];SP_BANDS.forEach(function(b){SP_RB[k][b].forEach(function(t,i){if(S.t[k+b+'-'+i])it.push([b,t])})});
     return '<div class="svc"><b>'+esc(c[1])+'</b>'+(e!=null?'<span class="bn">Band '+e+'</span>':'')+(it.length?'<ul>'+it.map(function(x){return '<li><span class="tg">B'+x[0]+'</span>'+esc(x[1])+'</li>'}).join('')+'</ul>':'<div class="s">Nothing ticked yet.</div>')+'</div>'}).join('');
 }
-function spOvHTML(S,G){var o=S.mode==='stars'?spSOverall(S,G):spOverall(S);
-  return '<span class="lab">'+(S.mode==='stars'?'Overall score':'Overall band')+'</span><b class="spbig">'+(o==null?'–':(S.mode==='stars'?o.toFixed(1)+'<small> /10</small>':fmtS(o)))+'</b>'}
+function spOvHTML(S,G){var kept=spKept(S),mode=kept?kept.mode:S.mode,o=kept?+kept.overall:mode==='stars'?spSOverall(S,G):spOverall(S);
+  return '<span class="lab">'+(mode==='stars'?'Overall score':'Overall band')+'</span><b class="spbig">'+(o==null?'–':(mode==='stars'?o.toFixed(1)+'<small> /10</small>':fmtS(o)))+'</b>'}
 function spRubricHTML(S){
   var k=S.k,e=spEff(S,k);
   var tabs='<div class="ctab" role="tablist" aria-label="Criterion">'+SP_CR.map(function(c){var v=spEff(S,c[0]);return '<button type="button" role="tab" data-act="sp-k" data-k="'+c[0]+'" aria-selected="'+(c[0]===k)+'" class="'+(c[0]===k?'on':'')+'"><span>'+c[2]+'</span><b class="'+(v==null?'':'has')+'">'+(v==null?'–':v)+'</b></button>'}).join('')+'</div>';
-  var res='<div class="res"><b class="big2">'+(e==null?'–':e)+'</b><label class="ovs">Override<select data-spov="'+k+'"><option value="">Auto</option>'+SP_BANDS.slice().reverse().map(function(b){return '<option value="'+b+'"'+(S.o[k]===b?' selected':'')+'>Band '+b+'</option>'}).join('')+'</select></label></div>';
+  var res='<div class="res"><b class="big2">'+(e==null?'–':e)+'</b><label class="ovs">Override<select data-spov="'+k+'"><option value="">Auto</option>'+(S.o[k]!=null&&SP_BANDS.indexOf(S.o[k])<0?'<option value="'+esc(S.o[k])+'" selected>Band '+esc(S.o[k])+'</option>':'')+SP_BANDS.slice().reverse().map(function(b){return '<option value="'+b+'"'+(S.o[k]===b?' selected':'')+'>Band '+b+'</option>'}).join('')+'</select></label></div>';
   var rows=SP_BANDS.map(function(b){var arr=SP_RB[k][b],n=spCnt(S,k,b);return arr.map(function(t,i){var d=k+b+'-'+i;
     return '<tr class="'+(i?'':'g ')+(e===b?'cur':'')+'">'+(i?'':'<td class="bc" rowspan="'+arr.length+'"><b>'+b+'</b><small>'+n+'/'+arr.length+'</small></td>')+'<td><label for="sptk_'+d+'">'+esc(t)+'</label></td><td><input type="checkbox" id="sptk_'+d+'" data-sptk="'+d+'"'+(S.t[d]?' checked':'')+'></td></tr>'}).join('')}).join('');
   return tabs+res+'<div class="rtw"><table class="sprt"><thead><tr><th>Band</th><th>Descriptor</th><th><span class="sr">Tick</span></th></tr></thead><tbody>'+rows+'</tbody></table></div>';
@@ -5542,6 +5552,9 @@ function spGrade(a){
   var ov=S.mode==='stars'?so:rb,src=S.mode==='stars'?sc:bands;
   if(ov!=null){g.overall=ov;g.scores=SP_CR.map(function(c){return src[c[0]]})}
   if(S.mode==='stars')g.max=10;
+  var k=spKept(S);
+  if(k){g.mode=k.mode;g.overall=k.overall;if(k.scores)g.scores=k.scores.slice();else delete g.scores;
+    if(k.mode==='stars')g.max=10;else{delete g.max;g.rubric.overall=k.overall}}
   return JSON.parse(JSON.stringify(g)); // no undefined / null-only keys for Firestore
 }
 /* ---------- Writing marking (Module L): comments on phrases / sentences (TA or TR, and CC) ----------
@@ -5610,6 +5623,25 @@ document.addEventListener('keydown',function(e){if(!MK.wc||e.key!=='Enter'||!e.t
 document.addEventListener('focusin',function(e){var id=e.target&&e.target.dataset&&e.target.dataset.wcm;if(id&&MK.wc&&MK.wc.act!==+id){MK.wc.act=+id;$$('#wcAns mark.wch').forEach(function(m){m.classList.toggle('act',+m.dataset.wc===+id)});$$('#wcCards .wccd').forEach(function(c){c.classList.toggle('act',+c.dataset.wcc===+id)})}});
 document.addEventListener('input',function(e){if(!MK.wc||!e.target||!e.target.dataset)return;var id=e.target.dataset.wcm;
   if(id){MK.wc.A.forEach(function(x){if(x.id===+id)x.c=e.target.value});MK.wc.dirty=true}else if(e.target.id==='wcOv'){MK.wc.ov=e.target.value;MK.wc.dirty=true}});
+/* no default band: a slider counts only once the teacher chose it (moved, tapped or pressed a key on it), or it was saved before.
+   A grade may have no overall / scores at all (note, sticker, voice, marked words only). */
+function hasScore(g){return !!(g&&g.overall!=null&&g.overall!=='')}
+function rubHTML(c,i,g,mx,st){var has=!!(g&&g.scores&&g.scores[i]!=null),v=has?g.scores[i]:6;
+  return '<div class="rub"><label for="rb'+i+'">'+esc(c)+'</label><span class="mono" data-cv="'+i+'">'+(has?fmtS(v):'–')+'</span><input type="range" id="rb'+i+'" data-crit="'+i+'" min="0" max="'+mx+'" step="'+st+'" value="'+v+'"'+(has?'':' data-unset="1" aria-valuetext="Not chosen"')+'></div>'}
+function critUnset(x){return x.getAttribute('data-unset')!=null}
+function bandPick(t){
+  if(!t||!t.dataset||t.dataset.crit===undefined||!critUnset(t))return;
+  t.removeAttribute('data-unset');t.removeAttribute('aria-valuetext');MK.wgt=true;MK.dirty=true;updBand();
+}
+/* the thumb already stands on 6: a tap or a key on the bar chooses that value too (Tab only passes by) */
+document.addEventListener('click',function(e){bandPick(e.target)});
+/* a tap right on the thumb gives no click and no input, only pointerdown + pointerup (a scroll ends in pointercancel). The press must start on the bar. */
+var BANDDOWN=null;
+document.addEventListener('pointerdown',function(e){BANDDOWN=e.target});
+document.addEventListener('pointerup',function(e){if(e.target===BANDDOWN)bandPick(e.target);BANDDOWN=null});
+/* the criterion name must not click its bar (that would choose 6 by accident) */
+document.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.target.closest('.rub>label'))e.preventDefault()});
+document.addEventListener('keydown',function(e){if(/^(Arrow|Home|End|PageUp|PageDown|Enter| )/.test(e.key||''))bandPick(e.target)});
 function wModalHTML(a){
   var e=exOf(a.ex),g=gradeOf(a),W=MK.wc||(MK.wc=wcInit(a)),t1=wcTag('ta'),cr=CRIT.writing,ai=aiOf(a)?aiItems(a.ai):fixItems(a.fixes);
   var L='<section class="sec"><span class="lab">Task</span>'+writingTask(e)+'</section>'+
@@ -5619,8 +5651,8 @@ function wModalHTML(a){
   var R='<section class="sec"><span class="lab">Comments (optional)</span><div id="wcSum">'+wcSumHTML()+'</div><div class="wccs" id="wcCards">'+wcCardsHTML()+'</div></section>'+
     '<section class="sec"><label class="lab" for="wcOv">Overall comment (optional)</label><textarea class="wcov" id="wcOv" placeholder="Overall feedback for the student…">'+esc(W.ov)+'</textarea><p class="s" style="margin:6px 0 0">Comments are saved for teachers. Students do not see them yet.</p></section>'+
     '<details class="sec wcgrade"'+(g?' open':'')+'><summary>Band and feedback for the student (optional)</summary>'+
-      cr.map(function(c,i){var v=(g&&g.scores&&g.scores[i]!=null)?g.scores[i]:6;return '<div class="rub"><label for="rb'+i+'">'+esc(c)+'</label><span class="mono" data-cv="'+i+'">'+fmtS(v)+'</span><input type="range" id="rb'+i+'" data-crit="'+i+'" min="0" max="9" step="1" value="'+v+'"></div>'}).join('')+
-      '<div class="rub"><span>Overall band</span><span class="band" id="mkOverall">'+(g&&g.overall!=null?fmtS(g.overall):6)+'</span></div>'+
+      cr.map(function(c,i){return rubHTML(c,i,g,9,1)}).join('')+
+      '<div class="rub"><span>Overall band</span><span class="band" id="mkOverall">'+(hasScore(g)?fmtS(g.overall):'–')+'</span></div>'+
       '<label class="lbl" for="mkFb">Written note (students see it)</label><textarea class="wbox" id="mkFb" style="min-height:70px">'+esc(g?g.feedback||'':'')+'</textarea>'+
       '<div class="stkrow"><div class="stk" id="stkBox" tabindex="0" role="button" aria-label="Paste a sticker image"></div><div class="stkbtn"><span class="lbl" style="margin:0">Sticker</span><button class="btn sm" data-act="stk-file" type="button">Choose image</button><button class="btn sm" data-act="stk-clear" type="button">Remove</button><input type="file" id="stkFile" accept="image/*" hidden></div></div>'+
       '<span class="lbl">Voice feedback</span>'+recorderHTML('fb_'+a.id,{max:180,kind:'feedback',saved:g&&g.voice,mini:true})+
@@ -5649,8 +5681,8 @@ function modalHTML(a){
   if(ms!=null)h+='<h4 class="tk">'+(rd?'Mark mistakes on the passage':'Student answer · tap a word to mark')+'</h4>'+legendHTML(e)+'<div class="mkpass'+(rd?'':' essay')+'" id="mkText">'+wordsHTML(ms,MK.marks,true)+'</div><p class="saved" id="mkCnt" style="margin:6px 0 8px">'+markCnt()+(rd?'':' · '+(a.words||wordCount(a.text))+' words')+'</p>';
   if(!rd&&e.skill==='writing'&&(aiOf(a)||(a.fixes&&a.fixes.length)))h+='<h4 class="tk">Auto corrections</h4>'+correctionsHTML(a.text||'',aiOf(a)?aiItems(a.ai):fixItems(a.fixes),true);
   h+='<p class="banner" style="margin-top:6px">Marking is optional. If you skip it, this still counts as done.</p>';
-  h+=cr.map(function(c,i){var v=(g&&g.scores&&g.scores[i]!=null)?g.scores[i]:6;return '<div class="rub"><label for="rb'+i+'">'+esc(c)+'</label><span class="mono" data-cv="'+i+'">'+fmtS(v)+'</span><input type="range" id="rb'+i+'" data-crit="'+i+'" min="0" max="'+mx+'" step="'+st+'" value="'+v+'"></div>'}).join('');
-  h+='<div class="rub"><span>Overall '+(rd?'(out of 10)':'band')+'</span><span class="band" id="mkOverall">'+(g?fmtS(g.overall):6)+'</span></div>';
+  h+=cr.map(function(c,i){return rubHTML(c,i,g,mx,st)}).join('');
+  h+='<div class="rub"><span>Overall '+(rd?'(out of 10)':'band')+'</span><span class="band" id="mkOverall">'+(hasScore(g)?fmtS(g.overall):'–')+'</span></div>';
   h+='<div class="stkrow"><div class="stk" id="stkBox" tabindex="0" role="button" aria-label="Paste a sticker image"></div><div class="stkbtn"><span class="lbl" style="margin:0">Sticker</span><button class="btn sm" data-act="stk-file" type="button">Choose image</button><button class="btn sm" data-act="stk-clear" type="button">Remove</button><input type="file" id="stkFile" accept="image/*" hidden></div></div>';
   h+='<h4 class="tk">Voice feedback (optional)</h4>'+recorderHTML('fb_'+a.id,{max:180,kind:'feedback',saved:g&&g.voice})+
     '<details class="vocalt"'+(MK.link?' open':'')+'><summary>Or paste a Vocaroo link</summary><input class="linkin" id="mkLink" aria-label="Vocaroo link" placeholder="https://vocaroo.com/..." autocomplete="off" inputmode="url" value="'+esc(MK.link||'')+'"><div id="mkLinkPrev">'+(VOCRE.test(MK.link||'')?vocEmbed(MK.link):'')+'</div></details>';
@@ -5700,20 +5732,27 @@ function stickerFrom(file){
 }
 function updBand(){
   var a=curSub(),e=a&&exOf(a.ex),r=$$('#v-mark [data-crit]'),sum=0;
-  r.forEach(function(x){sum+=+x.value;var c=$('#v-mark [data-cv="'+x.dataset.crit+'"]');if(c)c.textContent=fmtS(x.value)});
-  var o=$('#mkOverall');if(o&&r.length)o.textContent=fmtS(roundFor(sum/r.length,e));
+  var unset=0;
+  r.forEach(function(x){var u=critUnset(x);if(u)unset++;sum+=+x.value;var c=$('#v-mark [data-cv="'+x.dataset.crit+'"]');if(c)c.textContent=u?'–':fmtS(x.value)});
+  var o=$('#mkOverall');if(o&&r.length)o.textContent=unset?'–':fmtS(roundFor(sum/r.length,e));
 }
 // the database refused the grade: keep the box, its text and the unsaved mark
 function gradeFail(a){var c=curSub(),m=$('#mkMsg');if(m&&c&&c.id===a.id)m.textContent='Could not save. Try again.';else toast('Could not save the grade. Open the submission and try again.',true)}
 function saveGrade(){
   var a=curSub();if(!a)return;var e=exOf(a.ex),msg=$('#mkMsg'),link=($('#mkLink').value||'').trim();
   if(link&&!VOCRE.test(link)){if(msg)msg.textContent='The link must be a Vocaroo link, for example https://vocaroo.com/abc123.';return}
-  var sp=isSpk(e),sc=sp?[]:$$('#v-mark [data-crit]').map(function(x){return +x.value}),ov=sp?null:roundFor(sc.reduce(function(s,v){return s+v},0)/sc.length,e);
+  var sp=isSpk(e),X=sp?[]:$$('#v-mark [data-crit]'),miss=X.filter(critUnset),scored=X.length>0&&!miss.length;
+  if(miss.length&&miss.length<X.length){var cr=e.skill==='writing'?CRIT.writing:CRIT[critKey(e)];if(msg)msg.textContent='Not saved. Choose all the bands or none. Still missing: '+miss.map(function(x){return cr[+x.dataset.crit]}).join(', ')+'.';return}
   var fr=REC['fb_'+a.id];
   if(fr&&(fr.st==='rec'||fr.st==='done'||fr.st==='up'||fr.st==='err')){if(msg)msg.textContent='Voice feedback: press "Use this recording" first (or Re-record to remove it).';return}
-  var g=sp?Object.assign(spGrade(a),{feedback:$('#mkFb').value.trim(),sticker:MK.sticker||'',link:link,by:U.name,ts:Date.now()}):{scores:sc,overall:ov,feedback:$('#mkFb').value.trim(),sticker:MK.sticker||'',link:link,marks:Object.assign({},MK.marks||{}),by:U.name,ts:Date.now()};
+  var g=sp?Object.assign(spGrade(a),{feedback:$('#mkFb').value.trim(),sticker:MK.sticker||'',link:link,by:U.name,ts:Date.now()}):{feedback:$('#mkFb').value.trim(),sticker:MK.sticker||'',link:link,marks:Object.assign({},MK.marks||{}),by:U.name,ts:Date.now()};
   g.voice=fr&&fr.st==='saved'?{id:fr.saved.id,url:fr.saved.url,dur:fr.saved.dur||0,type:fr.saved.type||''}:null; // teacher's recorded feedback
-  if(e.kind==='readaloud')g.max=10;
+  if(!sp){var old=gradeOf(a);
+    if(scored){g.scores=X.map(function(x){return +x.value});g.overall=roundFor(g.scores.reduce(function(s,v){return s+v},0)/X.length,e)}
+    if(!MK.wgt&&hasScore(old)){g.overall=old.overall;if(old.scores)g.scores=old.scores} /* sliders untouched: the saved score stays as it was */
+  }
+  if(e.kind==='readaloud'&&hasScore(g))g.max=10;
+  var savedSay=function(){return hasScore(g)?'Saved. The student sees '+gLabel(g)+'.':hasFb(g)||g.sticker?'Saved. No band: the student sees your feedback.':'Saved as marked, with no band or note.'};
   var snap=function(){var v=function(id){var x=$('#'+id);return x?x.value:''},r=REC['fb_'+a.id],S=MK.sp,w=MK.wc;
     return JSON.stringify([v('mkFb'),v('mkLink'),$$('#v-mark [data-crit]').map(function(x){return x.value}),MK.sticker,MK.marks,S&&[S.mode,S.t,S.o,S.ch,S.ss],w&&[w.A,w.ov],r&&[r.st,r.saved&&r.saved.id]])},sent=snap();
   /* typed while "Saving…": the box is not redrawn and stays unsaved */
@@ -5722,14 +5761,14 @@ function saveGrade(){
     var W=MK.wc,ann=wcSorted().map(function(x){return {id:x.id,start:x.s,end:x.e,type:x.t,comment:x.c||'',quote:x.q}}),upd={annotations:ann,overallComment:W.ov||''};
     var keepG=!!gradeOf(a)||!!MK.wgt||!!(g.feedback||g.sticker||g.link||g.voice); // no band is given just because comments were saved
     if(keepG)upd.grade=g;
-    var finW=function(){a.annotations=ann;a.overallComment=upd.overallComment;if(MK.open&&MK.sel!==a.id){W.dirty=false;toast('Saved.');return}if(MK.open&&more())return;W.dirty=false;MK.dirty=false;MK.saved=a.id;MK.wgt=false;renderMark();var m=$('#mkMsg');if(m)m.textContent=keepG?'Saved. The student sees '+gLabel(g)+'.':'Comments saved.'};
+    var finW=function(){a.annotations=ann;a.overallComment=upd.overallComment;if(MK.open&&MK.sel!==a.id){W.dirty=false;toast('Saved.');return}if(MK.open&&more())return;W.dirty=false;MK.dirty=false;MK.saved=a.id;MK.wgt=false;renderMark();var m=$('#mkMsg');if(m)m.textContent=keepG?savedSay():'Comments saved.'};
     var locW=function(){if(keepG)gradesLocal[a.id]=g;finW()};
     if(a.sample||String(a.id).indexOf('local-')===0||(!dbh&&!DBON))locW();else if(!dbh)gradeFail(a);else{if(msg)msg.textContent='Saving…';dbh.doc('attempts/'+a.id).update(upd).then(finW,function(){gradeFail(a)})}
     return;
   }
   var fin=function(){if(MK.open&&MK.sel!==a.id){toast('Saved.');return} /* another box is open now: leave it alone */
     if(MK.open&&more())return;
-    if(MK.sp)MK.sp.dirty=false;MK.dirty=false;MK.saved=a.id;renderMark();var m=$('#mkMsg');if(m)m.textContent='Saved. The student sees '+gLabel(g)+'.'};
+    if(MK.sp)MK.sp.dirty=false;MK.dirty=false;MK.saved=a.id;renderMark();var m=$('#mkMsg');if(m)m.textContent=savedSay()};
   var loc=function(){gradesLocal[a.id]=g;fin()};
   if(a.sample||String(a.id).indexOf('local-')===0||(!dbh&&!DBON))loc();else if(!dbh)gradeFail(a);else{if(msg)msg.textContent='Saving…';dbh.doc('attempts/'+a.id).update({grade:g}).then(fin,function(){gradeFail(a)})}
 }
@@ -6604,7 +6643,7 @@ function uiDraw(){var r=UIR;
   r.innerHTML='<div class="modal uidlg" data-act="ui-cancel"><div class="mbox" data-act="ui-box" role="alertdialog" aria-modal="true" aria-labelledby="uiDT"'+(o.text?' aria-describedby="uiDD"':'')+'><h3 id="uiDT">'+esc(o.title)+'</h3>'+(o.text?'<p id="uiDD" class="uidtx">'+esc(o.text)+'</p>':'')+
     '<p class="err" id="uiErr" aria-live="polite"></p><div class="actions uidact"><button class="btn" type="button" data-act="ui-cancel">'+esc(o.cancel||'Cancel')+'</button><button class="btn '+(o.danger?'bad':'pri')+(hd?' hold':'')+'" type="button" data-act="ui-ok"'+holdAttr(hd)+'>'+esc(hd?holdLbl(o.ok||'Confirm'):o.ok||'OK')+'</button></div></div></div>';
   var f=r.querySelector&&r.querySelector(o.danger?'.uidact [data-act="ui-cancel"]':'[data-act="ui-ok"]');if(f&&f.focus)try{f.focus()}catch(x){}}
-function uiClose(){var b=UIA&&UIA.back;UIA=null;uiDraw();if(b&&b.focus)try{b.focus()}catch(x){}}
+function uiClose(){var b=UIA&&(UIA.to&&UIA.to()||UIA.back); /* to() = a better place for the focus than the button that asked */UIA=null;uiDraw();if(b&&b.focus)try{b.focus()}catch(x){}}
 function uiAct(a,t){if(a.indexOf('ui-')!==0)return false;
   if(a==='ui-box')return true;
   if(a==='ui-cancel'){if(UIA&&UIA.onCancel)UIA.onCancel();uiClose();return true}
@@ -7186,7 +7225,7 @@ document.addEventListener('input',function(e){
   if(e.target.id==='aRange'){var a=$('#aud');if(a)a.currentTime=+e.target.value}
   if(e.target.id==='rstQ'){RSTQ=e.target.value;rstDraw()}
   if(e.target.id==='adQ'){AD.q=e.target.value;adListDraw()}
-  if(e.target.dataset&&e.target.dataset.crit!==undefined){MK.wgt=true;updBand()}
+  if(e.target.dataset&&e.target.dataset.crit!==undefined){bandPick(e.target);MK.wgt=true;updBand()}
   if(e.target.id==='fDd'){var nmI=$('#fNm'),dp=e.target.value.split('-');if(nmI&&dp.length===3)nmI.placeholder=asgName({due:new Date(+dp[0],+dp[1]-1,+dp[2]).getTime()})}
   if(e.target.id==='csColor'||e.target.id==='csName'){var pc=$('#csPrev');if(pc){var cc=$('#csColor').value;pc.querySelector('.covl').style.background=cc;pc.querySelector('.cn').textContent=$('#csName').value}}
   if(e.target.id==='spLink'){var pv=$('#spPrev');if(pv)pv.innerHTML=vocEmbed(e.target.value);spSync()}
@@ -8512,7 +8551,7 @@ function xSave(){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-31a'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-31b'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;
@@ -8826,10 +8865,28 @@ function renderLesson(ex,head,ban){
   LS={ex:ex,L:L,st:0,chk:[0,0,0,0,0],ans:{},res:{},hl:{},ord:o,bank:lsShuf(L.stage_4_summary.summary_answers.length).map(function(k){return L.stage_4_summary.summary_answers[k]}),head:head,ban:ban,student:!!PV||!!(U&&U.role==='student'),teacher:!PV&&!!(U&&U.role==='teacher'),final:'',fail:-1};
   lsDraw();
 }
-function lsCheck(){
-  var st=LS.st;
+function lsRead(){
   $$('#lsBody input[type=radio]:checked').forEach(function(i){LS.ans[i.name]=+i.value});
   $$('#lsBody input.gap').forEach(function(i){LS.ans[i.dataset.id]=i.value});
+}
+/* not answered: no option chosen, an empty gap, a highlight question with no word selected */
+function lsBlank(id){
+  if(id.charAt(0)==='p'){var h=LS.hl[parseInt(id.slice(1),10)]||{};return !Object.keys(h).some(function(k){return h[k]})}
+  var v=LS.ans[id];return v==null||v===-1||String(v).trim()===''
+}
+function lsBlankEl(id){
+  if(id.charAt(0)==='p')return $('#lsBody .lshw[data-i="'+parseInt(id.slice(1),10)+'"]');
+  return $('#lsBody input.gap[data-id="'+id+'"]')||$('#lsBody input[name="'+id+'"]');
+}
+/* true = the question is open: checking with blanks is confirmed first; Cancel goes to the first blank */
+function lsGate(t){
+  if(PV)return false; // preview: author shortcut
+  lsRead();var B=lsIds(LS.st).filter(lsBlank),n=B.length;
+  return !!n&&uiGate(t,{title:'Check with '+n+' blank answer'+(n>1?'s':'')+'?',text:'Blank answers are marked wrong.',ok:'Check answers',cancel:'Keep answering',to:function(){return lsBlankEl(B[0])}});
+}
+function lsCheck(){
+  var st=LS.st;
+  lsRead();
   lsIds(st).forEach(function(id){LS.res[id]=!!lsGrade(id)});
   var ids=lsIds(st),sc=ids.filter(function(x){return LS.res[x]}).length;
   var say='Stage '+(st+1)+': '+sc+' of '+ids.length+' correct.',next=function(){uiFocus($('.ls>.actions [data-act="ls-next"],.ls>.actions [data-act="ls-retry"]'))};
@@ -8877,7 +8934,7 @@ DFILL.ls=function(g,wr){
 function lsAct(a,t){
   if(!LS)return true;
   if(a==='ls-hw'){var i=+t.dataset.i,w=+t.dataset.w;if(LS.chk[1]||LS.fail===1)return true;LS.hl[i]=LS.hl[i]||{};LS.hl[i][w]=!LS.hl[i][w];t.classList.toggle('on',!!LS.hl[i][w]);return true}
-  if(a==='ls-check'){lsCheck();return true}
+  if(a==='ls-check'){if(!lsGate(t))lsCheck();return true}
   if(a==='ls-goto'){if(PV){LS.st=Math.max(0,Math.min(4,+t.dataset.i||0));LS.fail=-1;lsDraw();pvTop()}return true}
   if(a==='ls-retry'){lsIds(LS.st).forEach(function(id){delete LS.ans[id];delete LS.res[id]});LS.fail=-1;lsDraw();pvTop();return true}
   if(a==='ls-next'){LS.st++;lsDraw();pvTop();return true}

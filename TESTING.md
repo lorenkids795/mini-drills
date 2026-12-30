@@ -915,3 +915,10 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 - [ ] Lưu từ (popup, Daily, AI, Save all kể cả đã lưu một phần): tim đầy, "Saved ✓" đúng.
 - [ ] Admin/Classes: ô tìm nở khi gõ (≥641px), menu mọc từ nút; thanh chấm điểm có bong bóng; nút đăng nhập hút chuột nhẹ.
 - [ ] Bật reduced motion: giữ nút vẫn đậm dần đúng thời gian, hiệu ứng khác tắt. Mạng chậm: khung chờ, tab đứng yên khi dữ liệu về.
+
+## Thiết kế lại đợt 1 — app 2026-12-31b (đã thử trên Chrome giả lập, chưa thử máy thật)
+- [ ] Writing bài về nhà: rời trang 1, 2 lần thấy cảnh báo 1/3, 2/3 ngay trên ô viết, con trỏ giữ chỗ; lần 3 xóa bài và nháp.
+- [ ] Listening lesson bỏ trống rồi Check answers: hỏi trước; "Keep answering" đưa về ô trống đầu; giữ nút thì chấm một lần; làm đủ thì không hỏi.
+- [ ] Chấm bài mới: bốn thanh hiện "–"; chỉ ghi chú thì học sinh không thấy điểm; chọn thiếu thanh thì không lưu.
+- [ ] Điện thoại thật: chạm đúng vạch 6 chọn được band 6; bấm vào tên tiêu chí không tự chọn điểm; cuộn qua thanh không chọn.
+- [ ] Mở bài đã chấm cũ (6.5, Speaking cũ), chỉ sửa ghi chú rồi lưu: điểm giữ nguyên; điểm trung bình không tính bài không điểm.
