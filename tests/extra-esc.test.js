@@ -8,6 +8,8 @@ function t(name, fn) { try { fn(); console.log('PASS ' + name); } catch (e) { fa
 
 const HOOKS = 'xLibHTML:xLibHTML,treeHTML:treeHTML,renderXSlot:renderXSlot,crumbs:crumbs,locOf:locOf,xKey:xKey,get CP(){return CP},setAS:function(p){AS.pk=p},setNav:function(n){NAV=n},setLibx:function(x){LIBX=x},' +
   'exFromDoc:exFromDoc,gapInput:gapInput,wordsHTML:wordsHTML,rubHTML:rubHTML,gLabel:gLabel,actionsHTML:actionsHTML,' +
+  'spEff:spEff,spSEff:spSEff,spSvHTML:spSvHTML,spRubricHTML:spRubricHTML,spInit:spInit,' +
+  'renderDash:renderDash,setAtt:function(a){attemptDocs=a},setRoster:function(r){rosterDocs=r},' +
   'setCustom:function(d){localCustom=d;rebuildCustom()}';
 const NAME = 'A & B "c" \'d\' <em>e</em>', SHOWN = 'A &amp; B &quot;c&quot; &#39;d&#39; &lt;em&gt;e&lt;/em&gt;', MARK = 'k_a"b\'<em>';
 const doc = (id, testId, cat) => ({ id, bookId: 'xtra', testId, cat, part: 1, skill: 'reading', title: 'Title ' + id, material: 'x', qs: [] });
@@ -58,6 +60,24 @@ t('late pass and turn-in buttons escape the homework id', () => {
 t('a stored word count is always shown as a number', () => {
   const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'index.html'), 'utf8');
   assert.ok(!src.includes('(a.words||') && src.split('(+a.words||wordCount(').length === 4);
+});
+
+t('stored values are shown as text, valid speaking scores read as before', () => {
+  const { B } = screens('teacher'), T = B.T;
+  const bad = T.spInit({ rubric: { override: { f: '<em>' } }, stars: { manual: { f: '<em>' } } }), good = T.spInit({ rubric: { override: { f: 7 } }, stars: { manual: { f: '8' } } });
+  const G = { f: [], l: [], g: [], p: [] };
+  assert.strictEqual(T.spEff(good, 'f'), 7);
+  assert.strictEqual(T.spSEff(good, G, 'f'), 8);
+  assert.strictEqual(T.spSEff(bad, G, 'f'), null);
+  assert.ok(!(T.spSvHTML('stars', bad, G) + T.spSvHTML('rubric', bad, G) + T.spRubricHTML(bad)).includes('<em>'));
+});
+
+t('the dashboard still draws when a stored attempt has no item list', () => {
+  const { B } = screens('teacher'), at = (id, items) => ({ id, email: 'an@x.com', student: 'An', cls: 'A1', course: 'IELTS', ex: 'l1', score: 5, total: 10, items, ts: Date.now() });
+  B.T.setRoster([{ email: 'an@x.com', name: 'An', cls: 'A1', course: 'IELTS', role: 'student' }]);
+  B.T.setAtt([at('a', undefined), at('b', 'x'), at('c', [null]), at('d', [{ i: 'q1', ok: 1 }])]);
+  B.T.renderDash();
+  assert.ok(B.el('v-dash').innerHTML.includes('4 attempts'));
 });
 
 if (failed) { console.log(failed + ' FAILED'); process.exit(1); }

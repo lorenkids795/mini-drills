@@ -5036,7 +5036,7 @@ function dashDraw(){
     var s=stu[x.email]||(stu[x.email]={key:x.email,name:x.student,cls:x.cls,att:[],exs:{},tags:{},sc:0,tot:0,last:0});
     s.att.push(x);s.exs[x.ex]=1;s.sc+=x.score;s.tot+=x.total;s.last=Math.max(s.last,x.ts);
     var bc=byCls[x.cls]||(byCls[x.cls]={sc:0,tot:0,n:0});bc.sc+=x.score;bc.tot+=x.total;bc.n++;
-    x.items.forEach(function(it){var t=tagOf(x.ex,it.i);if(!t)return;tally(tags,t,it.ok);tally(s.tags,t,it.ok);tally(qs,x.ex+'|'+it.i,it.ok)});
+    (Array.isArray(x.items)?x.items:[]).forEach(function(it){if(!it)return;var t=tagOf(x.ex,it.i);if(!t)return;tally(tags,t,it.ok);tally(s.tags,t,it.ok);tally(qs,x.ex+'|'+it.i,it.ok)});
   });
   var S=Object.keys(stu).map(function(k){var s=stu[k];s.pct=s.tot?Math.round(s.sc/s.tot*100):0;return s}).sort(function(a,b){return a.pct-b.pct});
   if(!F.sel||!stu[F.sel])F.sel=S.length?S[0].key:null;
@@ -5598,10 +5598,11 @@ function spGoals(exId){var d=cfgGet('goals_'+slug(exId)),G=SPG[exId]||(d&&d.goal
 function spGoalsSave(exId,G){SPG[exId]=G;if(dbh)dbh.doc('config/goals_'+slug(exId)).set({ex:exId,goals:G}).then(function(){},function(){toast('Could not save the goals to the server. They will be lost if you reload.')})}
 function spCnt(S,k,b){var n=0;SP_RB[k][b].forEach(function(x,i){if(S.t[k+b+'-'+i])n++});return n}
 function spAuto(S,k){var best=null,bs=0;SP_BANDS.slice().reverse().forEach(function(b){var sh=spCnt(S,k,b)/SP_RB[k][b].length;if(sh>0&&sh>=bs){best=b;bs=sh}});return best}
-function spEff(S,k){return S.o[k]!=null?S.o[k]:spAuto(S,k)}
+function spNum(v){return v==null||isNaN(+v)?null:+v} /* stored scores are read as numbers */
+function spEff(S,k){var v=spNum(S.o[k]);return v!=null?v:spAuto(S,k)}
 function spOverall(S){var t=0;for(var i=0;i<4;i++){var e=spEff(S,SP_CR[i][0]);if(e==null)return null;t+=e}return Math.floor(t/4*2)/2}
 function spSAuto(S,G,k){var g=G[k];if(!g.length)return null;var t=0;g.forEach(function(x){t+=+S.ch[x.id]||0});return Math.round(10*t/g.length)}
-function spSEff(S,G,k){return S.ss[k]!=null?S.ss[k]:spSAuto(S,G,k)}
+function spSEff(S,G,k){var v=spNum(S.ss[k]);return v!=null?v:spSAuto(S,G,k)}
 function spSOverall(S,G){var t=0;for(var i=0;i<4;i++){var e=spSEff(S,G,SP_CR[i][0]);if(e==null)return null;t+=e}return Math.round(t/4*10)/10}
 var spStars=function(n){return '★★★★★★★★★★'.slice(0,n)+'☆☆☆☆☆☆☆☆☆☆'.slice(0,10-n)};
 // what the student sees (Marking preview, Open feedback): ticked descriptors with B6/B7 tags, or stars + goals
