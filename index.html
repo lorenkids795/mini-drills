@@ -7294,7 +7294,7 @@ function dlgFocus(x){if(x&&x.focus)try{x.focus({preventScroll:true})}catch(e){x.
 function dlgNote(n){if(!n||n===document.body||n===DLGF[0])return;DLGF.unshift(n);if(DLGF.length>8)DLGF.pop()}
 function dlgBusyTyping(){var a=document.activeElement;if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return true;var s=window.getSelection&&window.getSelection();return !!(s&&!s.isCollapsed)}
 function dlgBack(o){var a=document.activeElement;if(a&&a!==document.body&&a.isConnected!==false)return; /* someone already moved the focus on purpose */
-  var n=o.back;if(!n)return;if(n.isConnected===false){var d=n.dataset||{};n=d.act&&!/["\\]/.test(d.act+(d.id||'')+(d.w||''))?document.querySelector('[data-act="'+d.act+'"]'+(d.id?'[data-id="'+d.id+'"]':'')+(d.w?'[data-w="'+d.w+'"]':'')):null}
+  var n=o.back;if(!n)return;if(n.isConnected===false){var d=n.dataset||{};n=d.act&&!/["\\]/.test(d.act+(d.id||'')+(d.w||'')+(d.email||''))?document.querySelector('[data-act="'+d.act+'"]'+(d.id?'[data-id="'+d.id+'"]':'')+(d.w?'[data-w="'+d.w+'"]':'')+(d.email?'[data-email="'+d.email+'"]':'')):null}
   dlgFocus(n)}
 function dlgSync(){
   var shut=[];
@@ -7578,7 +7578,7 @@ function showTab(t){
   if(t==='books'){LIBV='lib';t='library'}
   if(t==='mark')MK.f=null;
   TAB=t;stopAudio();clearTimer();MK.open=false;recClearAll();if(t!=='create')cpPvClose();
-  if(t!=='admin'){AD.made=null;AD.modal=null;var amr=document.getElementById('adModalRoot');if(amr)amr.innerHTML=''} // leaving Admin closes its confirm box
+  if(t!=='admin'){adForgetPw();AD.modal=null;var amr=document.getElementById('adModalRoot');if(amr)amr.innerHTML=''} // leaving Admin closes its confirm box
   ['login','lib','cards','errors','ranks','wheel','bag','set','prize','xps','dash','asg','mark','roster','create','admin','hwa'].forEach(function(n){$('#v-'+n).hidden=true});
   if(!U){var lv=$('#v-login');lv.hidden=false;lv.setAttribute('data-ready','');if(!DEMO&&lsGet('md-email')&&!window.MD_USER){lv.setAttribute('data-wait','');setTimeout(function(){if(lv.getAttribute('data-wait')==='')lv.setAttribute('data-wait','slow')},10000)}else lv.removeAttribute('data-wait');$('#tabs').hidden=true;$('#who').hidden=true;$('#sbBtn').hidden=true;document.body.classList.remove('nav-on');document.body.classList.add('lg');sbInit();uxStop();UXK='';return}
   $('#v-login').removeAttribute('data-wait');document.body.classList.remove('lg');
@@ -9302,7 +9302,7 @@ function xSave(t){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-31zb'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-31zi'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;
@@ -10739,7 +10739,7 @@ var VCH={rows:null,busy:false,msg:''};
 function adVouchersHTML(){var R=VCH.rows,h='<div class="card xcard"><div class="cardhd"><h3>Voucher check</h3></div><p class="muted">Finds old voucher codes that other users could read.</p>'+
     '<details class="xfold"><summary>What this does</summary><p class="sub">Older Lucky Wheel prizes kept the voucher code inside the student profile, which every signed-in user can read. Check finds them (codes are never shown here). Moving copies the old list to an audit backup first, then keeps the code only where the winner and the admin can read it.</p></details>'+
     '<div class="row"><button type="button" class="btn pri" data-act="ad-vch-prev"'+(VCH.busy?' disabled':'')+'>'+(R?'Check again':'Check profiles')+'</button></div><p class="saved" aria-live="polite">'+esc(VCH.msg||'')+'</p>';
-  if(R){h+=R.length?'<div class="tscr"><table class="dtbl"><thead><tr><th>Student</th><th>Codes in profile</th><th></th></tr></thead><tbody>'+R.map(function(r,i){return '<tr><td>'+esc(r.email||r.id)+'</td><td class="mono">'+r.items+'</td><td><button type="button" class="btn sm" data-act="ad-vch-move" data-i="'+i+'"'+(VCH.busy?' disabled':'')+'>Move codes</button></td></tr>'}).join('')+'</tbody></table></div>':'<p>No profile holds a voucher code. Nothing to move.</p>'}
+  if(R){h+=R.length?'<div class="tscr"><table class="dtbl"><thead><tr><th>Student</th><th>Codes in profile</th><th></th></tr></thead><tbody>'+R.map(function(r,i){return '<tr><td>'+esc(r.email||r.id)+'</td><td class="mono">'+(+r.items||0)+'</td><td><button type="button" class="btn sm" data-act="ad-vch-move" data-i="'+i+'"'+(VCH.busy?' disabled':'')+'>Move codes</button></td></tr>'}).join('')+'</tbody></table></div>':'<p>No profile holds a voucher code. Nothing to move.</p>'}
   return h+'</div>'}
 var RDC={rows:null,ts:0};
 function smpInventory(){var AS=asgDocs.concat(localAsg).map(normAsg),AT=realAttempts();
@@ -10814,9 +10814,11 @@ function renderAdmin(){
   if(rs){rs.hidden=!ron;if(ron)renderRoster()}
 }
 /* the password just set for a new account: shown until it is closed or the page is left; kept in memory only */
-function adMade(email,pw){if(U&&U.adm)AD.made={sub:AD.sub,email:email,pw:pw}}
+function adMade(email,pw){if(U&&U.adm&&TAB==='admin')AD.made={sub:AD.sub,email:email,pw:pw}}
+/* leaving Admin: the passwords shown once go from the state and from the page (only their own boxes, the forms are not touched) */
+function adForgetPw(){AD.made=null;if(STGS)STGS.acc=null;['adMade','stgAcc'].forEach(function(id){var b=document.getElementById(id);if(b){b.innerHTML='';b.className=''}})}
 function adMadeHTML(){var m=AD.made;if(!m)return '';if(m.sub!==AD.sub){AD.made=null;return ''}
-  return '<div class="banner admade" role="status"><span>New account: <b>'+esc(m.email)+'</b></span><input id="adMadePw" class="mono" readonly aria-label="Password of the new account" value="'+esc(m.pw)+'"><button class="btn sm" type="button" data-act="ad-copy" data-for="adMadePw">Copy</button><button class="iconbtn" type="button" data-act="ad-made-x" aria-label="Hide the new password">×</button></div>'}
+  return '<div class="banner admade" id="adMade" role="status"><span>New account: <b>'+esc(m.email)+'</b></span><input id="adMadePw" class="mono" readonly aria-label="Password of the new account" value="'+esc(m.pw)+'"><button class="btn sm" type="button" data-act="ad-copy" data-for="adMadePw">Copy</button><button class="iconbtn" type="button" data-act="ad-made-x" aria-label="Hide the new password">×</button></div>'}
 function adGuideHTML(){
   return '<section class="xcard adm-guide"><div class="cardhd"><h3>Guide</h3></div>'+ADMIN_GUIDE.map(function(s,i){return '<details class="xfold"'+(i===0?' open':'')+'><summary>'+esc(s[0])+'</summary>'+s[1].map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+(s[2]==='tpl'?adTplHTML():'')+'</details>'}).join('')+'</section>';
 }
@@ -10889,7 +10891,7 @@ function adForm(ids){var o={};for(var i=0;i<ids.length;i++){var el=document.getE
 function adOrphansHTML(){var O=AD.orph;
   var h='<p class="sub">Finds results of emails that are no longer students or staff. Preview deletes nothing; data is matched by email, never by name.</p>'+
     '<div class="actions"><button class="btn sm" type="button" data-act="ad-orph-prev">'+(O?'Preview again':'Preview')+'</button></div>';
-  if(O){h+='<p class="saved" role="status">'+O.scanned+' results checked'+(O.truncated?' (only the newest 3000; run again after a clean-up)':'')+' · '+O.orphans.length+' leftover email'+(O.orphans.length===1?'':'s')+'</p>';
+  if(O){h+='<p class="saved" role="status">'+(+O.scanned||0)+' results checked'+(O.truncated?' (only the newest 3000; run again after a clean-up)':'')+' · '+O.orphans.length+' leftover email'+(O.orphans.length===1?'':'s')+'</p>';
     if(O.orphans.length)h+='<div class="scroll"><table><thead><tr><th scope="col">Email</th><th scope="col">Name in results</th><th scope="col">Class</th><th scope="col">Results</th><th scope="col"></th></tr></thead><tbody>'+O.orphans.map(function(o){
         return '<tr><td>'+esc(o.email)+'</td><td>'+esc((o.names||[]).join(', '))+'</td><td>'+esc((o.classes||[]).join(', '))+'</td><td class="mono">'+(o.attempts|0)+'</td><td><button class="btn sm bad" type="button" data-act="ad-orph-del" data-email="'+esc(o.email)+'">Delete data</button></td></tr>'}).join('')+'</tbody></table></div>'}
   return h}
@@ -11250,8 +11252,8 @@ function envDiagHTML(){var e=window.MD_ENV;if(DEMO)return '';if(!e)return '<p cl
   h+=idcHTML();
   h+='<h4>Old 1-day Extensions (Lucky Wheel)</h4><p class="sub">Unused extensions with no server record can no longer be used. Preview shows counts; Retire marks them “No longer valid” (a backup is saved first, nothing is deleted).</p><div class="actions"><button type="button" class="btn" data-act="ad-extl" data-dry="1"'+(EXL.busy?' disabled':'')+'>Preview</button> <button type="button" class="btn" data-act="ad-extl"'+(EXL.busy||!EXL.n?' disabled':'')+'>Retire old extensions</button></div>'+(EXL.msg?'<p class="sub" role="status">'+esc(EXL.msg)+'</p>':'');
   if(!stg)return h;
-  h+='<h4>Staging test data</h4><p class="sub">Made-up accounts and records for testing on this staging site only.</p><div class="actions"><button type="button" class="btn pri" data-act="ad-stg-seed"'+(STGS.busy||!e.ok?' disabled':'')+'>Create staging test data</button> <button type="button" class="btn" data-act="ad-stg-bulk"'+(STGS.busy||!e.ok?' disabled':'')+'>Add 620 attempts (large data)</button></div><h4>QA exercises</h4><p class="sub">Real STAGING/QA exercises (Cam 21 · Test 4) and assignments for the tester (class Test) and STG-A.</p><div class="actions"><button type="button" class="btn" data-act="ad-stg-qa" data-dry="1"'+(STGS.busy||!e.ok?' disabled':'')+'>Preview QA fixture</button> <button type="button" class="btn pri" data-act="ad-stg-qa"'+(STGS.busy||!e.ok?' disabled':'')+'>Create / update QA fixture</button></div>'+(STGS.plan?'<div class="tscr"><table class="dtbl"><thead><tr><th>Record</th><th>Title</th><th>Action</th></tr></thead><tbody>'+STGS.plan.map(function(x){return '<tr><td class="mono">'+esc(x.col+'/'+x.id)+'</td><td>'+esc(x.title||'')+'</td><td>'+esc(x.act)+'</td></tr>'}).join('')+'</tbody></table></div>':'')+'<p class="saved" aria-live="polite">'+esc(STGS.msg)+'</p>';
-  if(STGS.acc)h+='<p class="sub">New passwords are shown only now. Copy them to a safe place; they are not stored anywhere you can read again.</p><div class="tscr"><table class="dtbl"><thead><tr><th>Account</th><th>Role</th><th>Class</th><th>Password</th></tr></thead><tbody>'+STGS.acc.map(function(x){return '<tr><td>'+esc(x.email)+'</td><td>'+esc(x.role)+'</td><td>'+esc(x.cls||'—')+'</td><td class="mono">'+esc(x.password)+'</td></tr>'}).join('')+'</tbody></table></div>';
+  h+='<h4>Staging test data</h4><p class="sub">Made-up accounts and records for testing on this staging site only.</p><div class="actions"><button type="button" class="btn pri" data-act="ad-stg-seed"'+(STGS.busy||!e.ok?' disabled':'')+'>Create staging test data</button> <button type="button" class="btn" data-act="ad-stg-bulk"'+(STGS.busy||!e.ok?' disabled':'')+'>Add 620 attempts (large data)</button></div><h4>QA exercises</h4><p class="sub">Real STAGING/QA exercises (Cam 21 · Test 4) and assignments for the tester (class Test) and STG-A.</p><div class="actions"><button type="button" class="btn" data-act="ad-stg-qa" data-dry="1"'+(STGS.busy||!e.ok?' disabled':'')+'>Preview QA fixture</button> <button type="button" class="btn" data-act="ad-stg-qa"'+(STGS.busy||!e.ok?' disabled':'')+'>Create / update QA fixture</button></div>'+(STGS.plan?'<div class="tscr"><table class="dtbl"><thead><tr><th>Record</th><th>Title</th><th>Action</th></tr></thead><tbody>'+STGS.plan.map(function(x){return '<tr><td class="mono">'+esc(x.col+'/'+x.id)+'</td><td>'+esc(x.title||'')+'</td><td>'+esc(x.act)+'</td></tr>'}).join('')+'</tbody></table></div>':'')+'<p class="saved" aria-live="polite">'+esc(STGS.msg)+'</p>';
+  if(STGS.acc)h+='<div id="stgAcc"><p class="sub">New passwords are shown only now. Copy them to a safe place; they are not stored anywhere you can read again.</p><div class="tscr"><table class="dtbl"><thead><tr><th>Account</th><th>Role</th><th>Class</th><th>Password</th></tr></thead><tbody>'+STGS.acc.map(function(x){return '<tr><td>'+esc(x.email)+'</td><td>'+esc(x.role)+'</td><td>'+esc(x.cls||'—')+'</td><td class="mono">'+esc(x.password)+'</td></tr>'}).join('')+'</tbody></table></div></div>';
   return h}
 var PQM={},EXL={},RID={},IDC={};
 /* Record IDs (read only, admin/idcheck): XP profiles and homework records stored under an id that is not their owner's, and emails that
@@ -11292,10 +11294,10 @@ function adAct(a,t){
   if(a==='ad-stg-qa'){var dry=t.dataset.dry==='1';if(!dry&&uiGate(t,{title:'Create the STAGING/QA exercises?',text:'Only on this STAGING site: 3 exercises in Cam 21 · Test 4 and 4 assignments (class Test and STG-A). Records made by people are never overwritten; attempts are not touched.',ok:'Create / update',cancel:'Cancel'}))return true;
     STGS.busy=true;STGS.msg='Working…';renderAdmin();adminApi('admin/staging',{op:dry?'qa-preview':'qa'}).then(function(d){STGS.busy=false;STGS.plan=d.plan||[];STGS.msg=(d.dry?'Dry run (nothing written): '+d.created+' to create, '+d.updated+' to update, ':'Done: '+d.created+' created, '+d.updated+' updated, ')+d.skipped+' skipped.';renderAdmin()},function(e){STGS.busy=false;STGS.msg=(e&&e.message)||'Could not make the QA fixture.';renderAdmin()});return true}
   if(a==='ad-stg-seed'||a==='ad-stg-bulk'){var bulk=a==='ad-stg-bulk';if(uiGate(t,{title:bulk?'Add 620 made-up attempts?':'Create the staging test data?',text:'Only on this STAGING site: made-up accounts on example.test, classes STG-A / STG-B, assignments and attempts, all marked staging. Running it again updates the same records. Production is never touched.',ok:bulk?'Add 620 attempts':'Create test data',cancel:'Cancel'}))return true;
-    STGS={busy:true,msg:'Working…',acc:STGS.acc};renderAdmin();adminApi('admin/staging',{op:bulk?'bulk':'seed'}).then(function(d){STGS={busy:false,acc:d.accounts||STGS.acc,msg:bulk?'Added '+d.attempts+' attempts.':'Done: '+(d.accounts||[]).length+' accounts, '+(d.assignments||[]).length+' assignments, '+(d.attempts||[]).length+' attempts.'};renderAdmin()},function(e){STGS={busy:false,acc:STGS.acc,msg:(e&&e.message)||'Could not create the test data.'};renderAdmin()});return true}
+    STGS={busy:true,msg:'Working…',acc:STGS.acc};renderAdmin();adminApi('admin/staging',{op:bulk?'bulk':'seed'}).then(function(d){STGS={busy:false,acc:TAB==='admin'?d.accounts||STGS.acc:null,msg:bulk?'Added '+d.attempts+' attempts.':'Done: '+(d.accounts||[]).length+' accounts, '+(d.assignments||[]).length+' assignments, '+(d.attempts||[]).length+' attempts.'};renderAdmin()},function(e){STGS={busy:false,acc:STGS.acc,msg:(e&&e.message)||'Could not create the test data.'};renderAdmin()});return true}
   if(a==='ad-vch-prev'){VCH.busy=true;VCH.msg='Checking…';renderAdmin();adminApi('admin/vouchers',{op:'preview'}).then(function(d){VCH.busy=false;VCH.rows=d.rows||[];VCH.msg=d.profiles+' of '+d.scanned+' profiles hold '+d.items+' code'+(d.items===1?'':'s')+'.';renderAdmin()},function(e){VCH.busy=false;VCH.msg=e.message;renderAdmin()});return true}
   if(a==='ad-vch-move'){var vr=VCH.rows&&VCH.rows[+t.dataset.i];if(!vr)return true;
-    uiAsk({title:'Move the voucher codes of '+(vr.email||vr.id)+'?',text:vr.items+' code'+(vr.items===1?'':'s')+' will leave the public profile. A backup of the old list is saved first (audit).',ok:'Move codes',hold:2000,onOk:function(){
+    uiAsk({title:'Move the voucher codes of '+(vr.email||vr.id)+'?',text:(+vr.items||0)+' code'+(+vr.items===1?'':'s')+' will leave the public profile. A backup of the old list is saved first (audit).',ok:'Move codes',hold:2000,onOk:function(){
       VCH.busy=true;VCH.msg='Moving…';renderAdmin();adminApi('admin/vouchers',{op:'migrate',id:vr.id}).then(function(d){VCH.busy=false;VCH.rows=VCH.rows.filter(function(x){return x!==vr});VCH.msg='Moved '+d.changed+' code'+(d.changed===1?'':'s')+'. Backup saved.';renderAdmin()},function(e){VCH.busy=false;VCH.msg=e.message;renderAdmin()})}});return true}
   if(a==='ad-rdc-scan'){rdcScan();renderAdmin();return true}
   if(a==='ad-rdc-fix'){var rr=RDC.rows&&RDC.rows[+t.dataset.i];if(!rr)return true;if(uiGate(t,{title:'Clear this explanation?',text:'“'+rr.title+'” · '+(RLV_NAME[rr.lv]||rr.lv)+': '+rr.m+' Students will see no explanation there. A copy of the lesson is kept in this browser first.',ok:'Clear explanation'}))return true;rdcFix(rr);return true}
@@ -11344,6 +11346,7 @@ function adAct(a,t){
       run:function(){return adminApi('admin/sheet',{op:'unlink'}).then(function(d){AD.sheet=d;AD.modal=null;toast('Sheet unlinked.');renderAdmin()})}};
     renderAdmin();return true}
   if(a==='ad-cls'){
+    if(ADM&&ADM.btn)dlgNote(ADM.btn); /* the menu item is gone after the redraw */
     var cl={},clo=[];(AD.sheet&&AD.sheet.classes||[]).concat((AD.users||[]).map(function(x){return {cls:x.cls}})).forEach(function(c){if(c.cls&&!cl[c.cls]){cl[c.cls]=1;clo.push(c.cls)}});
     var me=allRoster().filter(function(x){return nEm(x.email)===nEm(who)})[0],tch0=tchPick(me&&me.teacher);
     AD.modal={title:'Edit class',who:who,cls0:classNorm(u.cls),tch0:tch0,known:clo.concat(classListAll()).map(classNorm),text:'Move '+nm+' ('+who+') to another class. Their work, XP and flashcards stay. Also change the class and teacher in the Google Sheet so both match.',more:'Homework of the new class that was already past its deadline does not count as missing; homework still open is theirs to do. Their app changes by itself.',ok:'Save class',
