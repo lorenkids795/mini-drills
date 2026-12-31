@@ -231,7 +231,7 @@ export function mountAuthor(el, o) {
   // Same frame as the other lesson types on Create: audio card (drawn by the app), this "Script" card, then the dock (o.dock) with
   // the one Add button, which runs save -> approve -> publish. Saved lessons are listed under the dock (o.list).
   css();
-  const S = { lid: "", lessons: [], loaded: false, failed: "", words: 0, ttl: "", n: 0, msg: null, busy: "", run: null, lost: null, done: null, shownLid: "" };
+  const S = { lid: "", lessons: [], loaded: false, failed: "", words: 0, ttl: "", n: 0, msg: null, busy: "", run: null, lost: null, done: null, shownLid: "", seq: 0 };
   const audio = () => (o.getAudio && o.getAudio()) || null;
   const title = h("input", { type: "text", id: "dlTitle", maxlength: "200", autocomplete: "off" });
   const src = h("textarea", { rows: 9, id: "dlScript", class: "dl-script", spellcheck: "false", placeholder: "Paste the script. One paragraph per speaker turn." });
@@ -246,7 +246,7 @@ export function mountAuthor(el, o) {
   const slotNow = () => (o.getSlot ? o.getSlot() : null);
   const say = (text, cls) => { S.msg = text ? { text, cls } : null; drawDock(); };
   const fail = (text) => { errBox.replaceChildren(text ? h("div", { class: "cperr", role: "alert", text }) : ""); };
-  const changed = () => { S.done = null; S.msg = null; fail(""); if (S.run) S.run.failed = ""; S.words = compareScript(src.value, "").words.script; if (o.onTitle) o.onTitle(title.value.trim(), S.lid); drawDock(); };
+  const changed = () => { S.seq++; /* a late answer of Edit must not overwrite what is on screen now */ S.done = null; S.msg = null; fail(""); if (S.run) S.run.failed = ""; S.words = compareScript(src.value, "").words.script; if (o.onTitle) o.onTitle(title.value.trim(), S.lid); drawDock(); };
   src.addEventListener("input", () => { checked.checked = false; /* the tick was for the earlier script */ changed(); });
   title.addEventListener("input", changed);
   attest.addEventListener("change", changed); checked.addEventListener("change", changed);
@@ -394,7 +394,7 @@ export function mountAuthor(el, o) {
     };
     document.addEventListener("keydown", pvKey, true); document.body.style.overflow = "hidden"; document.body.append(modal); pvEl = modal; xb.focus();
   }
-  function newLesson() { if (S.busy) return; S.lid = ""; S.ttl = ""; S.n = 0; S.words = 0; S.run = null; S.lost = null; S.done = null; title.value = ""; src.value = ""; attest.checked = false; checked.checked = false; closePv(); fail(""); if (o.setAudio) o.setAudio(""); if (o.onTitle) o.onTitle("", ""); S.msg = null; drawDock(); drawList(); }
+  function newLesson() { if (S.busy) return; S.seq++; S.lid = ""; S.ttl = ""; S.n = 0; S.words = 0; S.run = null; S.lost = null; S.done = null; title.value = ""; src.value = ""; attest.checked = false; checked.checked = false; closePv(); fail(""); if (o.setAudio) o.setAudio(""); if (o.onTitle) o.onTitle("", ""); S.msg = null; drawDock(); drawList(); }
   const adm = (body, q, ok) => o.ask({ title: q, ok, onOk: async () => { try { await o.adminApi("admin/dictation", body); o.toast && o.toast("Done."); loadList(); } catch (e) { const m = String(e.message || e); say(m, "cperr"); o.toast && o.toast(m, true); /* the line above can be off screen on a phone */ } } });
   /* Delete (admin, soft): dry run -> confirm (hold 2 s via window.uiAsk when reachable, else o.ask with danger, else confirm) -> delete */
   async function delLesson(L, bt) {
@@ -455,7 +455,8 @@ export function mountAuthor(el, o) {
   }
   async function edit(lid) {
     if (S.busy) return;
-    try { const r = await o.staffApi("dictation/staff", { op: "get", lid }); if (S.busy) return; const v = r.version; S.lid = lid; S.ttl = v.title || ""; S.n = v.n; S.run = null; S.lost = null; S.done = null; title.value = v.title || "";
+    const mine = ++S.seq;
+    try { const r = await o.staffApi("dictation/staff", { op: "get", lid }); if (S.busy || mine !== S.seq) return; const v = r.version; S.lid = lid; S.ttl = v.title || ""; S.n = v.n; S.run = null; S.lost = null; S.done = null; title.value = v.title || "";
       if (o.setAudio) o.setAudio(v.audio || ""); attest.checked = true;
       src.value = typeof v.script === "string" ? v.script : oldScript(v); checked.checked = !!v.audited; S.words = compareScript(src.value, "").words.script; closePv(); fail(""); if (o.onTitle) o.onTitle(title.value.trim(), lid);
       S.msg = null; drawDock(); drawList(); if (editBar.scrollIntoView) editBar.scrollIntoView({ block: "center" }); } catch (e) { fail(String(e.message || e)); }

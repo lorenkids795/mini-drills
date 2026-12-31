@@ -126,6 +126,17 @@ const count = (S, k) => S.calls.filter((x) => x === k).length;
     assert.strictEqual(count(S, 'save'), 1); assert.strictEqual(count(S, 'publish'), 1); assert.strictEqual(S.lessons.b.n, 1); assert.strictEqual(A.byId('dlTitle').value, 'Lesson A');
     assert.ok(!A.btn('Edit', A.list).disabled && !A.byId('dlScript').disabled);
   });
+  await t('Edit while a step runs does not change what is saved (QA case)', async () => {
+    const S = server(); S.lessons.b = { lid: 'b', n: 1, title: 'Lesson B', script: 'b b b b b b', audio: AUDIO, audited: false, published: 0, approved: 0 };
+    const A = await app(S); A.fill(); const edit = A.btn('Edit', A.list); fire(A.main(), 'click'); fire(edit, 'click'); await flush();
+    await A.press(A.btn('Make another')); A.st.audio = { url: AUDIO, id: 'a' }; A.fill(); await A.press(A.btn('Save draft')); assert.strictEqual(S.lessons.b.n, 1); assert.strictEqual(S.lessons.b.script, 'b b b b b b');
+  });
+  await t('a late answer of Edit is dropped once the user moved on', async () => {
+    const S = server(); S.lessons.b = { lid: 'b', n: 1, title: 'Lesson B', script: SCRIPT, audio: AUDIO, audited: false, published: 0, approved: 0 };
+    let release; const api = S.staffApi; S.staffApi = (p, b) => (b.op === 'get' ? new Promise((ok) => { release = () => ok(api(p, b)); }) : api(p, b));
+    const A = await app(S); fire(A.btn('Edit', A.list), 'click'); A.type('dlTitle', 'Something new'); release(); await flush();
+    assert.strictEqual(A.byId('dlTitle').value, 'Something new'); A.fill(); await A.press(A.btn('Save draft')); assert.strictEqual(S.lessons.b.n, 1);
+  });
   await t('saved list: a checked script is offered for homework first', async () => {
     const S = server(); S.lessons.b = { lid: 'b', n: 1, title: 'Lesson B', script: SCRIPT, audio: AUDIO, audited: true, published: 0, approved: 0 };
     const A = await app(S); const acts = all(A.list).find((x) => x.className === 'acts'); assert.strictEqual(buttons(acts)[0].textContent, 'Approve for homework');

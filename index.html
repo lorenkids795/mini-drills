@@ -4504,7 +4504,7 @@ var DLB=false;
 /* open homework that uses these exercise ids (md-hw.js liveUse), said by class; null = the assignments are not loaded */
 function useNow(ids){if(dbh&&liveState(['asg'])!=='ok'){toast('Assignments are still loading. Try again in a moment.');return null}return MDHW.liveUse(allAsgs(),ids,Date.now())}
 function useText(L,end){return 'It is in open homework for '+L.slice(0,5).map(function(a){return classTitle(a.cls)+' (due '+fmtShort(a.due)+')'}).join(', ')+(L.length>5?' and '+(L.length-5)+' more':'')+'. '+(end||'Students will no longer see it.')}
-function dlSlot(){if(!CP.slot)return null;var taken=CP.book===XTRA?'':slotsOf(CP.book,CP.test,'listening')[CP.slot]||'';if(CP.book===XTRA)return CP.test?{book:XTRA,test:CP.test,cat:tName(CP.test),part:exIds(XTRA,CP.test,'listening').length+1,label:'Extra practice · '+tName(CP.test)+' · Listening'}:null;return {ex:taken,book:CP.book,test:CP.test,part:CP.slot,label:bookShort(CP.book)+' · '+tName(CP.test)+' · Part '+CP.slot}}
+function dlSlot(){if(!CP.slot)return null;var taken=CP.book===XTRA?'':slotsOf(CP.book,CP.test,'listening')[CP.slot]||'';if(CP.book===XTRA)return CP.test?{book:XTRA,test:CP.test,cat:tName(CP.test),part:exIds(XTRA,CP.test,'listening').length+1,label:'Extra practice · '+tName(CP.test)}:null;return {ex:taken,book:CP.book,test:CP.test,part:CP.slot,label:bookShort(CP.book)+' · '+tName(CP.test)+' · Part '+CP.slot}}
 function renderDlBox(){
   var b=$('#dlBox'),on=CP.skill==='listening'&&!!U&&!!U.adm&&CP.ltype==='dl',l=$('#dlList');if(l)l.hidden=!on;
   if(!b)return;b.hidden=!on;if(b.hidden||DLB){if(on&&window.MD_DLSLOT)window.MD_DLSLOT();return}DLB=true;
@@ -9303,7 +9303,7 @@ function xSave(t){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-31zf'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-31zg'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;
