@@ -10,6 +10,7 @@ const HOOKS = 'xLibHTML:xLibHTML,treeHTML:treeHTML,renderXSlot:renderXSlot,crumb
   'exFromDoc:exFromDoc,gapInput:gapInput,wordsHTML:wordsHTML,rubHTML:rubHTML,gLabel:gLabel,actionsHTML:actionsHTML,' +
   'spEff:spEff,spSEff:spSEff,spSvHTML:spSvHTML,spRubricHTML:spRubricHTML,spInit:spInit,' +
   'renderDash:renderDash,setAtt:function(a){attemptDocs=a},setRoster:function(r){rosterDocs=r},' +
+  'docRec:docRec,attMerge:attMerge,doneMap:doneMap,spNum:spNum,bagItemHTML:bagItemHTML,bagAct:bagAct,setAttLive:function(a){ATT.live=a},get attemptDocs(){return attemptDocs},' +
   'setCustom:function(d){localCustom=d;rebuildCustom()}';
 const NAME = 'A & B "c" \'d\' <em>e</em>', SHOWN = 'A &amp; B &quot;c&quot; &#39;d&#39; &lt;em&gt;e&lt;/em&gt;', MARK = 'k_a"b\'<em>';
 const doc = (id, testId, cat) => ({ id, bookId: 'xtra', testId, cat, part: 1, skill: 'reading', title: 'Title ' + id, material: 'x', qs: [] });
@@ -78,6 +79,45 @@ t('the dashboard still draws when a stored attempt has no item list', () => {
   B.T.setAtt([at('a', undefined), at('b', 'x'), at('c', [null]), at('d', [{ i: 'q1', ok: 1 }])]);
   B.T.renderDash();
   assert.ok(B.el('v-dash').innerHTML.includes('4 attempts'));
+});
+
+t('a blank saved score means no score', () => {
+  const { B } = screens('teacher'), T = B.T, G = { f: [], l: [], g: [], p: [] };
+  ['', '  ', null, undefined, 'x', [], false].forEach((v) => assert.strictEqual(T.spNum(v), null, String(v)));
+  assert.strictEqual(T.spNum(0), 0); assert.strictEqual(T.spNum('6.5'), 6.5);
+  const S = T.spInit({ scores: ['', '', '', ''], rubric: { override: { f: '' } }, stars: { manual: { f: '' } } });
+  assert.strictEqual(T.spEff(S, 'f'), null); assert.strictEqual(T.spSEff(S, G, 'f'), null);
+  assert.ok(!/Band <\/option>/.test(T.spRubricHTML(S)));
+  assert.ok(T.rubHTML('TA', 0, { scores: [''] }, 9, 0.5).includes('data-unset'));
+});
+t('the document id is the record id; attempts and minimum words have one shape', () => {
+  const { B } = screens('teacher'), T = B.T;
+  const r = T.docRec({ id: 'real', data: () => ({ id: 'other', docId: 'other', n: 1 }) });
+  assert.strictEqual([r.id, r.docId, r.n].join(), 'real,real,1');
+  T.setAttLive([{ id: 'z', email: 'an@x.com', ex: 'l1', items: 'x', score: '<em>', total: '<em>', ts: 1 }]); T.attMerge();
+  const a = T.attemptDocs[0]; assert.strictEqual([a.items.length, a.score, a.total].join(), '0,0,0');
+  assert.strictEqual(T.exFromDoc({ id: 'w', kind: 'writing', skill: 'writing', minWords: '<em>' }).minWords, 150);
+  assert.strictEqual(T.exFromDoc({ id: 'w', kind: 'writing', skill: 'writing', minWords: '200' }).minWords, 200);
+});
+t('inventory ids and tiers from a profile are shown as text', () => {
+  const { B } = screens('student'), it = { id: 'a"<em>', kind: 'title', text: 'T', tier: '"<em>' };
+  const h = B.T.bagItemHTML(it, B.T.bagAct(it, {}));
+  assert.ok(h.includes('data-id="a&quot;&lt;em&gt;"') && !h.includes('<em>') && !h.includes('undefined'));
+});
+
+t('a valid stored attempt, old or new, is not changed; null and missing stay', () => {
+  const { B } = screens('teacher'), T = B.T;
+  const list = [
+    { id: 'n', email: 'an@x.com', ex: 'l1', score: 3, total: 5, answered: 5, required: 5, items: [{ i: 'q1', ok: 1 }], ts: 6 },
+    { id: 'o', email: 'an@x.com', ex: 'l1', score: 3, total: 5, ts: 5 },
+    { id: 'w', email: 'an@x.com', ex: 'w1', score: 0, total: 0, items: [], kind: 'submission', text: 'a', ts: 4 },
+    { id: 'u', email: 'an@x.com', ex: 'w1', score: null, total: null, items: null, kind: 'submission', ts: 3 },
+    { id: 'm', email: 'an@x.com', ex: 'w1', kind: 'submission', ts: 2 }
+  ], before = JSON.stringify(list);
+  T.setAttLive(list); T.attMerge();
+  assert.strictEqual(JSON.stringify(T.attemptDocs), before);
+  const d = T.doneMap('an@x.com');
+  assert.ok(!/null|NaN|undefined/.test([d.l1.best, d.l1.total, d.w1.best, d.w1.total].join('|')));
 });
 
 if (failed) { console.log(failed + ' FAILED'); process.exit(1); }

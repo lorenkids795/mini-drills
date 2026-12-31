@@ -964,7 +964,7 @@ h4.tk.sect{font-size:1.3rem;font-weight:700;text-transform:none;letter-spacing:-
 .cdots{display:inline-flex;gap:3px;vertical-align:middle}
 .cdots i{width:8px;height:8px;border-radius:50%;background:var(--line-2);display:inline-block}
 .cdots i.on{background:var(--good)}
-.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:var(--r-md);z-index:80;font-weight:600;font-size:var(--fs-body);max-width:calc(100% - 24px);box-shadow:0 10px 24px -8px rgba(0,0,0,.5)}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:var(--r-md);z-index:80;font-weight:600;font-size:var(--fs-body);width:max-content;max-width:calc(100% - 24px);box-shadow:0 10px 24px -8px rgba(0,0,0,.5)}
 /* ---- daily practice + gamification ---- */
 .daily{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-4);box-shadow:var(--sh-1),var(--edge);margin:0 0 var(--sp-5)}
 .dtop{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-bottom:14px}
@@ -2502,7 +2502,7 @@ function exFromDoc(d){
   var skill=d.skill==='listening'?'listening':(d.skill==='writing'||d.skill==='speaking'?d.skill:'reading');
   if(d.kind==='writing'||d.kind==='speaking'){
     var w={id:'c_'+d.id,bookId:d.bookId,testId:exTest(d.testId),cat:String(d.cat||''),skill:skill,title:d.title,kind:d.kind,hint:d.hint||'',qs:[]};
-    if(d.kind==='writing'){w.prompt=d.prompt||'';w.minWords=d.minWords||150;w.table=tblOf(d);var chd=chOf(d);if(chd)w.chart=chd;if(d.writingModule)w.writingModule=String(d.writingModule)}else{w.part1=d.part1||[];w.cue=d.cue||{title:'',points:[]}}
+    if(d.kind==='writing'){w.prompt=d.prompt||'';w.minWords=+d.minWords||150;w.table=tblOf(d);var chd=chOf(d);if(chd)w.chart=chd;if(d.writingModule)w.writingModule=String(d.writingModule)}else{w.part1=d.part1||[];w.cue=d.cue||{title:'',points:[]}}
     w.part=+d.part||0;w.docId=d.docId||null;return w;
   }
   var o={id:'c_'+d.id,bookId:d.bookId,testId:exTest(d.testId),cat:String(d.cat||''),skill:skill,title:d.title,kind:'list',hint:'',qs:exQs(d.qs),material:{type:skill==='listening'?'audio':'passage',labelled:true,paras:String(d.material||'').split(/\n\s*\n/).filter(Boolean),lines:String(d.material||'').split(/\n+/).filter(Boolean).map(function(t){var m=t.match(/^([A-Za-z ]{1,14}):\s*(.*)$/);return m?[m[1],m[2]]:['',t]})}};
@@ -2633,10 +2633,11 @@ function snap(key,next){if(SNAPK.indexOf(key)<0)SNAPK.push(key);return function(
    The confirmation is a metadata-only change, which snap() ignores: a changed set of pending ids is passed through anyway. */
 var ATTOK={},HWOK={},HWWAIT={},SYNC={cache:false,att:false,hw:false};
 function isPend(d){return !!(d.metadata&&d.metadata.hasPendingWrites)}
-function attDocs(s){return s.docs.map(function(d){var o=Object.assign({id:d.id,docId:d.id},d.data());
+function docRec(d){return Object.assign({},d.data(),{id:d.id,docId:d.id})}
+function attDocs(s){return s.docs.map(function(d){var o=docRec(d);
   if(!isPend(d))ATTOK[d.id]=1;else if(!ATTOK[d.id])o._pending=1;
   return o})}
-function hwDocs(s){HWWAIT={};var out=[];s.docs.forEach(function(d){var o=Object.assign({id:d.id,docId:d.id},d.data());
+function hwDocs(s){HWWAIT={};var out=[];s.docs.forEach(function(d){var o=docRec(d);
   if(!isPend(d)){HWOK[d.id]=o;return out.push(o)}
   var was=HWOK[d.id],had=was?hwShots(was):{},now=hwShots(o),k=o.asgId;
   Object.keys(now).forEach(function(x){if(!had[x]||had[x].url!==now[x].url)(HWWAIT[k]||(HWWAIT[k]={}))[x]=1});
@@ -2700,7 +2701,7 @@ function makeSample(){
    assignments do not each read every attempt again */
 var DC=null;
 function attemptsOf(email){var me=nEm(email),a=DC?(DC.m[me]||[]).slice():realAttempts().filter(function(x){return nEm(x.email)===me});if(isDemoStudent(email))a=a.concat(sampleData.filter(function(x){return x.email===email}));return a}
-function doneMap(email,since,until){var m={};attemptsOf(email).filter(received).forEach(function(a){if(since&&a.ts<since)return;if(until&&a.ts>until)return;var o=m[a.ex]||(m[a.ex]={best:0,total:a.total,n:0,band:null});o.best=Math.max(o.best,a.score);o.total=a.total;o.n++;var g=gradeOf(a);if(g&&g.overall!=null&&g.overall!=='')o.band=+g.overall});return m}
+function doneMap(email,since,until){var m={};attemptsOf(email).filter(received).forEach(function(a){if(since&&a.ts<since)return;if(until&&a.ts>until)return;var o=m[a.ex]||(m[a.ex]={best:0,total:+a.total||0,n:0,band:null});o.best=Math.max(o.best,+a.score||0);o.total=+a.total||0;o.n++;var g=gradeOf(a);if(g&&g.overall!=null&&g.overall!=='')o.band=+g.overall});return m}
 function prog(ids,dm){var d=ids.filter(function(i){return dm[i]}).length;return {d:d,t:ids.length,p:ids.length?Math.round(d/ids.length*100):0}}
 function allIdsBook(b){var o=[];testsOf(b).forEach(function(t){SKILLS.forEach(function(s){o=o.concat(exIds(b,t,s))})});return o}
 function allIdsTest(b,t){var o=[];SKILLS.forEach(function(s){o=o.concat(exIds(b,t,s))});return o}
@@ -2978,8 +2979,8 @@ function rsInfo(a){
     if(g.mode==='stars')return {pct:Math.round(+g.overall*10),ok:+g.overall>=7,pend:false,band:null,stars:true,txt:(+g.overall).toFixed(1)+' /10'};
     return {pct:Math.round(+g.overall/mx*100),ok:b>=RS_PASS_BAND,pend:false,band:b,txt:'Band '+fmtS(g.overall)+(mx!==9?' / '+fmtS(mx):'')};
   }
-  var p=a.total?Math.round(a.score/a.total*100):0;
-  return {pct:p,ok:p>=RS_PASS_PCT,pend:false,band:null,txt:a.score+'/'+a.total};
+  var sc=+a.score||0,p=a.total?Math.round(sc/a.total*100):0;
+  return {pct:p,ok:p>=RS_PASS_PCT,pend:false,band:null,txt:sc+'/'+(+a.total||0)};
 }
 function rsCell(sk,list){
   // list: this skill's attempts, newest first
@@ -5159,7 +5160,7 @@ function dashDraw(){
   if(liveState(K)!=='ok'){$('#v-dash').innerHTML='<div class="dcard" style="margin-top:var(--sp-4)">'+liveHTML(K,'')+'</div>';return} /* never show 0% or "missed" for work that is still loading */
   var SS=students().filter(function(s){return clsOk(s.cls)});
   var AM=acctMap(),TS=F.cls===MK_TST,hasT=!!(U&&U.adm)&&Object.keys(AM).some(function(e){return AM[e].k==='tester'}); /* the Tester scope is for the admin */if(TS&&!hasT){F.cls='all';TS=false}
-  var P=realAttempts().concat(F.sample?sampleData:[]).map(function(x){var ac=acctOfA(x,AM);return ac.k===(TS?'tester':'student')?Object.assign({},x,{email:nEm(x.email),cls:ac.cls||x.cls,course:ac.course||x.course,student:ac.name||x.student}):null})
+  var P=realAttempts().concat(F.sample?sampleData:[]).map(function(x){var ac=acctOfA(x,AM);return ac.k===(TS?'tester':'student')?Object.assign({},x,{email:nEm(x.email),cls:ac.cls||x.cls,course:ac.course||x.course,student:ac.name||x.student,score:+x.score||0,total:+x.total||0}):null})
     .filter(function(x){return x&&x.total>0&&(TS||clsOk(x.cls))});
   if(!TS){var okC=function(k,v){return v==='all'||SS.some(function(x){return (k==='email'?nEm(x[k]):x[k])===v})};if(!okC('course',F.course))F.course='all';if(!okC('cls',F.cls))F.cls='all';if(!okC('email',F.stu))F.stu='all'} /* a class or student that is gone must not leave a hidden filter */
   var A=P.filter(function(x){return (F.course==='all'||x.course===F.course)&&(F.cls==='all'||TS||x.cls===F.cls)&&(F.stu==='all'||x.email===F.stu)&&(F.month==='all'||monthKey(x.ts)===F.month)&&(F.year==='all'||String(new Date(x.ts).getFullYear())===F.year)});
@@ -5384,7 +5385,10 @@ function hwCompCell(r){var t=r.done+'/'+r.n;
    older assignment (attNeed) or presses "Load older work". Single-field queries only: no composite index to create.
    Students read all of their own attempts (no cap). */
 var ATT={live:[],subs:[],old:[],since:0,lo:0,cur:null,more:true,busy:false,db:null,err:''},ATT_DAYS=60,ATT_PAGE=500;
-function attMerge(){var m={},L=[];[ATT.live,ATT.subs,ATT.old].forEach(function(a){a.forEach(function(x){var k=x.id||x.docId;if(k){if(m[k])return;m[k]=1}L.push(x)})});L.sort(function(x,y){return (y.ts||0)-(x.ts||0)});attemptDocs=L}
+function attFix(x){ /* only a value of the wrong type changes; null and missing stay as stored */
+  if(x.items!=null){if(!Array.isArray(x.items))x.items=[];else if(!x.items.every(Boolean))x.items=x.items.filter(Boolean)}
+  ['score','total'].forEach(function(k){if(x[k]!=null&&typeof x[k]!=='number')x[k]=+x[k]||0});return x}
+function attMerge(){var m={},L=[];[ATT.live,ATT.subs,ATT.old].forEach(function(a){a.forEach(function(x){var k=x.id||x.docId;if(k){if(m[k])return;m[k]=1}L.push(attFix(x))})});L.sort(function(x,y){return (y.ts||0)-(x.ts||0)});attemptDocs=L}
 function attDrop(fn){ATT.live=ATT.live.filter(fn);ATT.subs=ATT.subs.filter(fn);ATT.old=ATT.old.filter(fn);attMerge()}
 // is every attempt made at or after ts loaded? (students and demo: always)
 function attHas(ts){return !ATT.db||!ATT.more||ts>=ATT.lo}
@@ -5392,7 +5396,7 @@ function attHas(ts){return !ATT.db||!ATT.more||ts>=ATT.lo}
 function attNeed(ts,cb){if(attHas(ts)||ATT.busy){if(cb&&attHas(ts))cb();return}ATT.busy=true;ATT.err='';
   var q=ATT.db.collection('attempts').where('ts','<',ATT.since).orderBy('ts','desc');if(ATT.cur)q=q.startAfter(ATT.cur);
   q.limit(ATT_PAGE).get().then(function(s){var d=s.docs||[];ATT.busy=false;
-    ATT.old=ATT.old.concat(d.map(function(x){return Object.assign({id:x.id,docId:x.id},x.data())}));
+    ATT.old=ATT.old.concat(d.map(function(x){return docRec(x)}));
     if(d.length)ATT.cur=d[d.length-1];
     if(d.length<ATT_PAGE){ATT.more=false;ATT.lo=0}else ATT.lo=+(d[d.length-1].data().ts)||0;
     attMerge();refreshLive();if(ts!=null&&!attHas(ts))attNeed(ts,cb);else if(cb)cb()},
@@ -5751,7 +5755,7 @@ var isSpk=function(e){return !!(e&&e.skill==='speaking'&&e.kind!=='readaloud')};
 function spInit(g){
   var r=(g&&g.rubric)||{},st=(g&&g.stars)||{},ov=Object.assign({},r.override||{});
   // a grade from the old modal (4 slider scores, no mode): its bands come back as overrides, so nothing is lost
-  if(g&&!g.mode&&g.scores&&g.scores.length===4)SP_CR.forEach(function(c,i){if(g.scores[i]!=null&&isFinite(g.scores[i]))ov[c[0]]=+g.scores[i]}); // any saved number, halves too
+  if(g&&!g.mode&&g.scores&&g.scores.length===4)SP_CR.forEach(function(c,i){if(spNum(g.scores[i])!=null)ov[c[0]]=+g.scores[i]}); // any saved number, halves too
   var S={mode:g&&g.mode==='stars'?'stars':'rubric',k:'f',t:Object.assign({},r.ticks||{}),o:ov,ch:Object.assign({},st.chips||{}),ss:Object.assign({},st.manual||{}),dirty:false};
   if(hasScore(g)){S.old={mode:S.mode,overall:g.overall,scores:g.scores};S.sig=spSig(S)}
   return S;
@@ -5766,7 +5770,7 @@ function spGoals(exId){var d=cfgGet('goals_'+slug(exId)),G=SPG[exId]||(d&&d.goal
 function spGoalsSave(exId,G){SPG[exId]=G;if(dbh)dbh.doc('config/goals_'+slug(exId)).set({ex:exId,goals:G}).then(function(){},function(){toast('Could not save the goals to the server. They will be lost if you reload.')})}
 function spCnt(S,k,b){var n=0;SP_RB[k][b].forEach(function(x,i){if(S.t[k+b+'-'+i])n++});return n}
 function spAuto(S,k){var best=null,bs=0;SP_BANDS.slice().reverse().forEach(function(b){var sh=spCnt(S,k,b)/SP_RB[k][b].length;if(sh>0&&sh>=bs){best=b;bs=sh}});return best}
-function spNum(v){return v==null||isNaN(+v)?null:+v} /* stored scores are read as numbers */
+function spNum(v){return (typeof v==='number'||(typeof v==='string'&&v.trim()!==''))&&isFinite(+v)?+v:null} /* stored scores are read as numbers */
 function spEff(S,k){var v=spNum(S.o[k]);return v!=null?v:spAuto(S,k)}
 function spOverall(S){var t=0;for(var i=0;i<4;i++){var e=spEff(S,SP_CR[i][0]);if(e==null)return null;t+=e}return Math.floor(t/4*2)/2}
 function spSAuto(S,G,k){var g=G[k];if(!g.length)return null;var t=0;g.forEach(function(x){t+=+S.ch[x.id]||0});return Math.round(10*t/g.length)}
@@ -5787,13 +5791,13 @@ function spOvHTML(S,G){var kept=spKept(S),mode=kept?kept.mode:S.mode,o=kept?+kep
 function spRubricHTML(S){
   var k=S.k,e=spEff(S,k);
   var tabs='<div class="ctab" role="tablist" aria-label="Criterion">'+SP_CR.map(function(c){var v=spEff(S,c[0]);return '<button type="button" role="tab" data-act="sp-k" data-k="'+c[0]+'" aria-selected="'+(c[0]===k)+'" class="'+(c[0]===k?'on':'')+'"><span>'+c[2]+'</span><b class="'+(v==null?'':'has')+'">'+(v==null?'–':v)+'</b></button>'}).join('')+'</div>';
-  var res='<div class="res"><b class="big2">'+(e==null?'–':e)+'</b><label class="ovs">Override<select data-spov="'+k+'"><option value="">Auto</option>'+(S.o[k]!=null&&SP_BANDS.indexOf(S.o[k])<0?'<option value="'+esc(S.o[k])+'" selected>Band '+esc(S.o[k])+'</option>':'')+SP_BANDS.slice().reverse().map(function(b){return '<option value="'+b+'"'+(S.o[k]===b?' selected':'')+'>Band '+b+'</option>'}).join('')+'</select></label></div>';
+  var res='<div class="res"><b class="big2">'+(e==null?'–':e)+'</b><label class="ovs">Override<select data-spov="'+k+'"><option value="">Auto</option>'+(spNum(S.o[k])!=null&&SP_BANDS.indexOf(S.o[k])<0?'<option value="'+esc(S.o[k])+'" selected>Band '+esc(S.o[k])+'</option>':'')+SP_BANDS.slice().reverse().map(function(b){return '<option value="'+b+'"'+(S.o[k]===b?' selected':'')+'>Band '+b+'</option>'}).join('')+'</select></label></div>';
   var rows=SP_BANDS.map(function(b){var arr=SP_RB[k][b],n=spCnt(S,k,b);return arr.map(function(t,i){var d=k+b+'-'+i;
     return '<tr class="'+(i?'':'g ')+(e===b?'cur':'')+'">'+(i?'':'<td class="bc" rowspan="'+arr.length+'"><b>'+b+'</b><small>'+n+'/'+arr.length+'</small></td>')+'<td><label for="sptk_'+d+'">'+esc(t)+'</label></td><td><input type="checkbox" id="sptk_'+d+'" data-sptk="'+d+'"'+(S.t[d]?' checked':'')+'></td></tr>'}).join('')}).join('');
   return tabs+res+'<div class="rtw"><table class="sprt"><thead><tr><th>Band</th><th>Descriptor</th><th><span class="sr">Tick</span></th></tr></thead><tbody>'+rows+'</tbody></table></div>';
 }
 function spStarsHTML(S,G){
-  return SP_CR.map(function(c){var k=c[0],e=spSEff(S,G,k),man=S.ss[k]!=null;
+  return SP_CR.map(function(c){var k=c[0],e=spSEff(S,G,k),man=spNum(S.ss[k])!=null;
     return '<div class="sc"><div class="sch"><b>'+esc(c[1])+'</b><div class="stars" role="group" aria-label="'+esc(c[1])+' stars">'+[1,2,3,4,5,6,7,8,9,10].map(function(n){return '<button type="button" data-act="sp-st" data-k="'+k+'" data-n="'+n+'" class="'+(e!=null&&n<=e?'on':'')+'" aria-label="'+n+' stars" aria-pressed="'+(e===n)+'">★</button>'}).join('')+(man?'<button type="button" class="ra" data-act="sp-sa" data-k="'+k+'">Auto</button>':'')+'</div></div>'+
       '<div class="chp">'+G[k].map(function(x){var v=+S.ch[x.id]||0,cl=v===1?'s1':v===.5?'s5':'',ic=v===1?'✓':v===.5?'◐':'✗';
         return '<div class="cp '+cl+'"><button type="button" class="m" data-act="sp-ch" data-g="'+esc(x.id)+'" aria-label="'+esc(x.t)+': '+(v===1?'used well':v===.5?'used, still some mistakes':'not used')+'"><i aria-hidden="true">'+ic+'</i>'+esc(x.t)+'</button><button type="button" class="x" data-act="sp-gx" data-k="'+k+'" data-g="'+esc(x.id)+'" aria-label="Remove goal">×</button></div>'}).join('')+'</div>'+
@@ -5918,7 +5922,7 @@ document.addEventListener('input',function(e){if(!MK.wc||!e.target||!e.target.da
 /* no default band: a slider counts only once the teacher chose it (moved, tapped or pressed a key on it), or it was saved before.
    A grade may have no overall / scores at all (note, sticker, voice, marked words only). */
 function hasScore(g){return !!(g&&g.overall!=null&&g.overall!=='')}
-function rubHTML(c,i,g,mx,st){var has=!!(g&&g.scores&&g.scores[i]!=null),v=has?+g.scores[i]:6;
+function rubHTML(c,i,g,mx,st){var has=!!(g&&g.scores&&spNum(g.scores[i])!=null),v=has?+g.scores[i]:6;
   return '<div class="rub"><label for="rb'+i+'">'+esc(c)+'</label><span class="mono" data-cv="'+i+'">'+(has?fmtS(v):'–')+'</span><input type="range" id="rb'+i+'" data-crit="'+i+'" min="0" max="'+mx+'" step="'+st+'" value="'+v+'"'+(has?'':' data-unset="1" aria-valuetext="Not chosen"')+'></div>'}
 function critUnset(x){return x.getAttribute('data-unset')!=null}
 function bandPick(t){
@@ -8666,7 +8670,7 @@ function renderWheel(){
   el.innerHTML=h;
 }
 function resHTML(r){
-  var it=r.item;return '<div class="wres t'+it.tier+'"><b>'+(it.tier>=3?'🎉 ':'')+(PZ[it.kind]?PZ[it.kind].i:'')+' '+esc(prizeName(it))+'</b><br><span class="tb t'+it.tier+'" style="margin:4px 0 0">'+TIERNAME[it.tier]+'</span>'+(it.code?'<div class="mono" style="margin-top:6px">Code: <b>'+esc(it.code)+'</b></div>':(it.tier===4?'<div style="margin-top:6px;font-size:var(--fs-sm)">Your teacher will send the code.</div>':''))+'<div style="margin-top:8px"><button class="btn sm" data-act="tab" data-tab="bag" type="button">Open inventory</button></div></div>';
+  var it=r.item;return '<div class="wres t'+(+it.tier||1)+'"><b>'+(it.tier>=3?'🎉 ':'')+(PZ[it.kind]?PZ[it.kind].i:'')+' '+esc(prizeName(it))+'</b><br><span class="tb t'+(+it.tier||1)+'" style="margin:4px 0 0">'+TIERNAME[it.tier]+'</span>'+(it.code?'<div class="mono" style="margin-top:6px">Code: <b>'+esc(it.code)+'</b></div>':(it.tier===4?'<div style="margin-top:6px;font-size:var(--fs-sm)">Your teacher will send the code.</div>':''))+'<div style="margin-top:8px"><button class="btn sm" data-act="tab" data-tab="bag" type="button">Open inventory</button></div></div>';
 }
 var spinRid=function(){return 's'+Date.now().toString(36)+Math.random().toString(36).slice(2,10)};
 // demo only (no server): the same rules, on the local profile
@@ -8733,7 +8737,7 @@ function bagAct(it,p){
 }
 function bagItemHTML(it,act){
   var d=PZ[it.kind],open=!it.used&&((it.kind==='ctitle'&&BAG.ct===it.id)||(it.kind==='ext'&&!it.retired&&BAG.ext===it.id)||(it.kind==='vip'&&BAG.vip===it.id)),tier=Math.max(1,Math.min(4,+it.tier||1));
-  return '<div class="item t'+tier+(it.used?' used':'')+(open?' open':'')+(BAG.fresh===it.id?' new':'')+'"><span class="ii">'+iconOf(it.kind)+'</span><span class="itx"><span class="tb t'+tier+'">'+TIERNAME[it.tier]+'</span><b>'+esc(prizeName(it))+'</b><small>'+esc(d?d.d:'')+'</small>'+(invCode(it)?'<small class="tick">Code: <b>'+esc(invCode(it))+'</b></small>':((it.tier===4)?'<small>Your teacher will send the code.</small>':''))+'</span><div class="ia">'+act+'</div></div>';
+  return '<div class="item t'+tier+(it.used?' used':'')+(open?' open':'')+(BAG.fresh===it.id?' new':'')+'"><span class="ii">'+iconOf(it.kind)+'</span><span class="itx"><span class="tb t'+tier+'">'+TIERNAME[tier]+'</span><b>'+esc(prizeName(it))+'</b><small>'+esc(d?d.d:'')+'</small>'+(invCode(it)?'<small class="tick">Code: <b>'+esc(invCode(it))+'</b></small>':((tier===4)?'<small>Your teacher will send the code.</small>':''))+'</span><div class="ia">'+act+'</div></div>';
 }
 function renderBag(){
   var el=$('#v-bag');if(!U||U.role!=='student'){el.innerHTML='<p class="saved pad">The inventory belongs to students.</p>';return}
@@ -11115,7 +11119,7 @@ populateBookTest();
     // Homework Assistant: no Firestore at all (rules refuse it); its data comes from /api/hwa/* (class scope checked by the server)
     if(window.MD_USER&&window.MD_USER.role==='assistant'){dbReady=true;setStatus('saved');if(!U)signIn(String(window.MD_USER.email||'').toLowerCase());return}
     dbh=db;
-    var toDocs=function(snap){return snap.docs.map(function(d){return Object.assign({id:d.id,docId:d.id},d.data())})};
+    var toDocs=function(snap){return snap.docs.map(docRec)};
     var myEm=String((window.MD_USER&&window.MD_USER.email)||lsGet('md-email')||'').toLowerCase(),isT=DEMO||!!(window.MD_USER&&window.MD_USER.role==='teacher');
     var own=function(c){return isT?db.collection(c):db.collection(c).where('email','==',myEm)};
     DBON=true;var onErr=function(k){return function(){LIVE[k]=-1;netSettle();netDraw();refreshLive()}};
