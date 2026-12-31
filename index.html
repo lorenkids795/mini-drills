@@ -750,6 +750,7 @@ button.hwa-num{font:inherit;color:var(--ink);text-align:left;cursor:pointer}butt
 .mk.no{background:var(--bad-bg);color:var(--bad)}
 .mk.pd{background:var(--bg);color:var(--muted)}
 .hmx{min-width:0}
+.lsn .act .linkish{min-height:44px;max-width:8em;text-align:right}
 .hmx th{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hmx td.c,.hmx th.c{text-align:center}
 .hmx th:first-child,.hmx td:first-child{position:sticky;left:0;background:var(--surface);z-index:1}
@@ -2200,7 +2201,7 @@ body.bye .app{pointer-events:none}
 
 <script src="md-config.js?v=2026-11-04b"></script>
 <script src="md-backend.js?v=2026-12-26c"></script>
-<script src="md-chart.js?v=2026-11-04b"></script><script src="md-hw.js?v=2026-12-31a"></script>
+<script src="md-chart.js?v=2026-11-04b"></script><script src="md-hw.js?v=2026-12-31b"></script>
 <script src="lm-content.js?v=2026-11-04b"></script>
 <script src="lm-engine.js?v=2026-11-04b"></script>
 <script src="lm-unit2.js?v=2026-11-04b"></script>
@@ -2924,7 +2925,7 @@ function libTestHTML(bk,t,dm,stu){
     var e=exOf(id),d=dm[id],tch=U.role==='teacher',own=tch&&rawEx(id),bi=' disabled title="Built-in exercise: it cannot be edited or deleted"';
     return '<div class="lsn" style="--c:'+(SKC[cur]||'var(--accent)')+'"><button class="lsnb" type="button" data-act="nav" data-book="'+bk.id+'" data-test="'+t+'" data-skill="'+cur+'" data-ex="'+id+'">'+skIco(cur)+
       '<span class="m"><span class="n">'+esc(e.title)+'</span><span class="d">'+exSub(e)+'</span></span>'+lpvHTML(e,d,id)+'</button>'+
-      (tch?'<span class="act"><button class="ib" data-act="ex-edit" data-ex="'+id+'" type="button" aria-label="Edit exercise"'+(own?' title="Edit"':bi)+'>'+ICO_EDIT+'</button>'+
+      (tch&&e.kind==='dictation'?(U.adm?'<span class="act"><button class="linkish" data-act="ex-dl" type="button">Manage in Create</button></span>':''):tch?'<span class="act"><button class="ib" data-act="ex-edit" data-ex="'+id+'" type="button" aria-label="Edit exercise"'+(own?' title="Edit"':bi)+'>'+ICO_EDIT+'</button>'+
         (own&&DELC===id?'<button class="btn bad sm hold" data-act="ex-del" data-ex="'+id+'" type="button">Hold to delete</button>':'<button class="ib" data-act="ex-del" data-ex="'+id+'" type="button" aria-label="Delete exercise"'+(own?' title="Delete"':bi)+'>'+ICO_DEL+'</button>')+'</span>':'')+'</div>';
   }).join('');
   return h+'</div></div>';
@@ -4229,12 +4230,15 @@ function dlRawHTML(d){
         (typeof i.answer==='string'?'<div>Student: <span class="dlans">'+esc(i.answer)+'</span></div>':'')+'<div class="muted">Correct: '+esc(i.key)+'</div></div>'}).join('')+'</details>'}).join('');
 }
 var DLB=false;
+/* open homework that uses these exercise ids (md-hw.js liveUse), said by class; null = the assignments are not loaded */
+function useNow(ids){if(dbh&&liveState(['asg'])!=='ok'){toast('Assignments are still loading. Try again in a moment.');return null}return MDHW.liveUse(allAsgs(),ids,Date.now())}
+function useText(L){return 'It is in open homework for '+L.slice(0,5).map(function(a){return classTitle(a.cls)+' (due '+fmtShort(a.due)+')'}).join(', ')+(L.length>5?' and '+(L.length-5)+' more':'')+'. Students will no longer see it.'}
 function dlSlot(){if(!CP.slot)return null;if(CP.book===XTRA)return CP.test?{book:XTRA,test:CP.test,cat:tName(CP.test),part:exIds(XTRA,CP.test,'listening').length+1,label:'Extra practice · '+tName(CP.test)+' · Listening'}:null;return {book:CP.book,test:CP.test,part:CP.slot,label:bookShort(CP.book)+' · '+tName(CP.test)+' · Listening · Part '+CP.slot}}
 function renderDlBox(){
   var b=$('#dlBox');if(!b)return;b.hidden=!(CP.skill==='listening'&&U&&U.adm&&CP.ltype==='dl');if(b.hidden||DLB)return;DLB=true;
   if(DEMO){b.innerHTML='<h3>Dictation lesson</h3><p class="muted">Dictation Lab needs the live site.</p>';return}
   b.innerHTML='<h3>Dictation lesson</h3>'+skHTML();
-  dlLoad(function(){var el=$('#dlBox');if(el)window.MD_DL.mountAuthor(el,{staffApi:staffApi,adminApi:adminApi,uploadAudio:function(f,prog){return audioUpload(f,'lesson',prog)},getSlot:dlSlot,ask:dlAsk,toast:toast,renderResult:function(el,r){el.innerHTML=dlResultHTML(r,null,r.script,'pva')}})});
+  dlLoad(function(){var el=$('#dlBox');if(el)window.MD_DL.mountAuthor(el,{useText:useText,staffApi:staffApi,adminApi:adminApi,uploadAudio:function(f,prog){return audioUpload(f,'lesson',prog)},getSlot:dlSlot,ask:dlAsk,toast:toast,renderResult:function(el,r){el.innerHTML=dlResultHTML(r,null,r.script,'pva')}})});
 }
 function libHost(){return PV?document.getElementById('pvHost'):$('#libBody')} // where an exercise is drawn: the Library page, or the Create preview popup
 /* a book was opened on Home: its panel is below the whole grid, so bring it into view (focus stays on the book) */
@@ -6097,17 +6101,18 @@ function slotsOf(b,t,sk){
 function bookShort(b){var x=bookOf(b);return x?x.short:b}
 function cpTitle(){return String((parsed&&parsed.title)||(CP.skill==='reading'?RD.title:CP.skill==='listening'?AL.title:'')||'').trim()}
 function cpSlotInfo(){
-  if(CP.book===XTRA){var cn=CP.test?tName(CP.test):'';return {label:cn?'Extra practice · '+cn+' · '+SNAME[CP.skill]:'Choose or add a category',btn:cn?'Add to '+cn:'Add',ok:!!cn&&!CP.adding,ex:null,built:false}}
-  var pf=CP_PF[CP.skill]||'Part',sl=CP.slot,ex=sl?slotsOf(CP.book,CP.test,CP.skill)[sl]:null,o={label:'Select a slot',btn:'Add',ok:false,ex:ex,built:!!(ex&&!customMap[ex])};
+  if(CP.book===XTRA){var cn=CP.test?tName(CP.test):'';return {label:cn?'Extra practice · '+cn+' · '+SNAME[CP.skill]:'Choose or add a category',btn:cn?'Add to '+cn:'Add',ok:!!cn&&!CP.adding&&!(CP.added&&CP.added===parsed),ex:null,built:false}}
+  var pf=CP_PF[CP.skill]||'Part',sl=CP.slot,ex=sl?slotsOf(CP.book,CP.test,CP.skill)[sl]:null,o={label:'Select a slot',btn:'Add',ok:false,ex:ex,built:!!(ex&&!customMap[ex]),dl:!!(ex&&customMap[ex]&&customMap[ex].kind==='dictation')};
   if(!sl)return o;
   o.label=bookShort(CP.book)+' · '+tName(CP.test)+' · '+pf+' '+sl;
-  o.btn=(ex?'Replace ':'Add to ')+pf+' '+sl;o.ok=!o.built&&!CP.adding;
+  o.btn=(ex?'Replace ':'Add to ')+pf+' '+sl;o.ok=!o.built&&!o.dl&&!CP.adding;
   return o;
 }
 function cpWarnHTML(){
   if(CP.book===XTRA){var tl=cpTitle().toLowerCase();return tl&&CP.test&&exIds(XTRA,CP.test,CP.skill).some(function(id){return String(exOf(id).title||'').trim().toLowerCase()===tl})?'<div class="cpwarn">An exercise with this title is already in “'+esc(tName(CP.test))+'”. Adding makes a second one.</div>':''}
   var pf=CP_PF[CP.skill]||'Part',h='',o=cpSlotInfo(),t=cpTitle().toLowerCase();
-  if(o.ex&&o.built)h+='<div class="cpwarn">'+esc(pf+' '+CP.slot)+' has a built-in exercise (“'+esc(exOf(o.ex).title)+'”) that cannot be replaced. Choose another slot.</div>';
+  if(o.dl)h+='<div class="cpwarn">'+esc(pf+' '+CP.slot)+' has a Dictation lesson (“'+esc(exOf(o.ex).title)+'”). Remove the Dictation lesson from Library first, or choose another slot.</div>';
+  else if(o.ex&&o.built)h+='<div class="cpwarn">'+esc(pf+' '+CP.slot)+' has a built-in exercise (“'+esc(exOf(o.ex).title)+'”) that cannot be replaced. Choose another slot.</div>';
   else if(o.ex)h+='<div class="cpwarn"><b>'+esc(pf+' '+CP.slot)+' is taken</b> by “'+esc(exOf(o.ex).title)+'”. Adding will replace it.</div>';
   if(t)TESTS.some(function(tt){var S=slotsOf(CP.book,tt,CP.skill);for(var i=1;i<S.length;i++)if(S[i]&&!(tt===CP.test&&i===CP.slot)&&String(exOf(S[i]).title||'').trim().toLowerCase()===t){
     h+='<div class="cpwarn">A lesson with this title already exists in '+esc(bookShort(CP.book)+' · '+tName(tt)+' · '+pf+' '+i)+'.</div>';return true}return false});
@@ -6154,9 +6159,11 @@ function cpErrHTML(r){return '<div class="cperr" role="alert"><b>Invalid format:
 function cpResHTML(){var r=CP.last;if(!r||(CP.skill==='listening'&&CP.ltype==='dl')||(CP.skill==='reading'&&rdRvHTML()))return '';
   if(r.errs.length)return cpErrHTML(r);
   if(!cpValid())return '';
-  var o=cpSlotInfo(),why=o.built?'This slot already has a built-in exercise. Pick another slot.':o.ok||CP.adding?'':CP.book===XTRA?'Choose or add a category to add this lesson.':'Pick a slot to add this lesson.';
+  var o=cpSlotInfo(),why=o.dl?'Remove the Dictation lesson from Library first.':o.built?'This slot already has a built-in exercise. Pick another slot.':o.ok||CP.adding||CP.msg?'':CP.book===XTRA?'Choose or add a category to add this lesson.':'Pick a slot to add this lesson.';
   return (why?'<p class="cpwarn" role="status">'+why+'</p>':CP.msg?'':'<p class="okmsg" role="status">✓ Ready to add</p>')+cpAddBarHTML(cpPvBtnHTML()).replace('id="cpAddBar"','')}
-function renderAddTop(){var box=$('#cpAddTop');if(!box)return;var res=cpResHTML(),rb=$('#cpRes');if(rb)rb.innerHTML=res;
+function cpDlMode(){return CP.skill==='listening'&&CP.ltype==='dl'}
+function renderAddTop(){var box=$('#cpAddTop');if(!box)return;
+  if(cpDlMode()){box.innerHTML='';var rd=$('#cpRes');if(rd)rd.innerHTML='';var fd=$('#cpPvFt');if(fd)fd.innerHTML='';cpPvClose();return} /* Dictation has its own buttons */var res=cpResHTML(),rb=$('#cpRes');if(rb)rb.innerHTML=res;
   box.innerHTML=res&&!CP.last.errs.length?'':cpAddBarHTML(cpPvBtnHTML());
   var fb=cpAddBarHTML(''),ft=$('#cpPvFt'),cut=fb.indexOf('<'+'p class="okmsg');if(ft)ft.innerHTML=(cut<0?fb:fb.slice(0,cut)).replace('id="cpAddBar"','');
   if(!cpHasPrev())cpPvClose()}
@@ -6763,7 +6770,7 @@ function cpDocOf(p){
   return rec;
 }
 function addExercise(gate){ // gate = the Add button (the replace question is asked in the app's own box)
-  if(!parsed||CP.adding)return;
+  if(!parsed||CP.adding||cpDlMode())return;
   var o=cpSlotInfo();if(!CP.slot||!o.ok)return;
   if(parsed.skill!==CP.skill){toast('This lesson is '+SNAME[parsed.skill]+'. Pick a slot in the '+SNAME[parsed.skill]+' tab.');return}
   var old=o.ex?customMap[o.ex]:null;
@@ -6773,7 +6780,7 @@ function addExercise(gate){ // gate = the Add button (the replace question is as
   var xb=CP.book===XTRA,rec=Object.assign({bookId:CP.book,testId:CP.test,part:xb?exIds(XTRA,CP.test,CP.skill).length+1:CP.slot,ts:Date.now()},cpDocOf(parsed));
   if(xb)rec.cat=tName(CP.test);
   var where=bookShort(CP.book)+' · '+tName(CP.test)+' · '+SNAME[CP.skill]+(xb?'':' · '+CP_PF[CP.skill]+' '+CP.slot);
-  var fin=function(){cpPvClose();CP.adding=false;CP.msg='Added “'+rec.title+'” to '+where+'.';if(xb)CP.xnew=null;rebuildCustom();renderSlotMap();cpWarnUpdate()};
+  var fin=function(){cpPvClose();CP.adding=false;CP.added=parsed;if(!xb)CP.slot=null; /* so the button does not turn into "Replace" for what was just added */CP.msg='Added “'+rec.title+'” to '+where+'.';if(xb)CP.xnew=null;rebuildCustom();renderSlotMap();cpWarnUpdate()};
   var loc=function(){
     if(old){[customDocs,localCustom].forEach(function(l){for(var i=0;i<l.length;i++)if('c_'+l[i].id===old.id)l[i]=Object.assign({id:l[i].id,docId:l[i].docId},rec)})}
     else localCustom.push(Object.assign({id:'l'+rec.ts},rec));fin()};
@@ -7361,9 +7368,10 @@ document.addEventListener('click',function(e){
   if(a==='dl-again'){var DW=DLW;if(!DW.ex)return;DW.res=null;DW.sum=null;DW.msg='';if(DW.mode==='hw'){DW.mode='pr';DW.asg='';dlUserApi('dictation/practice',{exId:DW.ex.id.slice(2)}).then(function(d){if(DLW!==DW)return;if(d._ok)DW.info=d;else DW.msg=d.error||'Practice is not available.';dlDraw()},function(e){DW.msg=e.message;dlDraw()})}dlDraw();return}
   if(a==='cp-xdel'){var dk=t.dataset.t,dn=tName(dk),drs=customDocs.concat(localCustom).filter(function(d){return d.bookId===XTRA&&d.testId===dk});
     if(!drs.length){if(CP.xnew&&CP.xnew.k===dk)CP.xnew=null;if(CP.test===dk)CP.test='';CP.msg='';cpBtSave();renderSlotMap();cpWarnUpdate();return}
-    if(drs.some(function(d){return d.kind==='dictation'})){toast('“'+dn+'” has a Dictation lesson. Unpublish it first (Dictation lesson › Lessons), then remove the category.');return}
+    if(drs.some(function(d){return d.kind==='dictation'})){toast('“'+dn+'” has a Dictation lesson. Remove it from Library first (Dictation lesson › Lessons), then remove the category.');return}
     var dna=realAttempts().filter(function(x){return drs.some(function(d){return x.ex==='c_'+d.id})}).length;
-    if(uiGate(t,{title:'Remove the category “'+dn+'”?',text:'Its '+drs.length+' exercise'+(drs.length>1?'s are':' is')+' deleted from the Library (every skill).'+(dna?' Students keep their '+dna+' result'+(dna>1?'s':'')+'; the exercise name shows as “Removed exercise”.':'')+' This cannot be undone.',ok:'Delete category',danger:true,hold:2000}))return;
+    var du=useNow(drs.map(function(d){return 'c_'+d.id}));if(!du)return true;
+    if(uiGate(t,{title:'Remove the category “'+dn+'”?',text:(du.length?useText(du)+' ':'')+'Its '+drs.length+' exercise'+(drs.length>1?'s are':' is')+' deleted from the Library (every skill).'+(dna?' Students keep their '+dna+' result'+(dna>1?'s':'')+'; the exercise name shows as “Removed exercise”.':'')+' This cannot be undone.',ok:'Delete category',danger:true,hold:2000}))return;
     saveDoc(function(){return Promise.all(drs.filter(function(d){return d.docId}).map(function(d){return dbh.doc('exercises/'+d.docId).delete()}))},function(){
       customDocs=customDocs.filter(function(d){return drs.indexOf(d)<0});localCustom=localCustom.filter(function(d){return drs.indexOf(d)<0});
       if(CP.test===dk)CP.test='';CP.msg='';rebuildCustom();cpBtSave();renderSlotMap();cpWarnUpdate();toast('Category “'+dn+'” removed.')});return}
@@ -8767,7 +8775,7 @@ function xSave(){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-31n'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-31o'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;
@@ -8793,11 +8801,15 @@ function extAct(a,t){
   if(a==='xed-del'){var p=t.dataset.xp,ix=p.lastIndexOf('.'),ar=xGet(XED.data,p.slice(0,ix));ar.splice(+p.slice(ix+1),1);var y2=window.scrollY;renderEditor();window.scrollTo&&window.scrollTo(0,y2);return true}
   if(a==='xed-save'){xSave();return true}
   if(a==='xed-cancel'){XED=null;renderLib();return true}
-  if(a==='ex-edit'){var d=rawEx(t.dataset.ex);if(!d)return true;XED={id:d.id,docId:d.docId||null,ts:d.ts,bookId:d.bookId,testId:d.testId,cat:String(d.cat||''),part:+d.part||0,title:d.title,data:JSON.parse(JSON.stringify(exJSON(d)))};renderLib();window.scrollTo&&window.scrollTo(0,0);return true}
+  if(a==='ex-dl'){CP.skill='listening';CP.ltype='dl';showTab('create');renderCpPrompt();return true}
+  if(a==='ex-edit'){var d=rawEx(t.dataset.ex);if(!d||d.kind==='dictation')return true;XED={id:d.id,docId:d.docId||null,ts:d.ts,bookId:d.bookId,testId:d.testId,cat:String(d.cat||''),part:+d.part||0,title:d.title,data:JSON.parse(JSON.stringify(exJSON(d)))};renderLib();window.scrollTo&&window.scrollTo(0,0);return true}
   if(a==='ex-del'){
-    var id=t.dataset.ex;
-    if(DELC!==id){DELC=id;renderLib();setTimeout(function(){if(DELC===id){DELC=null;if(TAB==='library'&&!NAV.ex&&!XED)renderLib()}},4000);return true}
-    var r=rawEx(id);DELC=null;if(!r){renderLib();return true}
+    var id=t.dataset.ex,r=rawEx(id),use=useNow([id]);
+    if(!use||r&&r.kind==='dictation')return true; /* a Dictation entry is managed in Create */
+    if(use.length){ /* assigned: say where, and ask for a 2 s hold at once */
+      if(uiGate(t,{title:'Delete “'+(r?r.title:'this exercise')+'”?',text:useText(use)+' Their results are kept.',ok:'Delete exercise',danger:true,hold:2000}))return true;}
+    else if(DELC!==id){DELC=id;renderLib();setTimeout(function(){if(DELC===id){DELC=null;if(TAB==='library'&&!NAV.ex&&!XED)renderLib()}},4000);return true}
+    DELC=null;if(!r){renderLib();return true}
     var keep=function(x){return x!==r&&x.id!==r.id},gone=function(){customDocs=customDocs.filter(keep);localCustom=localCustom.filter(keep);rebuildCustom();toast('Exercise deleted.');renderLib()};
     renderLib(); /* the button leaves its "confirm" state while the delete is on its way */
     if(r.docId)saveDoc(function(){return dbh.doc('exercises/'+r.docId).delete()},gone);else gone();
@@ -10467,7 +10479,7 @@ function hwaOwe(r){if(!r)return '';if(r.st==='missing')return 'over';if(r.st==='
 var HWA_FU=[['none','Not contacted'],['sent','Reminder sent'],['waiting','Awaiting reply'],['resolved','Resolved']];
 function hwaApi(path,body){if(DEMO)return Promise.reject(new Error('The Homework Assistant workspace needs the live site (demo mode).'));
   return authHdr().then(function(h){return adPost(path,body,'',h)}).then(function(d){if(!d._ok){var e=new Error(d.error||'Something went wrong. Try again.');e.status=d._status;throw e}return d})}
-function hwaLoad(cb){HWA.loading=true;HWA.err='';renderHwa();hwaApi('hwa/data',{days:60}).then(function(d){HWA.data=d;HWA.loading=false;skHand(renderHwa);if(cb)cb()},function(e){HWA.loading=false;HWA.err=e.message;renderHwa()})}
+function hwaLoad(cb){HWA.loading=true;HWA.err='';renderHwa();hwaApi('hwa/data',{days:60}).then(function(d){HWA.data=d;HWA.loading=false;if(Array.isArray(d.library)){customDocs=d.library;rebuildCustom()} /* names and places only: the assistant never reads the exercises */skHand(renderHwa);if(cb)cb()},function(e){HWA.loading=false;HWA.err=e.message;renderHwa()})}
 function hwaA(id){var D=HWA.data;return D?(D.assignments.filter(function(a){return a.id===id})[0]||null):null}
 function hwaSel(cls){return function(x){return cls==='all'||x.cls===cls}}
 // assignment-level numbers for one assignment

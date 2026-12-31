@@ -123,6 +123,7 @@ const HOOKS = 'get AD(){return AD},adMenuItems:adMenuItems,adNavHTML:adNavHTML,r
   });
   await t('Create: editing an existing lesson (same slot) still replaces it', () => {
     const B = create(); B.T.checkJSON(WS('One')); B.T.addExercise(); B.T.checkJSON(WS('Two'));
+    assert.ok(!/Replace/.test(B.el('cpRes').innerHTML), 'no Replace right after adding'); B.press({ act: 'cp-slot', p: '1' });
     assert.ok(/data-act="add-ex" type="button">Replace/.test(B.el('cpRes').innerHTML), B.el('cpRes').innerHTML);
     const gate = B.el('b1'); B.T.addExercise(gate); assert.ok(B.asking()); B.ok();
     if (B.T.localCustom[0].title !== 'Two') B.T.addExercise(gate);

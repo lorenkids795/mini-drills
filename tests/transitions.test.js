@@ -36,7 +36,7 @@ const { boot, html } = require('./app-harness.js');
   fire('pointerdown', { button: 0 }); run(2000); fire('pointerup'); fire('click'); run(0); run(2000); assert.strictEqual(clicks, 4, 'once');
   // every confirmation is held: no typed word anywhere, the big ones for 2 s
   assert.ok(!/must:|uiIn|seaOk|Type (RESET|MOVE|RETIRE|DELETE)/.test(html));
-  assert.strictEqual((html.match(/hold:2000[,}]/g) || []).length, 9, 'class, category, data, season, 3 x MOVE/RETIRE, kick, teacher');
+  assert.strictEqual((html.match(/hold:2000[,}]/g) || []).length, 10, 'class, category, data, season, 3 x MOVE/RETIRE, kick, teacher, an assigned exercise');
   assert.ok(/data-act="ad-ok"'\+holdAttr\(m\.hold\)/.test(html) && /ok:'Unlink',danger:true,hold:true/.test(html));
   assert.ok(!/ok:'Save (class|password)'[^\n]*hold:/.test(html), 'forms are pressed, not held');
   assert.ok(/class="btn pri sm hold" data-act="pass-use"/.test(html) && /class="btn sm hold" data-act="bag-extgo"/.test(html) && /class="btn pri sm hold" data-act="bag-vipgo"/.test(html));

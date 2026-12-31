@@ -280,7 +280,7 @@ t('T17 editing an exercise: a refused save keeps the editor and says only that i
 });
 t('T18 delete exercise, XP values, frame removal and frame settings report success only after the write', async () => {
   const x = await app(); const { B, F } = x;
-  F.L.exercises.ok([ZED]);
+  F.L.exercises.ok([ZED]); F.L.assignments.ok([]);
   F.L.config.ok([{ id: 'images', map: { frame0: 'data:image/png;base64,AA' } }]); await B.flush();
   B.T.showTab('library'); const del = () => { B.press({ act: 'ex-del', ex: 'c_zz' }); B.press({ act: 'ex-del', ex: 'c_zz' }); };
   const n = x.W.length; del(); assert.strictEqual(x.W.length, n + 1); assert.notStrictEqual(B.toast(), 'Exercise deleted.'); await answerAll(x, 'no'); assert.ok(SAVE_ERR.test(B.toast()));
