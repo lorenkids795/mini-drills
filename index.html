@@ -2364,17 +2364,19 @@ function exJSON(d){
     if(q.tag&&q.tag!==DEFTAG[q.type])o.tag=q.tag;return o})};
 }
 // one exercises document -> one Library exercise (null for Dictation, which has its own entry); rebuildCustom and the Create preview (PV) share it
+function exTest(t){return /^(t[1-4]|k_[a-z0-9-]{1,40})$/.test(String(t))?t:''}
+function exQs(a){return (Array.isArray(a)?a:[]).filter(Boolean).map(function(q,i){return /^[A-Za-z0-9_-]+$/.test(String(q.id))?q:Object.assign({},q,{id:'x'+(i+1)})})}
 function exFromDoc(d){
   if(d.kind==='dictation'){ // Dictation Lab: the lesson and its answers stay on the server; this is only the Library entry
-    return {id:'c_'+d.id,bookId:d.bookId,testId:d.testId,cat:String(d.cat||''),skill:'listening',title:d.title,kind:'dictation',hint:'',qs:[],dl:{lid:String(d.dlId||''),ver:+d.dlVer||0,homework:d.dlMode==='homework',label:String(d.dlLabel||''),audio:String(d.audio||'')},part:+d.part||0,docId:d.docId||null};
+    return {id:'c_'+d.id,bookId:d.bookId,testId:exTest(d.testId),cat:String(d.cat||''),skill:'listening',title:d.title,kind:'dictation',hint:'',qs:[],dl:{lid:String(d.dlId||''),ver:+d.dlVer||0,homework:d.dlMode==='homework',label:String(d.dlLabel||''),audio:String(d.audio||'')},part:+d.part||0,docId:d.docId||null};
   }
   var skill=d.skill==='listening'?'listening':(d.skill==='writing'||d.skill==='speaking'?d.skill:'reading');
   if(d.kind==='writing'||d.kind==='speaking'){
-    var w={id:'c_'+d.id,bookId:d.bookId,testId:d.testId,cat:String(d.cat||''),skill:skill,title:d.title,kind:d.kind,hint:d.hint||'',qs:[]};
+    var w={id:'c_'+d.id,bookId:d.bookId,testId:exTest(d.testId),cat:String(d.cat||''),skill:skill,title:d.title,kind:d.kind,hint:d.hint||'',qs:[]};
     if(d.kind==='writing'){w.prompt=d.prompt||'';w.minWords=d.minWords||150;w.table=tblOf(d);var chd=chOf(d);if(chd)w.chart=chd;if(d.writingModule)w.writingModule=String(d.writingModule)}else{w.part1=d.part1||[];w.cue=d.cue||{title:'',points:[]}}
     w.part=+d.part||0;w.docId=d.docId||null;return w;
   }
-  var o={id:'c_'+d.id,bookId:d.bookId,testId:d.testId,cat:String(d.cat||''),skill:skill,title:d.title,kind:'list',hint:'',qs:d.qs||[],material:{type:skill==='listening'?'audio':'passage',labelled:true,paras:String(d.material||'').split(/\n\s*\n/).filter(Boolean),lines:String(d.material||'').split(/\n+/).filter(Boolean).map(function(t){var m=t.match(/^([A-Za-z ]{1,14}):\s*(.*)$/);return m?[m[1],m[2]]:['',t]})}};
+  var o={id:'c_'+d.id,bookId:d.bookId,testId:exTest(d.testId),cat:String(d.cat||''),skill:skill,title:d.title,kind:'list',hint:'',qs:exQs(d.qs),material:{type:skill==='listening'?'audio':'passage',labelled:true,paras:String(d.material||'').split(/\n\s*\n/).filter(Boolean),lines:String(d.material||'').split(/\n+/).filter(Boolean).map(function(t){var m=t.match(/^([A-Za-z ]{1,14}):\s*(.*)$/);return m?[m[1],m[2]]:['',t]})}};
   o.audio=d.audio||'';
   if(d.lesson){o.kind='lesson';o.lesson=d.lesson}
   if(d.rlesson){o.kind='reading-ms';o.rl=d.rlesson;o.qs=rmQs(d.rlesson);o.hint=RM_HINT;if(d.rlevels&&typeof d.rlevels==='object')o.rlv=d.rlevels}
@@ -2569,7 +2571,7 @@ function makeSample(){
    assignments do not each read every attempt again */
 var DC=null;
 function attemptsOf(email){var me=nEm(email),a=DC?(DC.m[me]||[]).slice():realAttempts().filter(function(x){return nEm(x.email)===me});if(isDemoStudent(email))a=a.concat(sampleData.filter(function(x){return x.email===email}));return a}
-function doneMap(email,since,until){var m={};attemptsOf(email).filter(received).forEach(function(a){if(since&&a.ts<since)return;if(until&&a.ts>until)return;var o=m[a.ex]||(m[a.ex]={best:0,total:a.total,n:0,band:null});o.best=Math.max(o.best,a.score);o.total=a.total;o.n++;var g=gradeOf(a);if(g&&g.overall!=null&&g.overall!=='')o.band=g.overall});return m}
+function doneMap(email,since,until){var m={};attemptsOf(email).filter(received).forEach(function(a){if(since&&a.ts<since)return;if(until&&a.ts>until)return;var o=m[a.ex]||(m[a.ex]={best:0,total:a.total,n:0,band:null});o.best=Math.max(o.best,a.score);o.total=a.total;o.n++;var g=gradeOf(a);if(g&&g.overall!=null&&g.overall!=='')o.band=+g.overall});return m}
 function prog(ids,dm){var d=ids.filter(function(i){return dm[i]}).length;return {d:d,t:ids.length,p:ids.length?Math.round(d/ids.length*100):0}}
 function allIdsBook(b){var o=[];testsOf(b).forEach(function(t){SKILLS.forEach(function(s){o=o.concat(exIds(b,t,s))})});return o}
 function allIdsTest(b,t){var o=[];SKILLS.forEach(function(s){o=o.concat(exIds(b,t,s))});return o}
@@ -2664,7 +2666,7 @@ function crumbs(){
   if(c.length===1){$('#crumbs').innerHTML='';return}
   $('#crumbs').innerHTML=c.map(function(x,i){
     var last=i===c.length-1;
-    return (last?'<b>'+esc(x[0])+'</b>':x[1]==='books'?'<button class="linkish" data-act="tab" data-tab="books">'+esc(x[0])+'</button>':'<button class="linkish" data-act="nav" data-book="'+(x[1].book||'')+'" data-test="'+(x[1].test||'')+'" data-skill="'+(x[1].skill||'')+'">'+esc(x[0])+'</button>')+(last?'':'<span class="sep">›</span>');
+    return (last?'<b>'+esc(x[0])+'</b>':x[1]==='books'?'<button class="linkish" data-act="tab" data-tab="books">'+esc(x[0])+'</button>':'<button class="linkish" data-act="nav" data-book="'+esc(x[1].book||'')+'" data-test="'+esc(x[1].test||'')+'" data-skill="'+esc(x[1].skill||'')+'">'+esc(x[0])+'</button>')+(last?'':'<span class="sep">›</span>');
   }).join('');
 }
 function hwStatus(a){
@@ -2699,7 +2701,7 @@ function nextStep(items){
   }
   return null}
 function nextHTML(n){var cls='btn'+(PASSCONF?'':' pri')+' hwnext'; // while a late pass is being confirmed, that box holds the one solid button
-  if(n.kind==='ex'){var l=locOf(n.id);return '<button type="button" class="'+cls+'" data-act="nav" data-book="'+l.book+'" data-test="'+l.test+'" data-skill="'+l.skill+'" data-ex="'+esc(n.id)+'" data-asg="'+esc(n.asg)+'">'+(n.half?'Finish: ':'Start next: ')+esc(exOf(n.id).title)+'</button>'}
+  if(n.kind==='ex'){var l=locOf(n.id);return '<button type="button" class="'+cls+'" data-act="nav" data-book="'+esc(l.book)+'" data-test="'+esc(l.test)+'" data-skill="'+esc(l.skill)+'" data-ex="'+esc(n.id)+'" data-asg="'+esc(n.asg)+'">'+(n.half?'Finish: ':'Start next: ')+esc(exOf(n.id).title)+'</button>'}
   if(n.kind==='ext')return '<button type="button" class="'+cls+'" data-act="hw-xopen" data-k="'+esc(n.key)+'">Upload screenshot: '+esc(n.name)+'</button>';
   return ''}
 // one card per assignment: Library exercises and / or external tasks, then the turn-in buttons
@@ -2709,7 +2711,7 @@ function hwCardHTML(x,step){var mine=step&&step.asg===x.a.id?step:null,a=x.a,p=p
   if(mine)h+=nextHTML(mine);
   if(shown.length||xs.length)h+='<div class="lrows">'+shown.map(function(id){
       var e=exOf(id),l=locOf(id),d=x.dm[id],q=x.P&&x.P[id]||{},bad=!d&&x.over;
-      return '<button class="lrow lrsk" style="--c:'+(SKC[l.skill]||'var(--accent)')+'" data-act="nav" data-book="'+l.book+'" data-test="'+l.test+'" data-skill="'+l.skill+'" data-ex="'+id+'" data-asg="'+esc(a.id)+'">'+skIco(l.skill)+'<span><b>'+esc(e.title)+'</b>'+(q.st==='late'?'<small>Done late (late pass)</small>':'')+'</span>'+(!d&&x.wait[id]?waitHTML(x.wait[id]):pcHTML(e,d,bad,partLabel(q,bad)))+'</button>';
+      return '<button class="lrow lrsk" style="--c:'+(SKC[l.skill]||'var(--accent)')+'" data-act="nav" data-book="'+esc(l.book)+'" data-test="'+esc(l.test)+'" data-skill="'+esc(l.skill)+'" data-ex="'+esc(id)+'" data-asg="'+esc(a.id)+'">'+skIco(l.skill)+'<span><b>'+esc(e.title)+'</b>'+(q.st==='late'?'<small>Done late (late pass)</small>':'')+'</span>'+(!d&&x.wait[id]?waitHTML(x.wait[id]):pcHTML(e,d,bad,partLabel(q,bad)))+'</button>';
     }).join('')+xs.map(function(o){return extHwHTML(x,o.t,o.i,!!step&&!(mine&&mine.kind==='open'&&mine.key===a.id+'|'+o.t.x.id))}).join('')+'</div>';
   if(p)h+='<p class="due" style="margin:10px 0 0">Extended with your '+PASS[p.kind].label+'.</p>';
   h+=x.ids.length?actionsHTML(x,!step||!!(mine&&mine.kind==='done')):(x.turned?'<p class="okline">All done ✓ Nice work.</p>':'');
@@ -2779,8 +2781,8 @@ function actionsHTML(x,solid){
   if(x.libFin&&!x.extFin)return '<p class="okline">Library exercises done ✓ Upload a screenshot for each external task to finish.</p>';
   if(x.libSub&&!x.libComp)return '<p class="hwinc" role="status"><b>You turned this in</b>, but '+(x.pr.t-x.pr.d)+' of '+x.pr.t+' exercise'+(x.pr.t>1?'s are':' is')+' not finished yet. Finish '+(x.pr.t-x.pr.d>1?'them':'it')+' to complete the homework.</p>';
   var ready=x.pr&&x.pr.d>=x.pr.t,h='<div class="hwact">';
-  if(!x.over)h+=ready?'<span class="hwleft">All exercises done. Turn in your homework:</span><button class="btn'+(solid===false?'':' done')+'" data-act="imdone" data-asg="'+a.id+'" type="button">I\'m done!</button>':'<span class="muted hwleft">'+(x.pr.t-x.pr.d)+' of '+x.pr.t+' exercise'+(x.pr.t>1?'s':'')+' to do. “I\'m done!” appears when they are finished.</span>';
-  if(!p)h+='<button class="btn more sec" data-act="needtime" data-asg="'+a.id+'" type="button">I need more time</button>';
+  if(!x.over)h+=ready?'<span class="hwleft">All exercises done. Turn in your homework:</span><button class="btn'+(solid===false?'':' done')+'" data-act="imdone" data-asg="'+esc(a.id)+'" type="button">I\'m done!</button>':'<span class="muted hwleft">'+(x.pr.t-x.pr.d)+' of '+x.pr.t+' exercise'+(x.pr.t>1?'s':'')+' to do. “I\'m done!” appears when they are finished.</span>';
+  if(!p)h+='<button class="btn more sec" data-act="needtime" data-asg="'+esc(a.id)+'" type="button">I need more time</button>';
   h+='</div>';
   if(DONEMSG[a.id])h+='<p class="err">'+esc(DONEMSG[a.id])+'</p>';
   if(NEEDTIME[a.id]&&!p){
@@ -2790,7 +2792,7 @@ function actionsHTML(x,solid){
       var nd=new Date(a.due+PASS[PASSCONF.kind].days*864e5);
       return h+'<div class="pconf"><span>Use your <b>'+PASS[PASSCONF.kind].label+'</b>? The new deadline is <b>'+fmtDue(nd)+'</b>. This cannot be undone.</span><div class="prow"><button class="btn pri sm hold" data-act="pass-use" type="button"'+(PASSCONF.busy?' disabled':'')+'>'+(PASSCONF.busy?'Saving…':'Hold to use the pass')+'</button><button class="btn sm" data-act="pass-cancel" type="button">Cancel</button></div></div>';
     }
-    h+='<div class="passes"><span class="muted">Pick a late pass. '+avail.length+' of 2 left this month (one 1-day, one 1-week).</span><div class="prow">'+avail.map(function(k){var nd=new Date(a.due+PASS[k].days*864e5),ok=nd>new Date();return '<button class="btn sm" data-act="pass-ask" data-asg="'+a.id+'" data-kind="'+k+'" type="button"'+(ok?'':' disabled')+'>'+PASS[k].label+(ok?' · until '+fmtDue(nd):' · too late')+'</button>'}).join('')+'</div></div>';
+    h+='<div class="passes"><span class="muted">Pick a late pass. '+avail.length+' of 2 left this month (one 1-day, one 1-week).</span><div class="prow">'+avail.map(function(k){var nd=new Date(a.due+PASS[k].days*864e5),ok=nd>new Date();return '<button class="btn sm" data-act="pass-ask" data-asg="'+esc(a.id)+'" data-kind="'+k+'" type="button"'+(ok?'':' disabled')+'>'+PASS[k].label+(ok?' · until '+fmtDue(nd):' · too late')+'</button>'}).join('')+'</div></div>';
   }
   return h;
 }
@@ -2867,13 +2869,13 @@ function rsCell(sk,list){
   h+='<div class="rs-bars" role="group" aria-label="Last '+rec.length+' '+SNAME[sk]+' results, oldest first">'+rec.map(function(a,i){
     var x=ri[i],e=exOf(a.ex),g=gradeOf(a),lc=locOf(a.ex),ht=x.pend?100:Math.max(8,x.pct),
       tip=exName(a.ex)+' · '+x.txt+' · '+fmtDM(a.ts),
-      act=(hasFb(g)||aiOf(a))?' data-act="fb-open" data-id="'+esc(a.id)+'"':(lc?' data-act="nav" data-book="'+lc.book+'" data-test="'+lc.test+'" data-skill="'+lc.skill+'" data-ex="'+esc(a.ex)+'"':'');
+      act=(hasFb(g)||aiOf(a))?' data-act="fb-open" data-id="'+esc(a.id)+'"':(lc?' data-act="nav" data-book="'+esc(lc.book)+'" data-test="'+esc(lc.test)+'" data-skill="'+esc(lc.skill)+'" data-ex="'+esc(a.ex)+'"':'');
     var cls='rb '+(x.pend?'pd':(x.ok?'ok':'no')),at=' class="'+cls+'" style="height:'+ht+'%" title="'+esc(tip)+'" aria-label="'+esc(tip)+'"';
     return act?'<button type="button"'+at+act+'></button>':'<span role="img"'+at+'></span>';
   }).join('')+'</div>';
   var a=list[0],x=inf[0],e=exOf(a.ex),g=gradeOf(a),lc=locOf(a.ex),ttl=esc(exName(a.ex));
   h+='<div class="rs-last"><span class="lbl2">Latest</span><div class="row2">'+
-    (lc?'<button class="t" type="button" data-act="nav" data-book="'+lc.book+'" data-test="'+lc.test+'" data-skill="'+lc.skill+'" data-ex="'+esc(a.ex)+'">'+ttl+'</button>':'<span class="t">'+ttl+'</span>')+
+    (lc?'<button class="t" type="button" data-act="nav" data-book="'+esc(lc.book)+'" data-test="'+esc(lc.test)+'" data-skill="'+esc(lc.skill)+'" data-ex="'+esc(a.ex)+'">'+ttl+'</button>':'<span class="t">'+ttl+'</span>')+
     '<span class="rs-sd"><span class="mono"'+(x.pend?' style="color:var(--muted)"':'')+'>'+esc(x.txt)+'</span><span class="muted rs-dt">'+fmtDM(a.ts)+'</span></span>'+
     (g&&safeImg(g.sticker)?'<img loading="lazy" class="stk-s" src="'+esc(safeImg(g.sticker))+'" alt="Sticker">':'')+
     '</div>'+
@@ -2910,9 +2912,9 @@ function lpvHTML(e,d,id){
 function libTestHTML(bk,t,dm,stu){
   var ids=allIdsTest(bk.id,t),pr=prog(ids,dm),open=LIBX.test===t;
   var cur=LIBX.skill&&exIds(bk.id,t,LIBX.skill).length?LIBX.skill:(SKILLS.filter(function(s){return exIds(bk.id,t,s).length})[0]||LIBX.skill||SKILLS[0]);
-  var h='<div class="ltc'+(open?' open':'')+'"><button class="lth" type="button" data-act="lx" data-l="test" data-v="'+t+'" aria-expanded="'+open+'">'+
+  var h='<div class="ltc'+(open?' open':'')+'"><button class="lth" type="button" data-act="lx" data-l="test" data-v="'+esc(t)+'" aria-expanded="'+open+'">'+
     '<span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg></span>'+
-    '<span class="t">'+tName(t)+'</span>'+
+    '<span class="t">'+esc(tName(t))+'</span>'+
     (stu?'<span class="ltbar" aria-hidden="true"><i style="width:'+pr.p+'%"></i></span><span class="ltpct">'+pr.p+'%</span>':'')+'</button>';
   if(!open)return h+'</div>';
   h+='<div class="ltb"><div class="ltabs" role="tablist" aria-label="Skills">'+SKILLS.map(function(s){
@@ -2923,10 +2925,10 @@ function libTestHTML(bk,t,dm,stu){
   if(!list.length)return h+'<div class="lnone">No '+SNAME[cur]+' exercises yet.'+(U.adm?' <button class="linkish" type="button" data-act="tab" data-tab="create">+ Add exercise</button>':'')+'</div></div></div>';
   h+=list.map(function(id){
     var e=exOf(id),d=dm[id],tch=U.role==='teacher',own=tch&&rawEx(id),bi=' disabled title="Built-in exercise: it cannot be edited or deleted"';
-    return '<div class="lsn" style="--c:'+(SKC[cur]||'var(--accent)')+'"><button class="lsnb" type="button" data-act="nav" data-book="'+bk.id+'" data-test="'+t+'" data-skill="'+cur+'" data-ex="'+id+'">'+skIco(cur)+
-      '<span class="m"><span class="n">'+esc(e.title)+'</span><span class="d">'+exSub(e)+'</span></span>'+lpvHTML(e,d,id)+'</button>'+
-      (tch?'<span class="act"><button class="ib" data-act="ex-edit" data-ex="'+id+'" type="button" aria-label="Edit exercise"'+(own?' title="Edit"':bi)+'>'+ICO_EDIT+'</button>'+
-        (own&&DELC===id?'<button class="btn bad sm hold" data-act="ex-del" data-ex="'+id+'" type="button">Hold to delete</button>':'<button class="ib" data-act="ex-del" data-ex="'+id+'" type="button" aria-label="Delete exercise"'+(own?' title="Delete"':bi)+'>'+ICO_DEL+'</button>')+'</span>':'')+'</div>';
+    return '<div class="lsn" style="--c:'+(SKC[cur]||'var(--accent)')+'"><button class="lsnb" type="button" data-act="nav" data-book="'+esc(bk.id)+'" data-test="'+esc(t)+'" data-skill="'+esc(cur)+'" data-ex="'+esc(id)+'">'+skIco(cur)+
+      '<span class="m"><span class="n">'+esc(e.title)+'</span><span class="d">'+esc(exSub(e))+'</span></span>'+lpvHTML(e,d,id)+'</button>'+
+      (tch?'<span class="act"><button class="ib" data-act="ex-edit" data-ex="'+esc(id)+'" type="button" aria-label="Edit exercise"'+(own?' title="Edit"':bi)+'>'+ICO_EDIT+'</button>'+
+        (own&&DELC===id?'<button class="btn bad sm hold" data-act="ex-del" data-ex="'+esc(id)+'" type="button">Hold to delete</button>':'<button class="ib" data-act="ex-del" data-ex="'+esc(id)+'" type="button" aria-label="Delete exercise"'+(own?' title="Delete"':bi)+'>'+ICO_DEL+'</button>')+'</span>':'')+'</div>';
   }).join('');
   return h+'</div></div>';
 }
@@ -4075,7 +4077,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.
 var normT=function(s){return String(s==null?'':s).toLowerCase().replace(/[’‘]/g,"'").replace(/£/g,'').trim().replace(/\s+/g,' ').replace(/\.$/,'')};
 var gapOk=function(q,v){var n=normT(v);return q.ans.some(function(a){return normT(a)===n})};
 var gapW=function(q){var m=0;q.ans.forEach(function(a){m=Math.max(m,String(a).length)});return Math.min(18,Math.max(6,m+2))};
-var gapInput=function(q){return '<input class="gap" data-id="'+q.id+'" style="--w:'+gapW(q)+'ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="'+esc(q.label||q.q||'Answer')+'">'};
+var gapInput=function(q){return '<input class="gap" data-id="'+esc(q.id)+'" style="--w:'+gapW(q)+'ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="'+esc(q.label||q.q||'Answer')+'">'};
 function passageHTML(m){
   var L='ABCDEFGHIJ',lab=m.labelled&&m.paras.length>1;
   return (m.title?'<h3 style="margin-bottom:12px;font-size:1.05rem">'+esc(m.title)+'</h3>':'')+m.paras.map(function(p,i){return '<div class="para'+(lab?'':' nolabel')+'">'+(lab?'<span class="pl">'+L[i]+'</span>':'')+'<span>'+esc(p)+'</span></div>'}).join('');
@@ -4091,8 +4093,8 @@ function qHTML(ex){
       var parts=String(q.q||'').split('___'),t=parts.length>1?esc(parts[0])+gapInput(q)+esc(parts.slice(1).join('___')):esc(q.q||'')+' '+gapInput(q);
       return '<div class="qrow">'+n+'<span>'+t+'</span></div>';
     }
-    if(q.type==='match')return '<div class="qrow">'+n+'<span>'+esc(q.q)+' <select class="msel" data-id="'+q.id+'" aria-label="'+esc(q.q)+'"><option value="-1">—</option>'+q.opts.map(function(o,k){return '<option value="'+k+'">'+esc(o)+'</option>'}).join('')+'</select></span></div>';
-    return '<fieldset class="mq"><legend>'+n+'<span>'+esc(q.q)+'</span></legend><div class="opts'+(q.type==='tfng'?' h':'')+'">'+q.opts.map(function(o,k){return '<label class="opt"><input type="radio" name="'+q.id+'" value="'+k+'"><span>'+esc(o)+'</span></label>'}).join('')+'</div></fieldset>';
+    if(q.type==='match')return '<div class="qrow">'+n+'<span>'+esc(q.q)+' <select class="msel" data-id="'+esc(q.id)+'" aria-label="'+esc(q.q)+'"><option value="-1">—</option>'+q.opts.map(function(o,k){return '<option value="'+k+'">'+esc(o)+'</option>'}).join('')+'</select></span></div>';
+    return '<fieldset class="mq"><legend>'+n+'<span>'+esc(q.q)+'</span></legend><div class="opts'+(q.type==='tfng'?' h':'')+'">'+q.opts.map(function(o,k){return '<label class="opt"><input type="radio" name="'+esc(q.id)+'" value="'+k+'"><span>'+esc(o)+'</span></label>'}).join('')+'</div></fieldset>';
   }).join('');
 }
 // (11/2026) Which assignment occurrence this exercise is being done for (md-hw.js counts an attempt for its asg only).
@@ -4249,7 +4251,7 @@ function renderPlayer(){
   if(REC_EX!==NAV.ex){recClearAll();REC_EX=NAV.ex} // recorders belong to one exercise
   var C=PV?{open:[],ctx:null,lock:null}:exCtx(NAV.ex,NAV.asg),lk=C.lock;PCTX=C.ctx?C.ctx.id:'';if(WNEW!==NAV.ex)WNEW=null;if(WVER&&WVER.ex!==NAV.ex)WVER=null;
   if(lk&&!((ex.kind==='writing'||ex.kind==='speaking'||ex.kind==='readaloud')&&mySub(ex.id))){
-    libHost().innerHTML='<div class="pane single"><div class="phead"><span class="chip">'+SNAME[ex.skill]+'</span><h2>'+esc(ex.title)+'</h2></div>'+ctxBarHTML(C,ex.id)+'<div id="spKept"></div><div class="actions">'+(U.role==='student'?'<button class="btn" data-act="nav" type="button">Back to Home</button>':'<button class="btn" data-act="nav" data-book="'+NAV.book+'" data-test="'+NAV.test+'" data-skill="'+NAV.skill+'" type="button">Back to the list</button>')+'</div></div>';
+    libHost().innerHTML='<div class="pane single"><div class="phead"><span class="chip">'+SNAME[ex.skill]+'</span><h2>'+esc(ex.title)+'</h2></div>'+ctxBarHTML(C,ex.id)+'<div id="spKept"></div><div class="actions">'+(U.role==='student'?'<button class="btn" data-act="nav" type="button">Back to Home</button>':'<button class="btn" data-act="nav" data-book="'+esc(NAV.book)+'" data-test="'+esc(NAV.test)+'" data-skill="'+esc(NAV.skill)+'" type="button">Back to the list</button>')+'</div></div>';
     if(ex.kind==='speaking'||ex.kind==='readaloud')keptShow(ex,true);
     return;
   }
@@ -4378,7 +4380,7 @@ function nextBtns(noRetry){
   if(PV)return '<div class="actions">'+(noRetry?'':'<button class="btn" data-act="retry" type="button">Try again</button>')+'</div>'; // preview: this draft is in no list, so no Next / Back to list
   if(U&&U.role==='student'&&PCTX)return '<div class="actions">'+(noRetry?'':'<button class="btn" data-act="retry" type="button">Try again</button>')+hwNextHTML()+'</div>';
   var ids=exIds(NAV.book,NAV.test,NAV.skill),nx=ids[ids.indexOf(NAV.ex)+1];
-  return '<div class="actions">'+(noRetry?'':'<button class="btn" data-act="retry" type="button">Try again</button>')+(nx?'<button class="btn pri" data-act="next" data-ex="'+nx+'" type="button">Next: '+esc(exOf(nx).title)+'</button>':'<button class="btn pri" data-act="nav" data-book="'+NAV.book+'" data-test="'+NAV.test+'" data-skill="'+NAV.skill+'" type="button">Back to list</button>')+'</div>';
+  return '<div class="actions">'+(noRetry?'':'<button class="btn" data-act="retry" type="button">Try again</button>')+(nx?'<button class="btn pri" data-act="next" data-ex="'+esc(nx)+'" type="button">Next: '+esc(exOf(nx).title)+'</button>':'<button class="btn pri" data-act="nav" data-book="'+esc(NAV.book)+'" data-test="'+esc(NAV.test)+'" data-skill="'+esc(NAV.skill)+'" type="button">Back to list</button>')+'</div>';
 }
 var lastRef=null;
 // (11/2026) a student's attempt carries asg = the assignment it is done for ('' = free practice) and sts = the server's time
@@ -4762,7 +4764,7 @@ function renderSubmittedWriting(ex,head,ban,a,lk,list){
   var h='<div class="pane single wwide">'+head+ban+versionsHTML(list,a)+subStatusHTML(a)+'<div class="wsplit"><div class="wtsk">'+writingTask(ex)+'</div><div class="wans"><p class="lbl">Your answer</p>'+
     '<p class="cxnote" id="wSubNote"'+(found?'':' hidden')+'>Mistakes are highlighted in red. The numbers match the corrections below.</p>'+
     '<div class="essay wmarked" id="wSub">'+(found?answerHTML(txt,items):esc(txt))+'</div>'+
-    '<div class="wmeta"><span><span class="mono">'+(a.words||wordCount(txt))+'</span> words</span></div></div></div><div id="fixes">';
+    '<div class="wmeta"><span><span class="mono">'+(+a.words||wordCount(txt))+'</span> words</span></div></div></div><div id="fixes">';
   if(ai){AIX=ai;h+=aiHTML(ai,txt)}
   else if(items.length)h+='<div class="aib">'+correctionsHTML(txt,items)+'</div>';
   else if(live){AIR={id:a.id,text:txt,ex:ex};h+='<p class="saved" aria-live="polite">AI check in progress… If nothing shows up in a minute, press Check again.</p><div class="actions" style="margin-top:6px"><button class="btn sm" data-act="ai-retry" type="button">Check again</button></div>'}
@@ -5158,11 +5160,11 @@ function treeHTML(){
   var pk=AS.pk;if(!pk||!bs.some(function(b){return b.id===pk.book}))pk=AS.pk={book:bs[0].id,test:pkFirstTest(bs[0].id),skill:'all'};
   var tests=testsOf(pk.book).filter(function(t){return allIdsTest(pk.book,t).length}),xb=pk.book===XTRA;
   var h='<div class="pk"><label class="field">Book<select data-pk="book">'+bs.map(function(b){return '<option value="'+b.id+'"'+(b.id===pk.book?' selected':'')+'>'+esc(b.title)+'</option>'}).join('')+'</select></label>'+
-   '<label class="field">'+(xb?'Category':'Test')+'<select data-pk="test"><option value="all">'+(xb?'All categories':'All tests')+'</option>'+tests.map(function(t){return '<option value="'+t+'"'+(t===pk.test?' selected':'')+'>'+tName(t)+'</option>'}).join('')+'</select></label>'+
+   '<label class="field">'+(xb?'Category':'Test')+'<select data-pk="test"><option value="all">'+(xb?'All categories':'All tests')+'</option>'+tests.map(function(t){return '<option value="'+esc(t)+'"'+(t===pk.test?' selected':'')+'>'+esc(tName(t))+'</option>'}).join('')+'</select></label>'+
    '<label class="field">Skill<select data-pk="skill"><option value="all">All skills</option>'+SKILLS.map(function(k){return '<option value="'+k+'"'+(k===pk.skill?' selected':'')+'>'+SNAME[k]+'</option>'}).join('')+'</select></label>'+
    '<span class="pkbulk" id="pkBulk">'+pkBulkHTML()+'</span></div>';
   var groups=pickIds();
-  return h+'<div class="pklist">'+(groups.length?groups.map(function(g){return '<h5>'+tName(g.t)+' · '+SNAME[g.s]+'</h5><div class="pkg">'+g.ids.map(function(id){return '<label class="tl"><input type="checkbox" data-ck="'+esc(id)+'"'+(AS.sel[id]?' checked':'')+'> '+esc(exOf(id).title)+'</label>'}).join('')+'</div>'}).join(''):'<p class="saved">No exercises match these filters.</p>')+'</div>';
+  return h+'<div class="pklist">'+(groups.length?groups.map(function(g){return '<h5>'+esc(tName(g.t))+' · '+SNAME[g.s]+'</h5><div class="pkg">'+g.ids.map(function(id){return '<label class="tl"><input type="checkbox" data-ck="'+esc(id)+'"'+(AS.sel[id]?' checked':'')+'> '+esc(exOf(id).title)+'</label>'}).join('')+'</div>'}).join(''):'<p class="saved">No exercises match these filters.</p>')+'</div>';
 }
 // the picker opens on the first test that has exercises (the whole book is still one choice away: "All tests")
 function pkFirstTest(b){return testsOf(b).filter(function(t){return allIdsTest(b,t).length})[0]||'all'}
@@ -5493,7 +5495,7 @@ function makeSamplePass(){
   return [{id:'sp1',email:'quocbao@demo.vn',asgId:'demo-0-cur',kind:'day',month:mk,sample:true},{id:'sp2',email:'giahuy@demo.vn',asgId:'demo-0-prev',kind:'week',month:mk,sample:true}];
 }
 var initials=function(n){return String(n).split(/\s+/).filter(Boolean).slice(-2).map(function(w){return w[0]}).join('').toUpperCase()};
-var gLabel=function(g){if(g.overall==null||g.overall==='')return 'Marked';return g.mode==='stars'?(+g.overall).toFixed(1)+' /10':g.max?fmtS(g.overall)+' / '+g.max:'Band '+fmtS(g.overall)};
+var gLabel=function(g){if(g.overall==null||g.overall==='')return 'Marked';return g.mode==='stars'?(+g.overall).toFixed(1)+' /10':g.max?fmtS(g.overall)+' / '+(+g.max):'Band '+fmtS(g.overall)};
 var hasFb=function(g){return !!(g&&(g.link||g.mode||g.feedback||(g.voice&&g.voice.url)||(g.marks&&Object.keys(g.marks).length)))};
 // the teacher's recorded voice feedback (grade.voice), for students
 function voiceFbHTML(g){var t=g&&g.voice&&audioTagHTML(g.voice.url);return t?'<div class="spaud"><span class="spp">Teacher\'s voice feedback'+(g.voice.dur?' · '+fmtT(g.voice.dur):'')+'</span>'+t+'</div>':''}
@@ -5502,7 +5504,7 @@ function mkLabels(e){return e.kind==='readaloud'?['Wrong word or sound','Wrong s
 function markSrc(a,e){return e.kind==='readaloud'?e.text:(e.skill==='writing'?(a.text||''):null)}
 function wordsHTML(text,marks,edit){
   var i=0;
-  return String(text||'').split(/\n\s*\n/).map(function(p){return '<p>'+p.split(/\s+/).filter(Boolean).map(function(w){var k=i++,m=marks&&marks[k];return '<span class="w'+(m?' m'+m:'')+'"'+(edit?' data-act="mk-word" data-w="'+k+'" role="button" tabindex="0"':'')+'>'+esc(w)+'</span>'}).join(' ')+'</p>'}).join('');
+  return String(text||'').split(/\n\s*\n/).map(function(p){return '<p>'+p.split(/\s+/).filter(Boolean).map(function(w){var k=i++,m=marks&&+marks[k];if(m!==1&&m!==2&&m!==3)m=0;return '<span class="w'+(m?' m'+m:'')+'"'+(edit?' data-act="mk-word" data-w="'+k+'" role="button" tabindex="0"':'')+'>'+esc(w)+'</span>'}).join(' ')+'</p>'}).join('');
 }
 function legendHTML(e){var L=mkLabels(e);return '<div class="mleg">'+[1,2,3].map(function(t){return '<span><i class="w m'+t+'">'+['red','orange','yellow'][t-1]+'</i> '+L[t-1]+'</span>'}).join('')+'</div>'}
 function markCnt(){var n=Object.keys(MK.marks||{}).length;return n+' word'+(n===1?'':'s')+' marked'}
@@ -5605,11 +5607,11 @@ var spStars=function(n){return '★★★★★★★★★★'.slice(0,n)+'☆�
 // what the student sees (Marking preview, Open feedback): ticked descriptors with B6/B7 tags, or stars + goals
 function spSvHTML(mode,S,G){
   if(mode==='stars')return SP_CR.map(function(c){var k=c[0],e=spSEff(S,G,k),u=[],h=[],n=[];G[k].forEach(function(x){var v=+S.ch[x.id]||0;(v===1?u:v===.5?h:n).push(x.t)});
-    return '<div class="svc"><b>'+esc(c[1])+'</b>'+(e!=null?'<span class="st" aria-label="'+e+' of 10 stars">'+spStars(e)+'</span>':'')+
+    return '<div class="svc"><b>'+esc(c[1])+'</b>'+(e!=null?'<span class="st" aria-label="'+(+e)+' of 10 stars">'+spStars(+e)+'</span>':'')+
       '<ul>'+u.map(function(t){return '<li class="u">'+esc(t)+'</li>'}).join('')+h.map(function(t){return '<li class="h">'+esc(t)+' (used, still some mistakes)</li>'}).join('')+n.map(function(t){return '<li class="n">'+esc(t)+'</li>'}).join('')+'</ul>'+
       (!G[k].length?'<div class="s">No goals set for this criterion.</div>':'')+'</div>'}).join('');
   return SP_CR.map(function(c){var k=c[0],e=spEff(S,k),it=[];SP_BANDS.forEach(function(b){SP_RB[k][b].forEach(function(t,i){if(S.t[k+b+'-'+i])it.push([b,t])})});
-    return '<div class="svc"><b>'+esc(c[1])+'</b>'+(e!=null?'<span class="bn">Band '+e+'</span>':'')+(it.length?'<ul>'+it.map(function(x){return '<li><span class="tg">B'+x[0]+'</span>'+esc(x[1])+'</li>'}).join('')+'</ul>':'<div class="s">Nothing ticked yet.</div>')+'</div>'}).join('');
+    return '<div class="svc"><b>'+esc(c[1])+'</b>'+(e!=null?'<span class="bn">Band '+(+e)+'</span>':'')+(it.length?'<ul>'+it.map(function(x){return '<li><span class="tg">B'+x[0]+'</span>'+esc(x[1])+'</li>'}).join('')+'</ul>':'<div class="s">Nothing ticked yet.</div>')+'</div>'}).join('');
 }
 function spOvHTML(S,G){var kept=spKept(S),mode=kept?kept.mode:S.mode,o=kept?+kept.overall:mode==='stars'?spSOverall(S,G):spOverall(S);
   return '<span class="lab">'+(mode==='stars'?'Overall score':'Overall band')+'</span><b class="spbig">'+(o==null?'–':(mode==='stars'?o.toFixed(1)+'<small> /10</small>':fmtS(o)))+'</b>'}
@@ -5747,7 +5749,7 @@ document.addEventListener('input',function(e){if(!MK.wc||!e.target||!e.target.da
 /* no default band: a slider counts only once the teacher chose it (moved, tapped or pressed a key on it), or it was saved before.
    A grade may have no overall / scores at all (note, sticker, voice, marked words only). */
 function hasScore(g){return !!(g&&g.overall!=null&&g.overall!=='')}
-function rubHTML(c,i,g,mx,st){var has=!!(g&&g.scores&&g.scores[i]!=null),v=has?g.scores[i]:6;
+function rubHTML(c,i,g,mx,st){var has=!!(g&&g.scores&&g.scores[i]!=null),v=has?+g.scores[i]:6;
   return '<div class="rub"><label for="rb'+i+'">'+esc(c)+'</label><span class="mono" data-cv="'+i+'">'+(has?fmtS(v):'–')+'</span><input type="range" id="rb'+i+'" data-crit="'+i+'" min="0" max="'+mx+'" step="'+st+'" value="'+v+'"'+(has?'':' data-unset="1" aria-valuetext="Not chosen"')+'></div>'}
 function critUnset(x){return x.getAttribute('data-unset')!=null}
 function bandPick(t){
@@ -5767,7 +5769,7 @@ function wModalHTML(a){
   var e=exOf(a.ex),g=gradeOf(a),W=MK.wc||(MK.wc=wcInit(a)),t1=wcTag('ta'),cr=CRIT.writing,ai=aiOf(a)?aiItems(a.ai):fixItems(a.fixes);
   var L='<section class="sec"><span class="lab">Task</span>'+writingTask(e)+'</section>'+
     '<section class="sec"><span class="lab">Student answer</span><div class="wchint"><span>Select a phrase or sentence to comment on</span><span class="wclg"><i class="a">'+t1+'</i>'+(t1==='TR'?'Task Response':'Task')+'</span><span class="wclg"><i class="c">CC</i>Coherence &amp; Cohesion</span></div>'+
-    '<div id="wcAns" class="wcans">'+wcAnsHTML()+'</div><div id="wcMsg" class="wcmsg" aria-live="polite"></div><div class="s">'+(a.words||wordCount(a.text))+' words</div>'+
+    '<div id="wcAns" class="wcans">'+wcAnsHTML()+'</div><div id="wcMsg" class="wcmsg" aria-live="polite"></div><div class="s">'+(+a.words||wordCount(a.text))+' words</div>'+
     (ai.length?'<details class="wcai"><summary>AI already checked grammar and word choice ('+ai.length+')</summary><ul>'+ai.map(function(f){return '<li><del>'+esc(f.from)+'</del> → <ins>'+esc(f.to)+'</ins>'+(f.cat?'<small>'+esc(f.cat)+'</small>':'')+'</li>'}).join('')+'</ul></details>':'')+'</section>';
   var more=!!(MK.sticker||MK.link||(g&&(g.voice||g.sticker||g.link))||REC['fb_'+a.id]&&REC['fb_'+a.id].st!=='idle');
   var R='<details class="sec wcgrade" open><summary>Band and feedback · the student sees this</summary>'+
@@ -5801,7 +5803,7 @@ function modalHTML(a){
   if(rd)h+=(e.focus?'<p class="banner"><b>Focus:</b> '+esc(e.focus)+'</p>':'')+'<h4 class="tk">Student recording</h4><div style="margin:6px 0 10px">'+subAudioHTML(a)+'</div>';
   else if(e.skill==='writing')h+='<h4 class="tk">Task</h4>'+writingTask(e);
   else h+='<h4 class="tk">Student recording</h4><div style="margin:6px 0 10px">'+subAudioHTML(a)+'</div><h4 class="tk">Transcript</h4><div class="subtext" style="max-height:170px">'+(a.transcript?esc(a.transcript):'<span class="muted">No transcript yet. On the live site it appears here automatically from the recording.</span>')+'</div>'+(a.notes?'<p class="saved" style="margin:0 0 8px">Student notes: '+esc(a.notes)+'</p>':'');
-  if(ms!=null)h+='<h4 class="tk">'+(rd?'Mark mistakes on the passage':'Student answer · tap a word to mark')+'</h4>'+legendHTML(e)+'<div class="mkpass'+(rd?'':' essay')+'" id="mkText">'+wordsHTML(ms,MK.marks,true)+'</div><p class="saved" id="mkCnt" style="margin:6px 0 8px">'+markCnt()+(rd?'':' · '+(a.words||wordCount(a.text))+' words')+'</p>';
+  if(ms!=null)h+='<h4 class="tk">'+(rd?'Mark mistakes on the passage':'Student answer · tap a word to mark')+'</h4>'+legendHTML(e)+'<div class="mkpass'+(rd?'':' essay')+'" id="mkText">'+wordsHTML(ms,MK.marks,true)+'</div><p class="saved" id="mkCnt" style="margin:6px 0 8px">'+markCnt()+(rd?'':' · '+(+a.words||wordCount(a.text))+' words')+'</p>';
   if(!rd&&e.skill==='writing'&&(aiOf(a)||(a.fixes&&a.fixes.length)))h+='<h4 class="tk">Auto corrections</h4>'+correctionsHTML(a.text||'',aiOf(a)?aiItems(a.ai):fixItems(a.fixes),true);
   h+='<p class="banner" style="margin-top:6px">Marking is optional. If you skip it, this still counts as done.</p>';
   h+=cr.map(function(c,i){return rubHTML(c,i,g,mx,st)}).join('');
@@ -6118,7 +6120,7 @@ function renderSlotMap(){
   var b=$('#cBook');if(b&&b.value!==CP.book)b.value=CP.book;
   var sh=$('#cpSlotH');if(sh)sh.textContent=CP.book===XTRA?'Pick a category':'Pick a slot';
   if(CP.book===XTRA)return renderXSlot();
-  var tb=$('#cpTests');if(tb)tb.innerHTML=TESTS.map(function(t){var on=CP.test===t;return '<button type="button" class="cptp'+(on?' on':'')+'" data-act="cp-test" data-t="'+t+'" aria-pressed="'+on+'">'+tName(t)+'</button>'}).join('');
+  var tb=$('#cpTests');if(tb)tb.innerHTML=TESTS.map(function(t){var on=CP.test===t;return '<button type="button" class="cptp'+(on?' on':'')+'" data-act="cp-test" data-t="'+t+'" aria-pressed="'+on+'">'+esc(tName(t))+'</button>'}).join('');
   var box=$('#cpSlots');if(!box)return;
   var S=slotsOf(CP.book,CP.test,CP.skill),pf=CP_PF[CP.skill]||'Part',h='<div class="cpsl">';
   for(var i=1;i<S.length;i++){var id=S[i],on=CP.slot===i,tt=id?String(exOf(id).title||''):'';
@@ -8768,7 +8770,7 @@ function xSave(){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-31n'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-31o'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;
