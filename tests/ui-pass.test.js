@@ -69,7 +69,7 @@ t('marking boxes keep their layout; header and save bar stay visible while scrol
   assert.ok(/\.spmx>\.sechead,\.wcmx>\.sechead\{position:sticky/.test(html) && /\.spmx>\.spft,\.wcmx>\.spft\{position:sticky/.test(html));
   assert.strictEqual((html.match(/data-act="save-grade" type="button">'\+\(g\?'Update grade':'Save grade'\)\+'/g) || []).length, 1);
   assert.strictEqual((html.match(/mkFootHTML\(g\)\+'/g) || []).length, 3);
-  assert.strictEqual((html.match(/data-act="mclose" type="button" aria-label="Close the marking box"/g) || []).length, 3);
+  assert.strictEqual((html.match(/data-act="mclose" type="button" aria-label="Close the marking box"/g) || []).length, 4); // three marking boxes + the box for a removed exercise
 });
 t('Writing AI result: Corrections open; Corrected essay and Vocabulary upgrades folded with their counts', () => {
   const B = boot({ hooks: HOOKS }); const ai = { corrections: [{ original_text: 'goed', corrected_text: 'went', category: 'Verb', explanation: 'past' }], vocabulary_upgrades: [{ original: 'good', upgraded: 'beneficial', example: 'It is beneficial.' }] };

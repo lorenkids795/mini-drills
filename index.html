@@ -5498,7 +5498,9 @@ function hwCompCell(r){var t=r.done+'/'+r.n;
 var ATT={live:[],subs:[],old:[],since:0,lo:0,cur:null,more:true,busy:false,db:null,err:''},ATT_DAYS=60,ATT_PAGE=500;
 function attFix(x){ /* only a value of the wrong type changes; null and missing stay as stored */
   if(x.items!=null){if(!Array.isArray(x.items))x.items=[];else if(!x.items.every(Boolean))x.items=x.items.filter(Boolean)}
-  ['score','total'].forEach(function(k){if(x[k]!=null&&typeof x[k]!=='number')x[k]=+x[k]||0});return x}
+  ['score','total'].forEach(function(k){if(x[k]!=null&&typeof x[k]!=='number')x[k]=+x[k]||0});
+  if(x.ex!=null&&typeof x.ex!=='string')x.ex=typeof x.ex==='number'?String(x.ex):'';
+  ['audio','annotations','fixes'].forEach(function(k){var v=x[k],obj=function(o){return !!o&&typeof o==='object'};if(v==null)return;if(!Array.isArray(v))x[k]=[];else if(!v.every(obj))x[k]=v.filter(obj)});return x}
 function attMerge(){var m={},L=[];[ATT.live,ATT.subs,ATT.old].forEach(function(a){a.forEach(function(x){var k=x.id||x.docId;if(k){if(m[k])return;m[k]=1}L.push(attFix(x))})});L.sort(function(x,y){return (y.ts||0)-(x.ts||0)});attemptDocs=L}
 function attDrop(fn){ATT.live=ATT.live.filter(fn);ATT.subs=ATT.subs.filter(fn);ATT.old=ATT.old.filter(fn);attMerge()}
 // is every attempt made at or after ts loaded? (students and demo: always)
@@ -6104,6 +6106,7 @@ function mkTryClose(){if(mkDirty())uiAsk(Object.assign({onOk:mkShut},MKASK));els
 document.addEventListener('input',function(e){var t=e.target;if(MK.open&&t&&(t.id==='mkFb'||t.id==='mkLink'||(t.dataset&&t.dataset.crit!==undefined)))MK.dirty=true});
 if(window.addEventListener)window.addEventListener('beforeunload',function(e){if(!OUT&&MK.open&&mkDirty()){e.preventDefault();e.returnValue=''}});
 function modalHTML(a){
+  if(!exOf(a.ex))return '<div class="modal" id="mkModal" role="dialog" aria-modal="true" aria-label="Submission"><div class="mbox"><div class="sechead"><div><h3 style="font-size:var(--fs-lg)">'+esc(a.student)+'</h3><span class="muted" style="font-size:var(--fs-sm)">Removed exercise · '+fmtD(a.ts)+'</span></div><button class="iconbtn" data-act="mclose" type="button" aria-label="Close the marking box">×</button></div>'+(a.text?'<div class="subtext">'+esc(a.text)+'</div>':'')+((a.audio&&a.audio.length)||a.link?subAudioHTML(a):'')+'<p class="saved">This exercise was removed, so it cannot be marked.</p></div></div>';
   if(isSpk(exOf(a.ex)))return spModalHTML(a);
   if(exOf(a.ex).skill==='writing')return wModalHTML(a);
   var e=exOf(a.ex),g=gradeOf(a),cr=CRIT[critKey(e)],mx=gMax(e),st=gStep(e),ms=markSrc(a,e),rd=e.kind==='readaloud';
@@ -9153,7 +9156,7 @@ function xSave(t){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-31u'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-31v'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;

@@ -1023,3 +1023,4 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 - [ ] Settings: Light/Dark khớp công tắc trên header; gõ rồi thấy "Not saved yet."; đổi ảnh đại diện, chữ đang gõ còn nguyên.
 - [ ] Bật giảm chuyển động: không có lật/trượt; Tab bằng bàn phím thấy viền focus.
 - [ ] Điện thoại thật, trong tấm Choose exercises chạm ô tìm để bàn phím mở: vẫn thấy được ít nhất vài dòng bài.
+- [ ] Marking: mở bài Writing/Speaking của một bài tập đã xóa: thấy bài làm và dòng "This exercise was removed", đóng bằng × hoặc Esc.

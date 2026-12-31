@@ -11,6 +11,7 @@ const HOOKS = 'xLibHTML:xLibHTML,treeHTML:treeHTML,renderXSlot:renderXSlot,crumb
   'spEff:spEff,spSEff:spSEff,spSvHTML:spSvHTML,spRubricHTML:spRubricHTML,spInit:spInit,' +
   'renderDash:renderDash,setAtt:function(a){attemptDocs=a},setRoster:function(r){rosterDocs=r},' +
   'docRec:docRec,attMerge:attMerge,doneMap:doneMap,spNum:spNum,bagItemHTML:bagItemHTML,bagAct:bagAct,setAttLive:function(a){ATT.live=a},get attemptDocs(){return attemptDocs},' +
+  'mkOpen:mkOpen,renderSubmittedWriting:renderSubmittedWriting,renderSubmittedSpeaking:renderSubmittedSpeaking,exOf:exOf,get MK(){return MK},' +
   'setCustom:function(d){localCustom=d;rebuildCustom()}';
 const NAME = 'A & B "c" \'d\' <em>e</em>', SHOWN = 'A &amp; B &quot;c&quot; &#39;d&#39; &lt;em&gt;e&lt;/em&gt;', MARK = 'k_a"b\'<em>';
 const doc = (id, testId, cat) => ({ id, bookId: 'xtra', testId, cat, part: 1, skill: 'reading', title: 'Title ' + id, material: 'x', qs: [] });
@@ -118,6 +119,35 @@ t('a valid stored attempt, old or new, is not changed; null and missing stay', (
   assert.strictEqual(JSON.stringify(T.attemptDocs), before);
   const d = T.doneMap('an@x.com');
   assert.ok(!/null|NaN|undefined/.test([d.l1.best, d.l1.total, d.w1.best, d.w1.total].join('|')));
+});
+
+const EXW = { id: 'w', bookId: 'xtra', testId: 'k_w', skill: 'writing', kind: 'writing', title: 'W', prompt: 'p' }, EXS = { id: 's', bookId: 'xtra', testId: 'k_w', skill: 'speaking', kind: 'speaking', title: 'S', part1: ['q'] };
+const sub = (id, ex, o) => Object.assign({ id, email: 'an@x.com', student: 'An', cls: 'A1', course: 'IELTS', ex, kind: 'submission', score: 0, total: 0, items: [], text: 'one two three', ts: 5 }, o);
+function marking() {
+  const x = screens('teacher'); x.B.T.setCustom([EXW, EXS]);
+  x.B.T.setRoster([{ email: 'an@x.com', name: 'An', cls: 'A1', course: 'IELTS', role: 'student' }]);
+  return x.B;
+}
+t('the marking box and the result page open for a record with values of the wrong type', () => {
+  const odd = [{ ex: { toString: 1 } }, { ex: 7 }, { audio: 'x', link: '' }, { audio: [null, 'x', { id: 'r1', part: 'Part 1' }] }, { annotations: 'x' }, { annotations: {} }, { fixes: 'x' }, { fixes: [null, 1] }];
+  ['c_w', 'c_s'].forEach((ex) => odd.forEach((o, i) => {
+    const B = marking(), T = B.T, label = ex + ' ' + i + ' ' + Object.keys(o)[0];
+    T.setAttLive([sub('m' + i, ex, o)]); T.attMerge();
+    assert.doesNotThrow(() => T.mkOpen('m' + i), label);
+    const a = T.attemptDocs[0], page = ex === 'c_w' ? T.renderSubmittedWriting : T.renderSubmittedSpeaking;
+    B.el('libBody');
+    assert.doesNotThrow(() => page(T.exOf(ex), '', '', a, '', [a]), label);
+  }));
+});
+t('a valid writing or speaking submission passes through unchanged and opens', () => {
+  const list = [
+    sub('w1', 'c_w', { annotations: [{ start: 0, end: 3, quote: 'one', type: 'cc', comment: 'c' }], fixes: [{ from: 'two', to: '2' }], overallComment: 'ok' }),
+    sub('s1', 'c_s', { audio: [{ part: 'Part 1', id: 'r1', url: 'https://x.test/a', dur: 4, type: 'audio/webm' }], link: '' }),
+    sub('s2', 'c_s', { audio: null, annotations: null, fixes: [], ex: 'c_s' })
+  ], before = JSON.stringify(list), B = marking(), T = B.T;
+  T.setAttLive(list.slice()); T.attMerge();
+  assert.strictEqual(JSON.stringify(T.attemptDocs), before);
+  list.forEach((a) => { T.mkOpen(a.id); assert.strictEqual(T.MK.sel, a.id); });
 });
 
 if (failed) { console.log(failed + ' FAILED'); process.exit(1); }
