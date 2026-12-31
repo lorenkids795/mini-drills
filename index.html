@@ -1129,7 +1129,10 @@ button.stepbtn{min-height:44px}.stepbtn[aria-current="step"]{background:var(--in
 .cpxnew{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}.cpxnew input{min-height:40px;padding:6px 10px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);font:inherit;min-width:0;width:15em;max-width:100%}.cpxl{margin-top:var(--sp-3)}.cpxlist{margin:var(--sp-2) 0;padding-left:1.2em}.cpxd summary{cursor:pointer;color:var(--muted);min-height:44px;display:flex;align-items:center}.cptype{margin:0 0 var(--sp-3)}.cptype .seg{margin:0}.cptype .seg button{min-height:44px}.cptype .seg button[aria-pressed="true"]{background:var(--nav);color:var(--nav-ink)}.cptype .seg button:disabled{opacity:.5;cursor:not-allowed}.wsx summary{cursor:pointer;color:var(--muted);min-height:44px;display:flex;align-items:center}
 .attcap{margin:18px 0 var(--sp-2);font-size:var(--fs-sm);display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
 .dlsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:var(--sp-1) 0 14px}.dlsum div{border:1px solid var(--line);border-radius:var(--r-md);padding:10px var(--sp-3);background:var(--surface)}.dlsum b{display:block;font-size:var(--fs-lg)}.dlsum span{color:var(--muted);font-size:var(--fs-sm)}
-.dlta{width:100%;box-sizing:border-box;min-height:240px;padding:var(--sp-3) 14px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);color:var(--ink);resize:vertical}.dlact{justify-content:space-between;align-items:center}.dlaud{margin:0 0 var(--sp-3)}
+.dlta{width:100%;box-sizing:border-box;padding:var(--sp-3) 14px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);color:var(--ink);resize:vertical}.dlaud{margin:0 0 var(--sp-3)}
+.dockbar{position:sticky;bottom:0;z-index:4;display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3);align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md) var(--r-md) 0 0;padding:var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom));margin-top:var(--sp-3)}
+.dockbar p{margin:0 auto 0 0}.dockbar .btn{min-height:44px}.dockbar .btn.pri:disabled{background:var(--surface);color:var(--muted);border-color:var(--line-2)}:has(textarea:focus,input[type=text]:focus)>.dockbar{position:static}
+@media (max-width:640px){.dockbar .btn{flex:1 1 100%}.dockbar.dlact .btn{flex:1 1 auto}}
 .dlraw{border:1px solid var(--line);border-radius:var(--r-md);padding:10px var(--sp-3)}.dlraw summary{cursor:pointer;min-height:32px}.dlri{padding:6px 0;border-top:1px solid var(--line);line-height:1.6}.dlans{white-space:pre-wrap;word-break:break-word}
 /* Dictation result (.dlres): scoped, so the Writing feedback (aiHTML) is unchanged. Gap --sp-5 between blocks. */
 #dlAud:not(:empty){margin-bottom:var(--sp-5)}
@@ -1141,10 +1144,10 @@ button.stepbtn{min-height:44px}.stepbtn[aria-current="step"]{background:var(--in
 .dlres .fxl{margin:var(--sp-4) 0 0}.dlres .cxc{display:none}
 .dlres details.aisect{margin:0}.dlres details.aisect summary{min-height:44px;display:flex;align-items:center}.dlres details.aisect summary:hover{background:var(--surface-2)}
 .dlres .dlnote,.dlres .banner,.dlres .saved{margin:0}.dlres .dlnote{color:var(--muted);font-size:var(--fs-sm);line-height:1.6}
-.dlres .dlcta{display:flex;justify-content:flex-start;margin:0}.dlres .dlcta .btn{min-height:44px}
+.dlres .okmsg,.dlres .cpwarn{margin:0}.dlres h3{margin:0 0 var(--sp-2);font-size:var(--fs-md)}.dlres .dlcta{display:flex;flex-wrap:wrap;gap:var(--sp-2);justify-content:flex-start;margin:0}.dlres .dlcta .btn{min-height:44px}
 #dlRaw:not(:empty){margin-top:var(--sp-6);padding-top:var(--sp-5);border-top:1px solid var(--line)}
 #dlRaw h3{margin:0 0 var(--sp-2)}#dlRaw .dlnote{margin:0 0 var(--sp-3);color:var(--muted);font-size:var(--fs-sm)}.dlraw{margin:0 0 var(--sp-2)}.dlraw summary{min-height:44px;display:flex;align-items:center;flex-wrap:wrap;gap:0 var(--sp-1)}
-@media (max-width:640px){.dlres .dlsum{grid-template-columns:1fr 1fr}.dlres .dlsum div:nth-child(3){grid-column:1/-1}.dlres .dlcta .btn{width:100%;min-height:48px}}
+@media (max-width:640px){.dlres .dlsum{grid-template-columns:1fr 1fr}.dlres .dlsum div:nth-child(3){grid-column:1/-1}.dlres .dlcta .btn{width:100%;min-height:48px}.dlres .actions .btn{flex:1 1 100%}}
 .lsdemo{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;font-size:var(--fs-sm);color:var(--muted)}
 /* ---- Lesson layout shared by Listening (.ls) and Reading (.rm): one type scale (passage 1.06rem / 1.8–1.9, questions 1rem,
    small text >= .82rem), touch targets >= 44px with 8px gaps, sticky stage bar, full-width sticky actions on phones ---- */
@@ -1938,7 +1941,7 @@ body.wtaskopen{overflow:hidden}
 .pane.single.exl,.pane.single.exs,.pane.single.dlw,.pane.single.dyq{max-width:1080px}.player .para{max-width:72ch}
 .exl,.player>.qpane{display:flex;flex-direction:column}.exl>*,.player>.qpane>*{flex:none;min-width:0}.exl>.exdock,.player>.qpane>.exdock{margin-top:auto}
 .ls,.exs{display:flex;flex-direction:column}.ls>*,.exs>*{flex:none;min-width:0}.exs>.spph{align-self:flex-start}.ls>.actions,.exs>.actions:has(#submit){margin-top:auto;padding-top:var(--sp-3)}
-.exl .opt,.qpane .opt{min-height:48px}.dlw .dlta{min-height:clamp(240px,46vh,520px)}
+.exl .opt,.qpane .opt{min-height:48px}.dlw .dlta{min-height:min(40vh,320px);max-width:none;scroll-margin-top:140px}.dlw .dllead,.dlw .cpwarn{margin:0 0 var(--sp-2);font-size:var(--fs-sm)}
 @media (max-width:1279px){.wwide .wbox{min-height:clamp(260px,46vh,520px)}}
 .exl,.exs,.dlw,.player>.pane,.wwide{font-size:var(--fs-md)}
 @media (min-width:1024px){.exl .opt,.qpane .opt{min-height:54px}}
@@ -3561,7 +3564,7 @@ document.addEventListener('change',function(e){var t=e.target;if(!t||!t.classLis
 // typing in the two writing boxes: save the draft (local only), update the soft sentence count; Guided text opens "Next"
 /* a tap on the Dictation player while typing keeps the focus (and the phone keyboard), so the player does not change under the finger */
 document.addEventListener('mousedown',function(e){var f=document.activeElement;if(f&&f.id==='dlText'&&e.target&&e.target.closest&&e.target.closest('.dlaud button'))e.preventDefault()});
-document.addEventListener('input',function(e){if(e.target&&e.target.id==='dlText'&&DLW.ex){try{lsSet(dlKey(DLW.ex,DLW.asg),e.target.value)}catch(x){}var dwc=$('#dlWc');if(dwc)dwc.textContent=dlWords(e.target.value)+' words';return}var t=e.target,wk=t&&t.getAttribute&&t.getAttribute('data-w');if(!t||(t.id!=='luG'&&t.id!=='luI'&&!wk))return;var l=LMV&&lmLesson(LMV),u=l&&luUnit(l.id);if(!u)return;
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='dlText'&&DLW.ex){try{lsSet(dlDraftKey(),e.target.value)}catch(x){}var dwc=$('#dlWc');if(dwc)dwc.textContent=dlWords(e.target.value)+' words';return}var t=e.target,wk=t&&t.getAttribute&&t.getAttribute('data-w');if(!t||(t.id!=='luG'&&t.id!=='luI'&&!wk))return;var l=LMV&&lmLesson(LMV),u=l&&luUnit(l.id);if(!u)return;
   // keep every other field of the draft (sentences, "saved for practice", review ticks, first version)
   var act=t.id==='luI'?'indep':'guided',old=luGet(u,act)||{};if(wk){old.w=old.w||{};old.w[wk]=t.value}else old.t=t.value;
   var ok=luPut(u,act,old),m=$('#luSv_'+act);if(m)m.textContent=luU(u,ok?'ui.dr.saved':'ui.dr.notSaved');
@@ -4272,7 +4275,8 @@ function exCtx(id,want){
   if(w){if(R.open.indexOf(w)>=0)R.ctx=w;else R.lock=w;return R}
   if(R.open.length){var x=exOf(id);R.ctx=x&&x.kind==='dictation'?dlPick(id,R.open):R.open[0];return R}
   if(!as.length)return R;
-  var did=as.some(function(a){var q=asgState(a,U.email).P[id];return q&&(q.st==='done'||q.st==='late')});
+  var dl=(exOf(id)||{}).kind==='dictation'?dlSubsOf(id):[];
+  var did=as.some(function(a){var q=asgState(a,U.email).P[id];return q&&(q.st==='done'||q.st==='late')||dl.some(function(s){return s.asg===a.id})}); /* an empty dictation is submitted too */
   if(!did)R.lock=as.sort(function(x,y){return y.due-x.due})[0];
   return R;
 }
@@ -4325,11 +4329,12 @@ function dlKey(ex,asg,k){return 'md-'+(k||'dlw')+':'+(U?U.email:'')+':'+ex.id+':
 function dlMine(ex,asg){var d=null;try{d=JSON.parse(lsGet(dlKey(ex,asg,'dlres'))||'null')}catch(e){d=null}return d&&d.t&&Date.now()-d.t<90*864e5?d.r:null}
 function dlWords(t){return (String(t||'').match(/[A-Za-z0-9À-ɏ'’-]+/g)||[]).length}
 function renderDictation(ex,head,ban,C){
-  var stu=U.role==='student',sub=stu?dlSubsOf(ex.id).filter(function(a){return a.asg})[0]:null, /* a practice submission (no asg) is not a homework one */
-    hw=!!(stu&&ex.dl.homework&&(C.ctx||sub)),asg=hw?(C.ctx?C.ctx.id:sub.asg):'';
+  var stu=U.role==='student',subs=stu?dlSubsOf(ex.id).filter(function(a){return a.asg}):[], /* a practice submission (no asg) is not a homework one */
+    sub=subs.filter(function(a){return C.lock&&a.asg===C.lock.id})[0]||subs[0],hw=!!(stu&&ex.dl.homework&&(C.ctx||sub)),asg=hw?(C.ctx?C.ctx.id:sub.asg):'';
+  var keep=DLW.ex&&DLW.ex.id===ex.id&&DLW.asg===asg?DLW.prac:null; /* a redraw does not end Practise again */
   if(stu&&ex.dl.homework&&!hw){$('#libBody').innerHTML='<div class="pane single dlw">'+head+ban+'<p class="muted">This dictation is homework. Open it from your homework list; you can practise it again after you submit.</p></div>';return}
   if(hw&&C.ctx&&NAV.ex===ex.id)NAV.asg=asg; /* stay on this assignment: after submitting, a redraw must show its result, not jump to the next one */
-  var W=DLW={ex:ex,mode:hw?'hw':(stu?'pr':'pv'),asg:asg,info:null,res:null,sum:null,script:'',busy:false,msg:''};
+  var W=DLW={ex:ex,mode:hw?'hw':(stu?'pr':'pv'),asg:asg,info:null,res:null,sum:null,script:'',busy:false,msg:'',prac:keep};
   $('#libBody').innerHTML='<div class="pane single dlw">'+head+ban+'<div id="dlAud" class="dlaud"></div><div id="dlMain">'+skHTML()+'</div><div id="dlRaw"></div></div>';
   if(DEMO){$('#dlMain').innerHTML='<p class="muted">Dictation needs the live site (it is marked on the server).</p>';return}
   var exId=ex.id.slice(2);
@@ -4341,40 +4346,57 @@ function renderDictation(ex,head,ban,C){
 }
 function dlAudio(){var W=DLW,url=(W.ex&&W.ex.dl.audio)||(W.info&&W.info.audio)||'';var a=$('#dlAud');if(!a||!url||a.getAttribute('data-on'))return;a.setAttribute('data-on','1');
   dlLoad(function(){var a2=$('#dlAud');if(a2&&window.MD_DL&&window.MD_DL.audioPlayer)a2.appendChild(window.MD_DL.audioPlayer(url))})}
+/* Practise again (after the one submission): its own draft, marked on this device; nothing is sent, saved or scored */
+function dlDraftKey(){return dlKey(DLW.ex,DLW.asg,DLW.prac?'dlpr':'dlw')}
+function dlBoxHTML(t,buttons){return '<label class="sr" for="dlText">Your text</label><textarea id="dlText" class="essay dlta" rows="8" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"'+(DLW.busy?' readonly':'')+'>'+esc(t)+'</textarea>'+
+  (DLW.msg?'<p class="err" role="status">'+esc(DLW.msg)+'</p>':'')+'<div class="dockbar dlact"><p class="saved" id="dlWc" aria-live="polite">'+dlWords(t)+' words</p>'+buttons+'</div>'}
+function dlPractise(){DLW.prac={res:null};DLW.msg='';try{localStorage.removeItem(dlDraftKey())}catch(e){}dlDraw();window.scrollTo&&window.scrollTo(0,0)}
+function dlPracCheck(){var W=DLW,ta=$('#dlText');if(!W.ex||!W.prac||!ta)return;var txt=ta.value;
+  if(!txt.trim()){W.msg='Write what you hear first.';dlDraw();return}
+  dlLoad(function(){if(DLW!==W||!W.prac)return;var r=window.MD_DL.compareScript((W.res&&W.res.script)||W.script,txt);r.ai={corrections:r.corrections,vocabulary_upgrades:[]};W.prac.res=r;W.msg='';dlDraw();window.scrollTo&&window.scrollTo(0,0)});
+}
 function dlDraw(){var m=$('#dlMain'),W=DLW;if(!m||!W.ex)return;
+  if(W.prac&&(W.res||W.sum)){
+    if(W.prac.res){m.innerHTML=dlResultHTML(W.prac.res,null,(W.res&&W.res.script)||W.script,'prac');return}
+    m.innerHTML='<p class="cpwarn">Practice only. Your mark stays the same.</p>'+dlBoxHTML(lsGet(dlDraftKey())||'','<button class="btn" type="button" data-act="dl-back">Back to my result</button><button class="btn pri" type="button" data-act="dl-pcheck">Check</button>');return}
   if(W.res||W.sum){m.innerHTML=dlResultHTML(W.res,W.sum,W.script,W.mode);return}
   if(!W.info){m.innerHTML='<p class="err">'+esc(W.msg||'This dictation is not available.')+'</p>';return}
   var t=lsGet(dlKey(W.ex,W.asg))||'',closed=W.mode==='hw'&&W.info.open===false;
-  m.innerHTML='<p class="muted">Listen and write everything you hear, in order. Capital letters and punctuation are not marked; spelling and word endings are.'+(W.info.words?' The recording has about '+(+W.info.words)+' words.':'')+'</p>'+
+  m.innerHTML='<p class="muted dllead">Write all you hear'+(W.info.words?' (about '+(+W.info.words)+' words)':'')+'. Capitals and punctuation don’t count.</p>'+
     (closed?'<p class="err">The deadline has passed. This homework can no longer be submitted.</p>':'')+
-    '<label class="sr" for="dlText">Your text</label><textarea id="dlText" class="essay dlta" rows="12" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"'+(W.busy?' readonly':'')+'>'+esc(t)+'</textarea>'+
-    '<div class="actions dlact"><span class="muted" id="dlWc" aria-live="polite">'+dlWords(t)+' words</span><button class="btn pri" type="button" data-act="dl-submit"'+(W.busy||closed?' disabled':'')+(W.busy?' aria-busy="true"':'')+'>'+(W.busy?'Checking… keep this page open':W.mode==='pv'?'Check (preview)':'Check and submit')+'</button></div>'+
-    (W.msg?'<p class="err" role="status">'+esc(W.msg)+'</p>':'');
+    dlBoxHTML(t,'<button class="btn pri" type="button" data-act="dl-submit"'+(W.busy||closed?' disabled':'')+(W.busy?' aria-busy="true"':'')+'>'+(W.busy?'Checking… keep this page open':W.mode==='pv'?'Check (preview)':'Check and submit')+'</button>');
 }
 // the result, drawn with the Writing feedback (corrections numbered in the text, corrected text, vocabulary with + Flashcard)
 function dlResultHTML(R,S,script,mode){S=S||R||{};var w=S.words||{},pct=+S.pct||0,low=!!(R&&(R.empty||R.tooDifferent||pct<10));
   var h='<div class="dlsum"><div><b>'+pct+'%</b><span>Words right</span></div><div><b class="'+(S.passed?'ok':'no')+'">'+(S.passed?'✓ Passed':'✗ Not passed')+'</b><span>Pass mark 70%</span></div><div><b>'+(+w.right||0)+' / '+(+w.script||0)+'</b><span>Words in the recording</span></div></div>';
-  var again=mode==='pv'?'<div class="dlcta"><button class="btn pri" type="button" data-act="dl-again">Write it again</button></div>':''; /* the one main action, right under the marks */
+  var mine=mode==='hw'||mode==='pr',at=mine&&DLW.ex?dlSubsOf(DLW.ex.id).filter(function(s){return mode==='hw'?s.asg===DLW.asg:!s.asg})[0]:null;
+  if(mine)h='<p class="okmsg">✓ Submitted'+(at&&at.ts?' on '+fmtDM(at.ts):'')+'. You can submit only once. This is your result. Your teacher can see it.</p>'+h; /* one submission per student: no redo */
+  if(mode==='prac')h='<p class="cpwarn">Practice only. Your mark stays the same.</p>'+h;
+  var again=mode==='pv'?'<div class="dlcta"><button class="btn pri" type="button" data-act="dl-again">Write it again</button></div>':
+    mode==='prac'?'<div class="dlcta"><button class="btn pri" type="button" data-act="dl-again">Write again</button><button class="btn" type="button" data-act="dl-back">Back to my result</button></div>':''; /* the one main action, right under the marks */
   var body='',sc=(R&&R.script)||script;
   if(R){
-    if(R.empty)h+='<p class="banner">You did not write anything, so the score is 0.</p>';
+    if(R.empty){}
     else if(R.tooDifferent)h+='<p class="banner">Your text is too different from the recording to mark word by word. Listen again and follow the order of the recording.</p>';
     else if(pct<10)h+='<p class="dlnote">Almost nothing matched the recording. Listen again, then write what you hear in order.</p>'; /* one sentence instead of the script twice */
     if(R.ai&&R.ai.aiNote==='limit')h+='<p class="dlnote">AI explanations are used up for today. Your marks are complete.</p>';
     else if(R.ai&&R.ai.aiNote==='busy')h+='<p class="dlnote">Explanations are short (AI busy). Your marks are complete.</p>';
     h+=again;again='';
+    if(low)h+='<div><h3>Your text</h3><div class="essay">'+esc(R.empty?'You did not write anything.':R.text)+'</div></div>';
     if(!low){AIX=R.ai||{corrections:[],vocabulary_upgrades:[]};h+='<h3 class="sr">Your text, marked</h3><div id="fixes">'+aiHTML(AIX,R.text,'New vocabulary').replace('Red = mistake, green = correction. Tap one to see why.','Red = mistake, green = fix. Tap to see why.')+'</div>'}
     if(R.added)h+='<p class="saved">'+(+R.added)+' mistake'+(R.added>1?'s were':' was')+' added to your <b>Error Notebook</b>. <button class="linkish" data-act="tab" data-tab="errors" type="button">Open Error Notebook</button></p>';
   }else if(S.pct!=null)h+='<p class="dlnote">Your text is no longer kept (90 days), so only your mark is shown.</p>';
   h+=again;
   if(sc)h+='<details class="aisect"><summary><h4 class="tk sect">Script of the recording</h4></summary><div class="essay">'+esc(sc)+'</div></details>';
-  if(mode!=='pv'&&mode!=='pva')h+='<p class="dlnote">Submitted. Your teacher can see this result.</p>'; /* one submission per student: no redo */
-  if(mode==='hw'&&U&&U.role==='student'&&!PV)h+='<div class="actions">'+hwNextHTML()+'</div>';
+  var nx=mode==='hw'&&U&&U.role==='student'&&!PV?hwNextHTML():'';
+  var redo=mine&&sc&&DLW.ex&&DLW.ex.dl&&(DLW.ex.dl.audio||(DLW.info&&DLW.info.audio))?'<button class="btn" type="button" data-act="dl-practise">Practise again</button>':'';
+  if(nx||redo)h+='<div class="actions">'+nx+redo+'</div>';
   return '<div class="dlres">'+h+'</div>';
 }
 function dlSubmit(t){var W=DLW,ta=$('#dlText');if(!W.ex||W.busy||!ta)return;var txt=ta.value;
   if(!txt.trim()&&W.mode!=='hw'){W.msg='Write what you hear first.';dlDraw();return}
-  if(W.mode!=='pv'&&uiGate(t,{title:'Submit your dictation?',text:txt.trim()?'You can submit only once: you cannot write it again afterwards. Your teacher will see your result.':'Your text is empty: it scores 0 and counts as Incomplete.',ok:'Submit',danger:!txt.trim()}))return;
+  var n=dlWords(txt),all=(W.info&&+W.info.words)||0,few=!n||(all&&n<all/2);
+  if(W.mode!=='pv'&&uiGate(t,{title:'Submit your dictation?',text:'You wrote '+n+(all?' of about '+all:'')+' words. You can submit only once.'+(few?' That is very few: missing words score 0.':''),ok:'Submit',cancel:'Keep writing',danger:!!few}))return;
   W.busy=true;W.msg='';dlDraw(); /* E-5: the text is read-only and Submit is off until the server answers */
   var exId=W.ex.id.slice(2),tzo=new Date().getTimezoneOffset();
   (W.mode==='hw'?dlUserApi('dictation/submit',{exId:exId,asgId:W.asg,text:txt,tzo:tzo}):dlUserApi('dictation/check',{exId:exId,text:txt,tzo:tzo})).then(function(d){W.busy=false;if(DLW!==W)return;
@@ -4421,7 +4443,7 @@ function renderPlayer(){
   var ex=exOf(NAV.ex);done=false;SUBSCR++;PANEY={};document.body.classList.toggle('wtaskopen',false);
   if(REC_EX!==NAV.ex){recClearAll();REC_EX=NAV.ex} // recorders belong to one exercise
   var C=PV?{open:[],ctx:null,lock:null}:exCtx(NAV.ex,NAV.asg),lk=C.lock;PCTX=C.ctx?C.ctx.id:'';if(WNEW!==NAV.ex)WNEW=null;if(WVER&&WVER.ex!==NAV.ex)WVER=null;
-  if(lk&&!((ex.kind==='writing'||ex.kind==='speaking'||ex.kind==='readaloud')&&mySub(ex.id))){
+  if(lk&&!((ex.kind==='writing'||ex.kind==='speaking'||ex.kind==='readaloud')&&mySub(ex.id))&&!(ex.kind==='dictation'&&dlSubsOf(ex.id).some(function(s){return s.asg===lk.id}))){ /* submitted: the result stays readable */
     libHost().innerHTML='<div class="pane single"><div class="phead"><span class="chip">'+SNAME[ex.skill]+'</span><h2>'+esc(ex.title)+'</h2></div>'+ctxBarHTML(C,ex.id)+'<div id="spKept"></div><div class="actions">'+(U.role==='student'?'<button class="btn" data-act="nav" type="button">Back to Home</button>':'<button class="btn" data-act="nav" data-book="'+esc(NAV.book)+'" data-test="'+esc(NAV.test)+'" data-skill="'+esc(NAV.skill)+'" type="button">Back to the list</button>')+'</div></div>';
     if(ex.kind==='speaking'||ex.kind==='readaloud')keptShow(ex,true);
     return;
@@ -7549,7 +7571,7 @@ function clsCtx(){
   var typed=$$('#libBody textarea, #libBody input[type=text], #libBody input[type=url], #libBody input.gap').some(function(i){return !!String(i.value||'').trim()}),res=$('#result');
   var busy=RECV||recUnsaved()||workDraft()||done||typed||!!(res&&res.innerHTML)||Object.keys(PENDSUB||{}).some(function(k){return PENDSUB[k].busy});
   if(ex.kind==='dictation'){var ta=$('#dlText');
-    if(DLW.ex&&DLW.ex.id===ex.id&&DLW.mode==='hw'&&!DLW.busy&&PCTX&&PCTX!==DLW.asg){if(ta)try{lsSet(dlKey(DLW.ex,PCTX),ta.value)}catch(e){}renderPlayer()}
+    if(DLW.ex&&DLW.ex.id===ex.id&&DLW.mode==='hw'&&!DLW.busy&&!DLW.prac&&PCTX&&PCTX!==DLW.asg){if(ta)try{lsSet(dlKey(DLW.ex,PCTX),ta.value)}catch(e){}renderPlayer()}
     return}
   if(!busy){renderPlayer();return}
   var h=C.lock?'':ctxBarHTML(C,ex.id),box=$('#ctxBox');if(box)box.innerHTML=h;else if(C.ctx){CLSMSG+=' This exercise now counts for '+asgName(C.ctx)+'.';netDraw()}
@@ -7597,7 +7619,7 @@ document.addEventListener('click',function(e){
   // an error inside a handler must never look like "the button does nothing": show it, keep it in the Console
   try{if(extAct(a,t))return}catch(err){actFail(a,err);return}
   if(a==='tab'){if(SB.open)sbSet(false,!!t.closest('#sideNav'));DY=null;if(CV&&CV.where==='daily')CV=null;if(TAB==='library'&&t.dataset.tab===(U&&U.role==='student'&&LIBV==='lib'?'books':'library')){LMV=null;XED=null}if(t.dataset.tab==='library')LIBV='home';NAV={book:null,test:null,skill:null,ex:null};showTab(t.dataset.tab);window.scrollTo&&window.scrollTo(0,0);return}
-  if(a==='nav'){var was=!!(NAV.ex||NAV.daily);if(t.dataset.ex&&!was)HOMEY=window.pageYOffset||0;XED=null;var nb=t.dataset.book||null,nt=t.dataset.test||null,ns=t.dataset.skill||null,ne=t.dataset.ex||null;LIBX={book:nb,test:nt,skill:ns};if(!ne)LIBV=nb?'lib':'home'; /* an exercise keeps the view it was opened from */NAV={book:ne?nb:null,test:ne?nt:null,skill:ne?ns:null,ex:ne,asg:ne&&t.dataset.asg||null};PANE='q';showTab('library');if(ne)window.scrollTo&&window.scrollTo(0,0);else if(was)window.scrollTo&&window.scrollTo(0,HOMEY);return}
+  if(a==='nav'){DLW.prac=null;var was=!!(NAV.ex||NAV.daily);if(t.dataset.ex&&!was)HOMEY=window.pageYOffset||0;XED=null;var nb=t.dataset.book||null,nt=t.dataset.test||null,ns=t.dataset.skill||null,ne=t.dataset.ex||null;LIBX={book:nb,test:nt,skill:ns};if(!ne)LIBV=nb?'lib':'home'; /* an exercise keeps the view it was opened from */NAV={book:ne?nb:null,test:ne?nt:null,skill:ne?ns:null,ex:ne,asg:ne&&t.dataset.asg||null};PANE='q';showTab('library');if(ne)window.scrollTo&&window.scrollTo(0,0);else if(was)window.scrollTo&&window.scrollTo(0,HOMEY);return}
   if(a==='ctx-pick'){ // another assignment = other recorders: never while recording, and ask before dropping one that could not be kept
     if(t.dataset.asg&&t.dataset.asg===PCTX)return; /* the homework already chosen: nothing to do */
     if(RECV){toast('Stop the recording first.');return}
@@ -7705,7 +7727,10 @@ document.addEventListener('click',function(e){
     if(!xk){toast('Type a category name with letters or numbers.');if(xi)xi.focus();return}
     var xo=xCats().filter(function(c){return c.k===xk})[0];CP.xnew=xo?null:{k:xk,n:xn};CP.test=xk;CP.msg='';cpBtSave();renderSlotMap();cpWarnUpdate();return}
   if(a==='dl-submit'){dlSubmit(t);return}
-  if(a==='dl-again'){var DW=DLW;if(!DW.ex)return;DW.res=null;DW.sum=null;DW.msg='';if(DW.mode==='hw'){DW.mode='pr';DW.asg='';dlUserApi('dictation/practice',{exId:DW.ex.id.slice(2)}).then(function(d){if(DLW!==DW)return;if(d._ok)DW.info=d;else DW.msg=d.error||'Practice is not available.';dlDraw()},function(e){DW.msg=e.message;dlDraw()})}dlDraw();return}
+  if(a==='dl-practise'){dlPractise();return}
+  if(a==='dl-pcheck'){dlPracCheck();return}
+  if(a==='dl-back'){DLW.prac=null;DLW.msg='';dlDraw();window.scrollTo&&window.scrollTo(0,0);return}
+  if(a==='dl-again'){var DW=DLW;if(!DW.ex)return;if(DW.prac){dlPractise();return}DW.res=null;DW.sum=null;DW.msg='';dlDraw();return} /* teacher preview */
   if(a==='cp-xdel'){var dk=t.dataset.t,dn=tName(dk),drs=customDocs.concat(localCustom).filter(function(d){return d.bookId===XTRA&&d.testId===dk});
     if(!drs.length){if(CP.xnew&&CP.xnew.k===dk)CP.xnew=null;if(CP.test===dk)CP.test='';CP.msg='';cpBtSave();renderSlotMap();cpWarnUpdate();return}
     if(drs.some(function(d){return d.kind==='dictation'})){toast('“'+dn+'” has a Dictation lesson. Remove it from Library first (Dictation lesson › Lessons), then remove the category.');return}
@@ -9168,7 +9193,7 @@ function xSave(t){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-31x'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-31y'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;
