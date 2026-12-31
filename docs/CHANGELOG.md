@@ -881,3 +881,7 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - Màn viết: ô viết thấy ngay, trình phát gọn, thanh nộp dính đáy; hộp nộp báo số từ so với bản ghi.
    - Kết quả: báo đã nộp ở đầu, luôn hiện chữ đã viết; quá hạn vẫn xem được kết quả.
    - "Practise again": chấm trên máy bằng `compareScript`, không gọi server, không lưu, không đổi điểm; chỉ có khi đã nộp và có script.
+
+165. **Component bài tập phía học sinh (31/12/2026)** (`APP_VERSION` `2026-12-31z`; `index.html`, `dictation/ui.js`, `dictation/bridge.js`; không đổi luồng, chấm điểm, dữ liệu). Spec: `docs/specs/2026-12-31-create-dictation-ui.md` (mục 4). Kết quả QA: PASS 90/90; làm đủ 5-stage Listening và Reading, điểm / `attempts` / XP giống bản trước; chưa thử điện thoại thật.
+   - Trình phát: ở 390px thanh tua rộng hết hàng, nút ≥ 44px. Reading 390px: dock câu hỏi gọn.
+   - Dấu đúng/sai của ô Reading chỉ còn một; nhãn người nói đạt tương phản ≥ 4.5:1 ở nền tối.
