@@ -102,7 +102,7 @@ const world = () => ({
   });
   await t('Create: no "TEST 1 · READING" caption, no "Select a slot…" hint, none of the Reading helper sentences', async () => {
     const B = boot({ hooks: HOOKS + ',renderSlotMap:renderSlotMap,cpAddBarHTML:cpAddBarHTML,get CP(){return CP},renderRdBox:renderRdBox' }); B.T.CP.skill = 'reading'; B.T.CP.slot = null;
-    assert.ok(!/Select a slot, then generate a lesson/.test(B.T.cpAddBarHTML()) && /data-act="add-ex"/.test(B.T.cpAddBarHTML()));
+    assert.ok(!/Select a slot, then generate a lesson/.test(B.T.cpAddBarHTML()) && !/data-act="add-ex"/.test(B.T.cpAddBarHTML()) && /Pick a slot/.test(B.T.cpAddBarHTML()), 'no lesson yet: a status line, no button');
     const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'index.html'), 'utf8');
     ['4 stages: Deep reading, Pronouns, Vocabulary, Output. Paste the passage', 'Keep the wording exactly as in the book', '(optional, the AI can name it)', 'Choose Book and Test in the box below.', 'Makes 3 versions (Medium, Easy, Hard)', "TNAME[CP.test].toUpperCase()+' · '"].forEach((x) => assert.ok(!src.includes(x), x));
     assert.ok(src.includes('2. Title (optional)') && src.includes('data-act="rd-gen"') && src.includes('id="rdJson"'), 'controls kept');
@@ -131,9 +131,9 @@ const world = () => ({
   });
 
   // ---------- Create ----------
-  await t('Create: the only Add button is at the top of "Pick a slot"; previews draw none; disabled until a valid lesson + slot', async () => {
-    assert.ok(/<div class="cpslhd"><h3 id="cpSlotH">Pick a slot<\/h3><div id="cpAddTop"><\/div><\/div>/.test(html)); assert.ok(!/function addBarHTML/.test(html), 'previews draw no Add button (the popup footer #cpPvFt has the one Add)');
-    const B = boot({ hooks: 'renderAddTop:renderAddTop,get CP(){return CP}' }); B.T.showTab('create'); B.T.renderAddTop(); assert.ok(/data-act="add-ex" type="button" disabled/.test(B.el('cpAddTop').innerHTML));
+  await t('Create: the only Add button is in the dock at the bottom; previews draw none; disabled until a valid lesson + slot', async () => {
+    assert.ok(html.indexOf('<div class="dockbar" id="cpAddTop"></div>') > html.indexOf('<div id="cpRes"></div>')); assert.ok(!/function addBarHTML/.test(html), 'previews draw no Add button (the popup footer #cpPvFt has the one Add)');
+    const B = boot({ hooks: 'renderAddTop:renderAddTop,get CP(){return CP}' }); B.T.showTab('create'); B.T.renderAddTop(); assert.ok(!/data-act=/.test(B.el('cpAddTop').innerHTML) && /class="saved" role="status"/.test(B.el('cpAddTop').innerHTML), 'no lesson: status only');
   });
   await t('Create: the old wide mode is gone (single column, preview is a popup); Easy / Medium / Hard above the reading preview changes the preview only', async () => {
     assert.ok(!/\.create\.cpwide/.test(html) && /id="cpPv"/.test(html) && /if\(a==='cp-pv-open'\)return cpPvOpen\(\)/.test(html));

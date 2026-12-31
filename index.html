@@ -545,32 +545,28 @@ td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:now
 .pad h3{font-size:1.05rem;margin-bottom:6px}
 .pad p.h{margin:0 0 var(--sp-3);color:var(--muted);font-size:var(--fs-body)}
 .csv{width:100%;min-height:130px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:.7rem;font-family:var(--mono);font-size:var(--fs-sm);line-height:1.5;resize:vertical}
-#v-create{display:flex;flex-direction:column;gap:var(--sp-5);max-width:1120px;margin-inline:auto;width:100%}#v-create .cpslot{margin-top:0}
+#v-create{display:flex;flex-direction:column;gap:var(--sp-5);max-width:760px;margin-inline:auto;width:100%}#v-create[hidden]{display:none}#v-create>.pagehd{margin:0}
 .create{display:block;padding-top:0}#cpEditor{display:flex;flex-direction:column;gap:var(--sp-5)}#cpEditor>.step{margin:0}
-.cpPv{z-index:50;padding:var(--sp-4)}.cpPv[hidden]{display:none}.cpPvBox{width:min(1100px,94vw);max-height:min(88vh,900px);padding:0;display:flex;flex-direction:column;overflow:hidden}
+.cpPv{z-index:50;padding:var(--sp-4)}.cpPv[hidden]{display:none}.mbox.cpPvBox{width:min(1100px,94vw);max-height:min(88vh,900px);padding:0;display:flex;flex-direction:column;overflow:hidden}
 .cpPvHd{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-4);flex-wrap:wrap;padding:var(--sp-4) var(--sp-5);border-bottom:1px solid var(--line);background:var(--surface)}.cpPvHd h3{margin:0}.cpPvHd .cpt{margin:0}.cpPvX{min-width:44px;min-height:44px}
 .cpPvBody{flex:1 1 auto;overflow:auto;padding:var(--sp-5);min-height:120px}
-.cpPvFt{display:flex;justify-content:flex-end;padding:var(--sp-4) var(--sp-5);border-top:1px solid var(--line);background:var(--surface)}.cpPvFt:empty{display:none}.cpPvFt .cpaddbar{margin-top:0}
+.cpPvFt{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3);padding:var(--sp-4) var(--sp-5);border-top:1px solid var(--line);background:var(--surface)}.cpPvFt:empty{display:none}.cpPvFt p{margin:0 auto 0 0;font-size:var(--fs-sm)}.cpPvFt .btn{min-height:44px}
 .cprdy{color:var(--good);font-weight:600}
 body.cppvlock{overflow:hidden}
-@media (max-width:640px){.cpPv{padding:0}.cpPvBox{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:none;border-radius:0;border:0}.cpPvHd{padding:var(--sp-4)}.cpPvBody{padding:var(--sp-4)}.cpPvFt{padding:var(--sp-4)}}
+@media (max-width:640px){.cpPv{padding:0}.mbox.cpPvBox{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:none;border-radius:0;border:0}.cpPvHd{padding:var(--sp-4)}.cpPvBody{padding:var(--sp-4)}.cpPvFt{padding:var(--sp-4)}}
 /* Create › Pick a slot (Book select + Test 1-4 + one row of Part / Passage / Task slots) */
-.cpslot{background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-lg);padding:var(--sp-4);margin-top:6px}
-.cpslot h3{margin:0 0 var(--sp-3)}
-.cptests{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+.cptests{display:flex;gap:var(--sp-2);flex-wrap:wrap;flex:1 1 280px}.cptests:not(:has(.cpxnew)){display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.cptests .cptp{min-width:0;padding-inline:var(--sp-2)}
 .cptp{min-height:44px;padding:10px var(--sp-4);font:inherit;font-size:var(--fs-sm);font-weight:500;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);color:var(--ink);cursor:pointer}
 .cpsb.f{background:var(--bg)}
-.cptp.on,.cpsb.on{border-color:var(--accent);background:var(--hl-soft);color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent);font-weight:600}
-.cpsl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.cptp.on,.cpsb.on{border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) var(--tn-1),var(--surface));color:var(--accent);font-weight:600}
+.cpsl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-2);margin-top:var(--sp-3)}@media (max-width:640px){.cpsl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cpsb{border:1.5px solid var(--line);border-radius:var(--r-md);padding:var(--sp-3);background:var(--surface);color:var(--ink);text-align:left;font:inherit;cursor:pointer;min-width:0}
-.cpsb.on{border-width:2px}
 .cpsb b{display:block;font-size:var(--fs-xs);color:var(--accent)}
-.cpsb span{display:block;font-size:var(--fs-body);margin-top:var(--sp-1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cpsb span{font-size:var(--fs-body);margin-top:var(--sp-1);line-height:1.4;min-height:2.8em;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .cpsb:not(.f) span{color:var(--muted)}
 .cpwarn{background:var(--hl-soft);color:var(--ink);border:1px solid var(--warn);border-radius:var(--r-md);padding:10px var(--sp-3);font-size:var(--fs-sm);margin-top:10px}
-.cpaddbar{display:flex;flex-direction:column;align-items:flex-end;gap:var(--sp-1);margin-top:var(--sp-3)}.cpbtns{display:flex;align-items:center;justify-content:flex-end;gap:var(--sp-2);flex-wrap:wrap}.cpbtns .btn{min-height:44px}.cpalbl{text-align:right}
-@media (max-width:640px){.cpaddbar{align-items:stretch}.cpbtns .btn{flex:1 1 auto}.cpalbl{text-align:left}}
-.cpslhd{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-4);flex-wrap:wrap}.cpslhd h3{margin:0}#cpAddTop .cpaddbar{margin-top:0}#cpAddTop .cpok{margin:6px 0 0}
+.cpaddbar{display:contents}#cpAddTop:empty{display:none}#cpAddTop .okmsg{margin:0 auto 0 0}
 .rdrv .rdnote{margin:var(--sp-2) 0 0;color:var(--muted);font-size:var(--fs-body);line-height:1.6}.rdrv .rdnote.warn{color:var(--warn)}
 .rdrv .rdmain{margin-top:10px}
 .rdvers{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:var(--sp-1)}
@@ -603,7 +599,7 @@ pre.prompt{margin:0 0 10px;background:var(--surface);border:1px solid var(--line
 .cpt button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:var(--r-pill);padding:.32rem .9rem;font:inherit;font-size:var(--fs-sm);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
 .cpt button:hover{color:var(--ink)}
 .cpt button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.cpskills{margin:0 0 14px}.cpskills button{padding:.45rem 1.1rem;font-size:var(--fs-body);min-height:40px}
+
 #rdTx{font-family:var(--font);font-size:var(--fs-md);line-height:1.6;min-height:220px}
 #rdJson{min-height:140px;margin-top:var(--sp-2)}
 .rdpr{display:block;width:100%;min-height:120px;margin-top:6px;font-family:var(--mono);font-size:var(--fs-xs);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-sm);padding:var(--sp-2)}
@@ -921,7 +917,6 @@ h4.tk.sect{font-size:1.3rem;font-weight:700;text-transform:none;letter-spacing:-
 .fxl li[data-fn]{cursor:pointer}
 .fx-hot{outline:2px solid var(--accent);outline-offset:1px;border-radius:var(--r-xs)}
 .wmarked{max-width:100%;min-height:120px;margin-top:var(--sp-1)}
-.alstep{border:1.5px solid var(--accent);border-radius:var(--r-md);padding:var(--sp-4);background:var(--surface)}.alstep h3{margin-top:0}
 .alstep textarea{min-height:180px}
 .alstep .field{margin-bottom:var(--sp-2)}.alstep .field input{width:100%}
 .alq{margin-top:var(--sp-2)}.alq summary{cursor:pointer;color:var(--muted);font-size:var(--fs-body);padding:var(--sp-1) 0}.alq textarea{min-height:110px;margin-top:6px}
@@ -1126,13 +1121,10 @@ button.stepbtn{min-height:44px}.stepbtn[aria-current="step"]{background:var(--in
 .lsc .opt.good,.lsc .opt.good:has(input:checked){background:var(--good-bg);border-color:var(--good);color:var(--good);font-weight:600}.lsc .opt.bad,.lsc .opt.bad:has(input:checked){background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
 .lsw b{font-size:1.2rem}.lsscore{cursor:default;display:inline-block}.lshw.tg.on{background:var(--good);color:var(--bg)}
 .cpxc{display:inline-flex;align-items:stretch}.cpxc .cptp{border-top-right-radius:0;border-bottom-right-radius:0;border-right:0}.cpxdel{min-width:40px;min-height:44px;padding:0 10px;font:inherit;font-size:var(--fs-lg);line-height:1;border:1px solid var(--line-2);border-radius:0 var(--r-md) var(--r-md) 0;background:var(--surface);color:var(--muted);cursor:pointer}.cpxdel:hover,.cpxdel:focus-visible{color:var(--bad);border-color:var(--bad)}.cpxc.on .cpxdel{border-color:var(--accent)}
-.cpxnew{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}.cpxnew input{min-height:40px;padding:6px 10px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);font:inherit;min-width:0;width:15em;max-width:100%}.cpxl{margin-top:var(--sp-3)}.cpxlist{margin:var(--sp-2) 0;padding-left:1.2em}.cpxd summary{cursor:pointer;color:var(--muted);min-height:44px;display:flex;align-items:center}.cptype{margin:0 0 var(--sp-3)}.cptype .seg{margin:0}.cptype .seg button{min-height:44px}.cptype .seg button[aria-pressed="true"]{background:var(--nav);color:var(--nav-ink)}.cptype .seg button:disabled{opacity:.5;cursor:not-allowed}.wsx summary{cursor:pointer;color:var(--muted);min-height:44px;display:flex;align-items:center}
+.cpxnew{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}.cpxnew input{min-height:40px;padding:6px 10px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);font:inherit;min-width:0;width:15em;max-width:100%}.cpxl{margin-top:var(--sp-3)}.cpxlist{margin:var(--sp-2) 0;padding-left:1.2em}.cpxd summary{cursor:pointer;color:var(--muted);min-height:44px;display:flex;align-items:center}.cptype .seg button{min-height:44px}.cptype .seg button[aria-pressed="true"]{background:var(--nav);color:var(--nav-ink)}.cptype .seg button:disabled{opacity:.5;cursor:not-allowed}.wsx summary{cursor:pointer;color:var(--muted);min-height:44px;display:flex;align-items:center}
 .attcap{margin:18px 0 var(--sp-2);font-size:var(--fs-sm);display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
 .dlsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:var(--sp-1) 0 14px}.dlsum div{border:1px solid var(--line);border-radius:var(--r-md);padding:10px var(--sp-3);background:var(--surface)}.dlsum b{display:block;font-size:var(--fs-lg)}.dlsum span{color:var(--muted);font-size:var(--fs-sm)}
 .dlta{width:100%;box-sizing:border-box;padding:var(--sp-3) 14px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);color:var(--ink);resize:vertical}.dlaud{margin:0 0 var(--sp-3)}
-.dockbar{position:sticky;bottom:0;z-index:4;display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3);align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md) var(--r-md) 0 0;padding:var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom));margin-top:var(--sp-3)}
-.dockbar p{margin:0 auto 0 0}.dockbar .btn{min-height:44px}.dockbar .btn.pri:disabled{background:var(--surface);color:var(--muted);border-color:var(--line-2)}:has(textarea:focus,input[type=text]:focus)>.dockbar{position:static}
-@media (max-width:640px){.dockbar .btn{flex:1 1 100%}.dockbar.dlact .btn{flex:1 1 auto}}
 .dlraw{border:1px solid var(--line);border-radius:var(--r-md);padding:10px var(--sp-3)}.dlraw summary{cursor:pointer;min-height:32px}.dlri{padding:6px 0;border-top:1px solid var(--line);line-height:1.6}.dlans{white-space:pre-wrap;word-break:break-word}
 /* Dictation result (.dlres): scoped, so the Writing feedback (aiHTML) is unchanged. Gap --sp-5 between blocks. */
 #dlAud:not(:empty){margin-bottom:var(--sp-5)}
@@ -2302,8 +2294,12 @@ body.bye .app{pointer-events:none}
   .abar .arow{flex-wrap:wrap;gap:var(--sp-2)}.abar #aRange{order:-1;flex:1 1 100%;min-height:28px}.abar .atime{margin-left:auto}
   .ls .exhd h2{font-size:var(--fs-md)}.stepbtn{min-height:44px}
   .rmdock .rmpal{flex-wrap:nowrap;overflow-x:auto;flex:1 1 100%}.rmdock .rmdact{flex:1 1 100%}.rmdock .rmdact .btn{flex:1 1 auto}
+  .dockbar.dlact p{flex:0 1 auto;margin:0 auto 0 0}.dockbar.dlact .btn{flex:1 1 auto}
   .dockbar.dlact p:has(~.btn~.btn){flex:1 1 100%}.dockbar.dlact p:has(~.btn~.btn)~.btn{flex:1 1 40%;padding-inline:var(--sp-2)}
 }
+.dockbar.dlact{margin-top:var(--sp-3)}:has(textarea:focus)>.dockbar.dlact{position:static}
+@media (max-width:640px){.modal.cpPv{padding:0}
+  #cpAddTop p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}#cpAddTop .btn{flex:1 1 0;min-width:0;padding-inline:var(--sp-2);white-space:nowrap}#cpAddTop .btn.pri{flex:1.4 1 0}}
 @media (max-height:420px){.dlw:has(#dlText) .dlaud{position:static}} /* very low screen: a pinned player would cover the writing box */
 </style>
 
@@ -2394,24 +2390,24 @@ body.bye .app{pointer-events:none}
   </section>
 
   <section id="v-create" hidden>
-    <div class="cpslot" id="cpSlotCard">
-      <div class="cpslhd"><h3 id="cpSlotH">Pick a slot</h3><div id="cpAddTop"></div></div>
-      <div class="cpt cpskills" id="cpSkills" role="tablist" aria-label="Skill"></div>
+    <div class="pagehd"><h1>Create</h1></div>
+    <section class="xcard" aria-labelledby="cpTypeH"><div class="cardhd"><span class="stepno" aria-hidden="true"></span><h3 id="cpTypeH">What are you making?</h3></div><div class="typepick" id="cpSkills" role="group" aria-labelledby="cpTypeH"></div></section>
+    <section class="xcard" id="cpSlotCard" aria-labelledby="cpSlotH"><div class="cardhd"><span class="stepno" aria-hidden="true"></span><h3 id="cpSlotH">Where does it go?</h3></div>
       <div class="book-test-row"><select id="cBook" class="book-test-select" aria-label="Book"></select><div class="cptests" id="cpTests" role="group" aria-label="Test"></div></div>
       <div id="cpSlots"></div>
-    </div>
+    </section>
     <div class="create" id="cpCreate">
       <div id="cpEditor">
-        <div class="cptype" id="cpTypeBox" hidden></div>
-        <div class="step alstep" id="audBox" hidden></div>
-        <div class="step alstep" id="alBox" hidden></div>
-        <div class="step alstep" id="dlBox" hidden></div>
-        <div class="step alstep" id="rdBox" hidden></div>
+        <div class="xcard alstep" id="audBox" hidden></div>
+        <div class="xcard alstep" id="alBox" hidden></div>
+        <div class="alstep" id="dlBox" hidden></div>
+        <div class="xcard alstep" id="rdBox" hidden></div>
         <div id="rdRvBox" hidden></div>
-        <div class="step alstep" id="wsBox" hidden></div>
+        <div class="xcard alstep" id="wsBox" hidden></div>
         <div id="cpRes"></div>
       </div>
     </div>
+    <div class="dockbar" id="cpAddTop"></div>
     <div class="modal cpPv" id="cpPv" hidden role="dialog" aria-modal="true" aria-labelledby="cpPvT"><div class="mbox cpPvBox">
       <div class="cpPvHd"><h3 id="cpPvT">Preview</h3><button type="button" class="btn sm cpPvX" data-act="cp-pv-close" aria-label="Close preview">✕</button></div>
       <div class="cpPvBody"><div id="createPrev"></div></div>
@@ -6536,13 +6532,12 @@ function cpWarnHTML(){
 function renderSlotMap(){
   if(window.MD_DLSLOT)window.MD_DLSLOT();
   var b=$('#cBook');if(b&&b.value!==CP.book)b.value=CP.book;
-  var sh=$('#cpSlotH');if(sh)sh.textContent=CP.book===XTRA?'Pick a category':'Pick a slot';
   if(CP.book===XTRA)return renderXSlot();
   var tb=$('#cpTests');if(tb)tb.innerHTML=TESTS.map(function(t){var on=CP.test===t;return '<button type="button" class="cptp'+(on?' on':'')+'" data-act="cp-test" data-t="'+t+'" aria-pressed="'+on+'">'+esc(tName(t))+'</button>'}).join('');
   var box=$('#cpSlots');if(!box)return;
   var S=slotsOf(CP.book,CP.test,CP.skill),pf=CP_PF[CP.skill]||'Part',h='<div class="cpsl">';
   for(var i=1;i<S.length;i++){var id=S[i],on=CP.slot===i,tt=id?String(exOf(id).title||''):'';
-    h+='<button type="button" class="cpsb'+(id?' f':'')+(on?' on':'')+'" data-act="cp-slot" data-p="'+i+'" aria-pressed="'+on+'" aria-label="'+esc(pf+' '+i+': '+(id?'Taken: '+tt:'empty'))+'"><b>'+esc(pf+' '+i)+(id?' · Taken':'')+'</b><span>'+(id?esc(tt):'+ Add here')+'</span></button>'}
+    h+='<button type="button" class="cpsb'+(id?' f':'')+(on?' on':'')+'" data-act="cp-slot" data-p="'+i+'" aria-pressed="'+on+'" aria-label="'+esc(pf+' '+i+': '+(id?'Taken: '+tt:'empty'))+'"><b>'+esc(pf+' '+i)+(id?' · Taken':' · Empty')+'</b><span>'+esc(tt)+'</span></button>'}
   box.innerHTML=h+'</div><div id="cpWarn" aria-live="polite">'+cpWarnHTML()+'</div>';
   renderAddTop();
 }
@@ -6568,21 +6563,19 @@ function cpHasPrev(){return !!CP.last}
 function cpPvBtnHTML(){if(CP.skill==='listening'&&CP.ltype==='dl')return ''; /* Dictation has its own Preview inside its box */
   var h=cpHasPrev(),need=CP.skill==='writing'?'check the JSON first':'generate first';
   var ne=h?CP.last.errs.length:0;
-  return '<button type="button" class="btn sm" data-act="cp-pv-open" aria-haspopup="dialog"'+(h?'':' disabled title="Nothing to preview yet: '+need+'"')+'>'+(h?(ne?'Preview · '+ne+' error'+(ne>1?'s':''):'Preview · <span class="cprdy">ready</span>'):'Preview ('+need+')')+'</button>'}
+  return '<button type="button" class="btn" data-act="cp-pv-open" aria-haspopup="dialog"'+(h?'':' disabled title="Nothing to preview yet: '+need+'"')+'>'+(h?(ne?'Preview · '+ne+' error'+(ne>1?'s':''):'Preview · <span class="cprdy">ready</span>'):'Preview ('+need+')')+'</button>'}
 function cpErrHTML(r){return '<div class="cperr" role="alert"><b>Invalid format: fix '+r.errs.length+' issue'+(r.errs.length>1?'s':'')+' before adding.</b><ul class="errs">'+r.errs.map(function(e){return '<li>'+esc(e)+'</li>'}).join('')+'</ul></div>'}
-/* #cpRes, right under the box the lesson came from: its problems, or "Ready to add" with Preview and Add. Then the top bar is left empty
-   (one Add button on the page). Dictation and the Reading review panel show their own result, so nothing is drawn here for them. */
+/* #cpRes, right under the box the lesson came from, shows only what is wrong with it. The status line and the only Add button live in
+   the dock at the bottom (#cpAddTop). Dictation draws its own buttons. */
 function cpResHTML(){var r=CP.last;if(!r||(CP.skill==='listening'&&CP.ltype==='dl')||(CP.skill==='reading'&&rdRvHTML()))return '';
-  if(r.errs.length)return cpErrHTML(r);
-  if(!cpValid())return '';
-  var o=cpSlotInfo(),why=o.dl?'Remove the Dictation lesson from Library first.':o.built?'This slot already has a built-in exercise. Pick another slot.':o.ok||CP.adding||CP.msg?'':CP.book===XTRA?'Choose or add a category to add this lesson.':'Pick a slot to add this lesson.';
-  return (why?'<p class="cpwarn" role="status">'+why+'</p>':CP.msg?'':'<p class="okmsg" role="status">✓ Ready to add</p>')+cpAddBarHTML(cpPvBtnHTML()).replace('id="cpAddBar"','')}
+  return r.errs.length?cpErrHTML(r):''}
 function cpDlMode(){return CP.skill==='listening'&&CP.ltype==='dl'}
 function renderAddTop(){var box=$('#cpAddTop');if(!box)return;
-  if(cpDlMode()){box.innerHTML='';var rd=$('#cpRes');if(rd)rd.innerHTML='';var fd=$('#cpPvFt');if(fd)fd.innerHTML='';cpPvClose();return} /* Dictation has its own buttons */var res=cpResHTML(),rb=$('#cpRes');if(rb)rb.innerHTML=res;
-  box.innerHTML=res&&!CP.last.errs.length?'':cpAddBarHTML(cpPvBtnHTML());
-  if(CP.skill==='reading'&&/data-act="add-ex"/.test(rdRvHTML()))box.innerHTML='<div class="cpaddbar" id="cpAddBar"><div class="cpbtns">'+cpPvBtnHTML()+'</div></div>';
-  var fb=cpAddBarHTML(''),ft=$('#cpPvFt'),cut=fb.indexOf('<'+'p class="okmsg');if(ft)ft.innerHTML=(cut<0?fb:fb.slice(0,cut)).replace('id="cpAddBar"','');
+  if(cpDlMode()){box.innerHTML='';var rd=$('#cpRes');if(rd)rd.innerHTML='';var fd=$('#cpPvFt');if(fd)fd.innerHTML='';cpPvClose();return} /* Dictation has its own buttons */
+  var rb=$('#cpRes');if(rb)rb.innerHTML=cpResHTML();
+  box.innerHTML=cpAddBarHTML(cpPvBtnHTML());
+  if(CP.skill==='reading'&&/data-act="add-ex"/.test(rdRvHTML()))box.innerHTML='<div class="cpaddbar" id="cpAddBar">'+cpPvBtnHTML()+'</div>';
+  var ft=$('#cpPvFt');if(ft)ft.innerHTML=CP.msg&&CP.addedId?'':cpAddBarHTML('').replace('id="cpAddBar"','');
   if(!cpHasPrev())cpPvClose()}
 var CPPV_BACK=null;
 function cpPvOpen(){var m=$('#cpPv');if(!m||!cpHasPrev())return;CPPV_BACK=document.activeElement;m.hidden=false;document.body.classList.add('cppvlock');pvStart();var x=$('#cpPv [data-act="cp-pv-close"]');if(x){try{x.focus({preventScroll:true})}catch(e){}}}
@@ -6592,11 +6585,14 @@ document.addEventListener('keydown',function(e){var m=$('#cpPv');if(!m||m.hidden
   if(e.key==='Tab'){if($('#uiDlg')||$('#rmSheet'))return;var q=m.querySelectorAll('button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'),L=[];for(var i=0;i<q.length;i++){if(q[i].offsetParent!==null||q[i]===document.activeElement)L.push(q[i])}
     if(!L.length)return;var a=document.activeElement,first=L[0],last=L[L.length-1];if(!m.contains(a)){e.preventDefault();first.focus();return}
     if(e.shiftKey&&a===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&a===last){e.preventDefault();first.focus()}}});
-function cpAddBarHTML(pv){ /* pv = Preview button HTML, drawn left of Add on the same row (top bar only) */
-  var o=cpSlotInfo(),ok=o.ok&&cpValid();
-  if(CP.msg&&CP.addedId&&U&&U.role==='teacher'){return '<div class="cpaddbar" id="cpAddBar"><div class="cpbtns">'+(pkLock(CP.addedId)?'':'<button class="btn pri" type="button" data-act="asg-from" data-ex="'+esc(CP.addedId)+'" data-from="create">Assign it</button>')+'<button class="btn" type="button" data-act="cp-another">Make another</button></div></div><p class="okmsg cpok" role="status">'+esc(CP.msg)+'</p>'}
-  if(!cpValid()){o.label=CP.skill==='reading'&&(RD.busy||RV.busy)?'Wait until every part is written':CP.skill==='reading'&&RD.job&&cpOk()&&!rdApproved()?'Approve Medium first (Review Medium)':CP.last&&CP.last.errs.length?'Fix the lesson before adding':(CP.slot?o.label+' · generate a lesson first':'')}
-  return '<div class="cpaddbar" id="cpAddBar"><div class="cpbtns">'+(pv||'')+'<button class="btn pri" data-act="add-ex" type="button"'+(ok?'':' disabled')+'>'+esc(CP.adding?'Adding…':o.btn)+'</button></div>'+(o.label?'<small class="muted cpalbl">→ '+esc(o.label)+'</small>':'')+'</div>'+(CP.msg?'<p class="okmsg cpok" role="status">'+esc(CP.msg)+'</p>':'');
+function cpAddBarHTML(pv){ /* the dock: one line of status, then (only once there is a lesson) Preview and Add */
+  var o=cpSlotInfo(),ok=o.ok&&cpValid(),has=!!CP.last||(CP.skill==='reading'&&!!(RD.busy||RD.job));
+  if(CP.msg&&CP.addedId&&U&&U.role==='teacher'){return '<div class="cpaddbar" id="cpAddBar"><p class="okmsg cpok" role="status">'+esc(CP.msg)+'</p><button class="btn" type="button" data-act="cp-another">Make another</button>'+(pkLock(CP.addedId)?'':'<button class="btn pri" type="button" data-act="asg-from" data-ex="'+esc(CP.addedId)+'" data-from="create">Assign it</button>')+'</div>'}
+  var st;
+  if(ok)st='Ready to add → '+o.label;
+  else if(cpValid())st=o.dl?'Remove the Dictation lesson from Library first.':o.built?'This slot already has a built-in exercise. Pick another slot.':CP.adding?'Adding…':CP.book===XTRA?'Choose or add a category':'Pick a slot';
+  else st=CP.skill==='reading'&&(RD.busy||RV.busy)?'Wait until every part is written':CP.skill==='reading'&&RD.job&&cpOk()&&!rdApproved()?'Approve Medium first (Review Medium)':CP.last&&CP.last.errs.length?'Fix the lesson before adding':!CP.slot?(CP.book===XTRA?'Choose or add a category':'Pick a slot'):CP.skill==='writing'?'Check the task first':'Generate a lesson first';
+  return '<div class="cpaddbar" id="cpAddBar"><p class="'+(CP.msg?'okmsg cpok':'saved')+'" role="status">'+esc(CP.msg||st)+'</p>'+(has?(pv||'')+'<button class="btn pri" data-act="add-ex" type="button"'+(ok?'':' disabled')+'>'+esc(CP.adding?'Adding…':o.btn)+'</button>':'')+'</div>';
 }
 function cpWideSync(){CP.wide=false} /* old wide mode removed: the preview is a popup now (#cpPv) */
 // CP.raw = the JSON text of the exercise (written by Auto-create; there is no hand-pasted JSON box any more)
@@ -6659,27 +6655,27 @@ function tplGet(){try{return JSON.parse(lsGet('md-ptpl')||'{}')||{}}catch(e){ret
 function cpCur(){var l=cpPresets()[CP.skill]||[],i;for(i=0;i<l.length;i++)if(l[i].id===CP.preset)return l[i];return l[0]}
 // Create, one tab per skill: Listening = Audio + Auto-create 5-stage lesson; Reading = Auto-create reading lesson (rdBox);
 // Writing / Speaking = coming later (their prompts stay in cpPresets). Each skill keeps its own generated JSON (CP.rawBy).
-var CP_SK=[['listening','Listening'],['reading','Reading'],['writing','Writing'],['speaking','Speaking']];
 CP.skill=(function(){var v=lsGet('md-cpskill');return /^(listening|reading|writing)$/.test(v||'')?v:'listening'})();CP.rawBy={};
 /* Listening has two editors, one shown at a time: CP.ltype 'l5' = 5-stage lesson (audio + auto-create), 'dl' = Dictation (admins only). It does not depend on the slot: dlSlot() takes any slot / category. */
 CP.ltype='l5';
 function ltypeOK(){return !!(U&&U.adm)}
-function renderLType(){
-  var b=$('#cpTypeBox');if(!b)return;if(CP.ltype==='dl'&&!ltypeOK())CP.ltype='l5';
-  b.hidden=CP.skill!=='listening'||!ltypeOK();if(b.hidden)return;
-  b.innerHTML='<div class="seg" role="group" aria-label="Listening exercise type"><button type="button" data-act="cp-ltype" data-v="l5" aria-pressed="'+(CP.ltype==='l5')+'">5-stage lesson</button><button type="button" data-act="cp-ltype" data-v="dl" aria-pressed="'+(CP.ltype==='dl')+'">Dictation</button></div>';
+function renderLType(){ /* the four kinds of lesson, one row of tiles; Dictation is for admins */
+  var box=$('#cpSkills');if(!box)return;if(CP.ltype==='dl'&&!ltypeOK())CP.ltype='l5';
+  box.innerHTML=[['listening','l5','l','Listening lesson','5 stages'],['listening','dl','l','Dictation','Write what you hear'],['reading','','r','Reading lesson','4 steps, 3 levels'],['writing','','w','Writing task','Task 1 or Task 2 question']]
+    .filter(function(x){return x[1]!=='dl'||ltypeOK()}).map(function(x){var on=CP.skill===x[0]&&(!x[1]||CP.ltype===x[1]);
+      return '<button type="button" class="typet" data-sk="'+x[2]+'" data-act="cp-skill" data-v="'+x[0]+'"'+(x[1]?' data-lt="'+x[1]+'"':'')+' aria-pressed="'+on+'"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+SKSVG[x[0]]+'</svg></i><b>'+x[3]+'</b><small>'+x[4]+'</small></button>'}).join('');
 }
 function cpLType(v){if(v!=='l5'&&v!=='dl')return;if(v==='dl'&&!ltypeOK())return;CP.ltype=v;renderLType();renderAudBox();renderAutoL();renderDlBox();renderAddTop()}
 function renderCpPrompt(){
   CP.preset=CP.skill==='listening'?'l5':(cpPresets()[CP.skill]||[{id:''}])[0].id;
-  if(CP.skill==='speaking')CP.skill='listening';var sk=$('#cpSkills');if(sk)sk.innerHTML=CP_SK.filter(function(x){return x[0]!=='speaking'}).map(function(x){return '<button type="button" role="tab" data-act="cp-skill" data-v="'+x[0]+'" aria-selected="'+(CP.skill===x[0])+'">'+x[1]+'</button>'}).join('');
+  if(CP.skill==='speaking')CP.skill='listening';
   renderSlotMap();renderLType();renderAudBox();renderAutoL();renderRdBox();renderDlBox();
   var ws=$('#wsBox');if(ws){ws.hidden=CP.skill!=='writing';if(!ws.hidden)ws.innerHTML=wsWriteHTML()}
 }
 // Create › Writing: a Writing task as JSON (title, prompt, minWords, optional table, optional line chart + writingModule "t1-overview")
 var WSD={json:lsGet('md-ws')||''};
 function wsWriteHTML(){
-  return '<h3>Writing task</h3><p class="muted">Paste the task as JSON. Start from the example below.</p>'+
+  return '<div class="cardhd"><span class="stepno" aria-hidden="true"></span><h3>Writing task</h3></div><p class="muted">Paste the task as JSON. Start from the example below.</p>'+
     '<textarea class="csv" id="wsJson" spellcheck="false" aria-label="Writing task JSON" style="min-height:220px" placeholder="{&quot;title&quot;: …, &quot;skill&quot;: &quot;writing&quot;, &quot;prompt&quot;: …}">'+esc(WSD.json)+'</textarea>'+
     '<div class="actions"><button class="btn pri" data-act="ws-check" type="button">Check and preview</button></div><details class="wsx"><summary>Show example</summary><div class="actions"><button class="btn sm" data-act="ws-ex" type="button">Fill in a line-chart example</button></div></details>';
 }
@@ -6693,7 +6689,7 @@ CP.aud=(function(){try{var o=JSON.parse(lsGet('md-craud')||'null');return o&&o.u
 function renderAudBox(){
   var b=$('#audBox');if(!b)return;b.hidden=CP.skill!=='listening'||CP.ltype==='dl';if(b.hidden)return;
   if(REC.cr_aud&&$('#rec_cr_aud'))return; // already drawn (and the recorder state is alive)
-  b.innerHTML='<h3>Audio <small class="muted">(optional)</small></h3><p class="muted">mp3 / m4a / wav, 8 MB at most, or record here.</p>'+
+  b.innerHTML='<div class="cardhd"><span class="stepno" aria-hidden="true"></span><h3>Audio <small class="muted">(optional)</small></h3></div><p class="muted">mp3 / m4a / wav, 8 MB at most, or record here.</p>'+
     recorderHTML('cr_aud',{max:600,kind:'lesson',upload:true,saved:CP.aud,onChange:cpAudChanged})+'<p class="saved" id="audNote" style="margin:4px 0 0"></p>';
   cpAudNote();
 }
@@ -6719,7 +6715,7 @@ var AL=(function(){var o={};try{o=JSON.parse(lsGet('md-al')||'{}')||{}}catch(e){
 function alShow(){return CP.skill==='listening'&&CP.ltype!=='dl'&&cpCur().id==='l5'}
 function renderAutoL(){
   var b=$('#alBox');if(!b)return;b.hidden=!alShow();if(b.hidden)return;
-  if(!$('#alTr'))b.innerHTML='<h3>Auto-create a 5-stage lesson (AI)</h3>'+
+  if(!$('#alTr'))b.innerHTML='<div class="cardhd"><span class="stepno" aria-hidden="true"></span><h3>Auto-create a 5-stage lesson (AI)</h3></div>'+
     '<label class="field" for="alTitle">Title (optional)<input id="alTitle" maxlength="120" autocomplete="off" value="'+esc(AL.title||'')+'"></label>'+
     '<div class="row" style="justify-content:space-between;align-items:end;margin:6px 0 0"><label class="lbl" for="alTr" style="margin:0">Transcript</label><button class="btn sm" type="button" data-act="al-trn" id="alTrn">Transcribe from audio (AI)</button></div><textarea id="alTr" spellcheck="false" placeholder="AMBER: Hello William, this is Amber…">'+esc(AL.tr||'')+'</textarea>'+
     '<details class="alq"'+(AL.q?' open':'')+'><summary>Original questions and answer key (optional, recommended)</summary><textarea id="alQ" aria-label="Original questions and answer key" spellcheck="false" placeholder="1. Name of the agency: ______  Answer: Bankside">'+esc(AL.q||'')+'</textarea>'+
@@ -6772,7 +6768,7 @@ function rdCountHTML(){
 }
 function renderRdBox(){
   var b=$('#rdBox');if(!b)return;b.hidden=CP.skill!=='reading';if(b.hidden){rdRvDraw();return}
-  if(!$('#rdTx'))b.innerHTML='<h3>Auto-create a reading lesson (AI)</h3>'+
+  if(!$('#rdTx'))b.innerHTML='<div class="cardhd"><span class="stepno" aria-hidden="true"></span><h3>Auto-create a reading lesson (AI)</h3></div>'+
     '<label class="lbl" for="rdTx">1. Passage</label><textarea id="rdTx" spellcheck="false" placeholder="Paste the reading passage. Leave a blank line between paragraphs.">'+esc(RD.tx||'')+'</textarea>'+
     '<div class="wmeta" id="rdCnt"></div>'+
     '<label class="lbl" for="rdTitle">2. Title (optional)</label><input class="linkin" id="rdTitle" maxlength="120" autocomplete="off" value="'+esc(RD.title||'')+'">'+
@@ -7789,8 +7785,7 @@ document.addEventListener('click',function(e){
   if(a==='asg-del')return asgDelete(t);
   if(a==='import-csv')return importCSV();
   if(a==='cp-another'){CP.raw='';CP.rawBy[CP.skill]='';CP.last=null;parsed=null;CP.msg='';CP.added=null;CP.addedId='';renderPrev();renderAddTop();return true}
-  if(a==='cp-skill')return cpSkill(t.dataset.v);
-  if(a==='cp-ltype')return cpLType(t.dataset.v);
+  if(a==='cp-skill'){var lt=t.dataset.lt;if(lt)CP.ltype=lt;if(t.dataset.v===CP.skill){if(lt){CP.msg='';cpLType(lt)}}else cpSkill(t.dataset.v);var tile=$('#cpSkills [aria-pressed="true"]');if(tile&&tile.focus)tile.focus();return true}
   if(a==='ws-check'){var wj=$('#wsJson');WSD.json=wj?wj.value:'';lsSet('md-ws',WSD.json);checkJSON(WSD.json);reveal($('#cpRes'));return}
   if(a==='ws-ex'){WSD.json=JSON.stringify(CH_EXAMPLE,null,2);lsSet('md-ws',WSD.json);var wj2=$('#wsJson');if(wj2)wj2.value=WSD.json;return}
   if(a==='cp-xcat'){var xi=$('#cpXCat'),xn=String(xi&&xi.value||'').replace(/\s+/g,' ').trim().slice(0,40),xk=xKey(xn);
@@ -9263,7 +9258,7 @@ function xSave(t){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-31za'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-31zb'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;

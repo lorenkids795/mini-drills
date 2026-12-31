@@ -114,17 +114,17 @@ const HOOKS = 'get AD(){return AD},adMenuItems:adMenuItems,adNavHTML:adNavHTML,r
 
   const WS = (title) => JSON.stringify({ title, skill: 'writing', prompt: 'Some people think X. Discuss.', minWords: 250 });
   const create = () => { const B = boot({ hooks: HOOKS }); B.T.showTab('create'); B.press({ act: 'cp-skill', v: 'writing' }); B.T.CP.slot = 1; return B; };
-  await t('Create: a good draft says "Ready to add" with Preview and the only Add button; pressing twice adds one lesson', () => {
+  await t('Create: a good draft says "Ready to add" in the dock, with Preview and the only Add button; pressing twice adds one lesson', () => {
     const B = create(); B.el('wsJson').value = WS('One'); B.press({ act: 'ws-check' });
-    let res = B.el('cpRes').innerHTML;
-    assert.ok(res.includes('✓ Ready to add') && res.includes('data-act="cp-pv-open"') && /data-act="add-ex" type="button">/.test(res) && !res.includes('id="cpAddBar"'), res);
-    assert.strictEqual(B.el('cpAddTop').innerHTML, '', 'no second Add button');
+    const res = B.el('cpAddTop').innerHTML;
+    assert.ok(res.includes('Ready to add → ') && res.includes('data-act="cp-pv-open"') && /data-act="add-ex" type="button">/.test(res), res);
+    assert.strictEqual(B.el('cpRes').innerHTML, '', 'no second Add button under the box');
     B.T.addExercise(B.el('b1')); B.T.addExercise(B.el('b2')); assert.strictEqual(B.T.localCustom.length, 1);
   });
   await t('Create: editing an existing lesson (same slot) still replaces it', () => {
     const B = create(); B.T.checkJSON(WS('One')); B.T.addExercise(); B.T.checkJSON(WS('Two'));
-    assert.ok(!/Replace/.test(B.el('cpRes').innerHTML), 'no Replace right after adding'); B.press({ act: 'cp-slot', p: '1' });
-    assert.ok(/data-act="add-ex" type="button">Replace/.test(B.el('cpRes').innerHTML), B.el('cpRes').innerHTML);
+    assert.ok(!/Replace/.test(B.el('cpAddTop').innerHTML), 'no Replace right after adding'); B.press({ act: 'cp-slot', p: '1' });
+    assert.ok(/data-act="add-ex" type="button">Replace/.test(B.el('cpAddTop').innerHTML), B.el('cpAddTop').innerHTML);
     const gate = B.el('b1'); B.T.addExercise(gate); assert.ok(B.asking()); B.ok();
     if (B.T.localCustom[0].title !== 'Two') B.T.addExercise(gate);
     assert.strictEqual(B.T.localCustom.length, 1);
@@ -147,9 +147,9 @@ const HOOKS = 'get AD(){return AD},adMenuItems:adMenuItems,adNavHTML:adNavHTML,r
 
   await t('Create: a slot with a built-in exercise is not "ready": it says what to do', () => {
     const B = boot({ hooks: HOOKS, samples: true }); B.T.showTab('create'); B.press({ act: 'cp-skill', v: 'writing' }); B.T.CP.book = 'cam14'; B.T.CP.test = 't1'; B.T.CP.slot = 1; B.T.checkJSON(WS('One'));
-    const res = B.el('cpRes').innerHTML;
+    const res = B.el('cpAddTop').innerHTML;
     assert.ok(res.includes('This slot already has a built-in exercise. Pick another slot.') && !res.includes('Ready to add') && /data-act="add-ex" type="button" disabled/.test(res), res);
-    B.T.CP.slot = 0; B.T.checkJSON(WS('One')); assert.ok(!B.el('cpRes').innerHTML.includes('Ready to add') && B.el('cpRes').innerHTML.includes('Pick a slot to add this lesson.'));
+    B.T.CP.slot = 0; B.T.checkJSON(WS('One')); assert.ok(!B.el('cpAddTop').innerHTML.includes('Ready to add') && B.el('cpAddTop').innerHTML.includes('>Pick a slot</p>'));
   });
 
   await t('Guide and notes name the Admin menus of today', () => {

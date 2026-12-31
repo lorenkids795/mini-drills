@@ -43,7 +43,6 @@ t('Create: choose Extra practice, add a new category, add an exercise → saved 
   B.change({ id: 'cBook', value: 'xtra' }); assert.strictEqual(B.T.CP.book, 'xtra');
   B.el('cpXCat').value = '  Exam   tips '; B.press({ act: 'cp-xcat' }); assert.strictEqual(B.T.CP.test, 'k_exam-tips');
   assert.ok(B.el('cpTests').innerHTML.includes('Exam tips') && B.el('cpTests').innerHTML.includes('Grammar'));
-  assert.ok(B.el('cpSlotH').textContent === 'Pick a category');
   B.T.checkJSON(EX); const si = B.T.cpSlotInfo(); assert.strictEqual(si.ok, true); assert.strictEqual(si.btn, 'Add to Exam tips');
   B.T.addExercise(); const r = B.T.localCustom[B.T.localCustom.length - 1];
   assert.strictEqual(r.bookId, 'xtra'); assert.strictEqual(r.testId, 'k_exam-tips'); assert.strictEqual(r.cat, 'Exam tips'); assert.strictEqual(r.part, 1);
@@ -52,7 +51,7 @@ t('Create: choose Extra practice, add a new category, add an exercise → saved 
 t('Create: switching back to a book returns to Test 1 and slots; no category without a name', () => {
   const B = boot({ hooks: HOOKS }); B.T.setCustom(DOCS); B.T.showTab('create');
   B.change({ id: 'cBook', value: 'xtra' }); B.el('cpXCat').value = ' !!! '; B.press({ act: 'cp-xcat' }); assert.ok(/category name/.test(B.toast()));
-  B.change({ id: 'cBook', value: 'cam14' }); assert.strictEqual(B.T.CP.test, 't1'); assert.strictEqual(B.el('cpSlotH').textContent, 'Pick a slot');
+  B.change({ id: 'cBook', value: 'cam14' }); assert.strictEqual(B.T.CP.test, 't1'); assert.ok(B.el('cpSlots').innerHTML.includes('class="cpsl"'), 'slots are back');
 });
 t('× next to a category: an empty new one goes at once; one with exercises asks (hold to delete) and deletes them; Dictation blocks it', () => {
   const B = boot({ hooks: HOOKS }); B.T.setCustom(DOCS); B.T.showTab('create'); B.T.CP.skill = 'reading'; B.change({ id: 'cBook', value: 'xtra' });
