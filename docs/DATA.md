@@ -37,7 +37,7 @@
 | POST | `/api/admin/orphans` | `{op:'preview'}` = chạy thử: email có bài làm mà không còn dòng `roster`, không phải staff/admin (`orphanScan`: `roster` + `attempts`, đọc tối đa 3000 bài) → `{scanned, truncated, orphans[{email, attempts, names, classes}]}`, **không xóa gì**; `{op:'purge', email}` = **một email mỗi lần**, kiểm lại ngay trên server, `purgeStudent` cho mọi cách viết email đó + ghi `audit/orphans_<slug>_<ts>`; không còn là bài mồ côi → 409 |
 | POST | `/api/admin/classdel` | `{cls}`: sau khi app đã Kick từng học sinh (không phải tester) của lớp, xóa `assignments` + `names` có `cls` đó và `classes/{slug(cls)}` → `{assignments, names, settings, remaining}` |
 | POST | `/api/admin/sheet` | `{op}`: `get`, `check` + `url`, `save` + `url`, `refresh`, `unlink` → cột nhận được, 5 dòng đầu, tên chưa đăng ký theo lớp |
-| POST | `/api/admin/class` | `{email, cls, course}`: đổi lớp của học sinh đã đăng ký (`roster`) |
+| POST | `/api/admin/class` | `{email, cls, course, teacher?}`: đổi lớp của học sinh đã đăng ký (`roster`). Nếu `cls` đổi (so bằng `classLabel`) thì ghi thêm `roster.moves`. `teacher` (tùy chọn, không gửi = giữ nguyên) phải là `''` hoặc tên giáo viên có thật; sai thì 400 `Choose a teacher from the list.` → `{ok, cls, teacher, moved}` |
 | POST | `/api/admin/aitest` | `{text, task}`: admin thử một bài bất kỳ với Gemini thật (cùng `AI_PROMPT`, `AI_SCHEMA`, `cleanAi`), **không ghi gì**, không tốn lượt HS; trả `{ai, ms, model, raw, dropped}`. KV `aitest:<ngày>`, 200/ngày. Frontend: Admin → AI test (`AT`, `adAiTestHTML`, `adAiTestRun`; demo dùng `demoCorrections`) |
 | POST | `/api/admin/tester` | `{op:'create', email, name, cls, password}` = tạo tài khoản học sinh thử nghiệm (`roster/{email}` có `tester:true`, không cần dòng trong Sheet, mật khẩu do admin gõ); `{op:'set', email, on}` = bật/tắt cờ `tester` (tìm bằng `rosterRow`) |
 | POST | `/api/admin/teachers` | `{op, name, email, password}`, `op` = `'add'` hoặc `'remove'` |
@@ -82,6 +82,8 @@ Prompt AI (`AI_PROMPT`) và schema (`AI_SCHEMA`) nằm ở server, không ở cl
 | `wins` | marquee "vừa quay trúng" | đã đăng nhập: đọc; **chỉ server tạo** (`/api/spin`), mục 91 |
 | `codes` | voucher `{code, kind, to}` | (11/2026, D1a) chỉ admin đọc/ghi; HS chỉ đọc mã có `to` = email của mình; **chỉ server** cấp mã (`/api/spin`) |
 | `names` | tên chờ HS nhận | chỉ GV và server |
+| `roster` trường `moves` | `[{from, to, at}]`, cũ trước mới sau, giữ 20 mục cuối; chỉ server ghi. Không có thì hành vi như cũ (không cần migration). Học sinh không ghi được `moves`, `teacher`, `cls` |
+| `assignments.by` | `'assistant'` khi bài do Homework Assistant giao |
 | `roster`, `exercises`, `assignments`, `classes`, `config` | dữ liệu do GV quản lý | đọc: đã đăng nhập; ghi: `exercises`/`assignments`/`classes` = GV; `roster` = admin (GV chỉ sửa `level`); `config` = admin (GV chỉ `config/goals_*`) — mục 89 |
 
 **Thêm collection mới thì phải làm cả 3 việc**: (1) thêm rule vào `firestore.rules` và nhắc người dùng dán lại vào Firebase Console, (2) thêm `onSnapshot` ở phần Boot, (3) có phương án dự phòng cục bộ.

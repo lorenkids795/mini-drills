@@ -33,7 +33,7 @@ Hàm thêm ở đợt 122 (xem CHANGELOG 122):
 | Weeks and deadlines | 1880 | weekStartDate, iso, fromISO, dueOf, thisWk, shiftWk, fmtDue | | |
 | Library data | 1894 | exName, exOf, qOf, tagOf, exSub, bookCoverHTML (bìa sách, 149) | BOOKS, TESTS, SKILLS, LIBMAP, EXS, customEx, SAMPLE_IDS | |
 | Extra practice | 1976 | xKey, xCats, catName, testsOf, tName, bookOf, exIds, locOf, rebuildCustom, exJSON | XTRA, LIB_HIDE | |
-| Roster | 2029 | allRoster, meFromToken, findUser, classCfg, joinNew, joinLink, coverImgHTML, clsStatus, acctMap, liveEmails, myCls, clsOk | CLS, rosterDocs, classDocs, JOIN_RE | |
+| Roster | 2029 | allRoster, meFromToken, findUser, classCfg, joinNew, joinLink, coverImgHTML, clsStatus, acctMap, liveEmails, myCls, clsOk, movesOf, clsSync (156) | CLS, rosterDocs, classDocs, JOIN_RE | |
 | State | 2107 | setStatus | dbh, U, F, realAttempts | |
 | Sample data | 2123 | mulberry, makeSample | | |
 | Attempts and progress | 2142 | attemptsOf, doneMap, prog, partLabel, doneLabel | | |
