@@ -272,7 +272,7 @@ t('T16 removing a prize asks first, by name', async () => {
 const SAVE_ERR = /^Could not save/;
 const ZED = { id: 'zz', bookId: 'xtra', testId: 't', skill: 'writing', kind: 'writing', title: 'Zed task', prompt: 'Describe the chart in at least 150 words.', hint: '', minWords: 150, qs: [], material: '', ts: 1 };
 t('T17 editing an exercise: a refused save keeps the editor and says only that it failed; typing during a save stays', async () => {
-  const x = await app(); const { B, F } = x; F.L.exercises.ok([ZED]); await B.flush(); B.T.showTab('library'); B.press({ act: 'ex-edit', ex: 'c_zz' });
+  const x = await app(); const { B, F } = x; F.L.exercises.ok([ZED]); F.L.assignments.ok([]); await B.flush(); B.T.showTab('library'); B.press({ act: 'ex-edit', ex: 'c_zz' });
   B.press({ act: 'xed-save' }); assert.strictEqual(x.W.length, 1, B.el('xerr').innerHTML); await answerAll(x, 'no');
   assert.ok(B.T.XED); assert.ok(SAVE_ERR.test(B.toast()), B.toast());
   B.press({ act: 'xed-save' }); B.T.XED.data.title = 'Typed later'; await answerAll(x, 'ok'); assert.strictEqual(B.T.XED.data.title, 'Typed later'); assert.ok(/press Save again/.test(B.toast()));

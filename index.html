@@ -750,6 +750,7 @@ button.hwa-num{font:inherit;color:var(--ink);text-align:left;cursor:pointer}butt
 .mk.no{background:var(--bad-bg);color:var(--bad)}
 .mk.pd{background:var(--bg);color:var(--muted)}
 .hmx{min-width:0}
+.afdel{margin:var(--sp-5) 0 0}.afdel button{min-height:44px}.dl-row .btn{white-space:normal}
 .lsn .act .linkish{min-height:44px;max-width:8em;text-align:right}
 .hmx th{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hmx td.c,.hmx th.c{text-align:center}
@@ -2201,7 +2202,7 @@ body.bye .app{pointer-events:none}
 
 <script src="md-config.js?v=2026-11-04b"></script>
 <script src="md-backend.js?v=2026-12-26c"></script>
-<script src="md-chart.js?v=2026-11-04b"></script><script src="md-hw.js?v=2026-12-31b"></script>
+<script src="md-chart.js?v=2026-11-04b"></script><script src="md-hw.js?v=2026-12-31c"></script>
 <script src="lm-content.js?v=2026-11-04b"></script>
 <script src="lm-engine.js?v=2026-11-04b"></script>
 <script src="lm-unit2.js?v=2026-11-04b"></script>
@@ -2920,12 +2921,12 @@ function libTestHTML(bk,t,dm,stu){
     return '<button class="ltab'+(n?'':' empty')+'" type="button" role="tab" data-act="lx" data-l="skill" data-v="'+s+'" aria-selected="'+(s===cur)+'"'+(!n&&stu?' disabled':'')+'>'+SNAME[s]+'</button>';
   }).join('')+'</div>';
   var list=exIds(bk.id,t,cur);
-  if(!list.length)return h+'<div class="lnone">No '+SNAME[cur]+' exercises yet.'+(U.adm?' <button class="linkish" type="button" data-act="tab" data-tab="create">+ Add exercise</button>':'')+'</div></div></div>';
+  if(!list.length)return h+'<div class="lnone">No '+SNAME[cur]+' exercises yet.'+(U.adm?' <button class="linkish" type="button" data-act="lx-create" data-b="'+esc(bk.id)+'" data-t="'+esc(t)+'" data-s="'+cur+'">Create an exercise</button>':'')+'</div></div></div>';
   h+=list.map(function(id){
     var e=exOf(id),d=dm[id],tch=U.role==='teacher',own=tch&&rawEx(id),bi=' disabled title="Built-in exercise: it cannot be edited or deleted"';
     return '<div class="lsn" style="--c:'+(SKC[cur]||'var(--accent)')+'"><button class="lsnb" type="button" data-act="nav" data-book="'+bk.id+'" data-test="'+t+'" data-skill="'+cur+'" data-ex="'+id+'">'+skIco(cur)+
       '<span class="m"><span class="n">'+esc(e.title)+'</span><span class="d">'+exSub(e)+'</span></span>'+lpvHTML(e,d,id)+'</button>'+
-      (tch&&e.kind==='dictation'?(U.adm?'<span class="act"><button class="linkish" data-act="ex-dl" type="button">Manage in Create</button></span>':''):tch?'<span class="act"><button class="ib" data-act="ex-edit" data-ex="'+id+'" type="button" aria-label="Edit exercise"'+(own?' title="Edit"':bi)+'>'+ICO_EDIT+'</button>'+
+      (tch&&e.kind==='dictation'?(U.adm?'<span class="act"><button class="linkish" data-act="ex-dl" type="button">Manage in Create</button></span>':''):tch&&!own?'<span class="act"><small class="muted">Built-in</small></span>':tch?'<span class="act"><button class="ib" data-act="ex-edit" data-ex="'+id+'" type="button" aria-label="Edit exercise"'+(own?' title="Edit"':bi)+'>'+ICO_EDIT+'</button>'+
         (own&&DELC===id?'<button class="btn bad sm hold" data-act="ex-del" data-ex="'+id+'" type="button">Hold to delete</button>':'<button class="ib" data-act="ex-del" data-ex="'+id+'" type="button" aria-label="Delete exercise"'+(own?' title="Delete"':bi)+'>'+ICO_DEL+'</button>')+'</span>':'')+'</div>';
   }).join('');
   return h+'</div></div>';
@@ -4232,8 +4233,8 @@ function dlRawHTML(d){
 var DLB=false;
 /* open homework that uses these exercise ids (md-hw.js liveUse), said by class; null = the assignments are not loaded */
 function useNow(ids){if(dbh&&liveState(['asg'])!=='ok'){toast('Assignments are still loading. Try again in a moment.');return null}return MDHW.liveUse(allAsgs(),ids,Date.now())}
-function useText(L){return 'It is in open homework for '+L.slice(0,5).map(function(a){return classTitle(a.cls)+' (due '+fmtShort(a.due)+')'}).join(', ')+(L.length>5?' and '+(L.length-5)+' more':'')+'. Students will no longer see it.'}
-function dlSlot(){if(!CP.slot)return null;if(CP.book===XTRA)return CP.test?{book:XTRA,test:CP.test,cat:tName(CP.test),part:exIds(XTRA,CP.test,'listening').length+1,label:'Extra practice · '+tName(CP.test)+' · Listening'}:null;return {book:CP.book,test:CP.test,part:CP.slot,label:bookShort(CP.book)+' · '+tName(CP.test)+' · Listening · Part '+CP.slot}}
+function useText(L,end){return 'It is in open homework for '+L.slice(0,5).map(function(a){return classTitle(a.cls)+' (due '+fmtShort(a.due)+')'}).join(', ')+(L.length>5?' and '+(L.length-5)+' more':'')+'. '+(end||'Students will no longer see it.')}
+function dlSlot(){if(!CP.slot)return null;var taken=CP.book===XTRA?'':slotsOf(CP.book,CP.test,'listening')[CP.slot]||'';if(CP.book===XTRA)return CP.test?{book:XTRA,test:CP.test,cat:tName(CP.test),part:exIds(XTRA,CP.test,'listening').length+1,label:'Extra practice · '+tName(CP.test)+' · Listening'}:null;return {ex:taken,book:CP.book,test:CP.test,part:CP.slot,label:bookShort(CP.book)+' · '+tName(CP.test)+' · Listening · Part '+CP.slot}}
 function renderDlBox(){
   var b=$('#dlBox');if(!b)return;b.hidden=!(CP.skill==='listening'&&U&&U.adm&&CP.ltype==='dl');if(b.hidden||DLB)return;DLB=true;
   if(DEMO){b.innerHTML='<h3>Dictation lesson</h3><p class="muted">Dictation Lab needs the live site.</p>';return}
@@ -5142,9 +5143,9 @@ function classList(){return uniq(students().filter(function(s){return clsOk(s.cl
 function idsForKey(k){var p=k.split(':');if(p[0]==='b')return allIdsBook(p[1]);if(p[0]==='t')return allIdsTest(p[1],p[2]);return exIds(p[1],p[2],p[3])}
 function asgName(a){if(a.name)return a.name;var d=new Date(a.due);return 'HW '+DAYS[d.getDay()].toUpperCase()+' '+pad(d.getDate())+'.'+pad(d.getMonth()+1)}
 function pickBooks(){return BOOKS.concat([XBOOK]).filter(function(b){return allIdsBook(b.id).length})}
-function pickIds(){
+function pickIds(all){
   var pk=AS.pk,out=[];
-  testsOf(pk.book).forEach(function(t){if(pk.test!=='all'&&pk.test!==t)return;SKILLS.forEach(function(sk){if(pk.skill!=='all'&&pk.skill!==sk)return;var ids=exIds(pk.book,t,sk).filter(dlAssignable);if(ids.length)out.push({t:t,s:sk,ids:ids})})});
+  testsOf(pk.book).forEach(function(t){if(pk.test!=='all'&&pk.test!==t)return;SKILLS.forEach(function(sk){if(pk.skill!=='all'&&pk.skill!==sk)return;var ids=exIds(pk.book,t,sk);if(!all)ids=ids.filter(dlAssignable);if(ids.length)out.push({t:t,s:sk,ids:ids})})});
   return out;
 }
 function dlAssignable(id){var e=exOf(id);return !(e&&e.kind==='dictation'&&!e.dl.homework)}
@@ -5164,8 +5165,8 @@ function treeHTML(){
    '<label class="field">'+(xb?'Category':'Test')+'<select data-pk="test"><option value="all">'+(xb?'All categories':'All tests')+'</option>'+tests.map(function(t){return '<option value="'+t+'"'+(t===pk.test?' selected':'')+'>'+tName(t)+'</option>'}).join('')+'</select></label>'+
    '<label class="field">Skill<select data-pk="skill"><option value="all">All skills</option>'+SKILLS.map(function(k){return '<option value="'+k+'"'+(k===pk.skill?' selected':'')+'>'+SNAME[k]+'</option>'}).join('')+'</select></label>'+
    '<span class="pkbulk" id="pkBulk">'+pkBulkHTML()+'</span></div>';
-  var groups=pickIds();
-  return h+'<div class="pklist">'+(groups.length?groups.map(function(g){return '<h5>'+tName(g.t)+' · '+SNAME[g.s]+'</h5><div class="pkg">'+g.ids.map(function(id){return '<label class="tl"><input type="checkbox" data-ck="'+esc(id)+'"'+(AS.sel[id]?' checked':'')+'> '+esc(exOf(id).title)+'</label>'}).join('')+'</div>'}).join(''):'<p class="saved">No exercises match these filters.</p>')+'</div>';
+  var groups=pickIds(true);
+  return h+'<div class="pklist">'+(groups.length?groups.map(function(g){return '<h5>'+tName(g.t)+' · '+SNAME[g.s]+'</h5><div class="pkg">'+g.ids.map(function(id){var lk=!dlAssignable(id);return '<label class="tl"><input type="checkbox" data-ck="'+esc(id)+'"'+(AS.sel[id]?' checked':'')+(lk?' disabled':'')+'> '+esc(exOf(id).title)+(lk?' <small class="muted">Practice only</small>':'')+'</label>'}).join('')+'</div>'}).join(''):'<p class="saved">No exercises match these filters.</p>')+'</div>';
 }
 // the picker opens on the first test that has exercises (the whole book is still one choice away: "All tests")
 function pkFirstTest(b){return testsOf(b).filter(function(t){return allIdsTest(b,t).length})[0]||'all'}
@@ -5185,10 +5186,11 @@ var AG={open:null,form:null,cur:null,sub:'list'};
 var inDate=function(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 var fmtShort=function(ts){var d=new Date(ts);return DAYS[d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()]};
 function nextSunday(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+((7-x.getDay())%7));return x}
+function asgShots(id){return hwdoneDocs.concat(localHwdone).filter(function(d){return d.asgId===id})}
 function openForm(cls,a){
   AS.sel={};AS.pk=null;
   if(a){a=normAsg(a);a.ex.forEach(function(i){AS.sel[i]=1});var du=new Date(a.due),X=a.ext.map(function(x){return {id:x.id,link:x.link,src:x.src,note:x.note}});
-    AG.form={id:a.id,cls:a.cls,nm:a.name||'',sd:inDate(new Date(a.start)),dd:inDate(du),dt:pad(du.getHours())+':'+pad(du.getMinutes()),ext:X,pick:!a.ex.length&&!X.length,nid:X.reduce(function(m,x){return Math.max(m,+x.id.slice(1))},0)+1}}
+    AG.form={id:a.id,cls:a.cls,nm:a.name||'',sd:inDate(new Date(a.start)),dd:inDate(du),dt:pad(du.getHours())+':'+pad(du.getMinutes()),ext:X,pick:!a.ex.length&&!X.length,nid:Math.max(+a.extNext||0,MDHW.extNext(a.ext,asgShots(a.id)))}} /* above every id that already has a screenshot */
   else{var n=new Date(),su=nextSunday(n);if(su.getTime()+22*36e5<=n.getTime())su.setDate(su.getDate()+7); /* Sunday after 22:00: next week */
     AG.form={id:null,cls:cls,nm:'',sd:inDate(n),dd:inDate(su),dt:'22:00',ext:[],pick:true,nid:1}}
   AG.form.sig=agSig();
@@ -5206,7 +5208,7 @@ function formHTML(){
     '<label class="field" for="fDt">Time<input type="time" id="fDt" value="'+f.dt+'"></label></div></div>';
   // Library exercises: the selected list stays visible; the picker opens and closes
   h+='<div class="afsec afc" role="group" aria-labelledby="afLibH"><div class="afch"><h4 id="afLibH">Exercises from Library</h4><span class="muted afcn" id="afLibN">'+(n?n+' selected':'None')+'</span>'+
-    '<button class="btn sm" type="button" data-act="pk-toggle" aria-expanded="'+!!f.pick+'" aria-controls="afPick">'+(f.pick?'Hide the list':n?'Add or change exercises':'Add exercises')+'</button></div>'+
+    '<button class="btn sm" type="button" data-act="pk-toggle" aria-expanded="'+!!f.pick+'" aria-controls="afPick">'+(f.pick?'Hide the list':n?'Change exercises':'Choose exercises')+'</button></div>'+
     '<div class="pksum"><div class="chips" id="pkSel">'+pickedHTML()+'</div><button class="linkish pkclr" type="button" id="pkClr" data-act="pk-clear"'+(n<2?' hidden':'')+'>Remove all selected</button></div>'+
     (f.pick?'<div id="afPick">'+treeHTML()+'</div>':'')+'</div>';
   // external tasks: as many as needed, each with its own link, source and instructions
@@ -5217,7 +5219,7 @@ function formHTML(){
         '<label class="field" for="fXs'+i+'">Source (optional)<input type="text" id="fXs'+i+'" list="fSrcL" maxlength="40" value="'+esc(x.src||'')+'" placeholder="Google Form"></label>'+
         '<label class="field afnm" for="fXn'+i+'">Instructions for students (optional)<textarea id="fXn'+i+'" rows="2" maxlength="600" placeholder="e.g. Do all 20 questions, then take a screenshot of your score.">'+esc(x.note||'')+'</textarea></label></div></div>'}).join('')+
       '<datalist id="fSrcL"><option value="Google Form"><option value="Website"><option value="YouTube"><option value="PDF task"></datalist>':'')+'</div>';
-  return h+'<div class="affoot"><span class="saved" id="asgCount" role="status">'+esc(agCountText())+'</span><span class="err" id="asgMsg" style="margin:0" aria-live="polite"></span><span class="afbtns"><button class="btn" data-act="asg-cancel" type="button">Cancel</button><button class="btn pri" data-act="save-asg" type="button"'+(f.busy?' disabled':'')+'>Save assignment</button></span></div></section>';
+  return h+'<div class="affoot"><span class="saved" id="asgCount" role="status">'+esc(agCountText())+'</span><span class="err" id="asgMsg" style="margin:0" aria-live="polite"></span><span class="afbtns"><button class="btn" data-act="asg-cancel" type="button">Cancel</button><button class="btn pri" data-act="save-asg" type="button"'+(f.busy?' disabled':'')+'>Save assignment</button></span></div>'+(f.id?'<p class="afdel"><button type="button" class="linkish hwa-del" data-act="asg-del" data-id="'+esc(f.id)+'">Delete assignment</button></p>':'')+'</section>';
 }
 function hwRows(a,only){
   a=normAsg(a);var ids=a.ex.filter(exOf),now=Date.now();
@@ -5432,7 +5434,7 @@ function renderAsg(){if(U&&U.role==='assistant')return renderHwa();
   }else if(AG.sub==='settings')h=settingsHTML(AG.cur);
   else{
     var c=AG.cur,list=allAsgs().filter(function(a){return a.cls===c}).sort(function(a,b){return b.due-a.due||b.start-a.start});
-    h='<div class="sechead"><div><button class="linkish" data-act="cls-back" type="button">← All classes</button><h3 style="font-size:1.3rem;margin-top:4px">'+esc(classTitle(c))+'</h3></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="cls-set" data-cls="'+esc(c)+'" type="button">Class settings</button><button class="btn pri sm" data-act="asg-new" data-cls="'+esc(c)+'" type="button">Create assignment</button></div></div>';
+    h='<div class="sechead"><div><button class="linkish" data-act="cls-back" type="button">← All classes</button><h3 style="font-size:1.3rem;margin-top:4px">'+esc(classTitle(c))+'</h3></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="cls-set" data-cls="'+esc(c)+'" type="button">Class settings</button><button class="btn pri sm" data-act="asg-new" data-cls="'+esc(c)+'" type="button">New assignment</button></div></div>';
     if(AG.form&&AG.form.cls===c)h+=formHTML();
     if(!list.length)h+=liveHTML(['asg'],'<p class="saved">No assignments yet.</p>');
     var cur=null;
@@ -5441,7 +5443,36 @@ function renderAsg(){if(U&&U.role==='assistant')return renderHwa();
   $('#v-asg').innerHTML='<div class="pad" style="padding-top:8px">'+h+'</div>';
   if(AG.cur&&AG.sub!=='settings'&&AG.form){AG.form.live=true;syncTree()}
 }
-function saveAsg(){
+/* L7 + L9: what saving would take from students, and exercises the class already has in other open homework */
+function asgWarn(old,rec,others){
+  var w=[],now=Date.now();
+  if(old){var d=MDHW.asgDiff(old,rec);
+    if(d.startLater)w.push('The send date is later: work done before it no longer counts.');
+    if(d.dueEarlier)w.push(rec.due<now?'The new deadline has already passed.':'The deadline is earlier.');
+    if(d.exGone.length)w.push(plural(d.exGone.length,'exercise')+' removed.');
+    if(d.extGone.length)w.push(plural(d.extGone.length,'external task')+' removed.')}
+  var dup=[];rec.ex.forEach(function(id){if(old&&old.ex.indexOf(id)>=0)return;
+    var o=others.filter(function(x){return x.id!==(old&&old.id)&&x.cls===rec.cls&&x.due>=now&&(x.ex||[]).indexOf(id)>=0})[0];
+    if(o)dup.push('“'+((exOf(id)||{}).title||'An exercise')+'” is also in '+asgName(o)+' (due '+fmtShort(o.due)+').')});
+  if(dup.length)w=w.concat(dup.slice(0,3),dup.length>3?['And '+(dup.length-3)+' more.']:[],['Work on it counts for one of them only.']);
+  return w}
+function asgFind(id){var as=U&&U.role==='assistant',a=as?hwaA(id):allAsgs().filter(function(x){return x.id===id})[0];return a?normAsg(a):null}
+/* L8: the assignment goes; students' answers, scores, screenshots and XP stay */
+function asgDelete(t){
+  var f=AG.form;if(!f||!f.id||f.busy)return;var id=f.id,a=asgFind(id),as=U&&U.role==='assistant';if(!a)return;
+  var n,m;
+  if(as){var S=(HWA.data.status||{})[id]||{},K=Object.keys(S);m=K.length;n=K.filter(function(k){var x=S[k];return x.done>0||x.inc||x.unv||x.st==='incomplete'||x.st==='unverified'}).length}
+  else{if(!attHas(a.start)){attNeed(a.start);toast('Loading the work for this assignment. Press again in a moment.');return}
+    var R=hwRows(a).rows;m=R.length;n=R.filter(function(x){return x.cells.some(function(v){return v>=1&&v<=4})}).length}
+  if(uiGate(t,{title:'Delete “'+asgName(a)+'” for '+classTitle(a.cls)+'?',text:(n?n+' of '+plural(m,'student')+' did some of it. ':'No student has done any of it yet. ')+'Students will no longer see it and nobody is marked missing for it. Their answers, scores, screenshots and XP are kept, but no longer count as homework. This cannot be undone.',ok:'Delete assignment',cancel:'Keep it',danger:true,hold:2000}))return;
+  var fin=function(){f.busy=false;if(AG.form===f)AG.form=null;if(AG.open===id)AG.open=null;toast('Assignment deleted.');if(as)hwaLoad();else renderAsg()};
+  var bad=function(e){f.busy=false;toast((as&&e&&e.message)||'Could not delete. Check your internet and try again.',true)};
+  f.busy=true;
+  if(as)hwaApi('hwa/asg',{op:'cancel',id:id}).then(fin,bad);
+  else if(dbh)dbh.doc('assignments/'+id).delete().then(function(){asgDocs=asgDocs.filter(function(x){return x.id!==id});fin()},bad);
+  else if(DBON)bad();else{localAsg=localAsg.filter(function(x){return x.id!==id});fin()}
+}
+function saveAsg(t){
   agCollect();var f=AG.form;if(!f||f.busy)return;var sd=$('#fSd').value,dd=$('#fDd').value,dt=$('#fDt').value||'22:00',msg=$('#asgMsg'),ids=agSel();
   if(!sd||!dd){msg.textContent='Pick a send date and a deadline.';return}
   var sp=sd.split('-'),dp=dd.split('-'),tp=dt.split(':');
@@ -5453,10 +5484,16 @@ function saveAsg(){
   f.ext.forEach(function(x,i){var lk=safeLink(x.link);if(!lk&&bad<0)bad=i;X.push({id:x.id,link:lk,src:String(x.src||'').trim().slice(0,40),note:String(x.note||'').trim().slice(0,600)})});
   if(bad>=0){msg.textContent='External task '+(bad+1)+': paste the full link, starting with https:// (or remove the task).';var li=$('#fXl'+bad);if(li&&li.focus)li.focus();return}
   if(!ids.length&&!X.length){msg.textContent='Add at least one exercise from the Library or one external task.';return}
+  var as=U&&U.role==='assistant',old=f.id?asgFind(f.id):null;
+  if(old&&!as){ /* a task added now must not take the id of a removed one that has a screenshot (the server does the same for assistants) */
+    var docs=asgShots(f.id),shot={},next=MDHW.extNext(old.ext.concat(X),docs);docs.forEach(function(d){Object.keys(MDHW.shots(d)).forEach(function(k){shot[k]=1})});
+    X.forEach(function(x){if(shot[x.id]&&!old.ext.some(function(o){return o.id===x.id}))x.id='x'+next++})}
   var rec={cls:f.cls,name:($('#fNm').value||'').trim(),start:start,due:due,ex:ids,ext:X,type:X.length?(ids.length?'mixed':'external'):'mini',ts:Date.now()};
   if(X.length){rec.link=X[0].link;rec.src=X[0].src;rec.note=X[0].note} // the first task also at the top level, for older app versions
   // one id per form and one save at a time: a second press never makes a second assignment
-  var as=U&&U.role==='assistant',id=f.id||f.newId||(f.newId=slug(f.cls)+'_'+Date.now());
+  var warn=asgWarn(old,rec,as?(HWA.data&&HWA.data.assignments)||[]:allAsgs());
+  if(warn.length&&uiGate(t,{title:old?'Save these changes?':'Assign it again?',text:warn.join(' '),ok:old?'Save changes':'Assign anyway'}))return;
+  var id=f.id||f.newId||(f.newId=slug(f.cls)+'_'+Date.now());
   var busy=function(on,text){f.busy=on;if(AG.form!==f)return;var b=$('[data-act="save-asg"]'),m=$('#asgMsg');if(b)b.disabled=on;if(m)m.textContent=text};
   var bad=function(e){busy(false,(as&&e&&e.message)||'Could not save. Check your internet and try again.');if(AG.form!==f)toast('The assignment was not saved.')};
   if(as){busy(true,'Saving…');hwaApi('hwa/asg',{op:'save',id:id,rec:rec}).then(function(){f.busy=false;AG.form=null;toast('Assignment saved.');hwaLoad()},bad);return}
@@ -6105,7 +6142,7 @@ function cpSlotInfo(){
   var pf=CP_PF[CP.skill]||'Part',sl=CP.slot,ex=sl?slotsOf(CP.book,CP.test,CP.skill)[sl]:null,o={label:'Select a slot',btn:'Add',ok:false,ex:ex,built:!!(ex&&!customMap[ex]),dl:!!(ex&&customMap[ex]&&customMap[ex].kind==='dictation')};
   if(!sl)return o;
   o.label=bookShort(CP.book)+' · '+tName(CP.test)+' · '+pf+' '+sl;
-  o.btn=(ex?'Replace ':'Add to ')+pf+' '+sl;o.ok=!o.built&&!o.dl&&!CP.adding;
+  o.btn=(ex&&!o.dl?'Replace ':'Add to ')+pf+' '+sl;o.ok=!o.built&&!o.dl&&!CP.adding;
   return o;
 }
 function cpWarnHTML(){
@@ -6119,6 +6156,7 @@ function cpWarnHTML(){
   return h;
 }
 function renderSlotMap(){
+  if(window.MD_DLSLOT)window.MD_DLSLOT();
   var b=$('#cBook');if(b&&b.value!==CP.book)b.value=CP.book;
   var sh=$('#cpSlotH');if(sh)sh.textContent=CP.book===XTRA?'Pick a category':'Pick a slot';
   if(CP.book===XTRA)return renderXSlot();
@@ -6165,6 +6203,7 @@ function cpDlMode(){return CP.skill==='listening'&&CP.ltype==='dl'}
 function renderAddTop(){var box=$('#cpAddTop');if(!box)return;
   if(cpDlMode()){box.innerHTML='';var rd=$('#cpRes');if(rd)rd.innerHTML='';var fd=$('#cpPvFt');if(fd)fd.innerHTML='';cpPvClose();return} /* Dictation has its own buttons */var res=cpResHTML(),rb=$('#cpRes');if(rb)rb.innerHTML=res;
   box.innerHTML=res&&!CP.last.errs.length?'':cpAddBarHTML(cpPvBtnHTML());
+  if(CP.skill==='reading'&&/data-act="add-ex"/.test(rdRvHTML()))box.innerHTML='<div class="cpaddbar" id="cpAddBar"><div class="cpbtns">'+cpPvBtnHTML()+'</div></div>';
   var fb=cpAddBarHTML(''),ft=$('#cpPvFt'),cut=fb.indexOf('<'+'p class="okmsg');if(ft)ft.innerHTML=(cut<0?fb:fb.slice(0,cut)).replace('id="cpAddBar"','');
   if(!cpHasPrev())cpPvClose()}
 var CPPV_BACK=null;
@@ -6279,7 +6318,7 @@ function renderAudBox(){
     recorderHTML('cr_aud',{max:600,kind:'lesson',upload:true,saved:CP.aud,onChange:cpAudChanged})+'<p class="saved" id="audNote" style="margin:4px 0 0"></p>';
   cpAudNote();
 }
-function cpAudNote(){var n=$('#audNote');if(n)n.textContent=CP.aud?'Attached: every Listening exercise you add from here uses this audio until you press Re-record.':''}
+function cpAudNote(){var n=$('#audNote');if(n)n.textContent=CP.aud?'Attached to the next Listening exercise you add from here.':''}
 function cpAudChanged(rid){
   var R=REC[rid],was=CP.aud&&CP.aud.url;
   CP.aud=R&&R.st==='saved'?R.saved:null;
@@ -6362,7 +6401,7 @@ function renderRdBox(){
     '<details class="alq"><summary>Advanced (JSON)</summary>'+
     '<div class="row" style="margin-top:4px"><button class="btn sm" type="button" data-act="rd-copy">Copy prompt (3 versions)</button><button class="btn sm" type="button" data-act="rd-file">Upload JSON file</button><input type="file" id="rdFile" accept=".json,application/json,text/plain" hidden aria-label="Lesson JSON file"><span class="saved" id="rdCopyMsg" aria-live="polite"></span></div>'+
     '<textarea id="rdJson" spellcheck="false" aria-label="Lesson JSON" placeholder="{&quot;title&quot;: &quot;…&quot;, &quot;sums&quot;: […], &quot;prons&quot;: […], …}">'+esc(RD.json||'')+'</textarea>'+
-    '<div class="row"><button class="btn sm" type="button" data-act="rd-check">Check JSON</button></div></details>';
+    '<div class="row"><button class="btn sm" type="button" data-act="rd-check">Check and preview</button></div></details>';
   rdStatus();if(!RD.job&&!RD.imp&&!CP.last)rdJobRestore();
   rdRvDraw();
 }
@@ -6775,12 +6814,15 @@ function addExercise(gate){ // gate = the Add button (the replace question is as
   if(parsed.skill!==CP.skill){toast('This lesson is '+SNAME[parsed.skill]+'. Pick a slot in the '+SNAME[parsed.skill]+' tab.');return}
   var old=o.ex?customMap[o.ex]:null;
   if(old){var na=realAttempts().filter(function(a){return a.ex===old.id}).length;
-    var rq={title:'Replace “'+old.title+'”?',text:na?'Students already have '+na+' attempt'+(na>1?'s':'')+' on it; they will point to the new lesson.':'',ok:'Replace',danger:true};
+    var use=useNow([old.id]);if(!use)return;
+    var rq={title:'Replace “'+old.title+'”?',text:[na?'Students already have '+na+' attempt'+(na>1?'s':'')+' on it; they will point to the new lesson.':'',use.length?useText(use,'Students will see the new lesson.'):''].filter(Boolean).join(' '),ok:'Replace',danger:true};if(use.length)rq.hold=2000;
     if(gate?uiGate(gate,rq):!confirm(rq.title+(rq.text?' '+rq.text:'')))return}
   var xb=CP.book===XTRA,rec=Object.assign({bookId:CP.book,testId:CP.test,part:xb?exIds(XTRA,CP.test,CP.skill).length+1:CP.slot,ts:Date.now()},cpDocOf(parsed));
   if(xb)rec.cat=tName(CP.test);
   var where=bookShort(CP.book)+' · '+tName(CP.test)+' · '+SNAME[CP.skill]+(xb?'':' · '+CP_PF[CP.skill]+' '+CP.slot);
-  var fin=function(){cpPvClose();CP.adding=false;CP.added=parsed;if(!xb)CP.slot=null; /* so the button does not turn into "Replace" for what was just added */CP.msg='Added “'+rec.title+'” to '+where+'.';if(xb)CP.xnew=null;rebuildCustom();renderSlotMap();cpWarnUpdate()};
+  var fin=function(){cpPvClose();CP.adding=false;CP.added=parsed;
+    if(rec.skill==='listening'&&CP.aud&&rec.audio===CP.aud.url){CP.aud=null;lsSet('md-craud','');recReset('cr_aud');renderAudBox()} /* the next lesson never takes this recording by itself */
+    if(!xb)CP.slot=null; /* so the button does not turn into "Replace" for what was just added */CP.msg='Added “'+rec.title+'” to '+where+'.';if(xb)CP.xnew=null;rebuildCustom();renderSlotMap();cpWarnUpdate()};
   var loc=function(){
     if(old){[customDocs,localCustom].forEach(function(l){for(var i=0;i<l.length;i++)if('c_'+l[i].id===old.id)l[i]=Object.assign({id:l[i].id,docId:l[i].docId},rec)})}
     else localCustom.push(Object.assign({id:'l'+rec.ts},rec));fin()};
@@ -7023,7 +7065,7 @@ function showResult(box){if(!box)return;box.setAttribute('tabindex','-1');reveal
    screen is kept. scrWatch() looks at the screen before the change; the rest runs in the same frame, before the browser paints the new screen. */
 var SCR_ACT={tab:1,nav:1,next:1,retry:1,dstart:1,dnext:1,dback:1,'dy-sfin':1,'dy-fin':1,'en-home':1,'en-rv':1,'en-grp':1,'en-next':1,'en-rvend':1,'lib-tab':1,'lm-open':1,'lm-back':1,'lu-go':1,'u0-go':1,
   'rv-start':1,'rv-flip':1,'rv-yes':1,'rv-no':1,'rv-end':1,'ls-next':1,'rm-next':1,'w-new':1,'w-view':1,'sp-new':1,dtab:1,'cls-open':1,'cls-back':1,'cls-set':1,'ad-sub':1,
-  'asg-new':1,'asg-edit':1,'asg-cancel':1,'hwa-new':1,'hwa-edit':1,'hwa-cancel':1,dcls:1,dasg:1,'ls-retry':1,'rm-retry':1,'rm-restart':1};
+  'asg-new':1,'asg-edit':1,'asg-cancel':1,'hwa-new':1,'hwa-edit':1,'asg-del':1,dcls:1,dasg:1,'ls-retry':1,'rm-retry':1,'rm-restart':1};
 var SCR_BAR='.subtabs,.dbar,.adnav,.lsbar,.rmtop,.dyhd,.lusteps,.lulang,.ptabs,.csnav,.crumbs',SCR_COL=['backgroundColor','color','borderTopColor','borderBottomColor'],SCR_ONE='button,p,li,tr,table,label,summary,h1,h2,h3,h4,svg',SCR_MS=170,SCRW=null;
 function scrSecs(){return $$('section[id^="v-"]').filter(function(x){return !x.hidden})}
 function scrKids(el){return [].slice.call(el.children||[])}
@@ -7355,7 +7397,8 @@ document.addEventListener('click',function(e){
   if(a==='pk-rm'){AS.sel[t.dataset.id]=0;renderAsg();return}
   if(a==='pk-all'||a==='pk-none'){pickIds().forEach(function(g){g.ids.forEach(function(i){AS.sel[i]=a==='pk-all'?1:0})});return renderAsg()}
   if(a==='save-grade'){if(t.dataset.id&&t.dataset.id!==MK.sel)return;return saveGrade()} // a button saves only the work it was drawn for
-  if(a==='save-asg')return saveAsg();
+  if(a==='save-asg')return saveAsg(t);
+  if(a==='asg-del')return asgDelete(t);
   if(a==='import-csv')return importCSV();
   if(a==='cp-skill')return cpSkill(t.dataset.v);
   if(a==='cp-ltype')return cpLType(t.dataset.v);
@@ -8762,10 +8805,12 @@ function renderEditor(){
   $('#libBody').innerHTML='<div class="pane single xed"><div class="phead"><span class="chip">Editing</span><h2>'+esc(x.title)+'</h2></div><p class="muted">Change anything below, then save. Students see the update right away.</p>'+bar+'<div id="xerr"></div>'+body+'<div style="margin-top:12px"></div>'+bar+'</div>';
 }
 document.addEventListener('input',function(e){var t=e.target;if(!XED||!t||!t.dataset||t.dataset.xp==null)return;xSet(XED.data,t.dataset.xp,t.type==='number'?(t.value===''?0:+t.value):t.value)});
-function xSave(){
+function xSave(t){
   var r=parseAI(JSON.stringify(XED.data));
   if(r.errs.length){$('#xerr').innerHTML='<ul class="errs">'+r.errs.map(function(e){return '<li>'+esc(e)+'</li>'}).join('')+'</ul>';window.scrollTo&&window.scrollTo(0,0);return}
   var E=XED,d=r.data,upd={bookId:E.bookId,testId:E.testId,part:E.part||0,cat:E.cat||'',skill:d.skill,title:d.title,material:d.material,qs:d.qs,ts:E.ts};if(d.lesson)upd.lesson=d.lesson;if(d.rlesson)upd.rlesson=d.rlesson;var oldEx=customMap['c_'+E.id]||customMap[E.id];if(d.rlesson&&oldEx&&oldEx.rlv)upd.rlevels=oldEx.rlv;exExtra(upd,d);upd.audio=d.audio||'';
+  var use=useNow(['c_'+E.id]);if(!use)return;
+  if(use.length&&t&&uiGate(t,{title:'Save changes to “'+((oldEx&&oldEx.title)||d.title)+'”?',text:useText(use,'Students will see the changed exercise.')+(upd.rlevels?' The Easy and Hard versions are not changed.':''),ok:'Save changes',hold:2000}))return;
   var done=function(){
     var rl=function(l){for(var i=0;i<l.length;i++)if(l[i].id===E.id){l[i]=Object.assign({id:E.id,docId:E.docId},upd);return true}return false};
     if(!rl(customDocs))rl(localCustom);XED=null;rebuildCustom();toast('Exercise updated.');renderLib()};
@@ -8775,7 +8820,7 @@ function xSave(){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-31o'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-31p'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;
@@ -8799,8 +8844,9 @@ function extAct(a,t){
     renderLib();if(lv==='book'&&LIBX.book===v)bookShow(v);return true}
   if(a==='xed-add'){var arr=xGet(XED.data,t.dataset.xp);arr.push(arr.length?xBlank(arr[0]):'');var y=window.scrollY;renderEditor();window.scrollTo&&window.scrollTo(0,y);return true}
   if(a==='xed-del'){var p=t.dataset.xp,ix=p.lastIndexOf('.'),ar=xGet(XED.data,p.slice(0,ix));ar.splice(+p.slice(ix+1),1);var y2=window.scrollY;renderEditor();window.scrollTo&&window.scrollTo(0,y2);return true}
-  if(a==='xed-save'){xSave();return true}
+  if(a==='xed-save'){xSave(t);return true}
   if(a==='xed-cancel'){XED=null;renderLib();return true}
+  if(a==='lx-create'){CP.book=t.dataset.b;CP.test=t.dataset.t;CP.skill=t.dataset.s;CP.slot=null;CP.msg='';showTab('create');renderCpPrompt();return true}
   if(a==='ex-dl'){CP.skill='listening';CP.ltype='dl';showTab('create');renderCpPrompt();return true}
   if(a==='ex-edit'){var d=rawEx(t.dataset.ex);if(!d||d.kind==='dictation')return true;XED={id:d.id,docId:d.docId||null,ts:d.ts,bookId:d.bookId,testId:d.testId,cat:String(d.cat||''),part:+d.part||0,title:d.title,data:JSON.parse(JSON.stringify(exJSON(d)))};renderLib();window.scrollTo&&window.scrollTo(0,0);return true}
   if(a==='ex-del'){
@@ -10516,8 +10562,8 @@ function hwaOverviewHTML(){var D=HWA.data,now=D.now,cs=hwaSel(HWA.cls),stu=D.stu
     '<section class="hwa-sec"><h3>Upcoming deadlines</h3>'+(up.length?'<ul class="hwa-list">'+up.map(row).join('')+'</ul>':'<p class="muted">No open assignment.</p>')+(soon.length?'<p class="muted">'+soon.length+' scheduled (not sent yet).</p>':'')+'</section>'+
     '<section class="hwa-sec"><h3>Recently due</h3>'+(rec.length?'<ul class="hwa-list">'+rec.map(row).join('')+'</ul>':'<p class="muted">No assignment was due in this period.</p>')+'</section>'}
 function hwaAssignHTML(){var D=HWA.data,now=D.now,A=D.assignments.filter(hwaSel(HWA.cls)).sort(function(x,y){return y.due-x.due}),cl=HWA.cls!=='all'?HWA.cls:(HWA.newCls||D.classes[0]||'');
-  var h='<div class="hwa-bar"><label class="field" for="hwaNewCls">New assignment for<select id="hwaNewCls">'+D.classes.map(function(c){return '<option'+(c===cl?' selected':'')+'>'+esc(c)+'</option>'}).join('')+'</select></label><button class="btn pri" type="button" data-act="hwa-new">Create assignment</button></div>';
-  if(AG.form)h+=formHTML()+(AG.form.id?'<p><button type="button" class="linkish hwa-del" data-act="hwa-cancel" data-id="'+esc(AG.form.id)+'">Cancel assignment</button></p>':'');
+  var h='<div class="hwa-bar"><label class="field" for="hwaNewCls">New assignment for<select id="hwaNewCls">'+D.classes.map(function(c){return '<option'+(c===cl?' selected':'')+'>'+esc(c)+'</option>'}).join('')+'</select></label><button class="btn pri" type="button" data-act="hwa-new">New assignment</button></div>';
+  if(AG.form)h+=formHTML();
   return h+(A.length?'<ul class="hwa-list hwa-asgs">'+A.map(function(a){var c=hwaCnt(a),st=now<a.start?'Upcoming':now>a.due?'Closed':'Active';
     return '<li><span><b>'+esc(asgName(a))+'</b> <span class="muted">· '+esc(a.cls)+' · '+esc(asgSummary(a))+'</span><small class="muted">Sent '+esc(hwaDay(a.start))+' · Due '+esc(hwaDue(new Date(a.due)))+'</small></span><span>'+(c.done+c.late)+' / '+c.n+' submitted</span><span class="pill'+(st==='Active'?' ok':'')+'">'+st+'</span>'+
       '<span class="hwa-acts"><button type="button" class="iconbtn aedit" data-act="hwa-edit" data-id="'+esc(a.id)+'" aria-label="Edit assignment: '+esc(asgName(a))+'" title="Edit assignment">'+ICO_EDIT+'</button></span></li>'}).join('')+'</ul>':'<p class="muted">No assignments in this period.</p>')}
@@ -10569,8 +10615,6 @@ function hwaAct(a,t){if(a.indexOf('hwa-')!==0)return false;
   if(a==='hwa-ref'){HWA.msg='';hwaLoad();return true}
   if(a==='hwa-new'){var nc=$('#hwaNewCls'),cl=nc?nc.value:'';if(!cl||agDrop(t))return true;HWA.newCls=cl;openForm(cl);renderHwa();afReveal();return true}
   if(a==='hwa-edit'){var ea=hwaA(t.dataset.id);if(ea&&!(AG.form&&AG.form.id===ea.id)&&!agDrop(t)){openForm(ea.cls,ea);renderHwa();afReveal()}return true}
-  if(a==='hwa-cancel'){var ca=hwaA(t.dataset.id);if(!ca||uiGate(t,{title:'Cancel “'+asgName(ca)+'” for '+ca.cls+'?',text:'Students will no longer see it. This cannot be undone.',ok:'Cancel assignment',danger:true,cancel:'Keep it'}))return true;
-    hwaApi('hwa/asg',{op:'cancel',id:ca.id}).then(function(){if(AG.form&&AG.form.id===ca.id)AG.form=null;toast('Assignment cancelled.');hwaLoad()},function(e){HWA.err=e.message;renderHwa()});return true}
   if(a==='hwa-go'){HWA.asg='';HWA.st='owed';HWA.rep={asg:'',mode:'overdue'};HWA.msg='';showTab(t.dataset.tab);return true}
   if(a==='hwa-rep'||a==='hwa-rem'){HWA.rep.asg=HWA.asg=t.dataset.id;HWA.rep.mode=a==='hwa-rem'?'reminder':'overdue';HWA.st='owed';HWA.msg='';showTab('hwa-miss');reveal($('.hwa-rep'),$('[data-act="hwa-copy"]')||$('#hwaRepH'));return true}
   if(a==='hwa-mode'){HWA.rep.mode=t.dataset.v==='reminder'?'reminder':'overdue';HWA.msg='';renderHwa();return true}

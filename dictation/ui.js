@@ -259,8 +259,8 @@ export function mountAuthor(el, o) {
   const out = h("div", { class: "dl-form-out" }); const list = h("div", {});
   let pvEl = null, pvKey = null, pvOpener = null, pvOv = "";
   const say = (text, cls) => { S.msg = { text, cls }; drawOut(); };
-  file.addEventListener("change", async () => { const f = file.files[0]; if (!f) return; S.up = true; S.fname = f.name; say("Uploading audio…"); const bar = upBar(); audBtn.hidden = true; audBtn.after(bar.el); try { const r = await o.uploadAudio(f, (p) => bar.set(p)); S.audio = r.url; S.up = false; say("Audio uploaded."); } catch (e) { S.up = false; say("Audio upload failed: " + (e.message || e), "dl-err"); } bar.el.remove(); audBtn.hidden = false; file.value = ""; drawOut(); });
-  src.addEventListener("input", () => { S.words = compareScript(src.value, "").words.script; drawOut(); });
+  file.addEventListener("change", async () => { const f = file.files[0]; if (!f) return; S.up = true; S.fname = f.name; checked.checked = false; /* and for the earlier audio */ say("Uploading audio…"); const bar = upBar(); audBtn.hidden = true; audBtn.after(bar.el); try { const r = await o.uploadAudio(f, (p) => bar.set(p)); S.audio = r.url; S.up = false; say("Audio uploaded."); } catch (e) { S.up = false; say("Audio upload failed: " + (e.message || e), "dl-err"); } bar.el.remove(); audBtn.hidden = false; file.value = ""; drawOut(); });
+  src.addEventListener("input", () => { checked.checked = false; /* the tick was for the earlier script */ S.words = compareScript(src.value, "").words.script; drawOut(); });
   function drawOut() {
     audBtn.textContent = S.audio ? "Change audio" : "Choose audio file"; audBtn.disabled = S.up;
     audTxt.textContent = S.up ? "Uploading…" : S.audio ? (S.fname ? S.fname + " · Audio ready" : "Audio ready") : "No audio yet";
@@ -283,7 +283,7 @@ export function mountAuthor(el, o) {
     pvOpener = document.activeElement; pvOv = document.body.style.overflow;
     const box = h("textarea", { rows: 9, spellcheck: "false", autocomplete: "off", "aria-label": "Write what you hear (preview)" }); const res = h("div", { "aria-live": "polite" });
     const body = h("div", { class: "dl dl-pvbody", tabindex: "-1" }, h("p", { class: "dl-muted" }, "Nothing is saved."), S.audio ? audioPlayer(S.audio) : h("p", { class: "dl-muted" }, "No audio yet."), box,
-      h("div", { class: "dl-row dl-pvcta" }, btn("Check (preview)", () => { const r = compareScript(src.value, box.value); r.script = src.value; r.ai = { corrections: r.corrections, vocabulary_upgrades: [] }; if (o.renderResult) o.renderResult(res, r); else res.textContent = r.pct + "%"; }, "btn pri")), res);
+      h("div", { class: "dl-row dl-pvcta" }, btn("Try an answer", () => { const r = compareScript(src.value, box.value); r.script = src.value; r.ai = { corrections: r.corrections, vocabulary_upgrades: [] }; if (o.renderResult) o.renderResult(res, r); else res.textContent = r.pct + "%"; }, "btn pri")), res);
     const xb = btn("✕", closePv, "btn sm iconbtn dl-pvx", { "aria-label": "Close preview" });
     const modal = h("div", { class: "modal dl-pv", role: "dialog", "aria-modal": "true", "aria-labelledby": "dlPvT" }, h("div", { class: "mbox dl-pvbox" }, h("div", { class: "dl-pvhead" }, h("h3", { id: "dlPvT" }, "Student preview — " + (title.value.trim() || "Untitled")), xb), body));
     modal.addEventListener("click", (e) => { if (e.target === modal) closePv(); });
@@ -336,7 +336,8 @@ export function mountAuthor(el, o) {
     const pill = (t, cls, tip) => h("span", { class: "dl-pill" + (cls ? " " + cls : ""), title: tip || null }, t);
     list.replaceChildren(h("div", { class: "dl-cards" }, ...S.lessons.map((L) => { const aud = ["GATE_PASS", "GATE_PASS_WITH_EXCLUSIONS", "SCRIPT_CHECKED"].includes(L.gate); const fresh = L.approved === L.cur; const mine = S.lid === L.lid;
         const meta = ["v " + L.cur, L.approved ? "Approved v" + L.approved + " (" + L.approvedMode + ")" : "Not approved", L.published ? "In Library v" + L.published : "", when(L.ts)].filter(Boolean).join(" · ");
-        const pub = (cls) => btn("Add to Library", () => { const sl = o.getSlot ? o.getSlot() : null; if (!sl) return say("Pick a free Listening slot (book, test, part) or an Extra practice category at the top of Create first.", "dl-err"); adm({ op: "publish", lid: L.lid, bookId: sl.book, testId: sl.test, part: sl.part, cat: sl.cat || "" }, "Add approved version " + L.approved + " of “" + L.title + "” to the Library at " + sl.label + "?", "Add to Library"); }, cls);
+        const slot = o.getSlot ? o.getSlot() : null; const why = !slot ? "Pick a slot or category at the top of Create first." : slot.ex && slot.ex !== "c_dl-" + L.lid ? "That part already has an exercise." : "";
+        const pub = (cls) => btn("Add to Library" + (slot ? " · " + slot.label : ""), () => { const sl = o.getSlot ? o.getSlot() : null; if (!sl) return say("Pick a free Listening slot (book, test, part) or an Extra practice category at the top of Create first.", "dl-err"); adm({ op: "publish", lid: L.lid, bookId: sl.book, testId: sl.test, part: sl.part, cat: sl.cat || "" }, "Add approved version " + L.approved + " of “" + L.title + "” to the Library at " + sl.label + "?", "Add to Library"); }, cls, why ? { disabled: true } : {});
         const canPub = L.approved && L.published !== L.approved; /* primary only when not yet in the Library at this version */
         const primary = !fresh ? btn("Approve for practice", () => adm({ op: "approve", lid: L.lid, n: L.cur, mode: "practice" }, "Approve version " + L.cur + " of “" + L.title + "” for practice?", "Approve"), "btn sm pri") : canPub ? pub("btn sm pri") : null;
         const pubOld = L.approved && !(fresh && canPub) ? pub("btn sm") : null;
@@ -345,8 +346,10 @@ export function mountAuthor(el, o) {
         return h("div", { class: "dl-card" + (mine ? " editing" : "") }, h("b", { title: "#" + String(L.lid).slice(0, 4) }, L.title), h("p", { class: "dl-meta" }, meta),
           h("div", { class: "dl-pills" }, aud ? pill("Checked against audio", "on") : pill("Practice only", "", "Homework needs the script checked against the audio."), mine ? pill("Editing", "acc") : null),
           h("div", { class: "dl-row" }, primary, hw, prac, pubOld, btn("Edit", () => edit(L.lid), "btn sm"),
-            L.published ? btn("Remove from Library", (e) => removeLesson(L, e.currentTarget), "btn sm dl-unpub") : null, btn("Delete", (e) => delLesson(L, e.currentTarget), "btn sm dl-del", { "aria-label": "Delete " + L.title }))); })));
+            L.published ? btn("Remove from Library", (e) => removeLesson(L, e.currentTarget), "btn sm dl-unpub") : null, btn("Delete", (e) => delLesson(L, e.currentTarget), "btn sm dl-del", { "aria-label": "Delete " + L.title })),
+          why && (canPub || pubOld) ? h("p", { class: "dl-muted" }, why) : null); })));
   }
+  window.MD_DLSLOT = () => { if (S.loaded) drawList(); };
   async function loadList() {
     try { const r = await o.staffApi("dictation/staff", { op: "list" }); S.lessons = (r.lessons || []).sort((x, y) => (y.ts || 0) - (x.ts || 0)); } catch (e) { list.replaceChildren(h("p", { class: "dl-err", text: "Could not load the lessons: " + (e.message || e) })); return; }
     S.loaded = true; S.shownLid = S.lid; drawList();

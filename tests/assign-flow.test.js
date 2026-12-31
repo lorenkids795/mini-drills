@@ -55,3 +55,54 @@ const ADM = { email: 't@x.com', name: 'T', role: 'teacher', adm: true };
   });
   if (failed) process.exitCode = 1;
 })();
+
+/* ---------- batch 2 (L6–L11, labels) ---------- */
+(async () => {
+  const H2 = HOOKS + ',saveAsg:saveAsg,AG:AG,AS:AS,renderAsg:renderAsg,treeHTML:treeHTML,xids:pickIds,hwdone:function(d){hwdoneDocs=d},local:function(){return localAsg},setAsg:function(a){localAsg=a},cls:function(){classList=function(){return ["15h"]}},aud:function(a){CP.aud=a},renderAudBox:renderAudBox';
+  const EX = (id) => ({ id: 'e1', cls: '15h', name: 'HW', start: NOW - DAY, due: NOW + 9 * DAY, ex: ['l1', 'r1'], ext: [{ id: 'x1', link: 'https://a.example.com', src: '', note: '' }, { id: 'x2', link: 'https://b.example.com', src: '', note: '' }] });
+  const inDay = (n) => { const d = new Date(NOW + n * DAY); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const app = (asg) => { const B = boot({ hooks: H2, samples: true }); B.T.setU(ADM); B.T.cls(); B.T.setAsg(asg || []); return B; };
+  const edit = (B) => { B.T.AG.cur = '15h'; B.T.openForm('15h', B.T.local()[0]); B.T.renderAsg(); fill(B); };
+  const fill = (B) => { const f = B.T.AG.form; B.el('fSd').value = f.sd; B.el('fDd').value = f.dd; B.el('fDt').value = f.dt; B.el('fNm').value = f.nm; f.ext.forEach((x, i) => { B.el('fXl' + i).value = x.link; B.el('fXs' + i).value = x.src; B.el('fXn' + i).value = x.note; }); };
+  const save = (B) => B.press({ act: 'save-asg' });
+
+  await t('L6: a new task never takes the number of one that has a screenshot', () => {
+    const B = app([Object.assign(EX(), { ext: [{ id: 'x1', link: 'https://a.example.com', src: '', note: '' }] })]);
+    B.T.hwdone([{ asgId: 'e1', email: 'a@x.com', shots: { x2: { id: 'a'.repeat(22), url: '/api/image/' + 'a'.repeat(22), ts: NOW } } }]);
+    edit(B); assert.strictEqual(B.T.AG.form.nid, 3);
+  });
+  await t('L7: a harmful change is asked about first; an unchanged save is not', () => {
+    let B = app([EX()]); edit(B); save(B); assert.strictEqual(B.asking(), '', 'nothing changed');
+    B = app([EX()]); edit(B); B.el('fDd').value = inDay(2); B.press({ act: 'pk-rm', id: 'r1' }); fill(B); B.el('fDd').value = inDay(2); save(B);
+    assert.strictEqual(B.asking(), 'Save these changes?'); const box = B.el('uiDlg').innerHTML; assert.ok(box.includes('deadline is earlier') && box.includes('1 exercise removed'), box);
+    assert.strictEqual(B.T.local()[0].ex.length, 2, 'not saved yet');
+  });
+  await t('L9: the same exercise in another open homework of the class is said', () => {
+    const B = app([EX()]); B.T.AG.cur = '15h'; B.T.openForm('15h'); B.T.renderAsg(); B.T.AS.sel.l1 = 1; fill(B); save(B);
+    assert.strictEqual(B.asking(), 'Assign it again?'); assert.ok(B.el('uiDlg').innerHTML.includes('counts for one of them only')); assert.strictEqual(B.T.local().length, 1);
+  });
+  await t('L8: Delete assignment says what happens, needs the held confirm, and keeps students’ work', () => {
+    const B = app([EX()]); edit(B); assert.ok(B.el('v-asg').innerHTML.includes('data-act="asg-del"'));
+    B.press({ act: 'asg-del' }); const box = B.el('uiDlg').innerHTML; assert.ok(/are kept, but no longer count as homework/.test(box) && box.includes('data-hold="2000"'), box);
+    B.cancel(); assert.strictEqual(B.T.local().length, 1); B.press({ act: 'asg-del' }); B.ok(); assert.strictEqual(B.T.local().length, 0);
+  });
+  await t('L10: replacing or editing an assigned exercise names the class (held)', () => {
+    const src = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+    assert.ok(src.includes("if(use.length)rq.hold=2000;") && src.includes("title:'Save changes to “'"));
+  });
+  await t('L11 + L13: the used recording is dropped after Add; a changed script or audio unticks "checked"', () => {
+    const src = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), ui = fs.readFileSync(path.join(ROOT, 'dictation/ui.js'), 'utf8');
+    assert.ok(src.includes("rec.audio===CP.aud.url){CP.aud=null;lsSet('md-craud','');recReset('cr_aud');renderAudBox()}"));
+    assert.strictEqual(ui.split('checked.checked = false; /*').length - 1, 2);
+  });
+  await t('labels: Practice only is shown locked; New assignment / Choose exercises / Try an answer; built-ins have no dead buttons', () => {
+    const B = app(); B.T.seed([Object.assign({}, DL, { dlMode: 'practice' })], []); B.T.AG.cur = '15h'; B.T.openForm('15h'); B.T.AS.pk = { book: 'cam14', test: 't1', skill: 'listening' };
+    const h = B.T.treeHTML(); assert.ok(/data-ck="c_dl-a" disabled/.test(h) && h.includes('Practice only'), h.slice(0, 500));
+    assert.ok(!B.T.xids().some((g) => g.ids.includes('c_dl-a')), 'select all never takes it');
+    const src = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), ui = fs.readFileSync(path.join(ROOT, 'dictation/ui.js'), 'utf8');
+    assert.ok(!src.includes('>Create assignment</button>') && !src.includes("'Add exercises'") && ui.includes('btn("Try an answer"') && ui.includes('"Add to Library" + (slot ? " · " + slot.label : "")') && !src.includes('it cannot be edited or deleted"\'):'));
+    B.T.showTab('library'); B.press({ act: 'lx', l: 'book', v: 'cam14' }); B.press({ act: 'lx', l: 'test', v: 't1' }); B.press({ act: 'lx', l: 'skill', v: 'listening' });
+    assert.ok(B.el('libBody').innerHTML.includes('>Built-in</small>'));
+  });
+  if (failed) process.exitCode = 1;
+})();
