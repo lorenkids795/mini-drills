@@ -50,7 +50,7 @@ Hàm thêm ở đợt 122 (xem CHANGELOG 122):
 | Demo helper | 3728 | demoOk, demoBarHTML, demoFill | DFILL | demo-fill |
 | Writing/Speaking + biểu đồ T1 | 3763–4197 | chartHTML, chLineHTML, writingTask, marksHTML, correctedHTML, fxPopOpen, aiHTML, aiRun, renderWriting, submitWriting, renderSpeaking, submitSpeaking, renderSubmittedWriting | AIR, WNEW, WVER, CH_EXAMPLE | fx-tip, cx-copy, ai-card, ai-retry, w-new, w-task, w-task-x (151), w-view, sub-w, sub-s, sp-new |
 | Teacher dashboard | 4198 | dRing, dCard, dLine, dRank, renderDash | DRC | dtab, stu |
-| Assignments (teacher) | 4319 | pickBooks, treeHTML, agCollect, openForm, formHTML, hwRows, hwSubCell, hwCompCell, dlAssignable | AG, MKI | pk-*, ax-add/rm, asg-cancel, save-asg |
+| Assignments (teacher) | 4319 | pickBooks, treeHTML, agCollect, agSel (157), openForm, formHTML, hwRows, hwSubCell, hwCompCell, dlAssignable; md-hw.js: liveUse, extNext, asgDiff, asgRec (157) | AG, MKI | pk-*, ax-add/rm, asg-cancel, asg-del (157), save-asg |
 | Attempts loaded by need + Classes | 4419 | attMerge, attNeed, attCapHTML, hwMatrixHTML, classCard, shownAsg (149), saveClass, saveDoc, asgOweHTML, ceHTML, settingsHTML, clsDelete, renderAsg, saveAsg | ATT, CE | att-older, asg-open/edit, cls-*, ce-*, cs-* |
 | Marking | 4604 | gradeOf, subsAll, mkCls, showFb, mkSheet, mkAct, mkTodo, tabsCount (chip đếm, 149), mkFootHTML (nút Save/Next, 149) | CRIT | mk-word, mk-close, fb-close |
 | Speaking marking v4 | 4687 | spInit, spAuto, spOverall, spModalHTML, spDraw, spAct, spGrade | SP_RB, SPG | sp-*, save-grade |

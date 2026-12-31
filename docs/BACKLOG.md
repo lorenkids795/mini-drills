@@ -55,3 +55,6 @@
 | D13 | XP lưu lỗi chỉ giữ trong bộ nhớ (`putProf`) | Khi ghi profile lỗi, bản cục bộ chỉ giữ trong bộ nhớ (`_dirty`); nếu tải lại trang trước lần lưu sau thì mất phần XP đó. Có từ trước đợt 25/12. Cần lưu tạm trên máy hoặc thử lại khi khởi động | M |
 | D14 | Thiết kế lại: ĐÃ XONG cả 7 đợt (CHANGELOG 146–154) | Spec `docs/specs/2026-12-31-redesign-*.md` (5 file, đã kiểm). Đợt 1 (CHANGELOG 146), đợt 2 (CHANGELOG 147) và đợt 3 Home/Library (CHANGELOG 148), đợt 4 (CHANGELOG 149) và đợt 5a khung làm bài (CHANGELOG 150) xong. Đã chốt: Library tách khỏi Home; ẩn Learning Materials với học sinh khi chỉ có "Coming soon"; Autopsy đổi thành Traps; Kick đổi thành Delete account; bỏ nền màu đầu bài, giữ icon màu; nhận xét từng câu Writing giữ riêng cho giáo viên; giữ màu icon menu bên; chữ flashcard và Daily giữ cỡ lớn | L |
 | D16 | Nút Back của trình duyệt rời khỏi app | Ứng dụng không dùng history nên Back thoát khỏi trang (có từ trước đợt thiết kế lại). Cần đưa các màn vào lịch sử, S/M | M |
+| D19 | Giao bài cho một học sinh (không cả lớp) | Chưa có. Chờ chủ dự án quyết | M |
+| D20 | Giao bài Learning Materials | Chưa có trong form giao bài. Chờ chủ dự án quyết | M |
+| D21 | Giáo viên thường TẠO BÀI TẬP trong Create | Hiện chỉ admin thấy Create. Chờ chủ dự án quyết | L |
