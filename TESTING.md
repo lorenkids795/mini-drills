@@ -973,3 +973,10 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 
 ## Đợt 7: dọn CSS (app 2026-12-31k)
 - [ ] Lướt nhanh Home, một bài Reading, Admin và Create trên máy thật: nhìn như trước, chỉ chữ "ready" ở nút Preview đổi sang xanh.
+
+## Cỡ chữ lớn hơn + giữ bài khi sửa bài giao (app 2026-12-31m)
+- [ ] Điện thoại thật: Home, bài Reading (tab Passage/Questions, nút Aa), Writing có biểu đồ (số trên trục đọc được), Unit 0/2.
+- [ ] 390px: Dashboard → ma trận bài (ngày "Due …" không đè cột bên); Admin → ô mật khẩu khi thêm tài khoản.
+- [ ] Máy tính: thẻ Recent, bảng Admin, hộp chấm Writing, Create; không chữ bị cắt mới.
+- [ ] Trợ lý đổi hạn một bài giao có cả bài Library và bài ngoài → mở lại (giáo viên): đủ bài, đúng thứ tự.
+- [ ] Bài không có trên máy hiện chip "Exercise not available here"; chỉ × hoặc Remove all mới gỡ.

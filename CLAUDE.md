@@ -55,7 +55,7 @@ Thứ tự nạp script: `md-config` → `md-backend` → `md-chart` → `md-hw`
 6. **Sửa nhỏ bằng Edit thay chuỗi chính xác**, không viết lại `index.html` (dòng rất dài; định vị bằng `grep -n`, Read có offset). Chú thích giữa dòng dài dùng `/* */`, không `//`.
 7. Không đổi route `/api/*`, đường dẫn `functions/api/[[path]].js`, claims (`em role nm adm`), tên collection — trừ khi được yêu cầu.
 8. `md-config.js` luôn `demo: false` khi commit. Không đưa secret vào repo (`apiKey` Firebase web là công khai).
-9. Hỏi xác nhận bằng `uiGate(t,{title,text,ok,danger})` / `uiAsk({…})`, không `confirm/prompt/alert` (trừ các chỗ dự phòng đã ghi ở CHANGELOG mục 82). Mọi hộp xác nhận là nút giữ: 0,9s; việc lớn không hoàn tác được giữ 2s (`hold:2000`: xóa lớp, category, Dictation, season, MOVE, RETIRE, Kick, xóa dữ liệu, gỡ giáo viên). Hộp chỉ thông báo và form (Edit class, Change password) bấm thường.
+9. Hỏi xác nhận bằng `uiGate(t,{title,text,ok,danger})` / `uiAsk({…})`, không `confirm/prompt/alert` (trừ các chỗ dự phòng đã ghi ở CHANGELOG mục 82). Mọi hộp xác nhận là nút giữ: 0,9s; việc lớn không hoàn tác được giữ 2s (`hold:2000`: xóa lớp, category, Dictation, season, MOVE, RETIRE, Delete account, xóa dữ liệu, gỡ giáo viên). Hộp chỉ thông báo và form (Edit class, Change password) bấm thường.
 10. Cỡ chữ/bo góc dùng token `--fs-*`, `--r-*`. Không dùng lại tên class `.lt`, `.rl`, `.ic`.
 11. Đổi hành vi đáng kể → tăng `APP_VERSION` (index.html) / `API_VERSION` (server).
 

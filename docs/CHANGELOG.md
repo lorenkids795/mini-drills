@@ -821,3 +821,10 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - Số trùng đúng token đổi thành `--sp-*`, `--r-*`, `--fs-*` (khoảng cách viết tay 1151 → 760, cỡ chữ 127 → 118, bo góc 24 → 21). Không làm: số lệch token (6/10/14px, .76–.9rem) và đổi `style=""` thành class, vì đổi pixel hoặc phải đụng JS.
    - Ảnh trước/sau (`tests/shots.js --compare`): không khác, trừ chữ "ready" ở Create nay có màu xanh (`.cprdy` dùng `var(--good)`, trước là biến `--ok` chưa khai báo).
    - Test: `tests/redesign-7.test.js` (mới).
+
+155. **Tăng cỡ chữ toàn web; giữ bài khi lưu bài giao (31/12/2026)** (`APP_VERSION` `2026-12-31m`; không đổi server, rules, dữ liệu). Kết quả QA: chưa thử máy thật.
+   - Token chữ mới trong `:root`: xs 13px, sm 15px, body 16px, md 17px (chữ làm bài), lg 21px, xl 26px, 2xl 32px (`--fs-*`).
+   - Chữ ghi cứng dưới 13px đã đổi sang token; ngoại lệ tối thiểu 12px.
+   - Dashboard ở 390px: biểu đồ ghi ngày cách tuần để khỏi chồng chữ.
+   - Giao bài: `agSel()` không còn bỏ id bài chưa tải được; bài đó hiện chip "Exercise not available here" thay vì mất khỏi danh sách.
+   - Test: `tests/font-size.test.js` và `asg-keep-ids` (mới).
