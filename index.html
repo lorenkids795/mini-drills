@@ -5328,7 +5328,7 @@ function pkBulkHTML(){var L=[];pickIds().forEach(function(g){L=L.concat(g.ids)})
 function pkWhen(){var f=AG.form,m={};if(!f)return m;var cls=f.id?[f.cls]:f.classes,L=U&&U.role==='assistant'?(HWA.data&&HWA.data.assignments)||[]:allAsgs();
   L.forEach(function(a){if(a.id===f.id||cls.indexOf(a.cls)<0)return;(a.ex||[]).forEach(function(i){if(!m[i]||a.due>m[i])m[i]=a.due})});return m}
 var pkWhenText=function(due){if(!due)return '';var d=new Date(due);return 'Assigned · '+d.getDate()+' '+MONTHS[d.getMonth()]};
-function pkOptions(){var pk=AS.pk,xb=pk.book===XTRA;return '<option value="all">'+(xb?'All categories':'All tests')+'</option>'+testsOf(pk.book).filter(function(t){return allIdsTest(pk.book,t).length}).map(function(t){return '<option value="'+t+'"'+(t===pk.test?' selected':'')+'>'+tName(t)+'</option>'}).join('')}
+function pkOptions(){var pk=AS.pk,xb=pk.book===XTRA;return '<option value="all">'+(xb?'All categories':'All tests')+'</option>'+testsOf(pk.book).filter(function(t){return allIdsTest(pk.book,t).length}).map(function(t){return '<option value="'+esc(t)+'"'+(t===pk.test?' selected':'')+'>'+esc(tName(t))+'</option>'}).join('')}
 function treeHTML(){
   var bs=pickBooks();if(!bs.length)return '<p class="saved">The Library has no exercises yet.</p>';
   var pk=AS.pk;if(!pk||!bs.some(function(b){return b.id===pk.book}))pk=AS.pk={book:bs[0].id,test:pkFirstTest(bs[0].id),skill:'all',q:''};
