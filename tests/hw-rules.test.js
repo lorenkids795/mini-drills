@@ -174,6 +174,18 @@ const CASES = [
     assert.deepStrictEqual(H.liveUse([a('later', 3, ['c_x']), a('pass', -6, ['c_x', 'l1']), a('over', -8, ['c_x']), a('other', 3, ['c_y']), null, { id: 'bad' }], ['c_x'], now).map((x) => x.id), ['pass', 'later']);
     assert.deepStrictEqual(H.liveUse(undefined, ['c_x'], now), []);
   });
+  await t('extNext: above every task id and every id that has a screenshot', () => {
+    assert.strictEqual(H.extNext([], []), 1); assert.strictEqual(H.extNext(undefined, undefined), 1);
+    assert.strictEqual(H.extNext([{ id: 'x1' }], [{ shots: { x2: { url: 'u' } } }, { shot: { ts: 1 } }, null]), 3);
+    assert.strictEqual(H.extNext([{ id: 'x4' }, { id: 'bad' }], [{ shots: { x2: {} } }]), 5);
+  });
+  await t('asgDiff: later send date, earlier deadline, removed exercises and tasks; an unchanged or old record = nothing', () => {
+    const none = { startLater: false, dueEarlier: false, exGone: [], extGone: [] };
+    const old = { start: 1e6, due: 9e6, ex: ['l1', 'c_a'], type: 'external' };
+    assert.deepStrictEqual(H.asgDiff(old, { start: 1e6 + 1000, due: 9e6 - 1000, ex: ['c_a', 'l1'], ext: [{ id: 'x1' }] }), none);
+    assert.deepStrictEqual(H.asgDiff(old, { start: 2e6, due: 8e6, ex: ['l1'], ext: [{ id: 'x2' }] }), { startLater: true, dueEarlier: true, exGone: ['c_a'], extGone: ['x1'] });
+    assert.deepStrictEqual(H.asgDiff(null, old), none);
+  });
   await t('class change: no moves = old result; a deadline before the move is not counted, at or after it is', () => {
     const mv = (at, from) => ({ from: from || '9h', to: '7h30', at });
     const ev = (moves, a, atts, pass) => H.asgEval(a, { attempts: atts || [], pass, now, out: H.notMine(moves, a) });

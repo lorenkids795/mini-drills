@@ -92,6 +92,19 @@ function seed(S) {
     d.library.forEach((x) => assert.deepStrictEqual(Object.keys(x).sort(), ['bookId', 'cat', 'dlMode', 'id', 'kind', 'part', 'skill', 'testId', 'title']));
     assert.deepStrictEqual(d.library.map((x) => x.id + ':' + x.kind).sort(), ['dl-x:dictation', 'e1:lesson', 'r1:reading-ms']);
   });
+  await t('server: a new external task never takes the id (and screenshot) of a removed one; saved tasks keep their ids', async () => {
+    const S = server(); seed(S);
+    const url = '/api/image/' + 'b'.repeat(22), T = (id, n) => ({ id, link: 'https://f.example.com/' + n });
+    S.DB.assignments.a3 = { cls: '7h30', name: 'ext', start: now - DAY, due: now + DAY, ex: [], type: 'external', ext: [T('x1', 1)] };
+    S.DB.hwdone.h3 = { email: 'lan@x.com', asgId: 'a3', shots: { x1: { url, ts: now }, x2: { url, ts: now } } };
+    const get = async (id) => (await S.call('hwaData', { days: 60 })).d.assignments.find((a) => a.id === id).extNext;
+    assert.strictEqual(await get('a3'), 3); assert.strictEqual(await get('a2'), 2, 'old record: one task x1');
+    const save = (id, ext) => S.call('hwaAsg', { op: 'save', id, rec: { cls: '7h30', start: now - DAY, due: now + DAY, ext } });
+    assert.strictEqual((await save('a3', [T('x1', 1), T('x2', 2), T('x5', 5)])).status, 200);
+    assert.strictEqual(S.DB.assignments.a3.ext.map((x) => x.id).join(), 'x1,x6,x5');
+    await save('a3', S.DB.assignments.a3.ext); assert.strictEqual(S.DB.assignments.a3.ext.map((x) => x.id).join(), 'x1,x6,x5', 'saving again changes nothing');
+    await save('a2', [T('x1', 1)]); assert.strictEqual(S.DB.assignments.a2.ext[0].id, 'x1');
+  });
   await t('server: assignments only for own classes (forged class refused, other class assignment refused); cancel', async () => {
     const S = server(); seed(S); const rec = { cls: '9h', name: 'x', start: now, due: now + DAY, ex: ['l1'] };
     assert.strictEqual((await S.call('hwaAsg', { op: 'save', rec })).status, 403, 'forged class');

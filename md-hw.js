@@ -116,6 +116,27 @@
     }).map(function (a) { return { id: a.id, cls: String(a.cls || ''), name: String(a.name || ''), due: num(a.due) }; }).sort(function (x, y) { return x.due - y.due; });
   }
 
+  // the number for a NEW external task (id 'x' + n): above every id in use and every id that already has a screenshot, so a
+  // new task never inherits the screenshot of a removed one. hwdones = the hwdone records of this assignment (all students)
+  function extNext(ext, hwdones) {
+    var max = 0, see = function (id) { var m = /^x(\d{1,3})$/.exec(String(id || '')); if (m) max = Math.max(max, num(m[1])); };
+    (ext || []).forEach(function (x) { if (x) see(x.id); });
+    (hwdones || []).forEach(function (hw) { Object.keys(shots(hw)).forEach(see); });
+    return max + 1;
+  }
+  // what saving `rec` over `old` can take away from students (both with start, due, ex, ext). Times within a minute = the same
+  function extIds(a) { return Array.isArray(a.ext) ? a.ext.map(function (x, i) { return String((x && x.id) || 'x' + (i + 1)); }) : (a.type === 'external' ? ['x1'] : []); }
+  function asgDiff(old, rec) {
+    if (!old || !rec) return { startLater: false, dueEarlier: false, exGone: [], extGone: [] };
+    var ex = rec.ex || [], ids = extIds(rec);
+    return {
+      startLater: num(rec.start) - num(old.start) >= 60000,
+      dueEarlier: num(old.due) - num(rec.due) >= 60000,
+      exGone: (old.ex || []).filter(function (x) { return ex.indexOf(x) < 0; }),
+      extGone: extIds(old).filter(function (x) { return ids.indexOf(x) < 0; })
+    };
+  }
+
   // one student, one assignment. o = {attempts, hw (hwdone record), pass (record or kind), now, ex (exercise ids to count),
   // out (notMine: joined the class after the deadline; once over and not finished: st 'none', n 0, out true)}
   // st: 'upcoming' (not sent yet) · 'none' (nothing to do) · 'done' · 'late' (all parts in, at least one late) ·
@@ -148,7 +169,7 @@
 
   // the window of each assignment for one student, to pass as o.sib: list = assignments of the student's class, passOf(id) = pass
   function sibOf(list, passOf) { return (list || []).map(function (a) { return { id: a.id, start: num(a.start), due: dueOf(a, passOf ? passOf(a.id) : null), ex: a.ex || [] }; }); }
-  var H = { BUILTIN: BUILTIN, liveEx: liveEx, PASS_DAYS: PASS_DAYS, attState: attState, exPart: exPart, extPart: extPart, shots: shots, asgEval: asgEval, dueOf: dueOf, nEm: nEm, ms: ms, tOf: tOf, linkOf: linkOf, sibOf: sibOf, clsWas: clsWas, notMine: notMine, liveUse: liveUse };
+  var H = { BUILTIN: BUILTIN, liveEx: liveEx, PASS_DAYS: PASS_DAYS, attState: attState, exPart: exPart, extPart: extPart, shots: shots, asgEval: asgEval, dueOf: dueOf, nEm: nEm, ms: ms, tOf: tOf, linkOf: linkOf, sibOf: sibOf, clsWas: clsWas, notMine: notMine, liveUse: liveUse, extNext: extNext, asgDiff: asgDiff };
   if (typeof module !== 'undefined' && module.exports) module.exports = H;
   else root.MDHW = H;
 })(typeof self !== 'undefined' ? self : this);

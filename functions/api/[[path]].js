@@ -766,10 +766,11 @@ async function hwaData(env, request, body) {
   MDHW.BUILTIN.forEach((id) => { exHave[id] = 1; });
   const exList = await fsList(env, 'exercises');
   exList.forEach((e) => { exHave['c_' + e.id] = 1; });
-  const status = {};
+  const status = {}, nextX = {};
   await Promise.all(asg.map(async (a) => {
-    const hw = {};
-    (await fsQueryDocs(env, 'hwdone', 'asgId', a.id)).forEach((d) => { const em = normEmail(d.email); if (!hw[em] || (d.updatedAt || d.ts || 0) > (hw[em].updatedAt || hw[em].ts || 0)) hw[em] = d; });
+    const hw = {}, docs = await fsQueryDocs(env, 'hwdone', 'asgId', a.id);
+    nextX[a.id] = MDHW.extNext(a.ext, docs);
+    docs.forEach((d) => { const em = normEmail(d.email); if (!hw[em] || (d.updatedAt || d.ts || 0) > (hw[em].updatedAt || hw[em].ts || 0)) hw[em] = d; });
     const sibs = allAsg.filter((x) => x.cls === a.cls && x.id !== a.id), m = {};
     stu.filter((s) => s.cls === a.cls).forEach((s) => {
       const ps = pss[s.em] || {}, sib = MDHW.sibOf(sibs, (id) => ps[id] || null);
@@ -785,7 +786,7 @@ async function hwaData(env, request, body) {
   return json({
     me: { name: sc.name }, classes: sc.classes, now, from,
     students: stu.map((s) => ({ key: s.key, name: s.name, cls: s.cls })),
-    assignments: asg.map((a) => ({ id: a.id, cls: a.cls, name: a.name || '', start: a.start, due: a.due, type: a.ext.length ? (a.ex.length ? 'mixed' : 'external') : 'mini', ex: a.ex, ext: a.ext, link: a.link || '', src: a.src || '', note: a.note || '' })),
+    assignments: asg.map((a) => ({ id: a.id, cls: a.cls, name: a.name || '', start: a.start, due: a.due, type: a.ext.length ? (a.ex.length ? 'mixed' : 'external') : 'mini', ex: a.ex, ext: a.ext, extNext: nextX[a.id], link: a.link || '', src: a.src || '', note: a.note || '' })),
     status, notes,
     library: exList.map(hwaLibItem),
   });
@@ -823,6 +824,14 @@ async function hwaAsg(env, request, body) {
     ext.push({ id: xid, link: link.slice(0, 500), src: String(x.src || '').trim().slice(0, 40), note: String(x.note || '').trim().slice(0, 600) });
   }
   if (!ex.length && !ext.length) return fail('Add at least one exercise from the Library or one external task.');
+  // a task added now must not take the id of a removed task that students already sent a screenshot for
+  const had = old ? hwaExt(old.data) : [], added = old ? ext.filter((x) => !had.some((o) => o.id === x.id)) : [];
+  if (added.length) {
+    const docs = await fsQueryDocs(env, 'hwdone', 'asgId', id), shot = {};
+    docs.forEach((d) => Object.keys(hwaShots(d)).forEach((k) => { shot[k] = 1; }));
+    let n = MDHW.extNext(had.concat(ext), docs);
+    added.forEach((x) => { if (shot[x.id]) x.id = 'x' + n++; });
+  }
   Object.assign(rec, { type: ext.length ? (ex.length ? 'mixed' : 'external') : 'mini', ex, ext });
   if (ext.length) Object.assign(rec, { link: ext[0].link, src: ext[0].src, note: ext[0].note });
   const nid = id || slug(cls) + '_' + Date.now();
@@ -1241,7 +1250,7 @@ async function rosterRow(env, email) {
 }
 
 // Shown in Admin → Users, so the admin can see that the latest functions/ folder is deployed. Change it with each server update.
-const API_VERSION = '2026-12-31b';
+const API_VERSION = '2026-12-31c';
 
 async function adminKick(env, body) {
   const email = normEmail(body.email);
