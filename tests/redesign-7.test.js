@@ -17,7 +17,7 @@ t('hand-written numbers do not grow back (limits = what was left after the clean
   assert.ok(n.font <= 118 && n.space <= 760 && n.radius <= 21, JSON.stringify(n));
 });
 t('a size that is exactly a token is written as the token', () => {
-  const bad = decls.filter(([p, v]) => !/calc\(|env\(/.test(v) && ((SPACE.test(p) && /(^|\s)(4|8|12|16|24|32)px(\s|$|!)/.test(v)) || (RADIUS.test(p) && !v.includes('/') && /(^|\s)(4|8|12|16)px(\s|$|!)/.test(v)) || (p === 'font-size' && /^(\.75|\.875|1|1\.25|1\.5|2)rem(\s*!important)?$/.test(v))));
+  const bad = decls.filter(([p, v]) => !/calc\(|env\(/.test(v) && ((SPACE.test(p) && /(^|\s)(4|8|12|16|24|32)px(\s|$|!)/.test(v)) || (RADIUS.test(p) && !v.includes('/') && /(^|\s)(4|8|12|16)px(\s|$|!)/.test(v)) || (p === 'font-size' && /^(\.8125|\.9375|1|1\.0625|1\.3125|1\.625|2)rem(\s*!important)?$/.test(v))));
   assert.deepStrictEqual(bad.slice(0, 5), []);
 });
 t('every var(--x) used in the styles is declared somewhere (CSS or the app)', () => {

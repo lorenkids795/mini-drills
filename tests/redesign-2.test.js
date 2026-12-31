@@ -13,9 +13,9 @@ function lum(h){var c=[1,3,5].map(function(i){var v=parseInt(h.substr(i,2),16)/2
 function ratio(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05)}
 
 t('type scale and line heights are tokens',function(){
-  has('--fs-xs:.75rem; --fs-sm:.875rem; --fs-md:1rem; --fs-lg:1.25rem; --fs-xl:1.5rem; --fs-2xl:2rem; --fs-body:var(--fs-sm);');
+  has('--fs-xs:.8125rem; --fs-sm:.9375rem; --fs-md:1.0625rem; --fs-lg:1.3125rem; --fs-xl:1.625rem; --fs-2xl:2rem; --fs-body:1rem;');
   has('--lh-tight:1.25; --lh-ui:1.45; --lh-read:1.65;');
-  has('font-size:var(--fs-md);line-height:var(--lh-read)');
+  has('font-size:var(--fs-body);line-height:var(--lh-read)');
   has('button,input,select{line-height:var(--lh-ui)}');
 });
 t('no 800 weight left, mono 600 is loaded',function(){
@@ -27,7 +27,7 @@ t('labels and column heads are not upper case',function(){
     var r=rules(s);assert.ok(r.length,'no rule '+s);r.forEach(function(b){assert.ok(b.indexOf('uppercase')<0,s+' is upper case')})});
 });
 t('the big faces keep their size',function(){
-  has('clamp(2rem,5.5vw,3.6rem)');has('clamp(1.9rem,4.4vw,3rem)');has('calc(1rem * var(--rmfs,1))');
+  has('clamp(2rem,5.5vw,3.6rem)');has('clamp(1.9rem,4.4vw,3rem)');has('calc(var(--fs-md) * var(--rmfs,1))');
 });
 t('buttons and cards',function(){
   has('.btn{border:1px solid var(--line-2);');

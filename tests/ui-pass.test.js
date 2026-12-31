@@ -61,7 +61,7 @@ t('Class settings: section links; Delete class folded; no made-up join link', ()
   assert.ok(!h.includes('minidrills.app/join') && h.includes('data-act="cs-code"'), 'no made-up link; a real join link is created on request');
 });
 t('design tokens: one type scale and one radius scale; the old near-duplicate sizes are gone (Leaderboard / sign-in keep theirs)', () => {
-  assert.ok(/--fs-xs:\.75rem; --fs-sm:\.875rem; --fs-md:1rem; --fs-lg:1\.25rem; --fs-xl:1\.5rem; --fs-2xl:2rem; --fs-body:var\(--fs-sm\);/.test(html) && /--r-xs:4px; --r-sm:8px; --r-md:12px; --r-lg:16px; --r-pill:999px;/.test(html));
+  assert.ok(/--fs-xs:\.8125rem; --fs-sm:\.9375rem; --fs-md:1\.0625rem; --fs-lg:1\.3125rem; --fs-xl:1\.625rem; --fs-2xl:2rem; --fs-body:1rem;/.test(html) && /--r-xs:4px; --r-sm:8px; --r-md:12px; --r-lg:16px; --r-pill:999px;/.test(html));
   const lb = html.indexOf('/* Leaderboard (Spotlight)'), lbe = html.indexOf('/* ---- wheel, inventory, marquee'); const rest = html.slice(0, lb) + html.slice(lbe);
   assert.ok(!/font-size:(\.76|\.8|\.82|\.85|\.86|\.88|\.92)rem/.test(rest.replace(/[^{}]*\.(lb|lg)[^{]*\{[^}]*\}/g, '')), 'near-duplicate sizes left');
 });
