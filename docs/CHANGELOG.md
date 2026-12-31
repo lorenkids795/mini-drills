@@ -811,6 +811,13 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - Giáo viên: "Not done" → "Missing", "Submitted" → "Done"/"Late"; menu Admin gọn lại; Prizes đưa phần chờ giao lên đầu.
    - Create: nút Add hiện "Ready to add" sau khi JSON hợp lệ; lỗi JSON hiện tại chỗ.
    - Flashcards báo đúng ngày ôn kế tiếp ("later today").
-   - Test: `tests/redesign-6b.test.js` (mới).
    - Prizes: "Mark delivered" gắn với id của từng claim, khóa khi đang lưu, hàng đứng yên sau khi giao (trước đây có thể đánh dấu nhầm claim kế khi mạng chậm); claim chờ lâu nhất lên trên.
    - Guide sửa cho đúng app: xóa tài khoản học sinh là xóa hẳn dữ liệu học (câu cũ ghi ngược lại); chưa có nút đổi lớp cho học sinh đã đăng ký (`admin/class` vẫn còn ở server).
+   - Test: `tests/redesign-6b.test.js` (mới).
+
+154. **Thiết kế lại đợt 7: dọn CSS, không đổi hành vi (31/12/2026)** (`APP_VERSION` `2026-12-31k`; không đổi server, rules, dữ liệu). Spec: `docs/specs/2026-12-31-redesign-lat6-student.md` (phần B). Kết quả QA: đạt (79/79 file test; 763 ảnh và style từng phần tử; chưa thử máy thật).
+   - Xóa class không còn dùng (biểu đồ cũ `.ch`/`.cb`, `.strip*`, `.rt*`, `.tn`, `.miss`, `.lumod.det li`), sau khi tìm tham chiếu trong `index.html`, `md-*.js`, `lm-*.js`, `dictation/`, `functions/`, `tests/`.
+   - Gộp rule bị khai báo đè (`.fcard`, `.enrvbox`, `.ens`, `.cstats`, `.daily`, `.brand`, `.lock`, `.sechead`), giữ đúng giá trị đang thắng.
+   - Số trùng đúng token đổi thành `--sp-*`, `--r-*`, `--fs-*` (khoảng cách viết tay 1151 → 760, cỡ chữ 127 → 118, bo góc 24 → 21). Không làm: số lệch token (6/10/14px, .76–.9rem) và đổi `style=""` thành class, vì đổi pixel hoặc phải đụng JS.
+   - Ảnh trước/sau (`tests/shots.js --compare`): không khác, trừ chữ "ready" ở Create nay có màu xanh (`.cprdy` dùng `var(--good)`, trước là biến `--ok` chưa khai báo).
+   - Test: `tests/redesign-7.test.js` (mới).

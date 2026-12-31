@@ -61,7 +61,7 @@ t('prizes: a used one stays readable; the empty box is a state; the wheel says w
   assert.strictEqual(p.spins, 1, 'drawing spends nothing');
 });
 t('sign-in: sizes from the scale, a visible second button, a 44px link', () => {
-  has('.lgform .login h1{margin:0 0 24px;font-size:var(--fs-2xl);'); has('border:1px solid var(--line-2);background:transparent'); has('.lglink{display:block;margin:18px auto 0;min-height:44px;');
+  has('.lgform .login h1{margin:0 0 var(--sp-5);font-size:var(--fs-2xl);'); has('border:1px solid var(--line-2);background:transparent'); has('.lglink{display:block;margin:18px auto 0;min-height:44px;');
 });
 
 if (failed) { console.log(failed + ' FAILED'); process.exit(1); }

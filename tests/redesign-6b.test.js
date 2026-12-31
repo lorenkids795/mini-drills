@@ -44,7 +44,7 @@ const HOOKS = 'get AD(){return AD},adMenuItems:adMenuItems,adNavHTML:adNavHTML,r
   });
 
   await t('forms: 720px at most, name on its own row', () => {
-    has('.afform{max-width:720px;'); has('.afgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.afgrid .afnm{grid-column:1/-1}');
+    has('.afform{max-width:720px;'); has('.afgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3)}.afgrid .afnm{grid-column:1/-1}');
   });
 
   const assistant = () => {

@@ -970,3 +970,6 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 - [ ] Prizes (Firestore thật): Mark delivered chỉ đổi một claim khi bấm đúp; mục Delivered vẫn mở; tải lại trang vẫn đúng.
 - [ ] Create: Generate (Gemini thật) xong tự cuộn tới "Ready to add"; slot đã có bài thì ghi lý do; Add chỉ thêm một bài.
 - [ ] Điện thoại thật: header Admin/Homework Assistant một hàng, tên ở đầu menu; Missing homework là dạng thẻ, không cuộn ngang.
+
+## Đợt 7: dọn CSS (app 2026-12-31k)
+- [ ] Lướt nhanh Home, một bài Reading, Admin và Create trên máy thật: nhìn như trước, chỉ chữ "ready" ở nút Preview đổi sang xanh.
