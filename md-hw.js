@@ -142,13 +142,15 @@
   // ctx = {now, exOf(id) -> {title, skill, kind, audio | hasAudio | dl, dlMode} or null}. -> {rec, err, at}
   // rec has no ts / by. at = 'due' | 'name' | 'ex' | 'ext' | 'ext<index>'. What the old record already holds is never refused
   // (long name, many parts, long link, a lesson without a recording), so an older assignment can still be edited and saved.
-  var MAX_NAME = 80, MAX_EX = 40, MAX_EXT = 10, MAX_LINK = 500;
+  var MAX_NAME = 80, MAX_EX = 40, MAX_EXT = 10, MAX_LINK = 500, MAX_AHEAD = 366 * 864e5, FAR = 'Choose a deadline within one year.';
   function asgRec(inp, old, ctx) {
     var r = inp || {}, o = old || null, now = (ctx && ctx.now) || Date.now(), exOf = (ctx && ctx.exOf) || function () { return null; };
     var no = function (err, at) { return { rec: null, err: err, at: at }; };
     var trim = function (v) { return String(v == null ? '' : v).trim(); };
     var start = num(r.start), due = num(r.due), name = trim(r.name), hadEx = (o && o.ex) || [], hadExt = (o && Array.isArray(o.ext) && o.ext) || [];
+    if (!isFinite(Number(r.start)) || !isFinite(Number(r.due))) return no(FAR, 'due');
     if (!(start > 0 && due > start)) return no('The deadline must be after the send date.', 'due');
+    if (due > now + MAX_AHEAD && (!o || Math.abs(due - num(o.due)) >= 60000)) return no(FAR, 'due');
     if (due < now && (!o || Math.abs(due - num(o.due)) >= 60000)) return no('This deadline has already passed. Pick a later date or time.', 'due');
     if (name.length > MAX_NAME && name !== trim(o && o.name)) return no('The name can have at most ' + MAX_NAME + ' characters.', 'name');
     var ex = [], seen = {}, i, id, e;

@@ -193,3 +193,15 @@ const ADM = { email: 't@x.com', name: 'T', role: 'teacher', adm: true };
   });
   if (failed) process.exitCode = 1;
 })();
+
+(async () => {
+  await t('a homework with an impossible date is left out; the others still draw; old weekStart records stay', () => {
+    const B = boot({ hooks: HOOKS + ',allAsgs:allAsgs,renderAsg:renderAsg,AG:AG,setAsg:function(a){asgDocs=a},cls:function(){classList=function(){return ["15h"]}}' }); B.T.setU(ADM); B.T.cls();
+    const ok = { id: 'ok', cls: '15h', name: 'Good', start: NOW - DAY, due: NOW + DAY, ex: ['l1'] };
+    const bad = [{ start: NaN }, { due: Infinity }, { due: 9e15 }, { start: '2026-01-01' }, { due: null }, { start: undefined }].map((x, i) => Object.assign({}, ok, { id: 'b' + i, name: 'Bad' }, x));
+    B.T.setAsg(bad.concat([ok, { id: 'wk', cls: '15h', weekStart: '2026-01-05', ex: ['l1'] }, { id: 'wkbad', cls: '15h', weekStart: 7, ex: [] }]));
+    assert.strictEqual(B.T.allAsgs().map((a) => a.id).join(), 'ok,wk');
+    B.T.AG.cur = '15h'; B.T.renderAsg(); const h = B.el('v-asg').innerHTML; assert.ok(h.includes('Good') && !h.includes('>Bad<'));
+  });
+  if (failed) process.exitCode = 1;
+})();

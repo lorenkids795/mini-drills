@@ -811,10 +811,11 @@ async function hwaAsg(env, request, body) {
   if (old && old.data.cls !== cls) return fail('This assignment belongs to another class.', 409);
   const prev = old ? hwaNormAsg(old.data) : null;
   // one assignment = Library exercises (ex) and / or external tasks (ext[{id, link, src, note}]); old clients send type 'external' + link
-  const exIn = Array.isArray(r.ex) ? r.ex.map((x) => String(x || '')) : [];
+  const exIn = [...new Set((Array.isArray(r.ex) ? r.ex : []).map((x) => String(x || '')).filter(Boolean))];
   const extIn = Array.isArray(r.ext) ? r.ext : (r.type === 'external' ? [{ id: 'x1', link: r.link, src: r.src, note: r.note }] : []);
-  const lib = {}; // only the Library exercises being added now are looked up
-  for (const x of exIn.filter((x) => /^c_[A-Za-z0-9_-]{1,100}$/.test(x) && !(prev && prev.ex.indexOf(x) >= 0)).slice(0, 40)) {
+  const lib = {}; // only the Library exercises being added now are looked up; an over-long list is refused by asgRec, so none is read
+  const many = exIn.length > 40 && exIn.length > (prev ? prev.ex.length : 0);
+  for (const x of many ? [] : exIn.filter((x) => /^c_[A-Za-z0-9_-]{1,100}$/.test(x) && !(prev && prev.ex.indexOf(x) >= 0))) {
     const d = await fsGet(env, 'exercises', x.slice(2));
     if (d) lib[x] = d.data;
   }
@@ -1245,7 +1246,7 @@ async function rosterRow(env, email) {
 }
 
 // Shown in Admin → Users, so the admin can see that the latest functions/ folder is deployed. Change it with each server update.
-const API_VERSION = '2026-12-31d';
+const API_VERSION = '2026-12-31e';
 
 async function adminKick(env, body) {
   const email = normEmail(body.email);

@@ -208,6 +208,13 @@ const CASES = [
     assert.strictEqual(run({ ex: [] }).at, 'ex');
     const two = run({ ext: [T(1), T(1)] }); assert.deepStrictEqual(two.rec.ext.map((x) => x.id), ['x1', 'x2']); assert.ok(two.rec.type === 'mixed' && two.rec.link === T(1).link);
   });
+  await t('asgRec: dates must be real and within one year; an unchanged older date can still be saved', () => {
+    const ctx = { now }, base = { cls: '7h30', start: now, due: now + DAY, ex: ['l1'] }, run = (p, old) => H.asgRec(Object.assign({}, base, p), old, ctx);
+    for (const p of [{ due: Infinity }, { due: NaN }, { start: 'x' }, { due: now + 400 * DAY }, { due: 1e300 }]) { const r = run(p); assert.ok(!r.rec && r.at === 'due' && r.err === 'Choose a deadline within one year.', String(Object.values(p))); }
+    assert.strictEqual(run({ due: now + 365 * DAY }).err, '');
+    const old = { start: now, due: now + 900 * DAY, ex: ['l1'] };
+    assert.strictEqual(run({ due: old.due }, old).err, ''); assert.ok(run({ due: old.due + DAY }, old).err);
+  });
   await t('class change: no moves = old result; a deadline before the move is not counted, at or after it is', () => {
     const mv = (at, from) => ({ from: from || '9h', to: '7h30', at });
     const ev = (moves, a, atts, pass) => H.asgEval(a, { attempts: atts || [], pass, now, out: H.notMine(moves, a) });

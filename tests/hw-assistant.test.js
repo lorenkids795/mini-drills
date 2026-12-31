@@ -122,6 +122,16 @@ function seed(S) {
     const a = (await S.call('hwaData', { days: 60 })).d.assignments[0], base = Date.parse(S.DB.assignments.w.weekStart + 'T00:00:00+07:00');
     assert.ok(a.start === base && a.due === base + 6 * DAY + 22 * 3600e3);
   });
+  await t('server: exercise ids are de-duplicated before the limit; every added one is checked; over 40 is refused', async () => {
+    const S = server(); seed(S); S.DB.exercises = { mute: { title: 'No sound', skill: 'listening' } };
+    const rec = (ex) => ({ cls: '7h30', name: 'n', start: now, due: now + DAY, ex }), save = (id, ex) => S.call('hwaAsg', { op: 'save', id, rec: rec(ex) });
+    const many = Array.from({ length: 40 }, (_, i) => 'e' + i);
+    assert.strictEqual((await save('m1', Array(60).fill('l1'))).status, 200); assert.strictEqual(S.DB.assignments.m1.ex.join(), 'l1');
+    assert.ok((await save('m2', Array(50).fill('l1').concat('c_mute'))).d.error.includes('No sound'));
+    assert.ok((await save('m3', many.concat('c_mute'))).d.error.startsWith('At most 40')); assert.ok(!S.DB.assignments.m2 && !S.DB.assignments.m3);
+    S.DB.assignments.big = { cls: '7h30', start: now, due: now + DAY, ex: many.concat('e40', 'e41') };
+    assert.ok((await save('big', many.concat('c_mute'))).d.error.includes('No sound'), 'an older long list: new ids are still checked');
+  });
   await t('server: assignments only for own classes (forged class refused, other class assignment refused); cancel', async () => {
     const S = server(); seed(S); const rec = { cls: '9h', name: 'x', start: now, due: now + DAY, ex: ['l1'] };
     assert.strictEqual((await S.call('hwaAsg', { op: 'save', rec })).status, 403, 'forged class');

@@ -1007,3 +1007,11 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 - [ ] Homework Assistant thật (trên site): cùng màn, chỉ lớp của mình, giao được bài Listening có audio.
 - [ ] Sửa bài giao cũ: nút "Save changes", không có chọn lớp, Delete assignment ở cuối.
 - [ ] Mạng chậm: mở New assignment trước khi Library tải xong → "Loading the exercises…", nút mờ; tải xong tự hiện danh sách. Sửa bài đã quá hạn: đổi tên / ghi chú vẫn lưu được.
+
+## Tạo / giao bài đợt 2 (app 2026-12-31p; staging)
+- [ ] Edit bài giao › Delete assignment (GV, Admin, trợ lý): phải giữ 2 giây; số em đã làm đúng; bài làm, ảnh, XP còn; Home học sinh không còn bài đó.
+- [ ] Sửa mỗi tên: không hỏi. Đổi hạn sớm hơn, lùi ngày gửi, bỏ bài/task: hộp nêu đúng; giao trùng bài: cảnh báo nhưng vẫn lưu được.
+- [ ] Task ngoài đã có ảnh, xóa rồi thêm task mới: task mới "chưa nộp".
+- [ ] Trợ lý giao bài Listening không audio: bị từ chối có câu giải thích (giáo viên trên app hiện vẫn lưu được).
+- [ ] Create: thêm bài có ghi âm, bài kế tiếp không tự mang audio đó. Dictation: đổi script/audio thì ô "checked" tự bỏ tick.
+- [ ] Bài giao cũ (link ngoài, theo tuần) mở, sửa, học sinh nộp ảnh như trước.

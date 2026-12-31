@@ -97,6 +97,11 @@ Thêm (31/12/2026): `.upb` = thanh tiến độ upload (`upBarHTML(id,p)`; `.new
 - `.thpick`: nút chọn sáng/tối (cao ≥88px, `aria-pressed`). Hình thu nhỏ vẽ bằng CSS, màu viết cứng có chủ đích, không theo theme: sáng `#f2f4f8/#fff/#14213d/#2347d6`, tối `#11121b/#1b1d2a/#eef0f8/#a3b0ff`.
 - Hạng ở Inventory: thẻ có màu riêng (`t1`–`t4`); chữ phụ trên nền hạng ≥ 5.8:1 sáng, ≥ 7.2:1 tối.
 
+## Màn giao bài (159)
+- `.afform`: khung form giao bài (What / Who / When). Hộp chọn lớp là `.chip`; trên 390px chọn lớp mở tấm chọn `pkSheet`.
+- Màn xong (`doneHTML`) dùng `.afform`, có "Assign again" và "Done".
+- Khi chưa tải xong bài: khung chờ (`skHTML`), không có nút giao.
+
 ## Responsive
 Điện thoại `@media (max-width:640px)`, thử 390px; máy tính ≥ 1280px. Sidebar ≥ 1024px cột 208px, < 1024px drawer. Sticky ở đáy điện thoại không được che ô nhập (`:has(…:focus)`).
 
