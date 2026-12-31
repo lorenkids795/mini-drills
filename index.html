@@ -4270,7 +4270,7 @@ function exCtx(id,want){
   R.open=as.filter(function(a){return effDue(a,U.email).getTime()>=now}).sort(function(x,y){return effDue(x,U.email)-effDue(y,U.email)});
   var w=want&&as.filter(function(a){return a.id===want})[0];
   if(w){if(R.open.indexOf(w)>=0)R.ctx=w;else R.lock=w;return R}
-  if(R.open.length){R.ctx=R.open[0];return R}
+  if(R.open.length){var x=exOf(id);R.ctx=x&&x.kind==='dictation'?dlPick(id,R.open):R.open[0];return R}
   if(!as.length)return R;
   var did=as.some(function(a){var q=asgState(a,U.email).P[id];return q&&(q.st==='done'||q.st==='late')});
   if(!did)R.lock=as.sort(function(x,y){return y.due-x.due})[0];
@@ -4308,7 +4308,14 @@ function dlLoad(cb){
 }
 function dlUserApi(path,body){return authHdr().then(function(hd){return adPost(path,body,'',hd)}).then(function(d){if(d._status===401)throw new Error(d.error||'Your sign-in has expired. Sign in again.');if(d._nojson)throw new Error('The server does not know Dictation Lab yet.');return d})}
 function dlAsk(o){uiAsk({title:o.title,text:o.text||'',ok:o.ok||'OK',cancel:o.cancel||'Cancel',danger:!!o.danger,hold:o.hold,onOk:o.onOk,onCancel:o.onCancel})}
-function dlSubOf(ex){if(!U)return null;var L=attemptsOf(U.email).filter(function(a){return a.ex===ex.id&&a.kind==='dictation'});return L.length?L[L.length-1]:null}
+/* this student's dictation submissions of one exercise, newest first (the live list is newest-first, local copies are not: sort) */
+function dlSubsOf(id){return !U?[]:attemptsOf(U.email).filter(function(a){return a.ex===id&&a.kind==='dictation'}).sort(function(x,y){return (y.ts||0)-(x.ts||0)})}
+/* one dictation in several open assignments, none named: the nearest-due one still to submit; all submitted: the one submitted last (its result) */
+function dlPick(id,open){
+  var L=dlSubsOf(id),of=function(k){return open.filter(function(a){return a.id===k})[0]};
+  var todo=open.filter(function(a){return !L.some(function(s){return s.asg===a.id})})[0],last=L.filter(function(s){return of(s.asg)})[0];
+  return todo||(last?of(last.asg):open[0]);
+}
 /* Dictation = "write the script" (owner 11/2026): listen, write the WHOLE recording in one box, submit. The server marks every word
    (dictation/script.js) and the AI explains the mistakes + picks new words; the result uses the Writing feedback (aiHTML: Corrections,
    Corrected essay, vocabulary with + Flashcard). The device never gets the script before a check. DLW = this screen.
@@ -4318,8 +4325,10 @@ function dlKey(ex,asg,k){return 'md-'+(k||'dlw')+':'+(U?U.email:'')+':'+ex.id+':
 function dlMine(ex,asg){var d=null;try{d=JSON.parse(lsGet(dlKey(ex,asg,'dlres'))||'null')}catch(e){d=null}return d&&d.t&&Date.now()-d.t<90*864e5?d.r:null}
 function dlWords(t){return (String(t||'').match(/[A-Za-z0-9À-ɏ'’-]+/g)||[]).length}
 function renderDictation(ex,head,ban,C){
-  var stu=U.role==='student',sub=stu?dlSubOf(ex):null,hw=!!(stu&&ex.dl.homework&&(C.ctx||sub)),asg=hw?(C.ctx?C.ctx.id:sub.asg):'';
+  var stu=U.role==='student',sub=stu?dlSubsOf(ex.id).filter(function(a){return a.asg})[0]:null, /* a practice submission (no asg) is not a homework one */
+    hw=!!(stu&&ex.dl.homework&&(C.ctx||sub)),asg=hw?(C.ctx?C.ctx.id:sub.asg):'';
   if(stu&&ex.dl.homework&&!hw){$('#libBody').innerHTML='<div class="pane single dlw">'+head+ban+'<p class="muted">This dictation is homework. Open it from your homework list; you can practise it again after you submit.</p></div>';return}
+  if(hw&&C.ctx&&NAV.ex===ex.id)NAV.asg=asg; /* stay on this assignment: after submitting, a redraw must show its result, not jump to the next one */
   var W=DLW={ex:ex,mode:hw?'hw':(stu?'pr':'pv'),asg:asg,info:null,res:null,sum:null,script:'',busy:false,msg:''};
   $('#libBody').innerHTML='<div class="pane single dlw">'+head+ban+'<div id="dlAud" class="dlaud"></div><div id="dlMain">'+skHTML()+'</div><div id="dlRaw"></div></div>';
   if(DEMO){$('#dlMain').innerHTML='<p class="muted">Dictation needs the live site (it is marked on the server).</p>';return}
@@ -9159,7 +9168,7 @@ function xSave(t){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-31w'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-31x'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;
