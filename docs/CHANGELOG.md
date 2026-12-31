@@ -821,3 +821,10 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - Số trùng đúng token đổi thành `--sp-*`, `--r-*`, `--fs-*` (khoảng cách viết tay 1151 → 760, cỡ chữ 127 → 118, bo góc 24 → 21). Không làm: số lệch token (6/10/14px, .76–.9rem) và đổi `style=""` thành class, vì đổi pixel hoặc phải đụng JS.
    - Ảnh trước/sau (`tests/shots.js --compare`): không khác, trừ chữ "ready" ở Create nay có màu xanh (`.cprdy` dùng `var(--good)`, trước là biến `--ok` chưa khai báo).
    - Test: `tests/redesign-7.test.js` (mới).
+
+158. **Flashcards, Inventory, Settings: giao diện mới (phiên bản app đặt khi phát hành)**. Spec: `docs/specs/2026-12-31-settings-cards-inventory.md`. Kết quả QA: chưa thử máy cảm ứng thật.
+   - Flashcards: chồng thẻ và số đến hạn ở đầu trang; thanh tiến độ 4 đoạn; danh sách "Due now" và "Later" dạng thẻ; màn ôn có mặt thẻ lật, tổng kết kiểu vòng tròn. Không đổi lịch ôn (`INTV`, `rateCard`).
+   - Inventory: hàng đầu cho biết món dùng được ngay (Ready to use), có nhóm "With your teacher" và "History"; thẻ cùng hàng cao bằng nhau; tài liệu có nút Open file mở đúng link. Hạng hiện màu riêng; 🧋 hiển thị thành ☕.
+   - Settings: thẻ hồ sơ ở đầu trang; chọn sáng/tối bằng hai nút hình thu nhỏ (`st-theme`); gõ chưa lưu hiện "Not saved yet.".
+   - Không đổi XP, spin, dữ liệu, server, rules.
+   - Test: cập nhật `redesign-6a`, `ui-student`, `redesign-2` theo giao diện mới.
