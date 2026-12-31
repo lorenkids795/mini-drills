@@ -169,6 +169,11 @@ const CASES = [
     assert.ok(/total:total,answered:all\.filter\(function\(x\)\{return rmIdAns\(x\)\}\)\.length,required:total,/.test(html), 'Reading lesson');
     const rules = fs.readFileSync(path.join(ROOT, 'firestore.rules'), 'utf8'); assert.ok(/numIn\('answered', 0, 1000\) && numIn\('required', 0, 1000\)/.test(rules));
   });
+  await t('liveUse: only assignments using the exercise whose deadline + longest late pass is not over', () => {
+    const a = (id, days, ex) => ({ id, cls: '7h30', name: id, due: now + days * DAY, ex });
+    assert.deepStrictEqual(H.liveUse([a('later', 3, ['c_x']), a('pass', -6, ['c_x', 'l1']), a('over', -8, ['c_x']), a('other', 3, ['c_y']), null, { id: 'bad' }], ['c_x'], now).map((x) => x.id), ['pass', 'later']);
+    assert.deepStrictEqual(H.liveUse(undefined, ['c_x'], now), []);
+  });
   await t('class change: no moves = old result; a deadline before the move is not counted, at or after it is', () => {
     const mv = (at, from) => ({ from: from || '9h', to: '7h30', at });
     const ev = (moves, a, atts, pass) => H.asgEval(a, { attempts: atts || [], pass, now, out: H.notMine(moves, a) });

@@ -732,6 +732,13 @@ function hwaStatus(a, atts, hw, pass, now, exIds, sib, out) {
   if (r.out) res.out = 1;
   return res;
 }
+// what the assignment picker needs about a Library exercise. A fixed list of descriptive fields: never questions,
+// answers, passages, transcripts or audio
+function hwaLibItem(e) {
+  const s = (v) => String(v == null ? '' : v).slice(0, 200);
+  return { id: e.id, title: s(e.title), skill: s(e.skill), bookId: s(e.bookId), testId: s(e.testId), cat: s(e.cat), part: Number(e.part) || 0,
+    kind: s(e.kind || (e.lesson ? 'lesson' : e.rlesson ? 'reading-ms' : '')), dlMode: s(e.dlMode) };
+}
 async function hwaData(env, request, body) {
   const sc = await hwaScope(env, request);
   if (sc.res) return sc.res;
@@ -757,7 +764,8 @@ async function hwaData(env, request, body) {
   // exercises that still exist (same as the app: built-in + custom 'c_' + id); a deleted exercise is not a part
   const exHave = {};
   MDHW.BUILTIN.forEach((id) => { exHave[id] = 1; });
-  (await fsList(env, 'exercises')).forEach((e) => { exHave['c_' + e.id] = 1; });
+  const exList = await fsList(env, 'exercises');
+  exList.forEach((e) => { exHave['c_' + e.id] = 1; });
   const status = {};
   await Promise.all(asg.map(async (a) => {
     const hw = {};
@@ -779,6 +787,7 @@ async function hwaData(env, request, body) {
     students: stu.map((s) => ({ key: s.key, name: s.name, cls: s.cls })),
     assignments: asg.map((a) => ({ id: a.id, cls: a.cls, name: a.name || '', start: a.start, due: a.due, type: a.ext.length ? (a.ex.length ? 'mixed' : 'external') : 'mini', ex: a.ex, ext: a.ext, link: a.link || '', src: a.src || '', note: a.note || '' })),
     status, notes,
+    library: exList.map(hwaLibItem),
   });
 }
 // create / edit / cancel (= delete) an assignment of an allowed class. The class of an existing assignment is checked too.
@@ -1232,7 +1241,7 @@ async function rosterRow(env, email) {
 }
 
 // Shown in Admin → Users, so the admin can see that the latest functions/ folder is deployed. Change it with each server update.
-const API_VERSION = '2026-12-31a';
+const API_VERSION = '2026-12-31b';
 
 async function adminKick(env, body) {
   const email = normEmail(body.email);

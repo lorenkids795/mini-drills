@@ -107,6 +107,15 @@
     return c !== null && c.trim().toLowerCase() !== String(a.cls || '').trim().toLowerCase();
   }
 
+  // assignments still using any of these exercise ids (as in a.ex): deadline + the longest late pass not over yet,
+  // not-yet-sent ones included. -> [{id, cls, name, due}], earliest deadline first
+  function liveUse(asgs, ids, now) {
+    var t = now || Date.now(), want = ids || [];
+    return (asgs || []).filter(function (a) {
+      return a && num(a.due) + PASS_DAYS.week * 864e5 > t && (a.ex || []).some(function (x) { return want.indexOf(x) >= 0; });
+    }).map(function (a) { return { id: a.id, cls: String(a.cls || ''), name: String(a.name || ''), due: num(a.due) }; }).sort(function (x, y) { return x.due - y.due; });
+  }
+
   // one student, one assignment. o = {attempts, hw (hwdone record), pass (record or kind), now, ex (exercise ids to count),
   // out (notMine: joined the class after the deadline; once over and not finished: st 'none', n 0, out true)}
   // st: 'upcoming' (not sent yet) · 'none' (nothing to do) · 'done' · 'late' (all parts in, at least one late) ·
@@ -139,7 +148,7 @@
 
   // the window of each assignment for one student, to pass as o.sib: list = assignments of the student's class, passOf(id) = pass
   function sibOf(list, passOf) { return (list || []).map(function (a) { return { id: a.id, start: num(a.start), due: dueOf(a, passOf ? passOf(a.id) : null), ex: a.ex || [] }; }); }
-  var H = { BUILTIN: BUILTIN, liveEx: liveEx, PASS_DAYS: PASS_DAYS, attState: attState, exPart: exPart, extPart: extPart, shots: shots, asgEval: asgEval, dueOf: dueOf, nEm: nEm, ms: ms, tOf: tOf, linkOf: linkOf, sibOf: sibOf, clsWas: clsWas, notMine: notMine };
+  var H = { BUILTIN: BUILTIN, liveEx: liveEx, PASS_DAYS: PASS_DAYS, attState: attState, exPart: exPart, extPart: extPart, shots: shots, asgEval: asgEval, dueOf: dueOf, nEm: nEm, ms: ms, tOf: tOf, linkOf: linkOf, sibOf: sibOf, clsWas: clsWas, notMine: notMine, liveUse: liveUse };
   if (typeof module !== 'undefined' && module.exports) module.exports = H;
   else root.MDHW = H;
 })(typeof self !== 'undefined' ? self : this);

@@ -73,14 +73,53 @@ const t = (name, fn) => T.push([name, fn]);
     assert.strictEqual((await S.dlAdmin(D, env, { op: 'approve', lid: sv.data.lid, n: 1, mode: 'homework' })).status, 409, 'old version');
     assert.strictEqual((await S.dlAdmin(D, env, { op: 'approve', lid: sv.data.lid, n: 2, mode: 'homework' })).status, 200);
   });
+  t('practice approval is refused while that version is homework and still assigned (also not through a newer version + publish)', async () => {
+    const X = await setup(); const D = X.D, env = X.env, lid = X.lid; const admin = (b) => S.dlAdmin(D, env, Object.assign({ lid }, b));
+    const no = await admin({ op: 'approve', n: 1, mode: 'practice' }); assert.strictEqual(no.status, 409); assert.strictEqual(no.data.code, 'in_use'); assert.ok(no.data.error.includes('C1') && no.data.live[0].id === 'A1');
+    assert.ok(X.db.dlVersions[lid + '_1'].data.approvedMode === 'homework' && X.db.dlLessons[lid].data.approvedMode === 'homework', 'nothing changed');
+    await S.dlStaff(D, env, staff, { op: 'save', lid, script: SCRIPT, checked: true });
+    assert.strictEqual((await admin({ op: 'approve', n: 2, mode: 'practice' })).status, 200, 'approving a new version touches nothing in use');
+    const pub = { op: 'publish', bookId: 'cam21', testId: 't4', part: 2 };
+    assert.strictEqual((await admin(pub)).data.code, 'in_use'); assert.strictEqual(X.db.exercises[X.exId].data.dlMode, 'homework');
+    await admin({ op: 'unpublish' }); assert.strictEqual((await admin(pub)).data.code, 'in_use', 'removed then added again'); assert.ok(!X.db.exercises[X.exId]);
+    await D.fsPut(null, 'assignments', 'A1', { cls: 'C1', start: X.now - 30 * 864e5, due: X.now - 8 * 864e5, ex: ['c_' + X.exId] });
+    assert.strictEqual((await admin(pub)).status, 200, 'deadline and late passes over');
+  });
+  t('a student who submitted still sees the result after the entry is removed or switched to practice; others do not get in', async () => {
+    const X = await setup(); const D = X.D, env = X.env;
+    assert.strictEqual((await hw(X, stu('a@x.test'), 'submit', { text: SCRIPT })).status, 200);
+    X.db.exercises[X.exId].data.dlMode = 'practice'; X.db.dlVersions[X.lid + '_1'].data.approvedMode = 'practice';
+    let r = await hw(X, stu('a@x.test'), 'payload'); assert.ok(r.status === 200 && r.data.submitted && r.data.script);
+    delete X.db.exercises[X.exId];
+    r = await hw(X, stu('a@x.test'), 'payload'); assert.ok(r.status === 200 && r.data.submitted);
+    assert.strictEqual((await hw(X, stu('b@x.test'), 'payload')).data.code, 'noasg', 'other class');
+    await D.fsPut(null, 'roster', 'c@x.test', { email: 'c@x.test', name: 'C', cls: 'C1' });
+    const c = await hw(X, stu('c@x.test'), 'payload'); assert.ok(c.data.code === 'not_homework' && !leaks(c.data).length);
+  });
+  t('unpublish dry: lists the assignments still using the entry (not sent yet and late pass time included), changes nothing', async () => {
+    const X = await setup(); const D = X.D, env = X.env; const ex = ['c_' + X.exId];
+    await D.fsPut(null, 'assignments', 'A2', { cls: 'C2', name: 'Next', start: X.now + 864e5, due: X.now + 3 * 864e5, ex });
+    await D.fsPut(null, 'assignments', 'A3', { cls: 'C3', start: 0, due: X.now - 6 * 864e5, ex }); await D.fsPut(null, 'assignments', 'A4', { cls: 'C4', start: 0, due: X.now - 8 * 864e5, ex });
+    const d = await S.dlAdmin(D, env, { op: 'unpublish', lid: X.lid, dry: true });
+    assert.deepStrictEqual(d.data.live.map((a) => a.id), ['A3', 'A1', 'A2']); assert.ok(d.data.published === 1 && X.db.exercises[X.exId]);
+    assert.strictEqual((await S.dlAdmin(D, env, { op: 'unpublish', lid: X.lid })).status, 200); assert.ok(!X.db.exercises[X.exId]);
+  });
+  t('admin delete: assignments past the late pass time are not counted; a failed read is an error, not "0"', async () => {
+    const X = await setup(); const D = X.D, env = X.env;
+    await D.fsPut(null, 'assignments', 'A1', { cls: 'C1', start: 0, due: X.now - 8 * 864e5, ex: ['c_' + X.exId] });
+    const d = await S.dlAdmin(D, env, { op: 'delete', lid: X.lid, dry: true }); assert.strictEqual(d.data.liveHw, 0); assert.deepStrictEqual(d.data.live, []);
+    D.fsList = async () => { throw new Error('firestore list 500'); };
+    await assert.rejects(S.dlAdmin(D, env, { op: 'delete', lid: X.lid, dry: true })); await assert.rejects(S.dlAdmin(D, env, { op: 'delete', lid: X.lid }));
+    assert.ok(X.db.exercises[X.exId] && !X.db.dlLessons[X.lid].data.deleted, 'nothing deleted');
+  });
   t('admin delete: dry counts live homework only; soft delete removes the exercise, hides from list/get, keeps versions; idempotent; no approve/publish after', async () => {
     const X = await setup(); const D = X.D, env = X.env, lid = X.lid;
     await D.fsPut(null, 'assignments', 'A2', { cls: 'C1', start: X.now - 9e6, due: X.now - 1000, ex: ['c_' + X.exId] }); await D.fsPut(null, 'assignments', 'A3', { cls: 'C1', start: X.now, due: X.now + 9e6, ex: ['c_other'] });
-    const dry = await S.dlAdmin(D, env, { op: 'delete', lid, dry: true }); assert.strictEqual(dry.status, 200); assert.strictEqual(dry.data.liveHw, 1); assert.strictEqual(dry.data.published, 1);
+    const dry = await S.dlAdmin(D, env, { op: 'delete', lid, dry: true }); assert.strictEqual(dry.status, 200); assert.strictEqual(dry.data.liveHw, 2, 'A2 is over but still inside late pass time'); assert.deepStrictEqual(dry.data.live.map((a) => a.id), ['A2', 'A1']); assert.strictEqual(dry.data.published, 1);
     assert.ok(X.db.exercises[X.exId] && !X.db.dlLessons[lid].data.deleted, 'dry changes nothing');
     const r = await S.dlAdmin(D, env, { op: 'delete', lid }); assert.strictEqual(r.status, 200); assert.strictEqual(r.data.ok, true);
     assert.ok(!X.db.exercises[X.exId], 'exercise removed'); assert.strictEqual(X.db.dlLessons[lid].data.deleted, true); assert.strictEqual(X.db.dlLessons[lid].data.published, 0);
-    assert.ok(X.db.dlVersions[lid + '_1'], 'versions kept'); assert.ok(Object.values(X.db.audit).some((a) => a.data.op === 'delete' && a.data.liveHw === 1));
+    assert.ok(X.db.dlVersions[lid + '_1'], 'versions kept'); assert.ok(Object.values(X.db.audit).some((a) => a.data.op === 'delete' && a.data.liveHw === 2));
     assert.strictEqual((await S.dlStaff(D, env, staff, { op: 'list' })).data.lessons.length, 0);
     assert.strictEqual((await S.dlStaff(D, env, staff, { op: 'get', lid })).status, 404);
     assert.strictEqual((await S.dlAdmin(D, env, { op: 'delete', lid })).status, 200, 'idempotent');

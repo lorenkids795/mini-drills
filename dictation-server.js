@@ -19,6 +19,7 @@
 import { validateDictationJson, validateDictationDocument, sha256Utf8 } from './dictation/validator/index.js';
 import SCHEMA from './dictation/validator/schema.js';
 import { compareScript, MAX_SCRIPT_CHARS, MAX_TEXT_CHARS } from './dictation/script.js';
+import MDHW from './md-hw.js';
 
 export const DL_MAX_JSON = 900000; // O-4: Firestore string field, well under the 1 MiB document limit
 const PASS_DAYS = { day: 1, week: 7 };
@@ -98,6 +99,10 @@ async function saveScript(D, env, body, by) {
   return D.json({ ok: true, lid, n, gate, audited, warnings: 0 });
 }
 
+// assignments still using this published entry. A failed read throws: never treated as "nobody uses it"
+const liveFor = async (D, env, exId) => MDHW.liveUse(await D.fsList(env, 'assignments'), ['c_' + exId], Date.now());
+const inUse = (D, live) => D.json({ error: 'This dictation is homework that is still assigned (' + live.slice(0, 3).map((a) => a.cls + (a.name ? ': ' + a.name : '')).join(', ') + (live.length > 3 ? ' and ' + (live.length - 3) + ' more' : '') + '). It cannot be changed to practice until those deadlines and late passes are over.', code: 'in_use', live }, 409);
+
 /* ---------- admin: approve / publish / unpublish (POST /api/admin/dictation {op}) — called after adminKeyOk ---------- */
 export async function dlAdmin(D, env, body) {
   if (body.op === 'retention') return D.json({ ok: true, on: rawOn(env), days: DL_RAW_DAYS, last: env && env.MD_KV ? await env.MD_KV.get('dlreap:last', 'json').catch(() => null) : null });
@@ -110,9 +115,8 @@ export async function dlAdmin(D, env, body) {
   const by = D.adminEmail(env); const lid = String(body.lid || ''); if (!ID.test(lid)) return D.fail('Bad lesson id.');
   const L = await D.fsGet(env, 'dlLessons', lid); if (!L) return D.fail('Not found.', 404); const now = Date.now();
   if (body.op === 'delete') { // soft delete (admin only): hides the lesson and removes the public entry; versions, submissions and student data are kept
-    const exId = L.data.exId || 'dl-' + lid; const ref = 'c_' + exId;
-    let liveHw = 0; try { liveHw = (await D.fsList(env, 'assignments')).filter((a) => a && Array.isArray(a.ex) && a.ex.indexOf(ref) >= 0 && Number(a.due) > now).length; } catch (e) { liveHw = 0; }
-    if (body.dry) return D.json({ ok: true, liveHw, published: L.data.published || 0 });
+    const live = await liveFor(D, env, L.data.exId || 'dl-' + lid); const liveHw = live.length;
+    if (body.dry) return D.json({ ok: true, liveHw, live, published: L.data.published || 0 });
     if (!L.data.deleted) {
       if (L.data.exId) await D.fsDelete(env, 'exercises', L.data.exId);
       if (!(await D.fsUpdate(env, 'dlLessons', lid, { deleted: true, deletedTs: now, deletedBy: by, published: 0, ts: now }))) return notSaved(D);
@@ -125,6 +129,7 @@ export async function dlAdmin(D, env, body) {
     const n = Number(body.n); if (n !== Number(L.data.cur)) return D.fail('Only the newest version can be approved. Reload the lesson.', 409);
     const mode = body.mode === 'homework' ? 'homework' : 'practice'; const v = await loadVersion(D, env, lid, n); if (!v) return D.fail('Not found.', 404);
     if (mode === 'homework' && !v.audited) return D.json({ error: 'This script was not checked against the audio, so it can only be approved for practice. Tick “I checked the script against the audio” and save again.', code: 'not_audited' }, 409);
+    if (mode === 'practice' && v.approvedMode === 'homework') { const live = await liveFor(D, env, L.data.exId || 'dl-' + lid); if (live.length) return inUse(D, live); }
     if (!(await D.fsUpdate(env, 'dlVersions', vid(lid, n), { approvedMode: mode, approvedBy: by, approvedTs: now }))) return notSaved(D);
     if (!(await D.fsUpdate(env, 'dlLessons', lid, { approved: n, approvedMode: mode, ts: now }))) return notSaved(D);
     await audit(D, env, lid, 'approve', by, { n, mode });
@@ -137,12 +142,18 @@ export async function dlAdmin(D, env, body) {
     if (!xtra && (!BOOK.test(bookId) || !TEST.test(testId))) return D.fail('Choose a book and a test.');
     if (xtra && !cat) return D.fail('Choose a category.');
     const v = await loadVersion(D, env, lid, n); const exId = 'dl-' + lid;
+    if (L.data.approvedMode !== 'homework' && L.data.exId) { // no exId = never published, so never assigned
+      // a practice version must not replace (or come back over) an entry that is assigned homework
+      const old = await D.fsGet(env, 'exercises', exId);
+      if (!old || old.data.dlMode === 'homework') { const live = await liveFor(D, env, exId); if (live.length) return inUse(D, live); }
+    }
     await D.fsPut(env, 'exercises', exId, { title: v.title, skill: 'listening', kind: 'dictation', dlId: lid, dlVer: n, dlMode: L.data.approvedMode || 'practice', dlLabel: v.audited ? 'teacher_audited' : 'unverified_transcript', audio: v.audio || '', bookId, testId, part, ...(xtra ? { cat } : {}), hint: '', ts: now });
     if (!(await D.fsUpdate(env, 'dlLessons', lid, { published: n, exId, ts: now }))) return notSaved(D);
     await audit(D, env, lid, 'publish', by, { n, bookId, testId, part });
     return D.json({ ok: true, exId, published: n });
   }
   if (body.op === 'unpublish') {
+    if (body.dry) return D.json({ ok: true, published: L.data.published || 0, live: await liveFor(D, env, L.data.exId || 'dl-' + lid) });
     if (L.data.exId) await D.fsDelete(env, 'exercises', L.data.exId);
     if (!(await D.fsUpdate(env, 'dlLessons', lid, { published: 0, ts: now }))) return notSaved(D);
     await audit(D, env, lid, 'unpublish', by, {});
@@ -271,8 +282,12 @@ async function sitting(D, env, request, body) {
   if (!/^dl-[A-Za-z0-9_-]{1,80}$/.test(exId) || !asgId) return { err: D.fail('Bad request.') };
   const [a, r, ex] = await Promise.all([D.fsGet(env, 'assignments', asgId), D.rosterRow(env, who.em), D.fsGet(env, 'exercises', exId)]);
   if (!a || !r || String(r.data.cls || '') !== String(a.data.cls || '') || !Array.isArray(a.data.ex) || a.data.ex.indexOf('c_' + exId) < 0) return { err: D.json({ error: 'This homework was not found for your class.', code: 'noasg' }, 404) };
+  // already submitted: the result stays readable whatever happened to the Library entry or its mode since
+  const key = D.slug(who.em) + '_' + asgId + '_' + exId;
+  const done = await D.fsGet(env, 'dlSubs', key).catch(() => undefined); // undefined = failed read: dlHomework reads it again
+  if (done) { const v = await loadVersion(D, env, exId.slice(3), Number(done.data.ver)); if (v) return { sub: done, key, ver: v }; }
   if (!ex || ex.data.kind !== 'dictation' || ex.data.dlMode !== 'homework') return { err: D.json({ error: 'This dictation is not set up as homework.', code: 'not_homework' }, 409) };
-  const key = D.slug(who.em) + '_' + asgId + '_' + exId; const now = Date.now();
+  const now = Date.now();
   const pass = await D.fsGet(env, 'passes', D.slug(who.em) + '_' + asgId);
   const due = Number(a.data.due) + (pass && PASS_DAYS[pass.data.kind] ? PASS_DAYS[pass.data.kind] * 864e5 : 0);
   const open = Number(a.data.start) <= now && (!(Number(a.data.due) > 0) || now <= due);
@@ -283,7 +298,7 @@ async function sitting(D, env, request, body) {
   }
   const n = Number(sit.data.ver); const lid = ex.data.dlId; const ver = await loadVersion(D, env, lid, n);
   if (!ver || ver.approvedMode !== 'homework' || !ver.audited) return { err: D.json({ error: 'This dictation version is not approved for homework.', code: 'not_approved' }, 409) };
-  return { who, r, a, ex: ex.data, exId, asgId, key, open, sit, ver, cv: lid + '@' + n, lid, n, now };
+  return { sub: done, who, r, a, ex: ex.data, exId, asgId, key, open, sit, ver, cv: lid + '@' + n, lid, n, now };
 }
 
 // POST /api/dictation/payload | submit {exId, asgId, text?, tzo}. Before: title, audio, word count (never the script).
@@ -292,7 +307,7 @@ async function sitting(D, env, request, body) {
 export async function dlHomework(D, env, request, body, route) {
   const S = await sitting(D, env, request, body); if (S.err) return S.err;
   const script = scriptOf(S.ver);
-  const sub = await D.fsGet(env, 'dlSubs', S.key);
+  const sub = S.sub !== undefined ? S.sub : await D.fsGet(env, 'dlSubs', S.key);
   if (sub) return already(D, env, S.key, script, route === 'submit' ? 'duplicate' : 'ok', JSON.parse(sub.data.record || '{}'));
   if (route === 'payload') return D.json({ status: 'ok', mode: 'script', open: S.open, title: S.ver.title || S.ex.title || '', audio: S.ver.audio || S.ex.audio || '', words: compareScript(script, '').words.script });
   if (route !== 'submit') return D.fail('Not found.', 404);

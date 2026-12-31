@@ -84,6 +84,14 @@ function seed(S) {
     assert.ok(!('out' in d.status.a1[k.Lan]) && d.status.a1[k.Lan].st === 'done'); assert.strictEqual(d.status.a2[k.Minh].st, 'done', 'homework open at the move still counts');
     assert.ok(!JSON.stringify(d).includes('moves'));
   });
+  await t('server: the Library list for the assistant has descriptive fields only, never answers, transcripts or audio', async () => {
+    const S = server(); seed(S);
+    S.DB.exercises = { e1: { title: 'Five stage', skill: 'listening', bookId: 'cam21', testId: 't1', part: 2, lesson: { secret: 'SECRET' }, qs: [{ ans: 'SECRET' }], material: 'SECRET transcript', audio: '/api/audio/SECRET', answers: 'SECRET' },
+      'dl-x': { title: 'Dict', skill: 'listening', kind: 'dictation', dlMode: 'homework', dlId: 'x', audio: '/api/audio/SECRET' }, r1: { title: 'R', skill: 'reading', rlesson: { text: 'SECRET' } } };
+    const { d } = await S.call('hwaData'); assert.strictEqual(d.library.length, 3); assert.ok(!JSON.stringify(d).includes('SECRET'));
+    d.library.forEach((x) => assert.deepStrictEqual(Object.keys(x).sort(), ['bookId', 'cat', 'dlMode', 'id', 'kind', 'part', 'skill', 'testId', 'title']));
+    assert.deepStrictEqual(d.library.map((x) => x.id + ':' + x.kind).sort(), ['dl-x:dictation', 'e1:lesson', 'r1:reading-ms']);
+  });
   await t('server: assignments only for own classes (forged class refused, other class assignment refused); cancel', async () => {
     const S = server(); seed(S); const rec = { cls: '9h', name: 'x', start: now, due: now + DAY, ex: ['l1'] };
     assert.strictEqual((await S.call('hwaAsg', { op: 'save', rec })).status, 403, 'forged class');
