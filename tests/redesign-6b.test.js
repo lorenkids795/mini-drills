@@ -67,12 +67,12 @@ const HOOKS = 'get AD(){return AD},adMenuItems:adMenuItems,adNavHTML:adNavHTML,r
     x.H.rep.mode = 'reminder'; x.H.rep.asg = 'open'; assert.ok(/data-act="hwa-copy" data-id="open">Copy reminder</.test(x.draw('missing')));
     has('.tcards tr{border:1px solid var(--line);'); has('.hwa-wl,.hwa-side{min-width:0}');
   });
-  await t('assistant: "Cancel assignment" only under the form of the assignment being edited', () => {
+  await t('assistant: "Delete assignment" only under the form of the assignment being edited', () => {
     const x = assistant(); let h = x.draw('assign');
-    assert.ok(!h.includes('hwa-cancel') && h.includes('New assignment for<select id="hwaNewCls">') && count(h, /data-act="hwa-edit"/g) === 2);
+    assert.ok(!h.includes('asg-del') && h.includes('New assignment for<select id="hwaNewCls">') && count(h, /data-act="hwa-edit"/g) === 2);
     x.B.press({ act: 'hwa-edit', id: 'open' }); h = x.B.el('v-hwa').innerHTML;
-    assert.strictEqual(count(h, /data-act="hwa-cancel"/g), 1); assert.ok(h.includes('data-act="hwa-cancel" data-id="open">Cancel assignment</button></p>'));
-    assert.ok(/then\(function\(\)\{if\(AG\.form&&AG\.form\.id===ca\.id\)AG\.form=null;toast\('Assignment cancelled\.'\)/.test(html));
+    assert.strictEqual(count(h, /data-act="asg-del"/g), 1); assert.ok(h.includes('data-act="asg-del" data-id="open">Delete assignment</button></p>'));
+    assert.ok(html.includes("if(as)hwaApi('hwa/asg',{op:'cancel',id:id}).then(fin,bad);"));
   });
 
   const claims = () => [{ docId: 'r1', name: 'An', cls: '7h30', label: 'Tea', code: 'T-1', ts: 3 }, { docId: 'r2', name: 'Binh', cls: '7h30', label: 'Mock', note: 'n', ts: 2 }];
@@ -123,6 +123,7 @@ const HOOKS = 'get AD(){return AD},adMenuItems:adMenuItems,adNavHTML:adNavHTML,r
   });
   await t('Create: editing an existing lesson (same slot) still replaces it', () => {
     const B = create(); B.T.checkJSON(WS('One')); B.T.addExercise(); B.T.checkJSON(WS('Two'));
+    assert.ok(!/Replace/.test(B.el('cpRes').innerHTML), 'no Replace right after adding'); B.press({ act: 'cp-slot', p: '1' });
     assert.ok(/data-act="add-ex" type="button">Replace/.test(B.el('cpRes').innerHTML), B.el('cpRes').innerHTML);
     const gate = B.el('b1'); B.T.addExercise(gate); assert.ok(B.asking()); B.ok();
     if (B.T.localCustom[0].title !== 'Two') B.T.addExercise(gate);

@@ -713,7 +713,7 @@ function hwaShots(hw) {
 }
 function hwaNormAsg(a) {
   const x = Object.assign({}, a);
-  if (x.start == null && x.weekStart) { const s = new Date(x.weekStart + 'T00:00:00'); x.start = s.getTime(); x.due = s.getTime() + 6 * 864e5 + 22 * 3600e3; }
+  if (x.start == null && x.weekStart) { const s = new Date(x.weekStart + 'T00:00:00+07:00'); x.start = s.getTime(); x.due = s.getTime() + 6 * 864e5 + 22 * 3600e3; }
   if (!Array.isArray(x.ex)) x.ex = [];
   x.ext = hwaExt(x);
   return x;
@@ -731,6 +731,13 @@ function hwaStatus(a, atts, hw, pass, now, exIds, sib, out) {
   if (r.unverified) res.unv = r.unverified;
   if (r.out) res.out = 1;
   return res;
+}
+// what the assignment picker needs about a Library exercise. A fixed list of descriptive fields: never questions,
+// answers, passages, transcripts or audio
+function hwaLibItem(e) {
+  const s = (v) => String(v == null ? '' : v).slice(0, 200);
+  return { id: e.id, title: s(e.title), skill: s(e.skill), bookId: s(e.bookId), testId: s(e.testId), cat: s(e.cat), part: Number(e.part) || 0,
+    kind: s(e.kind || (e.lesson ? 'lesson' : e.rlesson ? 'reading-ms' : '')), dlMode: s(e.dlMode), hasAudio: !!String(e.audio || '').trim() };
 }
 async function hwaData(env, request, body) {
   const sc = await hwaScope(env, request);
@@ -757,11 +764,13 @@ async function hwaData(env, request, body) {
   // exercises that still exist (same as the app: built-in + custom 'c_' + id); a deleted exercise is not a part
   const exHave = {};
   MDHW.BUILTIN.forEach((id) => { exHave[id] = 1; });
-  (await fsList(env, 'exercises')).forEach((e) => { exHave['c_' + e.id] = 1; });
-  const status = {};
+  const exList = await fsList(env, 'exercises');
+  exList.forEach((e) => { exHave['c_' + e.id] = 1; });
+  const status = {}, nextX = {};
   await Promise.all(asg.map(async (a) => {
-    const hw = {};
-    (await fsQueryDocs(env, 'hwdone', 'asgId', a.id)).forEach((d) => { const em = normEmail(d.email); if (!hw[em] || (d.updatedAt || d.ts || 0) > (hw[em].updatedAt || hw[em].ts || 0)) hw[em] = d; });
+    const hw = {}, docs = await fsQueryDocs(env, 'hwdone', 'asgId', a.id);
+    nextX[a.id] = MDHW.extNext(a.ext, docs);
+    docs.forEach((d) => { const em = normEmail(d.email); if (!hw[em] || (d.updatedAt || d.ts || 0) > (hw[em].updatedAt || hw[em].ts || 0)) hw[em] = d; });
     const sibs = allAsg.filter((x) => x.cls === a.cls && x.id !== a.id), m = {};
     stu.filter((s) => s.cls === a.cls).forEach((s) => {
       const ps = pss[s.em] || {}, sib = MDHW.sibOf(sibs, (id) => ps[id] || null);
@@ -777,8 +786,9 @@ async function hwaData(env, request, body) {
   return json({
     me: { name: sc.name }, classes: sc.classes, now, from,
     students: stu.map((s) => ({ key: s.key, name: s.name, cls: s.cls })),
-    assignments: asg.map((a) => ({ id: a.id, cls: a.cls, name: a.name || '', start: a.start, due: a.due, type: a.ext.length ? (a.ex.length ? 'mixed' : 'external') : 'mini', ex: a.ex, ext: a.ext, link: a.link || '', src: a.src || '', note: a.note || '' })),
+    assignments: asg.map((a) => ({ id: a.id, cls: a.cls, name: a.name || '', start: a.start, due: a.due, type: a.ext.length ? (a.ex.length ? 'mixed' : 'external') : 'mini', ex: a.ex, ext: a.ext, extNext: nextX[a.id], link: a.link || '', src: a.src || '', note: a.note || '' })),
     status, notes,
+    library: exList.map(hwaLibItem),
   });
 }
 // create / edit / cancel (= delete) an assignment of an allowed class. The class of an existing assignment is checked too.
@@ -797,25 +807,28 @@ async function hwaAsg(env, request, body) {
   if (op !== 'save') return fail('Unknown operation.');
   const r = body.rec || {}, cls = String(r.cls || '');
   if (sc.classes.indexOf(cls) < 0) return fail('You can only give homework to your own classes.', 403);
-  const start = Number(r.start), due = Number(r.due);
-  if (!(start > 0 && due > start)) return fail('The deadline must be after the send date.');
-  const rec = { cls, name: String(r.name || '').trim().slice(0, 80), start, due, ts: Date.now(), by: 'assistant' };
+  // one record per class: saving the same id again replaces it (safe to retry), but never moves it to another class
+  if (old && old.data.cls !== cls) return fail('This assignment belongs to another class.', 409);
+  const prev = old ? hwaNormAsg(old.data) : null;
   // one assignment = Library exercises (ex) and / or external tasks (ext[{id, link, src, note}]); old clients send type 'external' + link
-  const ex = (Array.isArray(r.ex) ? r.ex : []).map((x) => String(x || '')).filter((x) => /^[A-Za-z0-9_-]{1,60}$/.test(x)).slice(0, 40);
+  const exIn = Array.isArray(r.ex) ? r.ex.map((x) => String(x || '')) : [];
   const extIn = Array.isArray(r.ext) ? r.ext : (r.type === 'external' ? [{ id: 'x1', link: r.link, src: r.src, note: r.note }] : []);
-  if (extIn.length > 10) return fail('At most 10 external tasks in one assignment.');
-  const ext = [], used = {};
-  for (let i = 0; i < extIn.length; i++) {
-    const x = extIn[i] || {}, link = String(x.link || '').trim();
-    if (!/^https?:\/\/[^\s<>"']+$/i.test(link)) return fail('External task ' + (i + 1) + ': paste the full link, starting with https://');
-    let xid = /^x\d{1,3}$/.test(String(x.id || '')) ? String(x.id) : 'x' + (i + 1);
-    while (used[xid]) xid = 'x' + (Number(xid.slice(1)) + 1);
-    used[xid] = 1;
-    ext.push({ id: xid, link: link.slice(0, 500), src: String(x.src || '').trim().slice(0, 40), note: String(x.note || '').trim().slice(0, 600) });
+  const lib = {}; // only the Library exercises being added now are looked up
+  for (const x of exIn.filter((x) => /^c_[A-Za-z0-9_-]{1,100}$/.test(x) && !(prev && prev.ex.indexOf(x) >= 0)).slice(0, 40)) {
+    const d = await fsGet(env, 'exercises', x.slice(2));
+    if (d) lib[x] = d.data;
   }
-  if (!ex.length && !ext.length) return fail('Add at least one exercise from the Library or one external task.');
-  Object.assign(rec, { type: ext.length ? (ex.length ? 'mixed' : 'external') : 'mini', ex, ext });
-  if (ext.length) Object.assign(rec, { link: ext[0].link, src: ext[0].src, note: ext[0].note });
+  const made = MDHW.asgRec({ cls, name: r.name, start: r.start, due: r.due, ex: exIn, ext: extIn }, prev, { now: Date.now(), exOf: (x) => lib[x] || null });
+  if (made.err) return fail(made.err);
+  const rec = Object.assign(made.rec, { ts: Date.now(), by: 'assistant' }), ext = rec.ext;
+  // a task added now must not take the id of a removed task that students already sent a screenshot for
+  const had = old ? hwaExt(old.data) : [], added = old ? ext.filter((x) => !had.some((o) => o.id === x.id)) : [];
+  if (added.length) {
+    const docs = await fsQueryDocs(env, 'hwdone', 'asgId', id), shot = {};
+    docs.forEach((d) => Object.keys(hwaShots(d)).forEach((k) => { shot[k] = 1; }));
+    let n = MDHW.extNext(had.concat(ext), docs);
+    added.forEach((x) => { if (shot[x.id]) x.id = 'x' + n++; });
+  }
   const nid = id || slug(cls) + '_' + Date.now();
   await fsPut(env, 'assignments', nid, rec);
   return json({ ok: true, id: nid });
@@ -1180,7 +1193,7 @@ async function adminTester(env, body) {
     if (pw.length < 6) return fail('The password needs at least 6 characters.');
     if ((await roleOf(env, email)) || (await rosterRow(env, email))) return fail('This email already has an account. Use the Tester switch in the list instead.');
     const name = String(body.name || 'Tester').replace(/\s+/g, ' ').trim().slice(0, 80) || 'Tester';
-    const cls = String(body.cls || 'Test').replace(/\s+/g, ' ').trim().slice(0, 40) || 'Test';
+    const cls = classLabel(String(body.cls || 'Test').replace(/\s+/g, ' ').trim().slice(0, 40)) || 'Test';
     await fsPut(env, 'roster', email, { email, name, cls, course: '', role: 'student', tester: true, ts: Date.now() });
     await savePassword(env, email, pw);
     await env.MD_KV.delete('off:' + email);
@@ -1232,7 +1245,7 @@ async function rosterRow(env, email) {
 }
 
 // Shown in Admin → Users, so the admin can see that the latest functions/ folder is deployed. Change it with each server update.
-const API_VERSION = '2026-12-31a';
+const API_VERSION = '2026-12-31d';
 
 async function adminKick(env, body) {
   const email = normEmail(body.email);

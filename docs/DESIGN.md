@@ -31,7 +31,7 @@
 **Màu viết cứng có chủ đích** (không đổi nếu không được yêu cầu): logo/nền `--hl` với chữ `#14213d`, nền `#ffe928` của logo đăng nhập, gradient tím hero Leaderboard + trang đăng nhập, chữ trắng trên ô kỹ năng L/R/W/S, tier quà, bìa sách `hsl(số sách × 47)`, avatar chữ.
 
 ## Token cỡ chữ / bo góc
-Thang chữ (31/12/2026, CHANGELOG 147; khai báo trong `:root`): `--fs-xs .8125rem (13px) · --fs-sm .9375rem (15) · --fs-body 1rem (16, chữ trang) · --fs-md 1.0625rem (17, chữ làm bài) · --fs-lg 1.3125rem (21) · --fs-xl 1.625rem (26) · --fs-2xl 2rem`. Không có chữ đọc dưới 13px (tests/font-size.test.js; ngoại lệ tối thiểu 12px). Dòng: `--lh-tight 1.25` (tiêu đề h1–h4) · `--lh-ui 1.45` (nút, ô nhập, bảng, pill) · `--lh-read 1.65` (body, đoạn văn). Body 16px (`--fs-md`).
+Thang chữ (31/12/2026, CHANGELOG 147; khai báo trong `:root`): `--fs-xs .8125rem (13px) · --fs-sm .9375rem (15) · --fs-body 1rem (16, chữ trang) · --fs-md 1.0625rem (17, chữ làm bài) · --fs-lg 1.3125rem (21) · --fs-xl 1.625rem (26) · --fs-2xl 2rem`. Không có chữ đọc dưới 13px (tests/font-size.test.js; ngoại lệ tối thiểu 12px). Dòng: `--lh-tight 1.25` (tiêu đề h1–h4) · `--lh-ui 1.45` (nút, ô nhập, bảng, pill) · `--lh-read 1.65` (body, đoạn văn). Body 16px (`--fs-body`); chữ làm bài 17px (`--fs-md`).
 `--r-xs 4 · --r-sm 8 · --r-md 12 · --r-lg 16px · --r-pill`. Không thêm cỡ lẻ.
 **Ngoại lệ, không đổi theo thang**: `.fcard .big` `clamp(2rem,5.5vw,3.6rem)`; `.dyqt` và `.dyqt b` giữ clamp; `.rm #rmBody` `calc(1rem*var(--rmfs,1))`; số điểm lớn; trang đăng nhập; Leaderboard; chữ bài đọc, biểu đồ. Font: `--font` Be Vietnam Pro, `--mono` IBM Plex Mono (wght 400/500/600; không dùng 800, dùng 700).
 

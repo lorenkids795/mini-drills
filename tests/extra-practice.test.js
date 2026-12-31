@@ -64,7 +64,7 @@ t('× next to a category: an empty new one goes at once; one with exercises asks
   B.press({ act: 'cp-xdel', t: 'k_grammar' }); assert.ok(/data-hold="2000"[^>]*>Hold to delete category</.test(B.el('uiDlg').innerHTML) && !/uiIn/.test(B.el('uiDlg').innerHTML)); B.ok();
   assert.strictEqual(B.T.xCats().length, 0); assert.strictEqual(B.T.exIds('cam14', 't1', 'reading').join(), 'c_c1', 'Cambridge untouched'); assert.ok(/removed/.test(B.toast()));
   const D = boot({ hooks: HOOKS }); D.T.setCustom(DOCS.concat([{ id: 'dl-L9', kind: 'dictation', bookId: 'xtra', testId: 'k_grammar', cat: 'Grammar', skill: 'listening', title: 'D' }])); D.T.showTab('create'); D.change({ id: 'cBook', value: 'xtra' });
-  D.press({ act: 'cp-xdel', t: 'k_grammar' }); assert.strictEqual(D.asking(), ''); assert.ok(/Unpublish it first/.test(D.toast())); assert.ok(D.T.xCats().length === 1);
+  D.press({ act: 'cp-xdel', t: 'k_grammar' }); assert.strictEqual(D.asking(), ''); assert.ok(/Remove it from Library first/.test(D.toast())); assert.ok(D.T.xCats().length === 1);
 });
 t('Dictation can be published into an Extra practice category (server checks the key and the name)', async () => {
   const B = boot({ hooks: HOOKS }); B.T.setCustom(DOCS); B.T.showTab('create'); B.T.CP.skill = 'listening'; B.change({ id: 'cBook', value: 'xtra' }); B.T.renderSlotMap();

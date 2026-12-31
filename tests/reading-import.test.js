@@ -56,7 +56,7 @@ const app = (withPassage) => { const B = boot({ hooks: HOOKS }); B.T.CP.skill = 
   await t('occupied slot: Add asks first; Cancel keeps the old lesson untouched', () => {
     const B = app(); B.T.rdImport(JSON.stringify(VALID)); B.T.addExercise(); B.T.rebuildCustom(); const first = JSON.stringify(B.T.localCustom);
     const f = clone(VALID); f.medium.title = 'Second lesson'; B.T.rdImport(JSON.stringify(f));
-    let asked = ''; B.W.confirm = (m) => { asked = m; return false; }; B.T.addExercise();
+    let asked = ''; B.W.confirm = (m) => { asked = m; return false; }; B.T.CP.slot = 2; B.T.addExercise(); /* the slot is picked again on purpose */
     assert.ok(/Replace/.test(asked)); assert.strictEqual(JSON.stringify(B.T.localCustom), first, 'cancel = no change');
   });
   await t('server: "Copy prompt (3 versions)" asks for {medium, easy, hard} with the 3 level notes; the 1-version prompt is unchanged', () => {

@@ -46,7 +46,7 @@ const hasAtt = (B) => { try { return B.T.setAttempts; } catch (e) { return null;
   await t('5. edit a mixed assignment: remove one task and one exercise, the rest (and the task ids) stay; new task gets a new id', () => {
     const B = tea(); B.T.setAsg([MIX]); B.T.AG.cur = '7h30'; B.T.openForm('7h30', B.T.allAsgs().find((a) => a.id === 'm1')); B.T.renderAsg(); dates(B); fill(B);
     B.press({ act: 'ax-rm', i: '0' }); assert.ok(/Remove external task 1\?/.test(B.asking())); B.ok(); fill(B); B.press({ act: 'pk-rm', id: 'r1' }); fill(B); B.press({ act: 'ax-add' }); fill(B); B.el('fXl1').value = 'https://new.example.com'; dates(B);
-    B.T.saveAsg(); const r = B.T.localAsg.find((a) => a.id === 'm1');
+    B.press({ act: 'save-asg' }); assert.ok(/Save these changes/.test(B.asking()), B.asking()); B.ok(); const r = B.T.localAsg.find((a) => a.id === 'm1');
     assert.ok(r && B.T.localAsg.length === 1 && r.ex.join() === 'l1' && r.ext.map((x) => x.id).join() === 'x2,x3' && r.ext[0].link === 'https://quizlet.example.com/b');
   });
   await t('6. student: one card, one list like before: 2 Library rows + 1 row per external task (Source name, "External task" when empty); details on click', () => {
@@ -98,7 +98,7 @@ const hasAtt = (B) => { try { return B.T.setAttempts; } catch (e) { return null;
     B.T.setHw([{ email: 'lan@x.com', asgId: 'o1', ts: now, shot: { id: A22, url: '/api/image/' + A22, ts: now } }, { email: 'lan@x.com', asgId: 'o2', ts: now }]);
     assert.ok(B.T.asgState(n, 'lan@x.com').fin, 'old screenshot counts for x1');
     const o2 = B.T.allAsgs().find((a) => a.id === 'o2'); assert.ok(B.T.asgState(o2, 'lan@x.com').libSub && !B.T.asgState(o2, 'lan@x.com').fin, 'old I\'m done record (no screenshot) = Library turned in, but not complete without the exercise');
-    const T = tea(); T.T.setAsg([OLD]); T.T.AG.cur = '7h30'; T.T.openForm('7h30', T.T.allAsgs()[0]); T.T.renderAsg(); dates(T); fill(T); T.T.saveAsg();
+    const T = tea(); T.T.setAsg([OLD]); T.T.AG.cur = '7h30'; T.T.openForm('7h30', T.T.allAsgs()[0]); T.T.renderAsg(); dates(T); fill(T); T.press({ act: 'save-asg' }); if (T.asking()) T.ok();
     const r = T.T.localAsg.find((a) => a.id === 'o1'); assert.ok(r.ext.length === 1 && r.ext[0].id === 'x1' && r.ext[0].link === 'https://old.example.com' && r.type === 'external', 're-saved without losing the task');
   });
   await t('11. bulk select acts on the filtered exercises only; Remove all clears the whole selection (after confirm)', () => {

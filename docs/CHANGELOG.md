@@ -822,6 +822,18 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - Ảnh trước/sau (`tests/shots.js --compare`): không khác, trừ chữ "ready" ở Create nay có màu xanh (`.cprdy` dùng `var(--good)`, trước là biến `--ok` chưa khai báo).
    - Test: `tests/redesign-7.test.js` (mới).
 
+155. **Tăng cỡ chữ toàn web; giữ bài khi lưu bài giao (31/12/2026)** (`APP_VERSION` `2026-12-31m`; không đổi server, rules, dữ liệu). Kết quả QA: chưa thử máy thật.
+   - Token chữ mới trong `:root`: xs 13px, sm 15px, body 16px, md 17px (chữ làm bài), lg 21px, xl 26px, 2xl 32px (`--fs-*`).
+   - Chữ ghi cứng dưới 13px đã đổi sang token; ngoại lệ tối thiểu 12px.
+   - Dashboard ở 390px: biểu đồ ghi ngày cách tuần để khỏi chồng chữ.
+   - Giao bài: `agSel()` không còn bỏ id bài chưa tải được; bài đó hiện chip "Exercise not available here" thay vì mất khỏi danh sách.
+   - Test: `tests/font-size.test.js` và `asg-keep-ids` (mới).
+156. **Edit class trở lại; lịch sử chuyển lớp (31/12/2026)** (`APP_VERSION` `2026-12-31n`; `API_VERSION` `2026-12-31a` trong `functions/api/[[path]].js`; không đổi rules, route, claims). Spec: `docs/specs/2026-12-31-edit-class.md`. Kết quả QA: chưa thử Firestore thật.
+   - Hộp Edit class có ô Teacher (chọn từ danh sách giáo viên). Đổi lớp ghi lịch sử `roster.moves` (20 mục cuối, chỉ server ghi).
+   - Bài của lớp mới có hạn trước lúc chuyển không tính là thiếu, không khóa, không vào danh sách nợ. Bài còn hạn: làm bình thường. Bài làm, XP và flashcard giữ nguyên.
+   - Học sinh đang mở app được chuyển lớp ngay, bài đang làm dở không mất. Import CSV gộp dòng, không làm mất giáo viên và lịch sử.
+   - Giới hạn: học sinh chuyển lớp trước bản này không được miễn hồi tố. Bài Dictation làm dở của lớp cũ vẫn ở trên máy. Chưa thử Firestore thật.
+   - Trợ lý (Homework Assistant) ghi `assignments.by = 'assistant'`.
 158. **Flashcards, Inventory, Settings: giao diện mới (phiên bản app đặt khi phát hành)**. Spec: `docs/specs/2026-12-31-settings-cards-inventory.md`. Kết quả QA: chưa thử máy cảm ứng thật.
    - Flashcards: chồng thẻ và số đến hạn ở đầu trang; thanh tiến độ 4 đoạn; danh sách "Due now" và "Later" dạng thẻ; màn ôn có mặt thẻ lật, tổng kết kiểu vòng tròn. Không đổi lịch ôn (`INTV`, `rateCard`).
    - Inventory: hàng đầu cho biết món dùng được ngay (Ready to use), có nhóm "With your teacher" và "History"; thẻ cùng hàng cao bằng nhau; tài liệu có nút Open file mở đúng link. Hạng hiện màu riêng; 🧋 hiển thị thành ☕.

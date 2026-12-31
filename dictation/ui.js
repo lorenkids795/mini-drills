@@ -36,7 +36,7 @@ function css() {
 .dl-muted{color:var(--muted);font-size:var(--fs-sm,.9375rem)}.dl-review{border-left:3px solid var(--accent);padding:6px 10px;background:var(--surface-2,transparent);border-radius:0 var(--r-sm,8px) var(--r-sm,8px) 0;line-height:1.7}
 .dl-tiles{display:flex;flex-wrap:wrap;gap:6px;min-height:44px;padding:6px;border:1px dashed var(--line-2,var(--line));border-radius:var(--r-sm,8px)}.dl-tile{min-height:40px;padding:0 12px;border:1px solid var(--line-2,var(--line));border-radius:var(--r-sm,8px);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
 .dl-tile:focus-visible,.dl button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.dl .dl-gap{display:inline-block;width:9em;max-width:calc(100% - 8px);min-height:36px!important;margin:2px 4px;vertical-align:middle}.dl-sent{line-height:2.2}
-.dl-warn{padding:10px 12px;border-radius:var(--r-sm,8px);background:var(--hl-soft,#fff7d6);color:var(--ink)}.dl-err{color:var(--bad)}.dl-opt{display:flex;gap:8px;align-items:center;min-height:44px}
+.dl-warn{padding:10px 12px;border-radius:var(--r-sm,8px);background:var(--hl-soft,#fff7d6);color:var(--ink)}.dl-err,.dl p.dl-err{color:var(--bad)}.dl-opt{display:flex;gap:8px;align-items:center;min-height:44px}
 @media (pointer:coarse){.dl-keys{display:none}}.dl-player{display:grid;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-lg,16px);background:var(--surface)}.dl-prow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.dl-pp{width:52px;height:52px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink,#fff);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.dl-ib{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2,var(--line));background:var(--surface);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.dl-ibt{position:absolute;font-size:12px;font-weight:800;line-height:1;top:50%;left:50%;transform:translate(-50%,-38%)}.dl-time{display:flex;justify-content:space-between;font-family:var(--mono,monospace);font-size:var(--fs-xs,.8125rem);color:var(--muted)}.dl-seg{display:inline-flex;border:1px solid var(--line-2,var(--line));border-radius:999px;overflow:hidden}.dl-sp{min-height:36px;min-width:52px;padding:0 10px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-sm,.9375rem);cursor:pointer}.dl-sp+.dl-sp{border-left:1px solid var(--line-2,var(--line))}.dl-sp[aria-pressed=true]{background:var(--accent);color:var(--accent-ink,#fff);font-weight:700}.dl-track{position:relative;display:flex;align-items:center;height:28px}.dl-track input[type=range]{position:relative;width:100%;margin:0;accent-color:var(--accent);background:transparent;z-index:1}.dl-band{position:absolute;top:50%;height:12px;transform:translateY(-50%);border-radius:6px;background:color-mix(in srgb,var(--accent) 28%,transparent);border:1px solid var(--accent)}.dl-loop{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:44px}.dl-lb{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2,var(--line));background:var(--surface);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}.dl-lb.on{border-color:var(--accent);background:var(--accent);color:var(--accent-ink,#fff)}.dl-lb svg{flex:none}.dl-lk{min-height:40px;padding:0 6px;border:0;background:transparent;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}.dl-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--surface-2,var(--bg));border:1px solid var(--line);font-family:var(--mono,monospace);font-size:var(--fs-sm,.9375rem)}.dl-chip.on{border-color:var(--accent);color:var(--accent)}.dl-keys{color:var(--muted);font-size:var(--fs-xs,.8125rem)}.dl-keys summary{cursor:pointer;width:max-content;min-height:28px;display:flex;align-items:center}.dl-keys ul{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px 14px}.dl-keys li{display:flex;align-items:center;gap:4px}.dl-keys li span{margin-left:6px}.dl-keys kbd{font-family:var(--mono,monospace);font-size:var(--fs-xs,.8125rem);padding:1px 6px;border:1px solid var(--line-2,var(--line));border-bottom-width:2px;border-radius:4px;background:var(--surface-2,var(--bg));color:var(--ink)}.dl-pp:focus-visible,.dl-ib:focus-visible,.dl-sp:focus-visible,.dl-lb:focus-visible,.dl-lk:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.dl-ib:hover,.dl-lb:hover{border-color:var(--accent)}.dl-prow{justify-content:space-between}.dl-main{display:flex;align-items:center;gap:10px}.dl-spw{display:flex;align-items:center;gap:8px}.dl-lbl{color:var(--muted);font-size:var(--fs-sm,.9375rem)}.dl-bar{display:grid;gap:2px}.dl-loop{border-top:1px solid var(--line);padding-top:10px}.dl-hint{color:var(--muted);font-size:var(--fs-sm,.9375rem)}.dl-lb span{white-space:nowrap}@media (max-width:640px){.dl-prow{justify-content:center}.dl-keys{display:none}}
 .dl-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.dl-sum div{border:1px solid var(--line);border-radius:var(--r-sm,8px);padding:8px 10px}.dl-sum b{display:block;font-size:var(--fs-lg,1.3125rem)}
 .dl *{min-width:0}.dl select{min-height:44px;max-width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line-2,var(--line));border-radius:var(--r-sm,8px);background:var(--surface);color:var(--ink)}.dl input[type=file]{max-width:100%;font:inherit}
@@ -259,8 +259,8 @@ export function mountAuthor(el, o) {
   const out = h("div", { class: "dl-form-out" }); const list = h("div", {});
   let pvEl = null, pvKey = null, pvOpener = null, pvOv = "";
   const say = (text, cls) => { S.msg = { text, cls }; drawOut(); };
-  file.addEventListener("change", async () => { const f = file.files[0]; if (!f) return; S.up = true; S.fname = f.name; say("Uploading audio…"); const bar = upBar(); audBtn.hidden = true; audBtn.after(bar.el); try { const r = await o.uploadAudio(f, (p) => bar.set(p)); S.audio = r.url; S.up = false; say("Audio uploaded."); } catch (e) { S.up = false; say("Audio upload failed: " + (e.message || e), "dl-err"); } bar.el.remove(); audBtn.hidden = false; file.value = ""; drawOut(); });
-  src.addEventListener("input", () => { S.words = compareScript(src.value, "").words.script; drawOut(); });
+  file.addEventListener("change", async () => { const f = file.files[0]; if (!f) return; S.up = true; S.fname = f.name; checked.checked = false; /* and for the earlier audio */ say("Uploading audio…"); const bar = upBar(); audBtn.hidden = true; audBtn.after(bar.el); try { const r = await o.uploadAudio(f, (p) => bar.set(p)); S.audio = r.url; S.up = false; say("Audio uploaded."); } catch (e) { S.up = false; say("Audio upload failed: " + (e.message || e), "dl-err"); } bar.el.remove(); audBtn.hidden = false; file.value = ""; drawOut(); });
+  src.addEventListener("input", () => { checked.checked = false; /* the tick was for the earlier script */ S.words = compareScript(src.value, "").words.script; drawOut(); });
   function drawOut() {
     audBtn.textContent = S.audio ? "Change audio" : "Choose audio file"; audBtn.disabled = S.up;
     audTxt.textContent = S.up ? "Uploading…" : S.audio ? (S.fname ? S.fname + " · Audio ready" : "Audio ready") : "No audio yet";
@@ -283,7 +283,7 @@ export function mountAuthor(el, o) {
     pvOpener = document.activeElement; pvOv = document.body.style.overflow;
     const box = h("textarea", { rows: 9, spellcheck: "false", autocomplete: "off", "aria-label": "Write what you hear (preview)" }); const res = h("div", { "aria-live": "polite" });
     const body = h("div", { class: "dl dl-pvbody", tabindex: "-1" }, h("p", { class: "dl-muted" }, "Nothing is saved."), S.audio ? audioPlayer(S.audio) : h("p", { class: "dl-muted" }, "No audio yet."), box,
-      h("div", { class: "dl-row dl-pvcta" }, btn("Check (preview)", () => { const r = compareScript(src.value, box.value); r.script = src.value; r.ai = { corrections: r.corrections, vocabulary_upgrades: [] }; if (o.renderResult) o.renderResult(res, r); else res.textContent = r.pct + "%"; }, "btn pri")), res);
+      h("div", { class: "dl-row dl-pvcta" }, btn("Try an answer", () => { const r = compareScript(src.value, box.value); r.script = src.value; r.ai = { corrections: r.corrections, vocabulary_upgrades: [] }; if (o.renderResult) o.renderResult(res, r); else res.textContent = r.pct + "%"; }, "btn pri")), res);
     const xb = btn("✕", closePv, "btn sm iconbtn dl-pvx", { "aria-label": "Close preview" });
     const modal = h("div", { class: "modal dl-pv", role: "dialog", "aria-modal": "true", "aria-labelledby": "dlPvT" }, h("div", { class: "mbox dl-pvbox" }, h("div", { class: "dl-pvhead" }, h("h3", { id: "dlPvT" }, "Student preview — " + (title.value.trim() || "Untitled")), xb), body));
     modal.addEventListener("click", (e) => { if (e.target === modal) closePv(); });
@@ -304,14 +304,14 @@ export function mountAuthor(el, o) {
       say("Saved v " + r.n + (r.audited ? " (checked against the audio: can be homework)." : " (not checked against the audio: practice only).") + " Next: Approve below.", "dl-ok"); loadList(); }
     catch (e) { say("Not saved: " + (e.message || e), "dl-err"); }
   }
-  const adm = (body, q, ok) => o.ask({ title: q, ok, onOk: async () => { try { await o.adminApi("admin/dictation", body); o.toast && o.toast("Done."); loadList(); } catch (e) { say(String(e.message || e), "dl-err"); } } });
+  const adm = (body, q, ok) => o.ask({ title: q, ok, onOk: async () => { try { await o.adminApi("admin/dictation", body); o.toast && o.toast("Done."); loadList(); } catch (e) { const m = String(e.message || e); say(m, "dl-err"); o.toast && o.toast(m, true); /* the line above can be off screen on a phone */ } } });
   /* Delete (admin, soft): dry run -> confirm (hold 2 s via window.uiAsk when reachable, else o.ask with danger, else confirm) -> delete */
   async function delLesson(L, bt) {
     if (bt) bt.disabled = true;
     try {
       const dry = await o.adminApi("admin/dictation", { op: "delete", lid: L.lid, dry: true });
       const live = Number(dry && dry.liveHw) || 0;
-      const text = "Delete “" + L.title + "”? It disappears from Lessons" + (dry && dry.published ? ", and is removed from the Library" : "") + ". Students' submitted work is kept." + (live > 0 ? " Warning: " + live + " homework still open uses it — students will not be able to open it." : "");
+      const text = "Delete “" + L.title + "”? It disappears from Lessons" + (dry && dry.published ? ", and is removed from the Library" : "") + ". Students' submitted work is kept." + (dry && dry.live && dry.live.length && o.useText ? " " + o.useText(dry.live) : live > 0 ? " Warning: " + live + " homework still open uses it — students will not be able to open it." : "");
       const go = async () => { try { await o.adminApi("admin/dictation", { op: "delete", lid: L.lid }); if (S.lid === L.lid) newLesson(); else closePv(); say("Deleted.", "dl-ok"); o.toast && o.toast("Deleted."); loadList(); } catch (e) { say(String(e.message || e), "dl-err"); if (bt) bt.disabled = false; } };
       const cfg = { title: "Delete lesson", text, ok: "Delete", danger: true, hold: 2000, onOk: go, onCancel: () => { if (bt) bt.disabled = false; } };
       if (typeof window.uiAsk === "function") window.uiAsk(cfg);
@@ -319,13 +319,25 @@ export function mountAuthor(el, o) {
       else if (window.confirm(text)) go(); else if (bt) bt.disabled = false;
     } catch (e) { say(String(e.message || e), "dl-err"); if (bt) bt.disabled = false; }
   }
+  /* Remove from Library: dry run first; open homework using it is named and needs a 2 s hold */
+  async function removeLesson(L, bt) {
+    if (bt) bt.disabled = true;
+    const back = () => { if (bt) bt.disabled = false; };
+    try {
+      const dry = await o.adminApi("admin/dictation", { op: "unpublish", lid: L.lid, dry: true });
+      const live = (dry && dry.live) || [];
+      const go = async () => { try { await o.adminApi("admin/dictation", { op: "unpublish", lid: L.lid }); o.toast && o.toast("Removed from the Library."); loadList(); } catch (e) { say(String(e.message || e), "dl-err"); back(); } };
+      o.ask({ title: "Remove “" + L.title + "” from the Library?", text: (live.length && o.useText ? o.useText(live) + " " : "") + "Submitted results are kept.", ok: "Remove from Library", danger: true, hold: live.length ? 2000 : undefined, onOk: go, onCancel: back });
+    } catch (e) { say(String(e.message || e), "dl-err"); back(); }
+  }
   const when = (ts) => { const d = ts ? new Date(ts) : null; return d && !isNaN(d) ? d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : ""; };
   function drawList() {
     if (!S.lessons.length) { list.replaceChildren(h("p", { class: "dl-muted" }, "No lessons yet.")); return; }
     const pill = (t, cls, tip) => h("span", { class: "dl-pill" + (cls ? " " + cls : ""), title: tip || null }, t);
     list.replaceChildren(h("div", { class: "dl-cards" }, ...S.lessons.map((L) => { const aud = ["GATE_PASS", "GATE_PASS_WITH_EXCLUSIONS", "SCRIPT_CHECKED"].includes(L.gate); const fresh = L.approved === L.cur; const mine = S.lid === L.lid;
         const meta = ["v " + L.cur, L.approved ? "Approved v" + L.approved + " (" + L.approvedMode + ")" : "Not approved", L.published ? "In Library v" + L.published : "", when(L.ts)].filter(Boolean).join(" · ");
-        const pub = (cls) => btn("Publish", () => { const sl = o.getSlot ? o.getSlot() : null; if (!sl) return say("Pick a free Listening slot (book, test, part) or an Extra practice category at the top of Create first.", "dl-err"); adm({ op: "publish", lid: L.lid, bookId: sl.book, testId: sl.test, part: sl.part, cat: sl.cat || "" }, "Publish approved version " + L.approved + " of “" + L.title + "” to " + sl.label + "?", "Publish"); }, cls);
+        const slot = o.getSlot ? o.getSlot() : null; const why = !slot ? "Pick a slot or category at the top of Create first." : slot.ex && slot.ex !== "c_dl-" + L.lid ? "That part already has an exercise." : "";
+        const pub = (cls) => btn("Add to Library" + (slot ? " · " + slot.label : ""), () => { const sl = o.getSlot ? o.getSlot() : null; if (!sl) return say("Pick a free Listening slot (book, test, part) or an Extra practice category at the top of Create first.", "dl-err"); adm({ op: "publish", lid: L.lid, bookId: sl.book, testId: sl.test, part: sl.part, cat: sl.cat || "" }, "Add approved version " + L.approved + " of “" + L.title + "” to the Library at " + sl.label + "?", "Add to Library"); }, cls, why ? { disabled: true } : {});
         const canPub = L.approved && L.published !== L.approved; /* primary only when not yet in the Library at this version */
         const primary = !fresh ? btn("Approve for practice", () => adm({ op: "approve", lid: L.lid, n: L.cur, mode: "practice" }, "Approve version " + L.cur + " of “" + L.title + "” for practice?", "Approve"), "btn sm pri") : canPub ? pub("btn sm pri") : null;
         const pubOld = L.approved && !(fresh && canPub) ? pub("btn sm") : null;
@@ -334,8 +346,10 @@ export function mountAuthor(el, o) {
         return h("div", { class: "dl-card" + (mine ? " editing" : "") }, h("b", { title: "#" + String(L.lid).slice(0, 4) }, L.title), h("p", { class: "dl-meta" }, meta),
           h("div", { class: "dl-pills" }, aud ? pill("Checked against audio", "on") : pill("Practice only", "", "Homework needs the script checked against the audio."), mine ? pill("Editing", "acc") : null),
           h("div", { class: "dl-row" }, primary, hw, prac, pubOld, btn("Edit", () => edit(L.lid), "btn sm"),
-            L.published ? btn("Unpublish", () => adm({ op: "unpublish", lid: L.lid }, "Remove “" + L.title + "” from the Library? Submitted results are kept.", "Unpublish"), "btn sm dl-unpub") : null, btn("Delete", (e) => delLesson(L, e.currentTarget), "btn sm dl-del", { "aria-label": "Delete " + L.title }))); })));
+            L.published ? btn("Remove from Library", (e) => removeLesson(L, e.currentTarget), "btn sm dl-unpub") : null, btn("Delete", (e) => delLesson(L, e.currentTarget), "btn sm dl-del", { "aria-label": "Delete " + L.title })),
+          why && (canPub || pubOld) ? h("p", { class: "dl-muted" }, why) : null); })));
   }
+  window.MD_DLSLOT = () => { if (S.loaded) drawList(); };
   async function loadList() {
     try { const r = await o.staffApi("dictation/staff", { op: "list" }); S.lessons = (r.lessons || []).sort((x, y) => (y.ts || 0) - (x.ts || 0)); } catch (e) { list.replaceChildren(h("p", { class: "dl-err", text: "Could not load the lessons: " + (e.message || e) })); return; }
     S.loaded = true; S.shownLid = S.lid; drawList();
@@ -350,7 +364,7 @@ export function mountAuthor(el, o) {
     h("ol", {},
       h("li", {}, "Pick a slot at the top of Create."),
       h("li", {}, "Add title, script and audio; tick the two boxes."),
-      h("li", {}, "Preview, Save, then Approve and Publish in Lessons.")),
+      h("li", {}, "Preview, Save, then Approve and Add to Library in Lessons.")),
     h("div", { class: "dl-row" }, btn("Fill in a sample", () => { title.value = "Sample: joining a club"; src.value = SAMPLE; attest.checked = true; S.words = compareScript(SAMPLE, "").words.script; say("Sample filled in (no audio: preview only)."); }, "btn sm")));
   root.append(h("section", { class: "dl-sec" }, h("h3", {}, "Dictation lesson"),
       h("div", { class: "dl-form" }, guide, editBar, title, src, h("div", { class: "dl-aud dl-meta2" }, audBtn, file, audTxt, wc),
