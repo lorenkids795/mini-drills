@@ -52,6 +52,7 @@
   --done:#3fbf7f; --done-ink:#08210f; --more:#f5a04a; --more-ink:#1b1200; --gold-a:#33291a; --gold-b:#5c4713; --gold-e:#d4a72c; --silv-a:#232a38; --silv-b:#333b4c; --silv-e:#aab3c2; --brz-a:#30221b; --brz-b:#45301f; --brz-e:#c98a55; color-scheme:dark}
 
 *{box-sizing:border-box}
+small{font-size:max(var(--fs-xs),.83em)} /* the browser default (.83em) falls under 13px inside 15px text */
 body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:var(--fs-body);line-height:var(--lh-read);padding-inline:var(--sp-4);padding-block:0}
 .app{max-width:1600px;margin:0 auto;padding-block:20px 56px}
 h1,h2,h3,h4{margin:0;text-wrap:balance;line-height:var(--lh-tight)}
@@ -278,7 +279,7 @@ body.lg .shell{margin-top:0}
 /* Learning Materials lesson (.lu) */
 .lu .lubody{display:flex;flex-direction:column;gap:10px}
 .lusteps{display:flex;gap:6px;flex-wrap:wrap;margin:var(--sp-3) 0 var(--sp-4);padding-bottom:10px;border-bottom:1px solid var(--line)}
-.lustep{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:var(--r-pill);padding:6px var(--sp-3);min-height:38px;font-weight:600;cursor:pointer}
+.lustep{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:var(--r-pill);padding:6px var(--sp-3);min-height:44px;font-weight:600;cursor:pointer}
 .lustep.on{background:var(--nav);color:var(--nav-ink);border-color:var(--nav)}
 .lustep:disabled{opacity:var(--dis-op);cursor:not-allowed}
 .luh{margin:14px 0 2px;font-size:var(--fs-md)}
@@ -771,7 +772,7 @@ body.locked #who,body.locked .crumbs{visibility:hidden}
 .rs .sq.sk-reading{background:#0b7a55}
 .rs .sq.sk-writing{background:#7c4dcc}
 .rs .sq.sk-speaking{background:#b1500d}
-.hmx th small{display:block;font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted)}
+.hmx th small{display:block;font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);white-space:normal}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:14px}
 .ccard{position:relative;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--surface)}
 .cmain{display:block;width:100%;border:0;background:none;padding:0;text-align:left}
@@ -1203,7 +1204,7 @@ mark.rmhl.y{background:var(--mk-y)}mark.rmhl.g{background:var(--mk-g)}mark.rmhl.
 .chfig{margin:6px 0 14px;max-width:620px}.chfig figcaption{font-weight:700;font-size:1.08rem;line-height:1.35;text-align:center;margin:0 0 2px;color:var(--ink)}.chfig .chu{text-align:center}.chu{font-size:var(--fs-sm);color:var(--muted);margin:0 0 var(--sp-1)}
 .chsvg{width:100%;height:auto;display:block;overflow:visible}
 .chgrid{stroke:var(--line);stroke-width:1}.chzero{stroke:var(--line-strong);stroke-width:1.6}.chaxis{stroke:var(--line-strong);stroke-width:1.2}
-.chtk{fill:var(--muted);font-size:14px;font-family:var(--font)}@media (max-width:640px){.chtk{font-size:19px}}
+.chtk{fill:var(--muted);font-size:14px;font-family:var(--font)}@media (max-width:640px){.chtk{font-size:23px}.chx{transform:translateY(8px)}} /* 23 units = 13px when the chart is 280px wide; x labels lower so they clear the y labels */
 .chs0{stroke:var(--ch0);fill:var(--ch0)}.chs1{stroke:var(--ch1);fill:var(--ch1)}.chs2{stroke:var(--ch2);fill:var(--ch2)}.chs3{stroke:var(--ch3);fill:var(--ch3)}
 .chlg{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;padding:0;margin:var(--sp-2) 0 0}.chlg li{display:flex;align-items:center;gap:6px;font-size:var(--fs-body);min-width:0;overflow-wrap:anywhere}
 .chsw{width:36px;height:12px;flex:none}
@@ -1723,7 +1724,7 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .adform{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-4) 18px;margin:0 0 18px}.adform h3{margin:0 0 var(--sp-3);font-size:var(--fs-md)}
 .adform-g{display:grid;grid-template-columns:minmax(150px,1fr) minmax(200px,1.3fr) minmax(240px,1.3fr) auto;gap:var(--sp-3);align-items:end}.adform-g .field{margin:0;min-width:0}.adform-g input{width:100%}
 .adform-t{grid-template-columns:minmax(130px,1fr) minmax(180px,1.3fr) minmax(100px,.7fr) minmax(220px,1.3fr) auto;margin:10px 0 0}
-.adpwf>label{display:block}.adpw{display:flex;gap:var(--sp-2);margin-top:var(--sp-1)}.adpw input{flex:1 1 auto;min-width:0}.adpw .btn{flex:none}
+.adpwf>label{display:block}.adpw{display:flex;gap:var(--sp-2);margin-top:var(--sp-1)}.adpw input{flex:1 1 auto;min-width:0}.adpw .btn{flex:none}@media (max-width:640px){.adpw{flex-wrap:wrap}.adpw input{flex:1 1 220px}}
 .adform-n{margin:10px 0 0;font-size:var(--fs-sm);color:var(--muted)}
 .adsec{margin-top:22px;display:flex;flex-direction:column;gap:var(--sp-1)}
 @media (max-width:900px){.adform-g,.adform-t{grid-template-columns:1fr 1fr}.adform-go{grid-column:1/-1;justify-self:start}}
@@ -4466,7 +4467,7 @@ function chLineHTML(c){
   for(var g=lo,n=0;g<=hi+st/1e6&&n<40;g+=st,n++){var gy=sy(g);
     h+='<line class="chgrid'+(Math.abs(g)<st/1e6&&lo<0?' chzero':'')+'" x1="'+L+'" y1="'+gy.toFixed(1)+'" x2="'+(W-R)+'" y2="'+gy.toFixed(1)+'"/><text class="chtk" x="'+(L-8)+'" y="'+gy.toFixed(1)+'" text-anchor="end" dominant-baseline="middle">'+esc(chNum(g))+'</text>'}
   var ev=Math.max(1,Math.ceil(xs.length/10));
-  xs.forEach(function(x,i){if(i%ev&&i!==xs.length-1)return;h+='<text class="chtk" x="'+sx(x).toFixed(1)+'" y="'+(H-B+20)+'" text-anchor="middle">'+esc(chNum(x))+'</text>'});
+  xs.forEach(function(x,i){if(i%ev&&i!==xs.length-1)return;h+='<text class="chtk chx" x="'+sx(x).toFixed(1)+'" y="'+(H-B+20)+'" text-anchor="middle">'+esc(chNum(x))+'</text>'});
   h+='<line class="chaxis" x1="'+L+'" y1="'+(T+ih)+'" x2="'+(W-R)+'" y2="'+(T+ih)+'"/><line class="chaxis" x1="'+L+'" y1="'+T+'" x2="'+L+'" y2="'+(T+ih)+'"/>';
   S.forEach(function(s,k){
     var P=s.points.slice().sort(function(a,b){return a.x-b.x}),segs=[],cur=[];
