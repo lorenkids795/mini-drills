@@ -10,7 +10,7 @@ Căn cứ: ux "tiến độ nhiều bước", "lỗi cạnh ô", "sticky không 
 5. Popup Preview bị `.mbox{width:min(640px,100%);padding:18px}` (dòng 744) đè `.cpPvBox` (550): 1280 chỉ 640px, 390 không kín màn.
 Thêm: Reading có 2 nút đặc cùng lúc (Generate again + Approve Medium), `select` không style.
 
-## 1. Component chung (đã chốt với ui-designer-staff; Admin dùng y hệt, dev chỉ viết một bản CSS)
+## 1. Component chung (**ĐÃ CHỐT, không đổi tên class nữa**; Admin dùng y hệt, dev chỉ viết một bản CSS)
 | Component | Markup | CSS chính |
 |---|---|---|
 | Đầu trang, mục | `.pagehd > h1` + `.meta`/nút phải; tiêu đề mục ngoài thẻ: `.sechead > h2` + tối đa 1 `.btn.pri` | đã có |
@@ -24,7 +24,7 @@ Thêm: Reading có 2 nút đặc cùng lúc (Generate again + Approve Medium), `
 | Ô file/audio | `.filebox(.has)` bọc `recorderHTML` | viền 1px dashed `--line-2`, `--r-md`, padding `--sp-4`; `.has` liền; `.rec` bên trong bỏ viền, margin 0 |
 | Danh sách, bảng | `ul.rowlist > li > div(tên, .pill, .meta), div.acts` (menu ⋮ = `.admenu` sẵn có); bảng thành thẻ ở 390 = `.tcards` (đã có) | `li{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);padding:var(--sp-3) 0;border-top:1px solid var(--line)}` `.acts{margin-left:auto}` |
 | Trạng thái | `stateHTML`, `skHTML`, `.okmsg`, `.cpwarn`, `.cperr`, `.pill` | đã có |
-| Thanh hành động | `div.dockbar > p.saved, button…` | `position:sticky;bottom:0;z-index:4;display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3);align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md) var(--r-md) 0 0;padding:var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom))`; `p{margin:0 auto 0 0}`; `.btn{min-height:44px}`; `.btn.pri:disabled` vẽ như nút viền thường; ≤640 `.dockbar p{flex:1 1 100%}` `.btn{flex:1 1 calc(50% - var(--sp-3))}` `.btn.pri{flex-basis:100%}` (thay `flex:1 1 100%` cho mọi nút: 3 nút xếp dọc chiếm 1/4 màn); `:has(textarea:focus,input[type=text]:focus) .dockbar{position:static}` |
+| Thanh hành động | `div.dockbar > p.saved, button…` | `position:sticky;bottom:0;z-index:4;display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3);align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md) var(--r-md) 0 0;padding:var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom))`; `p{margin:0 auto 0 0}`; `.btn{min-height:44px}`; `.btn.pri:disabled` vẽ như nút viền thường; ≤640 đúng **một dòng chữ + một hàng nút**: `p{flex:1 1 100%;margin:0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}` `.btn{flex:1 1 0;min-width:0}` `.btn.pri{flex-grow:1.4}` (thay `flex:1 1 100%` của C0); `:has(textarea:focus,input[type=text]:focus) .dockbar{position:static}` |
 
 ## 2. Khung Create (mọi loại)
 ```
@@ -36,14 +36,14 @@ h1 Create
 ┌④ Nội dung: Transcript / Script / Passage / Task JSON + nút tạo/kiểm
    kết quả: #cpRes (lỗi) · #rdRvBox (Reading)
 ═ dockbar: "Pick a slot" / "Ready to add → Cam 14 · Test 1 · Part 2"     [Preview] [Add to Part 2]
-390: mọi thẻ 1 cột; ô loại 2×2; test chips lưới 4 cột đều; slot 2×2; dock: hai nút phụ cạnh nhau, nút chính rộng 100%.
+390: mọi thẻ 1 cột; ô loại 2×2; test chips lưới 4 cột đều; slot 2×2; dock: một dòng chữ (cắt `…`) + một hàng `Preview` · `Add`.
 ```
-- Ô loại: `renderCpPrompt` vẽ 4 ô vào `#cpSkills`, giữ `data-act="cp-skill" data-v` (Listening/Dictation thêm `data-lt="l5|dl"`, handler gọi thêm `cpLType`); bỏ `.seg` trong `#cpTypeBox`. Dictation chỉ khi `ltypeOK()`. Phụ đề: `5 stages` · `Write what you hear` · `4 steps, 3 levels` · `Writing (JSON)`. Chuyển `#cpSkills` ra thẻ ① riêng.
+- Ô loại: `renderCpPrompt` vẽ 4 ô vào `#cpSkills`, giữ `data-act="cp-skill" data-v` (Listening/Dictation thêm `data-lt="l5|dl"`, handler gọi thêm `cpLType`); bỏ `.seg` trong `#cpTypeBox`. Dictation chỉ khi `ltypeOK()`. Phụ đề: `5 stages` · `Write what you hear` · `4 steps, 3 levels` · `Task 1 or Task 2 question`. Chuyển `#cpSkills` ra thẻ ① riêng.
 - Thẻ ②: `.cpslot`, `.alstep` → `.xcard` (bỏ viền accent). `.cptests{display:grid;grid-template-columns:repeat(4,1fr)}`. `.cpsb`: tên 2 dòng (`-webkit-line-clamp:2`, bỏ `nowrap`), `Taken`/`Empty` là chữ; `.on` viền 2px `--accent`, nền `color-mix(var(--accent) var(--tn-1),var(--surface))` (bỏ nền vàng, áp cho `.cptp.on`). `.cpsl` 4 cột, ≤640 2 cột.
 - **Thứ tự CSS**: sửa tại chỗ luật cũ (`#v-create` có `max-width:1120px` → `760px`; `.cptp.on`, `.cpsb*`, `.cpsl`); luật mới đặt **phía trên** sẽ bị luật cũ đè (đã gặp khi dựng thử).
 - Ô loại đánh dấu màu bằng `data-sk="l|r|w"`, **không** dùng class một chữ (`.w` đã có trong app, làm vỡ ô Writing). Dấu `✓` đặt `position:absolute` góc trên phải (đặt sau tên thì rớt dòng ở 390).
 - Nhãn `Transcript`/`Script` cạnh nút Transcribe cùng cỡ nhãn field: `.fhd .lbl{font-size:var(--fs-sm);margin:0}`.
-- Dock: chuyển `#cpAddTop` xuống cuối `#v-create`, class `dockbar`; `renderAddTop` vẽ `cpAddBarHTML` vào đó (giữ tên hàm, `#cpAddBar`, `data-act="add-ex"`, `cp-pv-open`). Chữ trạng thái = `o.label`. `cpResHTML` chỉ còn lỗi/cảnh báo, **không** vẽ thanh Add thứ hai. Chưa có bài: chỉ hiện chữ trạng thái (bỏ nút Preview mờ).
+- Dock: chuyển `#cpAddTop` xuống cuối `#v-create`, class `dockbar`; `renderAddTop` vẽ `cpAddBarHTML` vào đó (giữ tên hàm, `#cpAddBar`, `data-act="add-ex"`, `cp-pv-open`). Chữ trạng thái = `o.label`. `cpResHTML` chỉ còn lỗi/cảnh báo, **không** vẽ thanh Add thứ hai. **Chưa có bài: dock chỉ có dòng chữ, không vẽ nút nào** (không nút mờ, cả `Preview` lẫn `Add`).
 - Sau khi thêm: dock đổi thành `.okmsg` + `Make another` + `Assign it` (pri), như cũ.
 - **Một nút đặc**: chưa tạo bài → nút Generate/Check là `.pri`; đã có bài → Generate thành `.btn` ("Generate again"), dock Add là `.pri`; Reading chờ duyệt → `Approve Medium` là `.pri`, Add disabled.
 - Popup Preview: `.mbox.cpPvBox{width:min(1100px,94vw);max-height:min(88vh,900px);padding:0}`; ≤640 `.mbox.cpPvBox{width:100vw;height:100dvh;max-height:none;border:0;border-radius:0}`. Footer = trạng thái + Add.
@@ -68,8 +68,8 @@ h1 Create
 | Bài đã có | ở Library | lưới thẻ chen giữa | `Saved dictations (n)` cuối trang, dưới dock | giữ đủ sửa/gỡ/xóa |
 
 ### Dock và chuỗi một nút
-- Dock: `Save draft` (= `save` cũ; đang sửa: `Save new version`) · `Preview` · `Add to Part N` (pri; chưa chọn ô: `Add` disabled + `→ Select a slot`, như 5-stage). Đang sửa bài đã ở ô: ô do chính bài đó giữ tính là trống, nhãn `Update Part N`. Bật khi đủ: ô, tên, audio đã tải lên và phát được, script ≥ 5 từ, tick `I may use…`, không còn lỗi kiểm. Chưa đủ: dòng trạng thái nói thứ đầu tiên còn thiếu.
-- Trước khi bấm, dòng trạng thái nói rõ chế độ: `→ Cam 14 · Test 1 · Part 2 · homework` hoặc `· practice only` (nhãn ô tick đã nói `needed for homework`, không lặp ở dock). Không tự tick.
+- Dock: `Save draft` (= `save` cũ; đang sửa: `Save new version`) · `Preview` · `Add to Part N` (pri). **≤640: dock chỉ `Preview` + `Add`; `Save draft` nằm cuối thẻ ④** (`.btn` rộng 100%, cùng handler, ẩn ở >640). "Có bài" = đã có audio và script ≥ 5 từ; trước đó dock chỉ có dòng chữ. Có bài nhưng chưa chọn ô: `Add` disabled + `Pick a slot`, như 5-stage. Đang sửa bài đã ở ô: ô do chính bài đó giữ tính là trống, nhãn `Update Part N`. Bật khi đủ: ô, tên, audio đã tải lên và phát được, script ≥ 5 từ, tick `I may use…`, không còn lỗi kiểm. Chưa đủ: dòng trạng thái nói thứ đầu tiên còn thiếu.
+- Trước khi bấm, dòng trạng thái nói rõ chế độ, đặt chế độ **trước** để không bị cắt: `Homework → Cam 14 · Test 1 · Part 2` hoặc `Practice only → …` (nhãn ô tick đã nói `needed for homework`, không lặp ở dock). Không tự tick.
 - **Bấm là chạy, không hộp giữ**: `save` → `approve(n, mode)` → `publish` (route cũ, không đổi server). `homework` chỉ khi đã tick checked và `save` trả `audited`. Tiến trình `aria-live`: `Saving 1/3` · `Approving 2/3` · `Adding 3/3`, mọi nút dock disabled. Gỡ, xóa vẫn là nút giữ.
 - Kiểm trước khi chạy: bài đang sửa thuộc homework còn hạn mà bản mới là practice → `unpublish dry:true`, có `live[]` thì báo lỗi ngay (tránh 409 `in_use` ở bước cuối).
 - Hỏng giữa chừng: giữ mọi ô; `.cperr`: `Step 2 of 3 (approve) failed: <msg>. The lesson is saved as a draft.`; nút chính thành `Try again`, làm tiếp từ bước hỏng. Nhớ `{lid,n,step,sig}` (sig = title, script, audio, checked); chỉ `save` lại khi sig đổi (save không lặp an toàn). Hủy hộp mật khẩu admin = dừng, `Try again` làm tiếp. `approve` 409 = có bản mới hơn: bảo mở lại bài.
@@ -150,7 +150,7 @@ Your text (đã đánh dấu đúng/sai; luôn có, kể cả điểm thấp)
 | C1 | mục 1 (CSS), khung mục 2, popup | 4 ô loại; chỉ 1 thanh Add, nằm đáy; popup 1280 rộng ≥1100px, 390 kín màn; 4 test cùng một hàng; không cuộn ngang |
 | C2 | thẻ ④ của 3 loại, review Reading | mỗi trạng thái đúng 1 nút đặc (đếm `.pri:not(:disabled)` ≤1); mọi ô có nhãn; không còn viền accent ở thẻ |
 | C3 | Dictation mục 3 | thứ tự thẻ ③④ + dock trùng 5-stage; chụp 2 loại đặt cạnh nhau; một nút thêm (không hộp giữ) → `Assign it`, practice only thì không có; giả lỗi từng bước rồi `Try again` không tạo bài trùng; sửa/xóa/gỡ còn đủ; đổi audio bỏ tick |
-| C4 | mục 4 | thanh tua 390 rộng ≥250px; nút player ≥44px; không còn `✗ 25 ✗`; `AMBER:` chọn sai đọc được ở tối; giải thích chữ thường màu `--ink` |
+| C4 | mục 4 | thanh tua 390 rộng ≥250px; nút player ≥44px; không còn `✗ 25 ✗`; `AMBER:` chọn sai đọc được ở tối; giải thích chữ thường màu `--ink`; chữ trong ô đúng/sai và nhãn `AMBER:` bị chọn sai tương phản ≥ 4.5:1 cả sáng lẫn tối (`--bad` trên `--bad-bg`: 4.96 sáng, 6.50 tối; hiện tại tối chỉ 1.14) |
 Test phải rà: `redesign-6b` (`cpRes`, `cpAddTop`, `cp-skill`), `assign-flow`, `data-cleanup` (`cpAddBarHTML`, `cpPvFt`), `reading-gen`, `reading-review`, `reading-workspace` (`.abar`), `ui-student` (player dính, `?v`), `dictation-decisions` (dò chữ `ui.js`), `font-size`. `assign-flow` đang khóa chuỗi `Add to Library` (hàng bài), `Try an answer`, `hold: live.length ? 2000`, `checked.checked = false; /*` (2 lần): giữ hoặc sửa test cùng lúc; cuối đợt `--all`. Chụp: `node tests/shots.js --extra scratchpad/cr/parts.js` với `PART=l|r|d|s` chạy song song (~30 giây); Dictation demo phải tự `mountAuthor` với API giả như script đó.
 
 ## 6. Đã chốt (lead)

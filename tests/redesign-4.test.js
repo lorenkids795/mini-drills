@@ -144,7 +144,7 @@ const foot = (h) => (h.match(/data-act="(save-grade|mk-next)"[^>]*>[^<]*/g) || [
     assert.ok(/id="hwaRepTxt" class="hwa-txt" rows="7"/.test(draw()));
   });
   await t('small things: last chart label, "Taken" slot, "Pick a slot", Admin phone layout', () => {
-    assert.ok(html.includes("text-anchor=\"'+(j===wks.length-1?'end':'middle')+'\">'") && html.includes("(id?' · Taken':'')") && !html.includes('Pick a free slot'));
+    assert.ok(html.includes("text-anchor=\"'+(j===wks.length-1?'end':'middle')+'\">'") && html.includes("(id?' · Taken':' · Empty')") && !html.includes('Pick a free slot'));
     assert.ok(html.includes('.adt.people td[data-l]::before{content:none}'));
     const B = boot({ hooks: HOOKS }); B.T.showTab('admin'); assert.ok(/<h1>Admin<\/h1>/.test(B.el('v-admin').innerHTML) && /aria-pressed="true">Users</.test(B.el('v-admin').innerHTML));
   });
