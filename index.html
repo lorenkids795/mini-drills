@@ -1694,6 +1694,9 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 #v-login[data-wait] .login{width:auto}
 #v-login[data-wait] .login::before{content:'Loading…';color:var(--muted);font-size:var(--fs-md)}
 .adm .msg{min-height:1.4em;font-size:var(--fs-body);color:var(--bad);font-weight:500;margin:var(--sp-2) 0 0}
+.adm>.msg{margin:0}.adm>.msg:empty{min-height:0}.adm>.msg:not(:empty){margin:var(--sp-2) 0}
+.adm .mbox .adfr{padding-block:var(--sp-2)}.adm .mbox .adfr .field{flex:1 1 100%;min-width:0}.adm .mbox .adfr .field input,.adm .mbox .adfr .field select{width:100%;box-sizing:border-box}
+#adModal .mbox{width:min(520px,100%)}#adModal h3{font-size:var(--fs-lg);margin:0 0 var(--sp-3)}
 .adm-demo{background:var(--hl-soft);border:1px solid var(--line);border-radius:var(--r-sm);padding:.5rem .8rem;font-size:var(--fs-sm);margin:0 0 6px}
 .pill.acc{border-color:var(--accent);color:var(--accent)}
 .pill.bad{border-color:var(--bad);color:var(--bad)}
@@ -1725,7 +1728,7 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 /* Admin › Users / Teachers: toolbar, balanced table, ⋯ menu, form card (namespaced .adt / .adtool / .adform / .admenu) */
 .adtool{display:flex;flex-wrap:wrap;align-items:end;gap:var(--sp-3);margin:0 0 14px}.adtool .field{margin:0}.adtool .adq{flex:1 1 260px;max-width:420px}.adtool select{min-width:150px}
 .adcount{margin-left:auto;padding-bottom:10px;font-size:var(--fs-body);color:var(--muted);white-space:nowrap}
-@media (min-width:641px){.adpg{display:none}.adt.people .adtbl{table-layout:fixed}.adt.people .adtbl th.c-nm{width:30%}.adt.people .adtbl th.c-sm{width:130px}.adt.people .adtbl th.c-ac{width:64px}.adt.people td.c-sm{white-space:normal}}
+@media (min-width:641px){.adpg{display:none}.adt.people .adtbl{table-layout:fixed}.adt.people .adtbl th.c-nm{width:30%}.adt.people .adtbl th.c-sm{width:130px}.adt.people .adtbl th.c-ac{width:112px}.adt.people td.c-sm{white-space:normal}}
 @media (max-width:640px){.adt.people td[data-l]::before{content:none}.adt.people tr{display:flex;flex-wrap:wrap;align-items:center;column-gap:var(--sp-2)}.adt.people td.c-nm,.adt.people td.c-em{flex:1 1 100%}
   .adgrp[aria-labelledby="adG_admin"] td[data-l="Class"],.adgrp[aria-labelledby="adG_teacher"] td[data-l="Class"],.adgrp[aria-labelledby="adG_assistant"] td[data-l="Class"]{display:none}}
 .adtbl{width:100%;border-collapse:collapse}.adtbl th{text-align:left;font-size:var(--fs-xs);color:var(--muted);font-weight:700;padding:10px var(--sp-3);border-bottom:1px solid var(--line)}
@@ -6307,8 +6310,8 @@ var RSTQ='';
 function plainTx(s){s=String(s==null?'':s).toLowerCase();return (s.normalize?s.normalize('NFD').replace(/[\u0300-\u036f]/g,''):s).replace(/\u0111/g,'d')} /* "nghia" finds "Nghĩa" */
 function rstListHTML(){
   var A=rosterStudents(),q=plainTx(RSTQ).trim(),R=q?A.filter(function(r){return plainTx(r.name+' '+r.email+' '+(r.cls?r.cls+' '+classTitle(r.cls):'')).indexOf(q)>=0}):A;
-  return '<p class="saved" style="margin:0 0 8px" role="status">'+(q?R.length+' of ':'')+plural(A.length,'student')+'</p>'+(R.length?'<div class="scroll"><table class="rstbl"><thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Class</th></tr></thead><tbody>'+R.map(function(r){
-    return '<tr><td>'+esc(r.name)+(r.demo?' <small style="display:inline;color:var(--muted)">(demo)</small>':'')+'</td><td class="mono" style="font-size:var(--fs-sm)">'+esc(r.email)+'</td><td>'+(r.cls?esc(classTitle(r.cls)):'—')+'</td></tr>';
+  return '<p class="saved" style="margin:0 0 8px" role="status">'+(q?R.length+' of ':'')+plural(A.length,'student')+'</p>'+(R.length?'<div class="scroll tcards"><table class="rstbl"><thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Class</th></tr></thead><tbody>'+R.map(function(r){
+    return '<tr><td>'+esc(r.name)+(r.demo?' <small style="display:inline;color:var(--muted)">(demo)</small>':'')+'</td><td class="mono" data-l="Email" style="font-size:var(--fs-sm);overflow-wrap:anywhere">'+esc(r.email)+'</td><td data-l="Class">'+(r.cls?esc(classTitle(r.cls)):'—')+'</td></tr>';
   }).join('')+'</tbody></table></div>':'<p class="saved">'+(q?'No one matches.':'No students yet.')+'</p>');
 }
 function rstDraw(){var l=$('#rstList');if(l)l.innerHTML=rstListHTML()}
@@ -10565,7 +10568,7 @@ function adUnlock(btn){
     function(e){adBusy(btn,false);adSay(e.message)});
 }
 function adBusy(btn,on,lbl){if(!btn)return;if(on){btn.setAttribute('data-lbl',btn.textContent);btn.disabled=true;btn.textContent=lbl||'Saving…'}else{btn.disabled=false;if(btn.getAttribute('data-lbl'))btn.textContent=btn.getAttribute('data-lbl')}}
-function adSay(m){AD.err=m||'';var el=$('#adMsg');if(el)el.textContent=AD.err;var to=$('#toast');if(m)toast(m,true);else if(to&&to.classList.contains('err'))to.hidden=true} /* #adMsg is at the bottom of a long page */
+function adSay(m){AD.err=m||'';var el=$('#adMsg');if(el)el.textContent=AD.err;var to=$('#toast');if(m)toast(m,true);else if(to&&to.classList.contains('err'))to.hidden=true} /* #adMsg sits above the content; the toast is seen wherever the page is scrolled */
 var adLoading=null;
 var adAgain=false;
 function adLoad(force){
@@ -10616,8 +10619,8 @@ function smpText(R){return R.map(function(r){return r.id+' · '+r.title+' · '+r
 function adSamplesHTML(){var R=smpInventory(),ref=R.filter(function(r){return r.asg.length||r.att}).length;
   return '<div class="card"><h3>Library samples</h3><p class="muted">The first sample exercises of the app. They are written in the code, so nothing is stored in Firestore and nothing reappears by itself. This page only reads. Nothing is hidden or deleted until you approve the list.</p>'+
     '<p class="saved" aria-live="polite">'+R.length+' samples · '+ref+' used by real assignments or student work · '+(LIB_HIDE.length?LIB_HIDE.length+' hidden from the Library':'none hidden')+'</p>'+
-    '<div class="tscr"><table class="dtbl"><thead><tr><th>Id</th><th>Exercise</th><th>Library place</th><th>Used by assignments</th><th>Student attempts</th><th>Tester samples</th></tr></thead><tbody>'+R.map(function(r){
-      return '<tr><td class="mono">'+esc(r.id)+'</td><td>'+esc(r.title)+'</td><td>'+esc(r.where)+'</td><td>'+(r.asg.length?esc(r.asg.join(', ')):'—')+'</td><td class="mono">'+r.att+(r.graded?' ('+r.graded+' graded)':'')+'</td><td class="mono">'+r.seed+'</td></tr>'}).join('')+'</tbody></table></div>'+
+    '<div class="tscr tcards"><table class="dtbl"><thead><tr><th>Id</th><th>Exercise</th><th>Library place</th><th>Used by assignments</th><th>Student attempts</th><th>Tester samples</th></tr></thead><tbody>'+R.map(function(r){
+      return '<tr><td class="mono">'+esc(r.id)+'</td><td data-l="Exercise">'+esc(r.title)+'</td><td data-l="Library place">'+esc(r.where)+'</td><td data-l="Used by assignments">'+(r.asg.length?esc(r.asg.join(', ')):'—')+'</td><td class="mono" data-l="Student attempts">'+r.att+(r.graded?' ('+r.graded+' graded)':'')+'</td><td class="mono" data-l="Tester samples">'+r.seed+'</td></tr>'}).join('')+'</tbody></table></div>'+
     '<label class="field" for="smpTxt">Inventory (to send for approval)<textarea id="smpTxt" rows="5" readonly>'+esc(smpText(R))+'</textarea></label></div>'}
 function rdcScan(){var rows=[];customDocs.concat(localCustom).forEach(function(d){if(!d||!d.rlesson)return;var lv=d.rlevels&&typeof d.rlevels==='object'?d.rlevels:{};
     [['medium',d.rlesson],['easy',lv.easy],['hard',lv.hard]].forEach(function(v){if(!v[1]||typeof v[1]!=='object')return;
@@ -10671,8 +10674,8 @@ function renderAdmin(){
   var page=(subs.filter(function(x){return x[0]===AD.sub})[0]||['',''])[1];
   el.innerHTML='<div class="pad adm"><div class="sechead"><h2>Admin'+(page?'<span class="adpg"> · '+page+'</span>':'')+'</h2></div>'+
     (DEMO?'<p class="adm-demo" role="note">Demo: changes are not saved.</p>':'')+
-    adNavHTML(subs)+adMadeHTML()+
-    body+'<p class="msg" id="adMsg" aria-live="polite">'+esc(AD.err)+'</p></div>';
+    adNavHTML(subs)+'<p class="msg" id="adMsg" aria-live="polite">'+esc(AD.err)+'</p>'+adMadeHTML()+
+    body+'</div>';
   adModalRoot().innerHTML=adModalHTML();
   // a confirm box that just opened gets the keyboard focus (Cancel for dangerous actions); Esc closes it (keydown listener)
   if(AD.modal&&!AD.modal.focused){AD.modal.focused=true;var mf=$(AD.modal.danger?'#adModal [data-act="ad-close"]':'#adModal [data-act="ad-ok"]');if(mf&&mf.focus){try{mf.focus({preventScroll:true})}catch(x){mf.focus()}}}
@@ -10998,7 +11001,7 @@ function adAssistHTML(){var L=(AD.users||[]).filter(function(u){return u.role===
   var h='<section class="adform" aria-labelledby="asH"><h3 id="asH">Add a Homework Assistant</h3><p class="adform-n" style="margin:0 0 10px">A separate login that can only give homework, check who submitted and follow up, for the classes you tick. It cannot mark, change scores, award XP, manage accounts or see other classes.</p><div class="adform-g">'+
     '<label class="field" for="asName">Name<input id="asName" maxlength="80" autocomplete="off"></label><label class="field" for="asEmail">Email<input id="asEmail" type="email" autocomplete="off"></label>'+
     '<div class="field adpwf"><label for="asPw">Password</label><div class="adpw"><input id="asPw" type="text" autocomplete="off" spellcheck="false" placeholder="At least 6 characters"><button class="btn" type="button" data-act="ad-gen" data-for="asPw">Generate</button></div></div>'+
-    '<button class="btn pri adform-go" type="button" data-act="ad-as-add">Add assistant</button></div><p class="lbl" style="margin-top:12px">Classes</p>'+cks('new',[])+'</section>';
+    '</div><p class="lbl" style="margin-top:var(--sp-3)">Classes</p>'+cks('new',[])+'<div class="actions"><button class="btn pri" type="button" data-act="ad-as-add">Add assistant</button></div></section>';
   h+=L.length?'<div class="scroll adt"><table class="adtbl"><thead><tr><th class="c-nm">Name</th><th class="c-em">Email</th><th>Classes</th><th class="c-sm">Status</th><th class="c-ac"><span class="sr">Actions</span></th></tr></thead><tbody>'+L.map(function(u){var ed=ASI.edit===u.email;
     return '<tr><td class="c-nm"><b>'+esc(u.name)+'</b></td><td class="c-em mono">'+esc(u.email)+'</td><td>'+(ed?cks('e',u.classes||[])+'<div class="actions"><button class="btn sm pri" type="button" data-act="ad-as-save" data-email="'+esc(u.email)+'">Save classes</button><button class="btn sm" type="button" data-act="ad-as-edit" data-email="">Cancel</button></div>':((u.classes||[]).length?(u.classes||[]).map(function(c){return '<span class="pill role">'+esc(c)+'</span>'}).join(' '):'<span class="muted">No classes</span>'))+'</td>'+
       '<td class="c-sm">'+adStatusHTML(u)+'</td><td class="c-ac"><div class="acts">'+(ed?'':'<button class="btn sm" type="button" data-act="ad-as-edit" data-email="'+esc(u.email)+'">Classes</button>')+(u.status==='paused'?'<button class="btn sm" type="button" data-act="ad-on" data-email="'+esc(u.email)+'">Resume</button>':'<button class="btn sm" type="button" data-act="ad-as-off" data-email="'+esc(u.email)+'">Pause</button>')+'<button class="btn sm bad" type="button" data-act="ad-as-rm" data-email="'+esc(u.email)+'">Remove</button></div></td></tr>'}).join('')+'</tbody></table></div>':'<p class="muted">No Homework Assistants yet.</p>';
@@ -11038,7 +11041,7 @@ function adSeasonHTML(){
 }
 function adSeasonStart(){
   AD.modal={title:'Start a new season?',text:'Every student\'s season XP goes down to tier I of the rank below. Lifetime XP and peak-rank badges are kept. This cannot be undone.',ok:'Start new season',busy:'Starting…',danger:true,hold:2000,
-    body:'<div class="form-row" style="padding-block:6px"><label class="field" for="seaId">Season id<input id="seaId" type="text" maxlength="24" autocomplete="off" spellcheck="false" value="'+esc(seasonNextId())+'"></label><label class="field" for="seaNm">Name (optional)<input id="seaNm" type="text" maxlength="40" autocomplete="off"></label></div>',
+    body:'<div class="form-row adfr"><label class="field" for="seaId">Season id<input id="seaId" type="text" maxlength="24" autocomplete="off" spellcheck="false" value="'+esc(seasonNextId())+'"></label><label class="field" for="seaNm">Name (optional)<input id="seaNm" type="text" maxlength="40" autocomplete="off"></label></div>',
     run:function(){
       var id=($('#seaId').value||'').trim(),nm=($('#seaNm').value||'').trim();
       if(!/^[A-Za-z0-9][A-Za-z0-9_-]{0,23}$/.test(id))return Promise.reject(new Error('Season id: letters, numbers, - or _, up to 24 characters (for example 2027-S1).'));
@@ -11081,7 +11084,7 @@ document.addEventListener('keydown',function(e){if(ADN<0)return;var m=document.g
 document.addEventListener('keydown',function(e){var b=e.target&&e.target.closest&&e.target.closest('.adnav .adngb');if(!b||(e.key!=='ArrowDown'&&e.key!=='ArrowUp'))return;e.preventDefault();adNavSet(+b.getAttribute('data-g'),e.key==='ArrowUp'?'last':true)});
 function adModalHTML(){
   var m=AD.modal;if(!m)return '';
-  return '<div class="modal" id="adModal" role="dialog" aria-modal="true" aria-labelledby="adMT"><div class="mbox" style="width:min(520px,100%)"><h3 id="adMT" style="font-size:var(--fs-lg);margin-bottom:10px">'+esc(m.title)+'</h3><p>'+esc(m.text)+'</p>'+(m.body||'')+
+  return '<div class="modal" id="adModal" role="dialog" aria-modal="true" aria-labelledby="adMT"><div class="mbox"><h3 id="adMT">'+esc(m.title)+'</h3><p>'+esc(m.text)+'</p>'+(m.body||'')+
     '<p class="msg" id="adMMsg" aria-live="polite"></p><div class="actions uidact"><button class="btn" type="button" data-act="ad-close">Cancel</button><button class="btn'+(m.danger?' bad':' pri')+(m.hold?' hold':'')+'" type="button" data-act="ad-ok"'+holdAttr(m.hold)+'>'+esc(m.hold?holdLbl(m.ok):m.ok)+'</button></div></div></div>';
 }
 // the admin confirm box is drawn in #adModalRoot, a direct child of <body>: no layout of the Admin page can hide or clip it
@@ -11201,7 +11204,7 @@ function adAct(a,t){
     var cl={},clo=[];(AD.sheet&&AD.sheet.classes||[]).concat((AD.users||[]).map(function(x){return {cls:x.cls}})).forEach(function(c){if(c.cls&&!cl[c.cls]){cl[c.cls]=1;clo.push(c.cls)}});
     var me=allRoster().filter(function(x){return nEm(x.email)===nEm(who)})[0],tch0=tchPick(me&&me.teacher);
     AD.modal={title:'Edit class',who:who,cls0:classNorm(u.cls),tch0:tch0,known:clo.concat(classListAll()).map(classNorm),text:'Move '+nm+' ('+who+') to another class. Their work, XP and flashcards stay. Homework of the new class that was already past its deadline does not count as missing; homework still open is theirs to do. Their app changes by itself. Also change the class and teacher in the Google Sheet so both match.',ok:'Save class',
-      body:'<div class="form-row" style="padding-block:6px"><label class="field" for="adClsIn">Class<input id="adClsIn" list="adClsList" value="'+esc(u.cls||'')+'" maxlength="60" aria-describedby="adClsNew" autocomplete="off" placeholder="e.g. 15h"></label><datalist id="adClsList">'+clo.map(function(c){return '<option value="'+esc(c)+'">'}).join('')+'</datalist>'+
+      body:'<div class="form-row adfr"><label class="field" for="adClsIn">Class<input id="adClsIn" list="adClsList" value="'+esc(u.cls||'')+'" maxlength="60" aria-describedby="adClsNew" autocomplete="off" placeholder="e.g. 15h"></label><datalist id="adClsList">'+clo.map(function(c){return '<option value="'+esc(c)+'">'}).join('')+'</datalist>'+
         '<label class="field" for="adCrsIn">Grade / course<input id="adCrsIn" value="'+esc(u.course||'')+'" maxlength="60" autocomplete="off"></label><label class="field" for="adTchIn">Teacher<select id="adTchIn"><option value="">No teacher set</option>'+tchList().map(function(n){return '<option value="'+esc(n)+'"'+(n===tch0?' selected':'')+'>'+esc(n)+'</option>'}).join('')+'</select></label></div><p class="cpwarn" id="adClsNew" role="status" hidden></p>',
       run:function(){var nc=classNorm($('#adClsIn').value);if(!nc)return Promise.reject(new Error('Choose a class.'));
         var ncr=($('#adCrsIn').value||'').trim(),tc=$('#adTchIn').value,same=tc===tch0,moved=nc!==classNorm(u.cls);if(!moved&&ncr===String(u.course||'').trim()&&same)return Promise.reject(new Error('Nothing to change.'));
@@ -11217,7 +11220,7 @@ function adAct(a,t){
     if(!cv){no();return true}try{navigator.clipboard.writeText(cv).then(function(){toast('Copied.')},no)}catch(x){no()}return true}
   if(a==='ad-pw'){
     AD.modal={title:'Change password',text:'New password for '+nm+' ('+who+'). Their old password stops working at once. Copy it before you save, then give it to them.',ok:'Save password',
-      body:'<div class="form-row" style="padding-block:6px"><label class="field" for="adNewPw">New password<input id="adNewPw" type="text" autocomplete="off" spellcheck="false" placeholder="At least 6 characters"></label><button class="btn sm" type="button" data-act="ad-gen" data-for="adNewPw">Generate</button><button class="btn sm" type="button" data-act="ad-copy" data-for="adNewPw">Copy</button></div>',
+      body:'<div class="form-row adfr"><label class="field" for="adNewPw">New password<input id="adNewPw" type="text" autocomplete="off" spellcheck="false" placeholder="At least 6 characters"></label><button class="btn sm" type="button" data-act="ad-gen" data-for="adNewPw">Generate</button><button class="btn sm" type="button" data-act="ad-copy" data-for="adNewPw">Copy</button></div>',
       run:function(val){var v=String(val!=null?val:(($('#adNewPw')||{}).value||'')).trim();if(v.length<6)return Promise.reject(new Error('The new password needs at least 6 characters.'));
         return adminApi('admin/password',{email:who,newPassword:v}).then(function(){return adDone('Password changed for '+nm+'.',adSet(who,{hasPassword:true}))})},
       // used only when the box cannot be seen on this screen (adModalCheck): the browser's own prompt, prefilled with a generated password

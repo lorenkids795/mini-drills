@@ -54,6 +54,6 @@ t('Students: only real students (no MD_CONFIG teacher placeholder, no role "teac
   assert.strictEqual(JSON.stringify(B.T.rosterStudents().map((r) => r.email)), '["st1@x.com"]');
   B.T.renderRoster(); const h = B.el('rosterBody').innerHTML;
   assert.ok(/<th scope="col">Name<\/th><th scope="col">Email<\/th><th scope="col">Class<\/th><\/tr>/.test(h) && !/>Role</.test(h) && !/Course/.test(h));
-  assert.ok(h.includes('BẢO AN') && /<td>21h<\/td>/.test(h) && !/— · /.test(h) && !h.includes('Teacher') && h.includes('1 student'));
+  assert.ok(h.includes('BẢO AN') && /<td data-l="Class">21h<\/td>/.test(h) && !/— · /.test(h) && !h.includes('Teacher') && h.includes('1 student'));
 });
 out.forEach((l) => console.log(l)); console.log('---- ' + pass + '/' + (pass + fail) + ' passed'); process.exit(fail ? 1 : 0);
