@@ -834,3 +834,19 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - Học sinh đang mở app được chuyển lớp ngay, bài đang làm dở không mất. Import CSV gộp dòng, không làm mất giáo viên và lịch sử.
    - Giới hạn: học sinh chuyển lớp trước bản này không được miễn hồi tố. Bài Dictation làm dở của lớp cũ vẫn ở trên máy. Chưa thử Firestore thật.
    - Trợ lý (Homework Assistant) ghi `assignments.by = 'assistant'`.
+
+157. **Tạo và giao bài, đợt 1 và 2 (31/12/2026)** (`APP_VERSION` `2026-12-31p`; không đổi schema, rules, route). Spec: `docs/specs/2026-12-31-create-assign-logic.md` (L1–L11, L13, L18, L19; đợt server L12–L17 đã có trong bản này) và `docs/specs/2026-12-31-create-assign-audit.md` (D3). Kết quả QA: 85/85 rồi 86/86; headless 390/1280 sáng/tối, GV/Admin/HA; chưa thử Firestore, rules, máy thật.
+   - Giáo viên xóa được bài đã giao (chủ dự án đổi quyết định cũ ngày 31/12/2026). Bài làm của học sinh được giữ lại.
+   - Trợ lý (Homework Assistant) thấy và chọn được Library khi giao bài.
+   - Ô Dictation không bị Replace khi giao bài.
+   - Cảnh báo khi xóa bài hoặc category đang được giao.
+   - Hộp hỏi trước khi lưu thay đổi có ảnh hưởng tới học sinh; giao trùng bài thì cảnh báo.
+   - Audio của bài trước không dính sang bài sau.
+   - Nhãn mới cho các nút và trạng thái giao bài (`audit` D3).
+   - Publish không đè ô đã có bài.
+   - Trợ lý tính hạn bài kiểu cũ theo giờ Việt Nam.
+   - Bài Listening không có audio: server chặn khi trợ lý giao bài; app giáo viên chặn từ mục 159.
+   - Bài đã mất vì lỗi cũ không tự phục hồi.
+   - Hàm: `MDHW.liveUse`, `MDHW.extNext`, `MDHW.asgDiff`, `MDHW.asgRec` (md-hw.js); `agSel`, `asg-del` (index.html).
+   - `API_VERSION` `2026-12-31d` (`functions/api/[[path]].js`).
+   - Test: `tests/assign-flow.test.js`, `tests/create-dup-warn.test.js`.
