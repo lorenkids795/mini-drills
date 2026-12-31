@@ -2469,7 +2469,7 @@ EXS.s1={id:'s1',skill:'speaking',title:'Parts 1 and 2: free time',kind:'speaking
 EXS.ra1={id:'ra1',skill:'speaking',title:'Read aloud: The Honey Bee Decline',kind:'readaloud',hint:'Read the passage aloud once, clearly and at a natural pace.',focus:'Word stress in long words (pollination, agricultural) and linking between words.',qs:[],text:'Honey bees play a vital role in global agriculture. By carrying pollen from one flower to another, they help produce a third of the food we eat, from apples and almonds to coffee.\n\nHowever, bee populations have fallen sharply in recent decades. Scientists point to several causes, including habitat loss, pesticide use and the spread of parasites, although no single factor explains the whole decline.\n\nProtecting bees therefore requires a combined effort. Farmers can plant wildflower strips, governments can restrict harmful chemicals, and ordinary people can grow bee-friendly gardens.'};
 var customEx=[],customMap={},localCustom=[],customDocs=[],DELC=null,LIBX={},XED=null;
 // the title of an exercise; one that no longer exists shows a readable fallback, never its internal id (c_…)
-function exName(id){var e=exOf(id);return e?e.title:'Removed exercise'}
+function exName(id){var e=exOf(id);if(e)return e.title;var s=liveState(['exercises']);return s==='load'?'Loading…':s==='err'?'Could not load':'Removed exercise'} /* only a loaded list can say removed */
 /* PV = the Create preview (null when closed): the draft lesson drawn by the student's own renderer. While PV is set NOTHING is saved, whoever is signed in (see pvStart / the PV guards). */
 var PV=null;
 var exOf=function(id){return EXS[id]||customMap[id]||(PV&&PV.ex&&PV.ex.id===id?PV.ex:null)||null};
@@ -6106,7 +6106,8 @@ function mkTryClose(){if(mkDirty())uiAsk(Object.assign({onOk:mkShut},MKASK));els
 document.addEventListener('input',function(e){var t=e.target;if(MK.open&&t&&(t.id==='mkFb'||t.id==='mkLink'||(t.dataset&&t.dataset.crit!==undefined)))MK.dirty=true});
 if(window.addEventListener)window.addEventListener('beforeunload',function(e){if(!OUT&&MK.open&&mkDirty()){e.preventDefault();e.returnValue=''}});
 function modalHTML(a){
-  if(!exOf(a.ex))return '<div class="modal" id="mkModal" role="dialog" aria-modal="true" aria-label="Submission"><div class="mbox"><div class="sechead"><div><h3 style="font-size:var(--fs-lg)">'+esc(a.student)+'</h3><span class="muted" style="font-size:var(--fs-sm)">Removed exercise · '+fmtD(a.ts)+'</span></div><button class="iconbtn" data-act="mclose" type="button" aria-label="Close the marking box">×</button></div>'+(a.text?'<div class="subtext">'+esc(a.text)+'</div>':'')+((a.audio&&a.audio.length)||a.link?subAudioHTML(a):'')+'<p class="saved">This exercise was removed, so it cannot be marked.</p></div></div>';
+  var st0=exOf(a.ex)?'ok':liveState(['exercises']);MK.wait=st0!=='ok'; /* not in the list yet is not the same as removed */
+  if(!exOf(a.ex))return '<div class="modal" id="mkModal" role="dialog" aria-modal="true" aria-label="Submission"><div class="mbox"><div class="sechead"><div><h3 style="font-size:var(--fs-lg)">'+esc(a.student)+'</h3><span class="muted" style="font-size:var(--fs-sm)">'+(MK.wait?'':'Removed exercise · ')+fmtD(a.ts)+'</span></div><button class="iconbtn" data-act="mclose" type="button" aria-label="Close the marking box">×</button></div>'+(MK.wait?liveHTML(['exercises'],''):(a.text?'<div class="subtext">'+esc(a.text)+'</div>':'')+((a.audio&&a.audio.length)||a.link?subAudioHTML(a):'')+'<p class="saved">This exercise was removed, so it cannot be marked.</p>')+'</div></div>';
   if(isSpk(exOf(a.ex)))return spModalHTML(a);
   if(exOf(a.ex).skill==='writing')return wModalHTML(a);
   var e=exOf(a.ex),g=gradeOf(a),cr=CRIT[critKey(e)],mx=gMax(e),st=gStep(e),ms=markSrc(a,e),rd=e.kind==='readaloud';
@@ -6154,6 +6155,7 @@ function renderMark(){
   var a=MK.open?L.filter(function(x){return x.id===MK.sel})[0]:null;
   if(MK.open&&!a&&!subsAll().some(function(x){return x.id===MK.sel})){MK.open=false;MK.sel=null;toast('That submission is no longer available: the student was removed.')}
   if(a)h+=modalHTML(a);
+  MK.listWait=liveState(['exercises'])!=='ok'; /* redraw the titles once the exercises arrive, also with a button focused */
   $('#v-mark').innerHTML=h+attCapHTML();
   if(a)setStk();
   tabsCount();
@@ -7561,7 +7563,8 @@ function liveDraw(){
   else if(TAB==='prize'){var pc=document.activeElement;if(!(pc&&pc.closest&&pc.closest('#v-prize')&&/INPUT|SELECT|TEXTAREA/.test(pc.tagName)))renderPrize()}
   else if(TAB==='asg'){if(AG.form?AG.form.lib!==agLib():AG.sub!=='settings')renderAsg()} /* an open form is redrawn only when the exercises arrive or fail */
   else if(TAB==='create'){renderSlotMap()} // new / replaced exercises show in the slot map at once
-  else if(TAB==='mark'){var ac=document.activeElement;if(!MK.open&&!(ac&&ac.closest&&ac.closest('#v-mark')))renderMark()}
+  else if(TAB==='mark'){var ac=document.activeElement;if(MK.open&&MK.wait){MK.at=Date.now();renderMark()} /* a box waiting for the exercises opens by itself */
+    else if(!MK.open&&(!(ac&&ac.closest&&ac.closest('#v-mark'))||(MK.listWait&&!/INPUT|SELECT/.test(ac.tagName))))renderMark()}
 }
 function populateBookTest(){
   var b=$('#cBook');if(!b.options.length)b.innerHTML=BOOKS.map(function(x){return '<option value="'+x.id+'">'+x.short+'</option>'}).join('')+'<option value="xtra">Extra practice (not a Cambridge book)</option>';b.value=CP.book;
@@ -9156,7 +9159,7 @@ function xSave(t){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-31v'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-31w'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;

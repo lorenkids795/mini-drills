@@ -864,9 +864,10 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - Mỗi lớp một bản ghi. Có 3 cửa vào (`asg-from`, `asgBtn`, `cpAddBarHTML`); sau khi giao có "Assign again" (`asg-again`) và màn xong (`doneHTML`, `af-done`, `af-more`).
    - Khi chưa tải xong bài, form hiện khung chờ, không cho giao.
    - Từ bản này app giáo viên cũng không cho thêm bài Listening không audio vào bài giao.
+   - Sửa bài không dời được hạn về quá khứ (`saveAsg`).
+   - Ngày gửi/hạn không hợp lệ hoặc quá một năm bị từ chối; bản ghi cũ có ngày hỏng bị bỏ qua khi vẽ. Tối đa 40 bài tập khác nhau mỗi bài giao mới (không cắt im lặng).
 
 160. **Khung chấm mở được với bản ghi hỏng hoặc bài tập đã xóa (31/12/2026)** (`APP_VERSION` `2026-12-31v`; chỉ `index.html`; không đổi server, rules, dữ liệu). Kết quả QA: PASS 88/88; headless 390/1280; chưa thử dữ liệu thật.
    - `attFix` (`index.html`) chỉnh các trường sai kiểu (ex, audio, annotations, fixes); trường null hoặc thiếu giữ nguyên.
    - Bài nộp của bài tập đã xóa mở ở dạng chỉ xem, ghi "cannot be marked".
-   - Sửa bài không dời được hạn về quá khứ (`saveAsg`).
-   - Ngày gửi/hạn không hợp lệ hoặc quá một năm bị từ chối; bản ghi cũ có ngày hỏng bị bỏ qua khi vẽ. Tối đa 40 bài tập khác nhau mỗi bài giao mới (không cắt im lặng).
+161. **Không báo nhầm "Removed exercise" khi đang tải (31/12/2026)** (`APP_VERSION` `2026-12-31w`; chỉ `index.html`). Khung chấm và `exName` hiện "Loading…" / "Could not load" khi chưa có danh sách bài tập, tải xong tự cập nhật; chỉ bài đã xóa thật mới ghi "Removed exercise". Kết quả QA: PASS 88/88, headless 390/1280; chưa thử Firestore thật.

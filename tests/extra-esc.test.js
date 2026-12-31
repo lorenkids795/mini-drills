@@ -12,6 +12,7 @@ const HOOKS = 'xLibHTML:xLibHTML,treeHTML:treeHTML,renderXSlot:renderXSlot,crumb
   'renderDash:renderDash,setAtt:function(a){attemptDocs=a},setRoster:function(r){rosterDocs=r},' +
   'docRec:docRec,attMerge:attMerge,doneMap:doneMap,spNum:spNum,bagItemHTML:bagItemHTML,bagAct:bagAct,setAttLive:function(a){ATT.live=a},get attemptDocs(){return attemptDocs},' +
   'mkOpen:mkOpen,renderSubmittedWriting:renderSubmittedWriting,renderSubmittedSpeaking:renderSubmittedSpeaking,exOf:exOf,get MK(){return MK},' +
+  'liveDraw:liveDraw,renderMark:renderMark,setLive:function(l){LIVE=l;DBON=true},setTab:function(t){TAB=t},' +
   'setCustom:function(d){localCustom=d;rebuildCustom()}';
 const NAME = 'A & B "c" \'d\' <em>e</em>', SHOWN = 'A &amp; B &quot;c&quot; &#39;d&#39; &lt;em&gt;e&lt;/em&gt;', MARK = 'k_a"b\'<em>';
 const doc = (id, testId, cat) => ({ id, bookId: 'xtra', testId, cat, part: 1, skill: 'reading', title: 'Title ' + id, material: 'x', qs: [] });
@@ -148,6 +149,30 @@ t('a valid writing or speaking submission passes through unchanged and opens', (
   T.setAttLive(list.slice()); T.attMerge();
   assert.strictEqual(JSON.stringify(T.attemptDocs), before);
   list.forEach((a) => { T.mkOpen(a.id); assert.strictEqual(T.MK.sel, a.id); });
+});
+
+t('the marking box waits for the exercises, and says removed only once they are loaded', () => {
+  const B = marking(), T = B.T, box = () => B.el('v-mark').innerHTML;
+  T.setCustom([]); T.setAttLive([sub('w9', 'c_w', {})]); T.attMerge(); T.setTab('mark');
+  T.setLive({ roster: 1, att: 1, subs: 1 }); T.mkOpen('w9');
+  assert.ok(/Loading…/.test(box()) && !/removed|Removed exercise · /.test(box().split('id="mkModal"')[1]));
+  T.setLive({ roster: 1, att: 1, subs: 1, exercises: -1 }); T.liveDraw();
+  assert.ok(/Could not load your data/.test(box()) && !/This exercise was removed/.test(box()));
+  T.setLive({ roster: 1, att: 1, subs: 1, exercises: 1 }); T.setCustom([EXW]); T.liveDraw();
+  assert.ok(box().includes('id="wcAns"') && /data-act="save-grade"/.test(box()));
+  T.setCustom([]); T.mkOpen('w9');
+  assert.ok(/This exercise was removed/.test(box()));
+});
+
+t('the marking list says Loading while the exercises load, then shows the title', () => {
+  const B = marking(), T = B.T, box = () => B.el('v-mark').innerHTML;
+  T.setCustom([]); T.setAttLive([sub('w8', 'c_w', {})]); T.attMerge(); T.setTab('mark'); T.MK.cls = 'all'; T.MK.f = 'all';
+  T.setLive({ roster: 1, att: 1, subs: 1 }); T.renderMark();
+  assert.ok(/class="mt">Loading…/.test(box()) && !/Removed exercise/.test(box()));
+  T.setLive({ roster: 1, att: 1, subs: 1, exercises: 1 }); T.setCustom([EXW]); T.liveDraw();
+  assert.ok(/class="mt">W</.test(box()));
+  T.setCustom([]); T.renderMark();
+  assert.ok(/class="mt">Removed exercise/.test(box()));
 });
 
 if (failed) { console.log(failed + ' FAILED'); process.exit(1); }
