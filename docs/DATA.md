@@ -116,6 +116,12 @@ Prompt AI (`AI_PROMPT`) và schema (`AI_SCHEMA`) nằm ở server, không ở cl
 ---
 
 
+## Giao bài (157)
+- `/api/hwa/data` trả thêm `library` (danh mục bài). Mỗi bài giao trả `extNext` (`MDHW.extNext`): số thứ tự tiếp theo cho external task mới, để không nhận ảnh của task đã xóa.
+- Dictation (`dictation-server.js` 117, 162): `op` unpublish/delete nhận `dry:true` = xem trước, không ghi; trả `{live:[{id,cls,name,due}]}`, delete có thêm `liveHw`.
+- 409 `in_use`: Dictation approve/publish bản practice khi bài homework đó còn được giao. 409 khi `hwaAsg` gửi cùng id cho lớp khác.
+- Bài giao có `by:'assistant'` khi do Homework Assistant giao.
+
 ## Bổ sung (scout 12/2026)
 
 **Collection chỉ server (không có rule = client bị chặn)**: `audit`, `hwnotes`, `extitems`, `dlLessons`, `dlVersions`, `dlSits`, `dlSubs`, `dlRaw`. Có rule (firestore.rules ~80–223): attempts, hwdone, passes, passq, cards, redeems, profiles, wins, codes, errors, names, roster, exercises, assignments, classes, config.

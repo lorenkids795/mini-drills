@@ -19,8 +19,8 @@ B.T.setCustom(B.T.localCustom.concat([{ id: 'other', bookId: 'cam14', testId: 't
 let h = B.T.cpWarnHTML(); assert.ok(h.includes(WARN) && h.includes('Test 3'), 'another lesson with this title: ' + h);
 
 // Extra practice: the same rule inside a category
-Object.assign(CP, { book: 'xtra', test: 'x1', slot: null, addedAt: { b: 'xtra', t: 'x1', k: 'reading', p: 1 } });
-const x = (id, part) => ({ id, bookId: 'xtra', testId: 'x1', part, skill: 'reading', title: 'Twice', material: 'a', qs: [] });
+Object.assign(CP, { book: 'xtra', test: 'k_x1', slot: null, addedAt: { b: 'xtra', t: 'k_x1', k: 'reading', p: 1 } });
+const x = (id, part) => ({ id, bookId: 'xtra', testId: 'k_x1', part, skill: 'reading', title: 'Twice', material: 'a', qs: [] });
 B.T.setCustom([x('a', 1)]); assert.strictEqual(B.T.cpWarnHTML(), '');
 B.T.setCustom([x('a', 1), x('b', 2)]); assert.ok(B.T.cpWarnHTML().includes('already in'));
 console.log('All create-dup-warn tests passed');

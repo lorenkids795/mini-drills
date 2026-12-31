@@ -1015,3 +1015,10 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 - [ ] Trợ lý giao bài Listening không audio: bị từ chối có câu giải thích (giáo viên trên app hiện vẫn lưu được).
 - [ ] Create: thêm bài có ghi âm, bài kế tiếp không tự mang audio đó. Dictation: đổi script/audio thì ô "checked" tự bỏ tick.
 - [ ] Bài giao cũ (link ngoài, theo tuần) mở, sửa, học sinh nộp ảnh như trước.
+
+## Flashcards, Inventory, Settings làm mới (app 2026-12-31r)
+- [ ] Điện thoại thật: ôn thẻ bằng chạm và "Got it"/"Forgot"; lật mượt, không lật khi bấm loa; tổng kết liệt kê đúng từ đã quên. Máy tính: Space, Backspace, Backspace x2.
+- [ ] Inventory (Firestore thật): Claim xong món sang "With your teacher"; GV đánh dấu done thì sang History ("Received") không cần tải lại.
+- [ ] Open file mở đúng tài liệu; Extension giữ để dùng, thả sớm không trừ; mở cùng lúc nhiều ô nhập thì bố cục vẫn đọc được.
+- [ ] Settings: Light/Dark khớp công tắc trên header; gõ rồi thấy "Not saved yet."; đổi ảnh đại diện, chữ đang gõ còn nguyên.
+- [ ] Bật giảm chuyển động: không có lật/trượt; Tab bằng bàn phím thấy viền focus.
