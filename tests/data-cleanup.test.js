@@ -105,7 +105,7 @@ const world = () => ({
     assert.ok(!/Select a slot, then generate a lesson/.test(B.T.cpAddBarHTML()) && !/data-act="add-ex"/.test(B.T.cpAddBarHTML()) && /Pick a slot/.test(B.T.cpAddBarHTML()), 'no lesson yet: a status line, no button');
     const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'index.html'), 'utf8');
     ['4 stages: Deep reading, Pronouns, Vocabulary, Output. Paste the passage', 'Keep the wording exactly as in the book', '(optional, the AI can name it)', 'Choose Book and Test in the box below.', 'Makes 3 versions (Medium, Easy, Hard)', "TNAME[CP.test].toUpperCase()+' · '"].forEach((x) => assert.ok(!src.includes(x), x));
-    assert.ok(src.includes('2. Title (optional)') && src.includes('data-act="rd-gen"') && src.includes('id="rdJson"'), 'controls kept');
+    assert.ok(src.includes('Title (optional)') && src.includes('data-act="rd-gen"') && src.includes('id="rdJson"'), 'controls kept');
   });
   await t('Admin › Users: "Clean up data of deleted students" previews first, deletes one email after a confirm', async () => {
     const B = boot({ hooks: 'get AD(){return AD}' }); const AD = B.T.AD; AD.sub = 'users'; AD.locked = false; AD.ver = 'x'; AD.users = []; B.T.showTab('admin');

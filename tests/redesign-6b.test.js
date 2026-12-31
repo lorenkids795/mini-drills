@@ -134,7 +134,7 @@ const HOOKS = 'get AD(){return AD},adMenuItems:adMenuItems,adNavHTML:adNavHTML,r
     const res = B.el('cpRes').innerHTML, top = B.el('cpAddTop').innerHTML;
     assert.ok(res.includes('class="cperr"') && /Invalid format: fix \d+ issue/.test(res) && !res.includes('Ready to add') && !res.includes('add-ex'), res);
     assert.ok(/Preview · \d+ errors?</.test(top) && /data-act="add-ex" type="button" disabled/.test(top) && !top.includes('ready'), top);
-    assert.ok(html.includes('<div id="cpRes"></div>') && html.includes('Paste the task as JSON. Start from the example below.'));
+    assert.ok(html.includes('<div id="cpRes"></div>') && html.includes('<h3>Task (JSON)</h3>'));
     assert.strictEqual(count(html, /reveal\(\$\('#cpRes'\)\)/g), 3);
   });
 
