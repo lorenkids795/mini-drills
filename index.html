@@ -6146,13 +6146,15 @@ function cpSlotInfo(){
   o.btn=(ex&&!o.dl?'Replace ':'Add to ')+pf+' '+sl;o.ok=!o.built&&!o.dl&&!CP.adding;
   return o;
 }
+/* the copy that was just added from the lesson still on screen: its own title is not a duplicate */
+function cpIsAdded(t,p){var a=CP.addedAt;return !!(a&&CP.added&&CP.added===parsed&&a.b===CP.book&&a.t===t&&a.k===CP.skill&&a.p===p)}
 function cpWarnHTML(){
-  if(CP.book===XTRA){var tl=cpTitle().toLowerCase();return tl&&CP.test&&exIds(XTRA,CP.test,CP.skill).some(function(id){return String(exOf(id).title||'').trim().toLowerCase()===tl})?'<div class="cpwarn">An exercise with this title is already in “'+esc(tName(CP.test))+'”. Adding makes a second one.</div>':''}
+  if(CP.book===XTRA){var tl=cpTitle().toLowerCase();return tl&&CP.test&&exIds(XTRA,CP.test,CP.skill).some(function(id){return !cpIsAdded(CP.test,+(customMap[id]||{}).part)&&String(exOf(id).title||'').trim().toLowerCase()===tl})?'<div class="cpwarn">An exercise with this title is already in “'+esc(tName(CP.test))+'”. Adding makes a second one.</div>':''}
   var pf=CP_PF[CP.skill]||'Part',h='',o=cpSlotInfo(),t=cpTitle().toLowerCase();
   if(o.dl)h+='<div class="cpwarn">'+esc(pf+' '+CP.slot)+' has a Dictation lesson (“'+esc(exOf(o.ex).title)+'”). Remove the Dictation lesson from Library first, or choose another slot.</div>';
   else if(o.ex&&o.built)h+='<div class="cpwarn">'+esc(pf+' '+CP.slot)+' has a built-in exercise (“'+esc(exOf(o.ex).title)+'”) that cannot be replaced. Choose another slot.</div>';
   else if(o.ex)h+='<div class="cpwarn"><b>'+esc(pf+' '+CP.slot)+' is taken</b> by “'+esc(exOf(o.ex).title)+'”. Adding will replace it.</div>';
-  if(t)TESTS.some(function(tt){var S=slotsOf(CP.book,tt,CP.skill);for(var i=1;i<S.length;i++)if(S[i]&&!(tt===CP.test&&i===CP.slot)&&String(exOf(S[i]).title||'').trim().toLowerCase()===t){
+  if(t)TESTS.some(function(tt){var S=slotsOf(CP.book,tt,CP.skill);for(var i=1;i<S.length;i++)if(S[i]&&!(tt===CP.test&&i===CP.slot)&&!((!CP.slot||CP.slot===i)&&cpIsAdded(tt,i))&&String(exOf(S[i]).title||'').trim().toLowerCase()===t){
     h+='<div class="cpwarn">A lesson with this title already exists in '+esc(bookShort(CP.book)+' · '+tName(tt)+' · '+pf+' '+i)+'.</div>';return true}return false});
   return h;
 }
@@ -6821,7 +6823,7 @@ function addExercise(gate){ // gate = the Add button (the replace question is as
   var xb=CP.book===XTRA,rec=Object.assign({bookId:CP.book,testId:CP.test,part:xb?exIds(XTRA,CP.test,CP.skill).length+1:CP.slot,ts:Date.now()},cpDocOf(parsed));
   if(xb)rec.cat=tName(CP.test);
   var where=bookShort(CP.book)+' · '+tName(CP.test)+' · '+SNAME[CP.skill]+(xb?'':' · '+CP_PF[CP.skill]+' '+CP.slot);
-  var fin=function(){cpPvClose();CP.adding=false;CP.added=parsed;
+  var fin=function(){cpPvClose();CP.adding=false;CP.added=parsed;CP.addedAt={b:rec.bookId,t:rec.testId,k:rec.skill,p:rec.part};
     if(rec.skill==='listening'&&CP.aud&&rec.audio===CP.aud.url){CP.aud=null;lsSet('md-craud','');recReset('cr_aud');renderAudBox()} /* the next lesson never takes this recording by itself */
     if(!xb)CP.slot=null; /* so the button does not turn into "Replace" for what was just added */CP.msg='Added “'+rec.title+'” to '+where+'.';if(xb)CP.xnew=null;rebuildCustom();renderSlotMap();cpWarnUpdate()};
   var loc=function(){
