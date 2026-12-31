@@ -1662,7 +1662,7 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .admsheet .asnm{padding:0 14px var(--sp-3);font-size:var(--fs-sm);color:var(--muted);line-height:1.7}.admsheet .asnm p{margin:0 0 6px}.admsheet .asnm b{color:var(--ink)}
 .admsheet .ashdet{margin-top:14px}
 @media (max-width:720px){.admsheet .assplit,.admsheet .asgc{grid-template-columns:minmax(0,1fr)}}
-.adm-tadd{margin:0 0 14px}.adm-tadd>summary{cursor:pointer;font-weight:600;padding:6px 0}
+.ashsteps{margin:0 0 var(--sp-3);padding-left:var(--sp-5);font-size:var(--fs-sm)}.adm-tadd{margin:0 0 14px}.adm-tadd>summary{cursor:pointer;font-weight:600;padding:6px 0}
 .rfctl{min-width:0}.rfctl .seg{flex-wrap:wrap;margin:0}.rfctl .seg button{min-height:40px}
 @media (max-width:640px){.rfprev{grid-template-columns:minmax(0,1fr)}.rfav{justify-content:center}}
 /* Student Settings: 4 boxes in a 2-column grid (1 column on phones), same label style, all 44px high */
@@ -1688,6 +1688,7 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .adm .adbody{display:flex;flex-direction:column;gap:var(--sp-4);max-width:960px;margin-top:var(--sp-4)}.adm .adbody>*{margin:0;max-width:none;min-width:0}.adm .adbody>.msg:empty{position:absolute;min-height:0}
 .adm .pagehd{justify-content:space-between;align-items:center}.adm .pagehd .meta{display:flex;gap:var(--sp-2)}.adm .pagehd .btn{min-height:44px}.adm .pagehd .btn[aria-current]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .adm .subtabs{margin-bottom:0}.adsubs{margin:var(--sp-3) 0 0}.adsubs button{flex:none;white-space:nowrap}
+@media (max-width:640px){.adm .adsubs{display:flex;flex-wrap:wrap;gap:var(--sp-1);border:0;background:none;overflow:visible}.adm .adsubs button{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface)}.adm .adsubs button[aria-pressed="true"]{background:var(--ink)}}
 .adm .xcard .fgrid,.adm .xcard .form-row,.adm .xcard .linkin,.adm .xcard .wbox{max-width:720px}.adm .xcard .adt{border:0;background:none;margin:0}.adm .xcard .adpw .btn{min-height:44px}
 .adm .adunlock{width:100%;max-width:420px;align-self:center}.adm .adunlock .field,.adm .adunlock .field input,.adm .adunlock .btn{width:100%}
 .adm .adtool{align-items:end}.adm .adtool .adq{order:0;flex:1 1 260px;max-width:none}.adroles{margin:0;flex:1 1 100%}.adroles button{flex:none;white-space:nowrap}
@@ -2379,7 +2380,8 @@ body.bye .app{pointer-events:none}
       <div class="cardhd"><h3>Class list</h3></div>
       <p class="h" id="sheetNote" hidden>Class list comes from Google Sheet (managed by Admin). New students pick their class and name from the Sheet on the sign-in page. <button class="btn sm" type="button" data-act="ad-open-sheet" id="sheetNoteBtn" hidden>Open Admin › Class list › Google Sheet</button></p>
       <div id="csvBox">
-      <p class="h">Paste your class list as CSV. Columns: <span class="mono">name, course, class</span> (course is optional). Importing replaces the whole list: students not in the CSV are removed and cannot sign in (their work is kept). Students without an email pick their class and name on the sign-in page and set their own password. If you know a student's email, add an <span class="mono">email</span> column: you then set that student's first password.</p>
+      <p class="banner">Importing replaces the whole list.</p>
+      <details class="xfold"><summary>Columns and rules</summary><p class="h">Paste your class list as CSV. Columns: <span class="mono">name, course, class</span> (course is optional). Students not in the CSV are removed and cannot sign in (their work is kept). Students without an email pick their class and name on the sign-in page and set their own password. If you know a student's email, add an <span class="mono">email</span> column: you then set that student's first password.</p></details>
       <textarea class="csv" id="csvIn" spellcheck="false" aria-label="CSV text" placeholder="name,course,class&#10;Nguyen Van An,Foundation,Class 6.0-A&#10;Tran Thi Binh,Foundation,Class 6.0-A"></textarea>
       <div class="actions"><button class="btn pri" type="button" data-act="import-csv">Import list</button><span class="saved" id="rMsg" aria-live="polite"></span></div>
       </div>
@@ -6383,7 +6385,8 @@ function renderRoster(){
   var sh=cfgGet('sheet'),lk=!!(sh&&sh.linked);
   $('#sheetNote').hidden=!lk;$('#csvBox').hidden=lk;$('#sheetNoteBtn').hidden=!(U&&U.adm);
   var f=document.activeElement;if(f&&f.id==='rstQ')return rstDraw(); /* live data while someone is typing: the box stays */
-  $('#rosterBody').innerHTML='<label class="field rstq" for="rstQ">Search<span class="sxw"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input id="rstQ" type="search" value="'+esc(RSTQ)+'" placeholder="Name, email or class" autocomplete="off"></span></label><div id="rstList">'+rstListHTML()+'</div>';
+  var fold=$('#rstFold'),open=fold&&typeof fold.open==='boolean'?fold.open:lk||!!RSTQ; /* linked: the list is the page */
+  $('#rosterBody').innerHTML='<details class="xfold" id="rstFold"'+(open?' open':'')+'><summary>Current list ('+rosterStudents().length+')</summary><label class="field rstq" for="rstQ">Search<span class="sxw"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input id="rstQ" type="search" value="'+esc(RSTQ)+'" placeholder="Name, email or class" autocomplete="off"></span></label><div id="rstList">'+rstListHTML()+'</div></details>';
 }
 
 /* ---------- Create (AI import) ---------- */
@@ -10545,7 +10548,7 @@ var ADMIN_GUIDE=[
 ];
 // Sheet template shown in the Guide (header row is copyable)
 var SHEET_TPL=[['STT','Giáo viên','Lớp','Họ và tên','Khối'],['1','Cô Nhi','7H30','NGUYỄN MAI TRANG','11'],['2','Cô Nhi','15H','TRẦN GIA HUY','12'],['3','Cô Nhi','17PM','LÊ KHÁNH NAM','10']];
-var AD={sub:(function(){var v='';try{v=localStorage.getItem('md-adsub')||''}catch(e){}return /^(users|teachers|assist|students|sheet|xp|season|aitest|rdcheck|samples|vouchers|guide|me)$/.test(v)?v:'users'})(),users:null,me:'',loadErr:'',err:'',modal:null,locked:false,q:'',role:'all',cls:'all',sheet:null,shErr:'',hint:false,tester:false};
+var AD={sub:(function(){var v='';try{v=localStorage.getItem('md-adsub')||''}catch(e){}return /^(users|teachers|assist|students|sheet|xp|season|aitest|rdcheck|samples|vouchers|diag|guide|me)$/.test(v)?v:'users'})(),users:null,me:'',loadErr:'',err:'',modal:null,locked:false,q:'',role:'all',cls:'all',sheet:null,shErr:'',hint:false,tester:false};
 var SHEET_COLNAME={name:'Name',cls:'Class',id:'ID',course:'Course',grade:'Grade',grade2:'Grade (backup)',teacher:'Teacher'};
 var EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/,API_BASE=CFG.api||'/api';
 var PWW=['apple','river','mango','tiger','lemon','cloud','ocean','piano','maple','coral','eagle','forest','garden','honey','island','koala','lotus','melon','olive','panda','pearl','robin','tulip','violet','willow','zebra','amber','bamboo','daisy','ginger'];
@@ -10700,7 +10703,8 @@ function atPracticeHTML(ai){
    learner sees no explanation there). A broken meaning / paraphrase / distractor cannot be emptied: open the lesson in Create and use
    Review › Fix with AI. */
 var VCH={rows:null,busy:false,msg:''};
-function adVouchersHTML(){var R=VCH.rows,h='<div class="card xcard"><div class="cardhd"><h3>Voucher check</h3></div><p class="muted">Older Lucky Wheel prizes kept the voucher code inside the student profile, which every signed-in user can read. Check finds them (codes are never shown here). Moving copies the old list to an audit backup first, then keeps the code only where the winner and the admin can read it.</p>'+
+function adVouchersHTML(){var R=VCH.rows,h='<div class="card xcard"><div class="cardhd"><h3>Voucher check</h3></div><p class="muted">Finds old voucher codes that other users could read.</p>'+
+    '<details class="xfold"><summary>What this does</summary><p class="sub">Older Lucky Wheel prizes kept the voucher code inside the student profile, which every signed-in user can read. Check finds them (codes are never shown here). Moving copies the old list to an audit backup first, then keeps the code only where the winner and the admin can read it.</p></details>'+
     '<div class="row"><button type="button" class="btn pri" data-act="ad-vch-prev"'+(VCH.busy?' disabled':'')+'>'+(R?'Check again':'Check profiles')+'</button></div><p class="saved" aria-live="polite">'+esc(VCH.msg||'')+'</p>';
   if(R){h+=R.length?'<div class="tscr"><table class="dtbl"><thead><tr><th>Student</th><th>Codes in profile</th><th></th></tr></thead><tbody>'+R.map(function(r,i){return '<tr><td>'+esc(r.email||r.id)+'</td><td class="mono">'+r.items+'</td><td><button type="button" class="btn sm" data-act="ad-vch-move" data-i="'+i+'"'+(VCH.busy?' disabled':'')+'>Move codes</button></td></tr>'}).join('')+'</tbody></table></div>':'<p>No profile holds a voucher code. Nothing to move.</p>'}
   return h+'</div>'}
@@ -10713,16 +10717,18 @@ function smpInventory(){var AS=asgDocs.concat(localAsg).map(normAsg),AT=realAtte
       att:at.length-seed,seed:seed,graded:at.filter(function(a){return !a.seeded&&a.grade}).length,hidden:LIB_HIDE.indexOf(id)>=0}})}
 function smpText(R){return R.map(function(r){return r.id+' · '+r.title+' · '+r.where+' · '+r.src+' · assignments: '+(r.asg.length?r.asg.join('; '):'none')+' · student attempts: '+r.att+' (graded '+r.graded+') · tester sample attempts: '+r.seed+(r.hidden?' · hidden':'')}).join('\n')}
 function adSamplesHTML(){var R=smpInventory(),ref=R.filter(function(r){return r.asg.length||r.att}).length;
-  return '<div class="card xcard"><div class="cardhd"><h3>Library samples</h3></div><p class="muted">The first sample exercises of the app. They are written in the code, so nothing is stored in Firestore and nothing reappears by itself. This page only reads. Nothing is hidden or deleted until you approve the list.</p>'+
+  return '<div class="card xcard"><div class="cardhd"><h3>Library samples</h3></div><p class="muted">The first sample exercises of the app. This page only reads.</p>'+
+    '<details class="xfold"><summary>About these samples</summary><p class="sub">They are written in the code, so nothing is stored in Firestore and nothing reappears by itself. Nothing is hidden or deleted until you approve the list.</p></details>'+
     '<p class="saved" aria-live="polite">'+R.length+' samples · '+ref+' used by real assignments or student work · '+(LIB_HIDE.length?LIB_HIDE.length+' hidden from the Library':'none hidden')+'</p>'+
     '<div class="tscr tcards"><table class="dtbl"><thead><tr><th>Id</th><th>Exercise</th><th>Library place</th><th>Used by assignments</th><th>Student attempts</th><th>Tester samples</th></tr></thead><tbody>'+R.map(function(r){
       return '<tr><td class="mono">'+esc(r.id)+'</td><td data-l="Exercise">'+esc(r.title)+'</td><td data-l="Library place">'+esc(r.where)+'</td><td data-l="Used by assignments">'+(r.asg.length?esc(r.asg.join(', ')):'—')+'</td><td class="mono" data-l="Student attempts">'+r.att+(r.graded?' ('+r.graded+' graded)':'')+'</td><td class="mono" data-l="Tester samples">'+r.seed+'</td></tr>'}).join('')+'</tbody></table></div>'+
-    '<label class="field" for="smpTxt">Inventory (to send for approval)<textarea id="smpTxt" rows="5" readonly>'+esc(smpText(R))+'</textarea></label></div>'}
+    '<details class="xfold"><summary>Inventory (to send for approval)</summary><textarea id="smpTxt" rows="5" readonly aria-label="Inventory">'+esc(smpText(R))+'</textarea></details></div>'}
 function rdcScan(){var rows=[];customDocs.concat(localCustom).forEach(function(d){if(!d||!d.rlesson)return;var lv=d.rlevels&&typeof d.rlevels==='object'?d.rlevels:{};
     [['medium',d.rlesson],['easy',lv.easy],['hard',lv.hard]].forEach(function(v){if(!v[1]||typeof v[1]!=='object')return;
       rmQualityItems(v[1]).forEach(function(x){rows.push({id:d.id,docId:d.docId||'',title:d.title||'(no title)',lv:v[0],f:x.f,m:x.m})})})});
   RDC.rows=rows;RDC.ts=Date.now();return rows}
-function adRdCheckHTML(){var R=RDC.rows,h='<div class="card xcard"><div class="cardhd"><h3>Reading check</h3></div><p class="muted">Finds broken AI text in saved Reading lessons (for example an explanation that repeats one word). Scanning changes nothing.</p>'+
+function adRdCheckHTML(){var R=RDC.rows,h='<div class="card xcard"><div class="cardhd"><h3>Reading check</h3></div><p class="muted">Finds broken AI text in saved Reading lessons. Scanning changes nothing.</p>'+
+    '<details class="xfold"><summary>Example</summary><p class="sub">An explanation that repeats one word.</p></details>'+
     '<div class="row"><button type="button" class="btn pri" data-act="ad-rdc-scan">'+(R?'Scan again':'Scan saved Reading lessons')+'</button></div>';
   if(R){h+='<p class="saved" aria-live="polite">'+(R.length?R.length+' problem'+(R.length>1?'s':'')+' found.':'No problems found.')+'</p>';
     if(R.length)h+='<div class="tscr"><table class="dtbl"><thead><tr><th>Lesson</th><th>Version</th><th>Problem</th><th></th></tr></thead><tbody>'+R.map(function(r,i){
@@ -10736,7 +10742,8 @@ function rdcFix(r){var d=customDocs.concat(localCustom).filter(function(x){retur
   var done=function(){Object.assign(d,upd);rebuildCustom();rdcScan();renderAdmin();toast('Explanation cleared. A backup is kept in this browser.')};
   if(dbh&&d.docId)dbh.doc('exercises/'+d.docId).update(upd).then(done,function(){toast('Could not save. Nothing was changed.')});else done()}
 function adAiTestHTML(){
-  var h='<div class="sec xcard"><div class="cardhd"><h3>AI test</h3></div><p class="sub">Check any essay with the real AI, exactly as a student sees it. Nothing is saved; no student quota is used (200 tests a day).</p>'+
+  var h='<div class="sec xcard"><div class="cardhd"><h3>AI test</h3></div><p class="sub">Check any essay with the real AI. Nothing is saved.</p>'+
+    '<details class="xfold"><summary>Limits</summary><p class="sub">You see it exactly as a student does. No student quota is used (200 tests a day).</p></details>'+
     '<label class="lbl" for="atTask">Task (optional, helps the AI judge off-topic sentences)</label><input class="linkin" id="atTask" autocomplete="off" value="'+esc(AT.task)+'" placeholder="e.g. The table shows the percentage of households with internet access…">'+
     '<label class="lbl" for="atText" style="margin-top:10px">Essay</label><textarea class="wbox" id="atText" spellcheck="false" placeholder="Paste or type an essay here">'+esc(AT.text)+'</textarea>'+
     '<div class="actions" style="margin-top:8px"><button class="btn pri" data-act="ad-aitest" type="button"'+(AT.busy?' disabled':'')+'>'+(AT.busy?'Checking…':'Check with AI')+'</button>'+(AT.res||AT.err?'<button class="btn" data-act="ad-atclear" type="button">Clear result</button>':'')+
@@ -10765,7 +10772,7 @@ function renderAdmin(){
   if(needList&&!AD.locked&&!AD.users&&!AD.loadErr)adLoad();
   if(AD.sub==='sheet'&&!AD.locked&&!AD.sheet&&!AD.shErr)adSheetLoad();
   // Students = the old Students tab (section #v-roster, shown under this one); XP = the old Settings tab. Neither needs the admin key.
-  var body=AD.sub==='guide'?adGuideHTML():AD.sub==='students'?'':AD.sub==='xp'?xpsHTML():AD.locked?adUnlockHTML():AD.sub==='teachers'?adTeachersHTML():AD.sub==='sheet'?adSheetHTML():AD.sub==='aitest'?adAiTestHTML():AD.sub==='rdcheck'?adRdCheckHTML():AD.sub==='samples'?adSamplesHTML():AD.sub==='vouchers'?adVouchersHTML():AD.sub==='season'?adSeasonHTML():AD.sub==='me'?adMeHTML():AD.sub==='assist'?adAssistHTML():adUsersHTML();
+  var body=AD.sub==='guide'?adGuideHTML():AD.sub==='students'?'':AD.sub==='xp'?xpsHTML():AD.locked?adUnlockHTML():AD.sub==='teachers'?adTeachersHTML():AD.sub==='sheet'?adSheetHTML():AD.sub==='aitest'?adAiTestHTML():AD.sub==='rdcheck'?adRdCheckHTML():AD.sub==='samples'?adSamplesHTML():AD.sub==='vouchers'?adVouchersHTML():AD.sub==='season'?adSeasonHTML():AD.sub==='diag'?adDiagHTML():AD.sub==='me'?adMeHTML():AD.sub==='assist'?adAssistHTML():adUsersHTML();
   el.innerHTML='<div class="pad adm">'+adHeadHTML()+'<div class="adbody"><p class="msg" id="adMsg" aria-live="polite">'+esc(AD.err)+'</p>'+adMadeHTML()+(AD.hint&&(AD.sub==='sheet'||AD.sub==='students')?'<p class="banner adhint">Students come from your class list. Add them in the Google Sheet (or by CSV import); they then register on the sign-in page.</p>':'')+body+'</div></div>';
   adModalRoot().innerHTML=adModalHTML();
   // a confirm box that just opened gets the keyboard focus (Cancel for dangerous actions); Esc closes it (keydown listener)
@@ -10793,14 +10800,15 @@ function adSheetLoad(){
 }
 function adSheetHTML(){
   var s=AD.sheet,op=AD.shOpen||{};
-  if(AD.shErr)return '<p class="saved">Could not load. '+esc(AD.shErr)+' <button class="btn sm" type="button" data-act="ad-sh-reload">Try again</button></p>';
+  if(AD.shErr)return '<section class="xcard" role="alert">'+stateHTML('Could not load the Sheet',AD.shErr,'<button class="btn sm" type="button" data-act="ad-sh-reload">Try again</button>')+'</section>';
   if(!s)return skHTML();
   var C=s.classes||[],tot=+s.total||0,open=C.reduce(function(n,c){return n+(c.open||[]).length},0);
   // left: Connection. The link box is read-only once a Sheet is linked; click it to change the link.
   var con='<section class="xcard ascard"><div class="cardhd"><h3>Connection</h3><span class="pill '+(s.linked?'ok':'bad')+'">'+(s.linked?'Connected':'Disconnected')+'</span></div>'+
+    (s.linked?'':'<ol class="ashsteps"><li>Share the Sheet as "Anyone with the link" → Viewer.</li><li>Paste the link below.</li><li>Press Save &amp; check.</li></ol>')+
     '<input id="adShUrl" class="ashurl" type="url" value="'+esc(s.url||'')+'" placeholder="https://docs.google.com/spreadsheets/d/…" autocomplete="off" aria-label="Google Sheet link"'+(s.linked?' readonly data-act="ad-sh-edit" title="Click to change the link"':'')+'>'+
     '<div class="ashbtn">'+(s.linked?'<button class="btn pri" type="button" data-act="ad-sh-refresh">Refresh now</button>':'')+'<button class="btn'+(s.linked?' sm':' pri')+'" type="button" data-act="ad-sh-save">Save &amp; check</button></div>'+
-    '<div class="ashft"><small>'+(s.linked&&s.ts?'Last read '+esc(adWhen(s.ts))+' · every 5 min':'Share the Sheet as "Anyone with the link" → Viewer first.')+'</small>'+(s.linked?'<button class="ashun" type="button" data-act="ad-sh-unlink">Unlink</button>':'')+'</div>'+
+    '<div class="ashft"><small>'+(s.linked&&s.ts?'Last read '+esc(adWhen(s.ts))+' · every 5 min':'')+'</small>'+(s.linked?'<button class="ashun" type="button" data-act="ad-sh-unlink">Unlink</button>':'')+'</div>'+
     (s.error?'<p class="msg">'+(s.stale?'Could not read the Sheet just now, so the last good copy is used. ':'')+esc(s.error)+'</p>':'')+
     (!s.linked?'<p class="saved">No Sheet linked yet. Until you link one, the sign-in page uses the old class list (CSV in Admin › Class list › CSV import).</p>':'')+'</section>';
   // right: Registration, one card per class (click = names)
@@ -10820,7 +10828,7 @@ function adUnlockHTML(){
     '<div class="form-row" style="padding-block:6px"><label class="field" for="adUnPw">Admin password<input id="adUnPw" type="password" autocomplete="current-password"></label><button class="btn pri" type="button" data-act="ad-unlock">Continue</button></div></section>';
 }
 function adListState(){
-  if(AD.loadErr)return '<p class="saved">Could not load the list. '+esc(AD.loadErr)+' <button class="btn sm" type="button" data-act="ad-reload">Try again</button></p>';
+  if(AD.loadErr)return '<div role="alert">'+stateHTML('Could not load the list',AD.loadErr,'<button class="btn sm" type="button" data-act="ad-reload">Try again</button>')+'</div>';
   if(!AD.users)return skHTML();
   return '';
 }
@@ -10835,7 +10843,7 @@ function adUsersHTML(){
     '<div class="seg adroles" role="group" aria-label="Show">'+[['all','All'],['student','Students'],['teacher','Teachers'],['assistant','Assistants'],['tester','Testers']].map(function(r){
       return '<button type="button" data-act="ad-role" data-v="'+r[0]+'" aria-pressed="'+(AD.role===r[0])+'">'+r[1]+' '+cnt(r[0]==='all'?'':r[0])+'</button>'}).join('')+'</div>'+
     '<span class="adcount sr" id="adCount" role="status">'+esc(adCountText())+'</span></div>'+
-    '<div id="adList">'+adListHTML()+'</div><div class="adsec">'+adTesterAddHTML()+adOrphansHTML()+'</div></section>';
+    '<div id="adList">'+adListHTML()+'</div><div class="adsec">'+adTesterAddHTML()+'</div></section>';
 }
 // Admin › Users: create a shadow tester account (a student login that is not in the Google Sheet and is hidden from class lists)
 // made-up history for a tester (same list as seedTester on the server)
@@ -10846,7 +10854,7 @@ function tSeed(){var n=Date.now(),D=864e5,WT='The table compares internet access
 function adForm(ids){var o={};for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(!el){adSay('This form is not on the screen any more. Open it again and retry.');return null}o[ids[i]]=String(el.value||'')}return o}
 // leftovers of deleted students: preview (dry run) first, then delete one email at a time after a confirm (admin/orphans)
 function adOrphansHTML(){var O=AD.orph;
-  var h='<details class="adm-tadd"'+(O?' open':'')+'><summary>Clean up data of deleted students</summary><p class="sub">Finds results of emails that are no longer students or staff. Preview deletes nothing; data is matched by email, never by name.</p>'+
+  var h='<details class="adm-tadd xfold"'+(O?' open':'')+'><summary>Clean up data of deleted students</summary><p class="sub">Finds results of emails that are no longer students or staff. Preview deletes nothing; data is matched by email, never by name.</p>'+
     '<div class="actions"><button class="btn sm" type="button" data-act="ad-orph-prev">'+(O?'Preview again':'Preview')+'</button></div>';
   if(O){h+='<p class="saved" role="status">'+O.scanned+' results checked'+(O.truncated?' (only the newest 3000; run again after a clean-up)':'')+' · '+O.orphans.length+' leftover email'+(O.orphans.length===1?'':'s')+'</p>';
     if(O.orphans.length)h+='<div class="scroll"><table><thead><tr><th scope="col">Email</th><th scope="col">Name in results</th><th scope="col">Class</th><th scope="col">Results</th><th scope="col"></th></tr></thead><tbody>'+O.orphans.map(function(o){
@@ -10937,7 +10945,7 @@ function adRoleHTML(u){return u.role==='assistant'?'<span class="pill role">Home
 function adListHTML(){
   if(!AD.users)return '';
   var L=adFiltered(),on=!!AD.q.trim()||AD.cls!=='all';if(!L.length)return stateHTML('No one matches','Try another name, class or group.','<button type="button" class="btn sm" data-act="ad-clear">Clear filters</button>');
-  // the version numbers moved to Admin › My account (Diagnostics); the warning about an old server stays
+  // the version numbers moved to Admin › Maintenance › Diagnostics (Diagnostics); the warning about an old server stays
   var old=!DEMO&&!AD.ver?'<p class="banner" role="note">This site still runs an older server. Push the <b>functions/</b> folder to GitHub and wait for Cloudflare to finish deploying, otherwise Delete account and Change password may not work.</p>':'';
   return old+AD_GROUPS.map(function(g){
     var all=AD.users.filter(function(u){return adGroupOf(u)===g[0]}),G=L.filter(function(u){return adGroupOf(u)===g[0]});if(!G.length)return '';
@@ -11148,18 +11156,22 @@ function adSeasonStart(){
         toast('Season '+(nm||id)+' started: '+(+d.reset||0)+' students reset'+(d.skipped?', '+(+d.skipped)+' already done':'')+'.');renderAdmin()})}};
   renderAdmin();var si=$('#seaId');if(si)si.focus();
 }
+function adDiagHTML(){
+  return '<section class="xcard"><div class="cardhd"><h3>Diagnostics</h3></div><p class="sub mono" id="adVer">app '+esc(APP_VERSION)+(DEMO?' · demo':' · server '+esc(AD.ver||'unknown (older server or list not loaded yet)'))+'</p>'+envDiagHTML()+'</section>'+
+    '<section class="xcard"><div class="cardhd"><h3>Deleted students</h3></div>'+adOrphansHTML()+'</section>';
+}
 function adMeHTML(){
-  return '<div class="sec xcard"><div class="cardhd"><h3>Diagnostics</h3></div><p class="sub mono" id="adVer">app '+esc(APP_VERSION)+(DEMO?' · demo':' · server '+esc(AD.ver||'unknown (older server or list not loaded yet)'))+'</p>'+envDiagHTML()+'</div>'+
-    '<div class="sec xcard"><div class="cardhd"><h3>Change my password</h3></div><p class="sub">Signed in as <b>'+esc(U.email)+'</b>. After this, sign in with the new password. ADMIN_PASSWORD on Cloudflare is only used for the very first sign-in.</p>'+
-    '<div class="form-row" style="padding-block:8px"><label class="field" for="pwOld">Current password<input type="password" id="pwOld" autocomplete="current-password"></label>'+
+  return '<div class="sec xcard"><div class="cardhd"><h3>Change my password</h3></div><p class="sub">Signed in as <b>'+esc(U.email)+'</b>.</p>'+
+    '<details class="xfold"><summary>About this password</summary><p class="sub">After this, sign in with the new password. ADMIN_PASSWORD on Cloudflare is only used for the very first sign-in.</p></details>'+
+    '<div class="fgrid"><label class="field" for="pwOld">Current password<input type="password" id="pwOld" autocomplete="current-password"></label>'+
     '<label class="field" for="pwNew">New password<input type="password" id="pwNew" autocomplete="new-password" placeholder="At least 6 characters"></label>'+
     '<label class="field" for="pwNew2">New password again<input type="password" id="pwNew2" autocomplete="new-password"></label></div>'+
-    '<div class="actions" style="margin-top:6px"><button class="btn pri" data-act="ad-mypw" type="button">Change password</button></div></div>';
+    '<div class="actions xacts"><button class="btn pri" data-act="ad-mypw" type="button">Change password</button></div></div>';
 }
 // Admin sub-pages grouped: People · Class list · Rewards · Maintenance, then Guide and My account as plain buttons (ids and pages unchanged)
-var AD_NAV=[['People',['users','teachers','assist']],['Class list',['sheet','students']],['Rewards',['xp','season','*prize']],['Maintenance',['aitest','rdcheck','samples','vouchers']]],AD_DIRECT=['guide','me'];
+var AD_NAV=[['People',['users','teachers','assist']],['Class list',['sheet','students']],['Rewards',['xp','season','*prize']],['Maintenance',['aitest','rdcheck','samples','vouchers','diag']]],AD_DIRECT=['guide','me'];
 var AD_GRP={}; /* the page last viewed in each group */
-var AD_SUBS=[['guide','Guide'],['users','Users'],['teachers','Teachers'],['students','CSV import'],['sheet','Google Sheet'],['xp','XP'],['season','Season'],['aitest','AI test'],['rdcheck','Reading check'],['samples','Library samples'],['vouchers','Voucher check'],['assist','Assistants'],['me','My account']];
+var AD_SUBS=[['guide','Guide'],['users','Users'],['teachers','Teachers'],['students','CSV import'],['sheet','Google Sheet'],['xp','XP'],['season','Season'],['aitest','AI test'],['rdcheck','Reading check'],['samples','Library samples'],['vouchers','Voucher check'],['diag','Diagnostics'],['assist','Assistants'],['me','My account']];
 function adCur(){return TAB==='prize'?'*prize':AD.sub}
 function adNavHTML(subs){var nm={};subs.forEach(function(s){nm[s[0]]=s[1]});nm['*prize']='Prizes';var cur=adCur(),gi=-1;
   AD_NAV.forEach(function(g,i){if(g[1].indexOf(cur)>=0)gi=i});if(gi>=0&&cur!=='*prize')AD_GRP[gi]=cur;
@@ -11174,7 +11186,7 @@ function adHeadHTML(){var cur=adCur();
     (DEMO?'<p class="adm-demo" role="note">Demo: changes are not saved.</p>':'')+adNavHTML(AD_SUBS)}
 function adModalHTML(){
   var m=AD.modal;if(!m)return '';
-  return '<div class="modal" id="adModal" role="dialog" aria-modal="true" aria-labelledby="adMT"><div class="mbox"><h3 id="adMT">'+esc(m.title)+'</h3><p>'+esc(m.text)+'</p>'+(m.body||'')+
+  return '<div class="modal" id="adModal" role="dialog" aria-modal="true" aria-labelledby="adMT"><div class="mbox"><h3 id="adMT">'+esc(m.title)+'</h3><p>'+esc(m.text)+'</p>'+(m.more?'<details class="xfold"><summary>What happens to homework</summary><p>'+esc(m.more)+'</p></details>':'')+(m.body||'')+
     '<p class="msg" id="adMMsg" aria-live="polite"></p><div class="actions uidact"><button class="btn" type="button" data-act="ad-close">Cancel</button><button class="btn'+(m.danger?' bad':' pri')+(m.hold?' hold':'')+'" type="button" data-act="ad-ok"'+holdAttr(m.hold)+'>'+esc(m.hold?holdLbl(m.ok):m.ok)+'</button></div></div></div>';
 }
 // the admin confirm box is drawn in #adModalRoot, a direct child of <body>: no layout of the Admin page can hide or clip it
@@ -11188,11 +11200,11 @@ function adModalCheck(){var m0=AD.modal;setTimeout(function(){if(!m0||AD.modal!=
   if(ok)return;
   try{console.warn('[admin] the confirm box is not visible on this screen; using the browser dialog')}catch(x){}
   AD.modal=null;renderAdmin();
-  var val;if(m0.ask){val=m0.ask();if(val===null)return}else if(!confirm(m0.title+'\n\n'+m0.text))return; // ask() = boxes with an input (password)
+  var val;if(m0.ask){val=m0.ask();if(val===null)return}else if(!confirm(m0.title+'\n\n'+m0.text+(m0.more?' '+m0.more:'')))return; // ask() = boxes with an input (password)
   m0.pending=true;toast(m0.busy||'Saving…');m0.run(val).then(function(){if(m0.done)m0.done(val)},function(e){m0.pending=false;var msg=(e&&e.message)||'Something went wrong.';adSay(msg);alert(msg)});
 },150)}
 /* ---------- Environment (11/2026): production / staging, from GET /api/env (md-backend.js keeps it in window.MD_ENV) ----------
-   Admin › My account › Diagnostics shows which environment and Firebase project the server uses. On a STAGING site only, the
+   Admin › Maintenance › Diagnostics shows which environment and Firebase project the server uses. On a STAGING site only, the
    admin can create the made-up test data (admin/staging); the passwords of new test accounts are shown once, here, never saved. */
 var STGS={busy:false,msg:'',acc:null,plan:null};
 function envDiagHTML(){var e=window.MD_ENV;if(DEMO)return '';if(!e)return '<p class="sub mono">environment: not checked yet</p>';
@@ -11299,7 +11311,7 @@ function adAct(a,t){
   if(a==='ad-cls'){
     var cl={},clo=[];(AD.sheet&&AD.sheet.classes||[]).concat((AD.users||[]).map(function(x){return {cls:x.cls}})).forEach(function(c){if(c.cls&&!cl[c.cls]){cl[c.cls]=1;clo.push(c.cls)}});
     var me=allRoster().filter(function(x){return nEm(x.email)===nEm(who)})[0],tch0=tchPick(me&&me.teacher);
-    AD.modal={title:'Edit class',who:who,cls0:classNorm(u.cls),tch0:tch0,known:clo.concat(classListAll()).map(classNorm),text:'Move '+nm+' ('+who+') to another class. Their work, XP and flashcards stay. Homework of the new class that was already past its deadline does not count as missing; homework still open is theirs to do. Their app changes by itself. Also change the class and teacher in the Google Sheet so both match.',ok:'Save class',
+    AD.modal={title:'Edit class',who:who,cls0:classNorm(u.cls),tch0:tch0,known:clo.concat(classListAll()).map(classNorm),text:'Move '+nm+' ('+who+') to another class. Their work, XP and flashcards stay. Also change the class and teacher in the Google Sheet so both match.',more:'Homework of the new class that was already past its deadline does not count as missing; homework still open is theirs to do. Their app changes by itself.',ok:'Save class',
       body:'<div class="form-row adfr"><label class="field" for="adClsIn">Class<input id="adClsIn" list="adClsList" value="'+esc(u.cls||'')+'" maxlength="60" aria-describedby="adClsNew" autocomplete="off" placeholder="e.g. 15h"></label><datalist id="adClsList">'+clo.map(function(c){return '<option value="'+esc(c)+'">'}).join('')+'</datalist>'+
         '<label class="field" for="adCrsIn">Grade / course<input id="adCrsIn" value="'+esc(u.course||'')+'" maxlength="60" autocomplete="off"></label><label class="field" for="adTchIn">Teacher<select id="adTchIn"><option value="">No teacher set</option>'+tchList().map(function(n){return '<option value="'+esc(n)+'"'+(n===tch0?' selected':'')+'>'+esc(n)+'</option>'}).join('')+'</select></label></div><p class="cpwarn" id="adClsNew" role="status" hidden></p>',
       run:function(){var nc=classNorm($('#adClsIn').value);if(!nc)return Promise.reject(new Error('Choose a class.'));

@@ -1,4 +1,4 @@
-// Admin > My account > Diagnostics: the read-only "Check record IDs" button (POST /api/admin/idcheck).
+// Admin > Maintenance > Diagnostics: the read-only "Check record IDs" button (POST /api/admin/idcheck).
 // Real app script in tests/app-harness.js with a fake server. Run: node tests/idcheck-ui.test.js
 'use strict';
 const assert = require('assert');
@@ -11,7 +11,7 @@ function start(status, body) {
   const B = boot({ hooks: 'get AD(){return AD},renderAdmin:renderAdmin' });
   B.W.MD_ENV = { env: 'production', ok: true, problems: [] };
   B.W.reply = () => ({ status, body });
-  B.T.AD.sub = 'me'; B.T.renderAdmin();
+  B.T.AD.sub = 'diag'; B.T.renderAdmin();
   return B;
 }
 const view = (B) => B.el('v-admin').innerHTML;

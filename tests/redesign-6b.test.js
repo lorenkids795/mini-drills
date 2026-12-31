@@ -31,7 +31,7 @@ const HOOKS = 'get AD(){return AD},adMenuItems:adMenuItems,adNavHTML:adNavHTML,r
   });
 
   await t('Admin menu: every tool of before is still reachable, in 4 groups + Guide and My account', () => {
-    const before = ['users', 'teachers', 'assist', 'students', 'sheet', 'xp', 'season', 'prize', 'aitest', 'rdcheck', 'samples', 'vouchers', 'guide', 'me'];
+    const before = ['users', 'teachers', 'assist', 'students', 'sheet', 'xp', 'season', 'prize', 'aitest', 'rdcheck', 'samples', 'vouchers', 'diag', 'guide', 'me'];
     const B = boot({ hooks: HOOKS }); B.T.showTab('admin'); const found = [];
     const grab = () => (B.el('v-admin').innerHTML.match(/data-act="(?:ad-sub" data-v|tab" data-tab)="([a-z]+)"/g) || []).forEach((s) => { const k = s.match(/="([a-z]+)"$/)[1]; if (!found.includes(k)) found.push(k); });
     ['users', 'sheet', 'xp', 'aitest'].forEach((k) => { B.press({ act: 'ad-sub', v: k }); grab(); });
