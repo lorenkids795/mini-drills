@@ -1450,21 +1450,6 @@ mark.wch.act,mark.wch:focus-visible{outline:2px solid var(--accent);outline-offs
 .rmlook{margin-left:var(--sp-1)}
 @media (max-width:640px){.rmtip h4,.rmtip p{flex:1 1 100%}.rmsetp{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-width:none;max-height:75dvh;border-radius:var(--r-lg) var(--r-lg) 0 0;padding-bottom:calc(12px + env(safe-area-inset-bottom))}}
 /* Admin navigation (11/2026): one row of four group menus */
-.adnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 var(--sp-4);padding:0 0 10px;border-bottom:1px solid var(--line)}
-.adng{position:relative}
-.adngb,.adngd{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px var(--sp-3);border:1px solid transparent;border-radius:var(--r-sm);background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-body);font-weight:600;cursor:pointer}
-.adngb:hover,.adngd:hover{background:var(--line)}.adngb:focus-visible,.adngd:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.adng.on .adngb,.adng.on .adngd{background:var(--hl-soft);border-color:var(--accent);color:var(--ink)}
-.adngc{font-weight:500;color:var(--muted)}.adng.on .adngc{color:var(--ink)}
-.adngb[aria-expanded="true"] .adngv{transform:rotate(180deg)}
-.adngm{position:absolute;left:0;top:calc(100% + 4px);z-index:40;min-width:200px;margin:0;padding:6px;list-style:none;background:var(--elev);border:1px solid var(--line-strong);border-radius:var(--r-md);box-shadow:var(--elev-shadow)}
-.adngm[hidden]{display:none}
-.adngm button{display:flex;align-items:center;gap:var(--sp-2);width:100%;min-height:40px;padding:var(--sp-2) 10px;border:0;border-radius:var(--r-sm);background:none;color:var(--ink);font:inherit;font-size:var(--fs-body);text-align:left;cursor:pointer}
-.adngm button:hover,.adngm button:focus-visible{background:var(--line);outline:none}
-.adngm button.on{font-weight:700;color:var(--accent)}
-.adngk{width:1em}
-@media (pointer:coarse){.adngb,.adngd,.adngm button{min-height:44px}}
-@media (max-width:640px){.adnav{display:grid;grid-template-columns:1fr 1fr}.adngb,.adngd{width:100%;justify-content:space-between}.adngc{display:none}.adng:nth-child(2n) .adngm{left:auto;right:0}.adngm{min-width:min(220px,calc(100vw - 40px))}}
 .rmslot{width:100%;margin-top:var(--sp-3);text-align:left;border:1.5px dashed var(--accent);background:var(--surface);border-radius:var(--r-sm);padding:.7rem .85rem;min-height:48px;font:inherit;font-size:var(--fs-md);color:var(--accent);font-weight:600;display:flex;gap:var(--sp-2);align-items:center}
 .rmslot.has{border-style:solid;color:var(--ink);font-weight:500}
 .rmslot .arr{margin-left:auto;color:var(--muted);flex:none}
@@ -1653,13 +1638,13 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .rfrow input[type=range]{width:100%;accent-color:var(--accent)}
 .rfrow input[type=number]{width:100%;height:34px;box-sizing:border-box;border:1px solid var(--line-2);border-radius:var(--r-sm);padding:0 6px;background:var(--surface);color:var(--ink);font-family:var(--mono)}
 /* Admin › Google Sheet: Connection | Registration (namespaced, so .card/.row/.btn elsewhere are not touched) */
-.admsheet .assplit{display:grid;grid-template-columns:300px minmax(0,1fr);gap:var(--sp-3);align-items:start}
+.admsheet .assplit{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-4)}
 .admsheet .ascard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-4);min-width:0}
 .admsheet .ash{font-weight:600;font-size:var(--fs-md);display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:var(--sp-3)}
 .admsheet .s{font-size:var(--fs-sm);color:var(--muted);margin:-6px 0 var(--sp-3)}
 .admsheet .ashurl{width:100%;box-sizing:border-box;padding:10px var(--sp-3);border-radius:var(--r-md);border:1px solid var(--line-2);background:var(--bg);color:var(--ink);font:inherit;font-size:var(--fs-sm);margin-bottom:10px;text-overflow:ellipsis}
 .admsheet .ashurl[readonly]{cursor:pointer}
-.admsheet .ashbtn{display:flex;gap:var(--sp-2)}.admsheet .ashbtn .btn{flex:1}
+.admsheet .ashbtn{display:flex;gap:var(--sp-2)}.admsheet .ashbtn{flex-wrap:wrap}
 .admsheet .ashft{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-2);margin-top:var(--sp-3)}.admsheet .ashft small{color:var(--muted);font-size:var(--fs-xs)}
 .admsheet .ashun{font:inherit;font-size:var(--fs-sm);color:var(--bad);background:none;border:0;cursor:pointer;padding:var(--sp-1) 0;text-decoration:underline}
 .admsheet .asgc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -1694,7 +1679,13 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 #v-login[data-wait] .login{width:auto}
 #v-login[data-wait] .login::before{content:'Loading…';color:var(--muted);font-size:var(--fs-md)}
 .adm .msg{min-height:1.4em;font-size:var(--fs-body);color:var(--bad);font-weight:500;margin:var(--sp-2) 0 0}
-.adm>.msg{margin:0}.adm>.msg:empty{min-height:0}.adm>.msg:not(:empty){margin:var(--sp-2) 0}
+.adm .adbody{display:flex;flex-direction:column;gap:var(--sp-4);max-width:960px;margin-top:var(--sp-4)}.adm .adbody>*{margin:0;max-width:none;min-width:0}.adm .adbody>.msg:empty{position:absolute;min-height:0}
+.adm .pagehd{justify-content:space-between;align-items:center}.adm .pagehd .meta{display:flex;gap:var(--sp-2)}.adm .pagehd .btn{min-height:44px}.adm .pagehd .btn[aria-current]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.adm .subtabs{margin-bottom:0}.adsubs{margin:var(--sp-3) 0 0}.adsubs button{flex:none;white-space:nowrap}
+.adm .xcard .fgrid,.adm .xcard .form-row,.adm .xcard .linkin,.adm .xcard .wbox{max-width:720px}.adm .xcard .adt{border:0;background:none;margin:0}.adm .xcard .adpw .btn{min-height:44px}
+.adm .adunlock{width:100%;max-width:420px;align-self:center}.adm .adunlock .field,.adm .adunlock .field input,.adm .adunlock .btn{width:100%}
+#v-roster>.pad{padding-top:0}#v-roster .xcard{max-width:960px}#v-roster #rosterBody{margin-top:var(--sp-5)}#v-roster .rstq{display:flex;flex-direction:column;gap:var(--sp-1);width:100%}
+.adm .xcard .adtool{background:var(--surface);margin-top:0}
 .adm .mbox .adfr{padding-block:var(--sp-2)}.adm .mbox .adfr .field{flex:1 1 100%;min-width:0}.adm .mbox .adfr .field input,.adm .mbox .adfr .field select{width:100%;box-sizing:border-box}
 #adModal .mbox{width:min(520px,100%)}#adModal h3{font-size:var(--fs-lg);margin:0 0 var(--sp-3)}
 .adm-demo{background:var(--hl-soft);border:1px solid var(--line);border-radius:var(--r-sm);padding:.5rem .8rem;font-size:var(--fs-sm);margin:0 0 6px}
@@ -2083,13 +2074,13 @@ body.bye .app{pointer-events:none}
   @keyframes uxMorph{from{transform:scaleY(4)}}.upt i{transition:width var(--t-med) linear}
   .upb.new .upt{animation:uxMorph var(--t-slow) var(--ease) backwards}
   .upok,.recok{animation:uxPop var(--t-slow) var(--ease) backwards}@keyframes uxPop{from{opacity:.3;transform:scale(.9)}}
-  .admenu,.adngm,.fxpop{transform-origin:top right;animation:uxMenu var(--t-med) var(--ease) backwards}.adngm{transform-origin:top left}@keyframes uxMenu{from{opacity:0;transform:scale(.9)}}
+  .admenu,.fxpop{transform-origin:top right;animation:uxMenu var(--t-med) var(--ease) backwards}@keyframes uxMenu{from{opacity:0;transform:scale(.9)}}
   .field .sxw input{transition:width var(--t-slow) var(--ease),border-color var(--t-fast) var(--ease),box-shadow var(--t-med) var(--ease)}
   .rmfsm.new,.rmtip.new{transform-origin:top right;animation:uxMenu var(--t-med) var(--ease) backwards}
   .vtip span{transition:transform var(--t-med) var(--ease)}
   .lqh.now .lqw{animation:lqFill .8s ease-out backwards}@keyframes lqFill{from{transform:translate(0,18px)}}
 }
-@media (max-width:640px){.adng:nth-child(2n) .adngm{transform-origin:top right}.rmfsm.new{transform-origin:bottom center}}
+@media (max-width:640px){.rmfsm.new{transform-origin:bottom center}}
 /* reduced motion: the hold still shows as a slowly deepening colour, not a bar that is full at once */
 @media (prefers-reduced-motion:reduce){.btn.hold::before{transform:none;background:transparent}.btn.hold.on::before{background:color-mix(in srgb,var(--holdc) 32%,transparent);transition:background-color var(--hold,.9s) linear!important}}
 @media (max-width:640px){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:max(16px,1em)!important}.gap{max-width:100%}}
@@ -2367,16 +2358,16 @@ body.bye .app{pointer-events:none}
   <section id="v-hwa" hidden></section>
 
   <section id="v-roster" hidden>
-    <div class="pad">
-      <h3>Class list</h3>
+    <div class="pad"><div class="xcard">
+      <div class="cardhd"><h3>Class list</h3></div>
       <p class="h" id="sheetNote" hidden>Class list comes from Google Sheet (managed by Admin). New students pick their class and name from the Sheet on the sign-in page. <button class="btn sm" type="button" data-act="ad-open-sheet" id="sheetNoteBtn" hidden>Open Admin › Class list › Google Sheet</button></p>
       <div id="csvBox">
       <p class="h">Paste your class list as CSV. Columns: <span class="mono">name, course, class</span> (course is optional). Importing replaces the whole list: students not in the CSV are removed and cannot sign in (their work is kept). Students without an email pick their class and name on the sign-in page and set their own password. If you know a student's email, add an <span class="mono">email</span> column: you then set that student's first password.</p>
       <textarea class="csv" id="csvIn" spellcheck="false" aria-label="CSV text" placeholder="name,course,class&#10;Nguyen Van An,Foundation,Class 6.0-A&#10;Tran Thi Binh,Foundation,Class 6.0-A"></textarea>
       <div class="actions"><button class="btn pri" type="button" data-act="import-csv">Import list</button><span class="saved" id="rMsg" aria-live="polite"></span></div>
       </div>
-    </div>
-    <div id="rosterBody" style="margin-top:20px"></div>
+      <div id="rosterBody"></div>
+    </div></div>
   </section>
 
   <section id="v-create" hidden>
@@ -7413,7 +7404,7 @@ function showResult(box){if(!box)return;box.setAttribute('tabindex','-1');reveal
 var SCR_ACT={tab:1,nav:1,next:1,retry:1,dstart:1,dnext:1,dback:1,'dy-sfin':1,'dy-fin':1,'en-home':1,'en-rv':1,'en-grp':1,'en-next':1,'en-rvend':1,'lib-tab':1,'lm-open':1,'lm-back':1,'lu-go':1,'u0-go':1,
   'rv-start':1,'rv-end':1,'ls-next':1,'rm-next':1,'w-new':1,'w-view':1,'sp-new':1,dtab:1,'cls-open':1,'cls-back':1,'cls-set':1,'ad-sub':1,
   'asg-new':1,'asg-edit':1,'asg-cancel':1,'asg-from':1,'asg-again':1,'af-done':1,'af-more':1,'hwa-new':1,'hwa-edit':1,'asg-del':1,dcls:1,dasg:1,'ls-retry':1,'rm-retry':1,'rm-restart':1};
-var SCR_BAR='.subtabs,.dbar,.adnav,.lsbar,.rmtop,.dyhd,.lusteps,.lulang,.ptabs,.csnav,.crumbs',SCR_COL=['backgroundColor','color','borderTopColor','borderBottomColor'],SCR_ONE='button,p,li,tr,table,label,summary,h1,h2,h3,h4,svg',SCR_MS=170,SCRW=null;
+var SCR_BAR='.subtabs,.dbar,.adsubs,.lsbar,.rmtop,.dyhd,.lusteps,.lulang,.ptabs,.csnav,.crumbs',SCR_COL=['backgroundColor','color','borderTopColor','borderBottomColor'],SCR_ONE='button,p,li,tr,table,label,summary,h1,h2,h3,h4,svg',SCR_MS=170,SCRW=null;
 function scrSecs(){return $$('section[id^="v-"]').filter(function(x){return !x.hidden})}
 function scrKids(el){return [].slice.call(el.children||[])}
 function scrCols(bar){return [].map.call(bar.querySelectorAll('button,span,i'),function(x){var c=getComputedStyle(x);return SCR_COL.map(function(k){return c[k]})})}
@@ -9034,7 +9025,7 @@ var PZ_KEEP={};
 function pzKey(r){return String(r.docId||r.id||'l'+r.ts+'|'+r.email+'|'+r.label)}
 /* claims first: what still has to be handed over (longest waiting first, so a new claim is added at the bottom), then what was delivered */
 function prizeClaimsHTML(R){
-  var head='<div class="sec pzclaims"><h3>Claims from students';
+  var head='<div class="sec pzclaims xcard"><h3>Claims from students';
   if(liveState(['redeems'])!=='ok')return head+'</h3>'+liveHTML(['redeems'],'')+'</div>';
   var waits=function(r){return !r.done||PZ_KEEP[pzKey(r)]==='saving'},stays=function(r){return !r.done||!!PZ_KEEP[pzKey(r)]};
   var P=R.filter(stays).reverse(),D=R.filter(function(r){return !stays(r)}),n=R.filter(waits).length,box=$('#pzDone');
@@ -9048,19 +9039,19 @@ function prizeClaimsHTML(R){
 function renderPrize(){
   var el=$('#v-prize');if(!U||U.role!=='teacher'){el.innerHTML='';return}
   var P=prizeList(),C=allCodes(),R=redDocs.concat(localRed).sort(function(a,b){return b.ts-a.ts});
-  var h='<div class="pad"><div class="sechead"><h2>Prizes</h2><span class="meta">Each prize is one slice of the wheel</span></div>';
+  var h=(U.adm?'<div class="pad adm">'+adHeadHTML()+'<div class="adbody">':'<div class="pad">')+'<div class="sechead"><h2>Prizes</h2><span class="meta">Each prize is one slice of the wheel</span></div>';
   h+=prizeClaimsHTML(R);
   var OD=prizeOdds(P),fmtP=function(v){return (Math.round(v*100)/100).toFixed(2).replace(/\.?0+$/,'')+'%'};
-  h+='<div class="sec"><h3>Prize list</h3><p class="sub">The server picks the tier (Common 50%, Materials 30%, Teacher perk 15%, Real-life 5%), then a prize by weight. Rare tiers get more likely the longer a student has not won one. The chances below are the starting chances.'+(P.length>WSLOTS?' Only the first '+WSLOTS+' prizes fit on the wheel; the others can still be won.':'')+'</p>'+
+  h+='<div class="sec xcard"><h3>Prize list</h3><p class="sub">The server picks the tier (Common 50%, Materials 30%, Teacher perk 15%, Real-life 5%), then a prize by weight. Rare tiers get more likely the longer a student has not won one. The chances below are the starting chances.'+(P.length>WSLOTS?' Only the first '+WSLOTS+' prizes fit on the wheel; the others can still be won.':'')+'</p>'+
   '<div class="scroll"><table class="pzt"><thead><tr><th>Prize</th><th>Tier</th><th>Type</th><th>Weight</th><th>Chance</th><th></th></tr></thead><tbody>'+[1,2,3,4].map(function(t){var L=P.filter(function(x){return x.tier===t});if(!L.length)return '';
     return '<tr class="pzh"><td colspan="6"><span class="tb t'+t+'" style="margin:0">'+TIERNAME[t]+'</span> <span class="muted" data-pzt="'+t+'">tier '+fmtP(OD.tier[t]||0)+' · total weight '+OD.tw[t]+'</span></td></tr>'+L.map(function(x){return '<tr><td>'+esc(x.label)+(x.url?'<small>'+esc(x.url)+'</small>':'')+(x.rnd?'<small>One random file from the study materials</small>':'')+'</td><td>'+TIERNAME[x.tier]+'</td><td>'+esc(x.kind==='custom'?'Custom'+(x.text?': '+x.text:''):(PZ[x.kind]?PZ[x.kind].n:x.kind))+'</td><td><input type="number" class="pzw" min="1" max="1000" step="1" data-pw="'+esc(x.id)+'" value="'+pW(x)+'" aria-label="Weight of '+esc(x.label)+'"></td><td class="mono" data-pzc="'+esc(x.id)+'">'+fmtP(OD.odds[x.id]||0)+'</td><td><button class="linkish" data-act="pr-rm" data-id="'+esc(x.id)+'" type="button">Remove</button></td></tr>'}).join('')}).join('')+'</tbody></table></div>'+
   '<div class="actions rstrow"><button class="linkish rstb" data-act="pr-reset" type="button">Reset prize list</button></div><h4 class="tk">Add a prize</h4><div class="form-row" style="padding-block:4px 6px"><label class="field" for="prType">Type<select id="prType">'+Object.keys(DEFT).map(function(k){return '<option value="'+k+'">'+esc(k==='custom'?'Custom / Other…':PZ[k].n)+'</option>'}).join('')+'</select></label><label class="field" for="prCustom" id="prCustomL" hidden>Custom prize<input type="text" id="prCustom" maxlength="60" placeholder="e.g. Mini Drills T-shirt"></label><label class="field" for="prTier">Tier<select id="prTier">'+[1,2,3,4].map(function(t){return '<option value="'+t+'"'+(t===1?' selected':'')+'>'+TIERNAME[t]+'</option>'}).join('')+'</select></label><label class="field" for="prName">Name on the wheel<input type="text" id="prName" maxlength="40" placeholder="e.g. Cam 15 audio pack"></label><label class="field" for="prLink">Link (materials, optional)<input type="text" id="prLink" placeholder="https://..."></label><label class="field" for="prW">Weight<input type="number" id="prW" min="1" max="1000" step="1" placeholder="e.g. 20" style="max-width:100px"></label><button class="btn pri sm" data-act="pr-add" type="button">Add prize</button></div>'+
   '<h4 class="tk">Add many study materials from CSV</h4><textarea class="csv" id="prMat" spellcheck="false" aria-label="Materials CSV" placeholder="Title,https://link" style="min-height:70px"></textarea><div class="actions"><button class="btn sm" data-act="pr-mat" type="button">Add materials</button><span class="saved">On the live site this reads your published Google Sheet automatically.</span></div></div>';
-  h+='<div class="sec"><h3>Codes and vouchers</h3><p class="sub">Each win hands out one unused code of its kind. Keep vouchers within 40k VND.</p><div class="form-row" style="padding-block:4px 10px"><label class="field" for="prKind">Kind<select id="prKind"><option value="tea">Bubble tea / coffee voucher</option><option value="mock20">Mock Speaking 20% off</option><option value="mock25">Mock Speaking 25% off</option></select></label><label class="field" for="prCode">Code<input type="text" id="prCode" placeholder="e.g. TEA-1234"></label><button class="btn pri sm" data-act="pr-code" type="button">Add code</button></div>'+
+  h+='<div class="sec xcard"><h3>Codes and vouchers</h3><p class="sub">Each win hands out one unused code of its kind. Keep vouchers within 40k VND.</p><div class="form-row" style="padding-block:4px 10px"><label class="field" for="prKind">Kind<select id="prKind"><option value="tea">Bubble tea / coffee voucher</option><option value="mock20">Mock Speaking 20% off</option><option value="mock25">Mock Speaking 25% off</option></select></label><label class="field" for="prCode">Code<input type="text" id="prCode" placeholder="e.g. TEA-1234"></label><button class="btn pri sm" data-act="pr-code" type="button">Add code</button></div>'+
   '<div class="scroll"><table><thead><tr><th>Kind</th><th>Code</th><th>Status</th></tr></thead><tbody>'+C.map(function(c){return '<tr><td>'+esc(PZ[c.kind].n)+'</td><td class="mono">'+esc(c.code)+'</td><td>'+(c.to?'<span class="pill ok">Won by '+esc(nameOf(c.to))+'</span>':'<span class="pill">Available</span>')+'</td></tr>'}).join('')+'</tbody></table></div></div>';
-  h+='<div class="sec"><h3>Item pictures</h3><p class="sub">Upload your own artwork for each prize. Without one, an emoji is shown.</p><div class="inv">'+Object.keys(PZ).map(function(k){return '<div class="item">'+imgPickHTML(k,iconOf(k),'Change the picture of '+PZ[k].n)+'<span><b>'+esc(PZ[k].n)+'</b></span></div>'}).join('')+'</div></div>';
-  h+='<div class="sec"><h3>Rank frames</h3><div class="inv">'+LV.map(function(r,i){return '<div class="item">'+imgPickHTML('frame'+i,avatarRaw(i,'',r[0],34),'Upload the '+r[0]+' frame','fr')+'<span><b>'+r[0]+'</b><small>from '+r[1]+' XP</small></span></div>'}).join('')+'</div>'+rfPreviewHTML()+'</div>';
-  h+='</div>';
+  h+='<div class="sec xcard"><h3>Item pictures</h3><p class="sub">Upload your own artwork for each prize. Without one, an emoji is shown.</p><div class="inv">'+Object.keys(PZ).map(function(k){return '<div class="item">'+imgPickHTML(k,iconOf(k),'Change the picture of '+PZ[k].n)+'<span><b>'+esc(PZ[k].n)+'</b></span></div>'}).join('')+'</div></div>';
+  h+='<div class="sec xcard"><h3>Rank frames</h3><div class="inv">'+LV.map(function(r,i){return '<div class="item">'+imgPickHTML('frame'+i,avatarRaw(i,'',r[0],34),'Upload the '+r[0]+' frame','fr')+'<span><b>'+r[0]+'</b><small>from '+r[1]+' XP</small></span></div>'}).join('')+'</div>'+rfPreviewHTML()+'</div>';
+  h+=U.adm?'</div></div>':'</div>';
   el.innerHTML=h;
 }
 
@@ -9164,7 +9155,7 @@ var XPROWS=[['Daily practice',[['d_wotd','Word of the Day'],['d_syn','Pick the s
  ['Error Notebook',[['errFix','Fixing a mistake in the Error Notebook (once per mistake per day)']]]];
 // Admin → XP (was the teacher Settings tab): one aligned row per reward (label | number | default)
 function xpsHTML(){
-  var h='<div class="sec xpset"><p class="sub">Exercises: each pass in the same week earns less (e.g. 25, 18, 13, 8); under 70% earns the small amount once per exercise per week. Weeks start on Monday. Empty = default.</p>';
+  var h='<div class="sec xpset xcard"><div class="cardhd"><h3>XP values</h3></div><p class="sub">Exercises: each pass in the same week earns less (e.g. 25, 18, 13, 8); under 70% earns the small amount once per exercise per week. Weeks start on Monday. Empty = default.</p>';
   XPROWS.forEach(function(g){h+='<h4 class="tk">'+esc(g[0])+'</h4>'+g[1].map(function(r){var ls=typeof XPD[r[0]]==='string';
     return '<div class="xprow'+(ls?' xl':'')+'"><label for="xp_'+r[0]+'">'+esc(r[1])+'</label><input type="'+(ls?'text':'number')+'"'+(ls?' spellcheck="false" autocomplete="off"':' min="0" max="1000"')+' inputmode="'+(ls?'text':'numeric')+'" id="xp_'+r[0]+'" value="'+esc(xpv(r[0]))+'"><small>XP · default '+esc(String(XPD[r[0]]).replace(/,/g,', '))+'</small></div>'}).join('')});
   return h+'<div class="actions"><button class="btn pri" data-act="xp-save" type="button">Save XP values</button><span class="saved" id="xpMsg" aria-live="polite"></span><button class="linkish rstb" data-act="xp-reset" type="button">Reset XP values</button></div></div>';
@@ -10660,7 +10651,7 @@ function atPracticeHTML(ai){
    learner sees no explanation there). A broken meaning / paraphrase / distractor cannot be emptied: open the lesson in Create and use
    Review › Fix with AI. */
 var VCH={rows:null,busy:false,msg:''};
-function adVouchersHTML(){var R=VCH.rows,h='<div class="card"><h3>Voucher check</h3><p class="muted">Older Lucky Wheel prizes kept the voucher code inside the student profile, which every signed-in user can read. Check finds them (codes are never shown here). Moving copies the old list to an audit backup first, then keeps the code only where the winner and the admin can read it.</p>'+
+function adVouchersHTML(){var R=VCH.rows,h='<div class="card xcard"><div class="cardhd"><h3>Voucher check</h3></div><p class="muted">Older Lucky Wheel prizes kept the voucher code inside the student profile, which every signed-in user can read. Check finds them (codes are never shown here). Moving copies the old list to an audit backup first, then keeps the code only where the winner and the admin can read it.</p>'+
     '<div class="row"><button type="button" class="btn pri" data-act="ad-vch-prev"'+(VCH.busy?' disabled':'')+'>'+(R?'Check again':'Check profiles')+'</button></div><p class="saved" aria-live="polite">'+esc(VCH.msg||'')+'</p>';
   if(R){h+=R.length?'<div class="tscr"><table class="dtbl"><thead><tr><th>Student</th><th>Codes in profile</th><th></th></tr></thead><tbody>'+R.map(function(r,i){return '<tr><td>'+esc(r.email||r.id)+'</td><td class="mono">'+r.items+'</td><td><button type="button" class="btn sm" data-act="ad-vch-move" data-i="'+i+'"'+(VCH.busy?' disabled':'')+'>Move codes</button></td></tr>'}).join('')+'</tbody></table></div>':'<p>No profile holds a voucher code. Nothing to move.</p>'}
   return h+'</div>'}
@@ -10673,7 +10664,7 @@ function smpInventory(){var AS=asgDocs.concat(localAsg).map(normAsg),AT=realAtte
       att:at.length-seed,seed:seed,graded:at.filter(function(a){return !a.seeded&&a.grade}).length,hidden:LIB_HIDE.indexOf(id)>=0}})}
 function smpText(R){return R.map(function(r){return r.id+' · '+r.title+' · '+r.where+' · '+r.src+' · assignments: '+(r.asg.length?r.asg.join('; '):'none')+' · student attempts: '+r.att+' (graded '+r.graded+') · tester sample attempts: '+r.seed+(r.hidden?' · hidden':'')}).join('\n')}
 function adSamplesHTML(){var R=smpInventory(),ref=R.filter(function(r){return r.asg.length||r.att}).length;
-  return '<div class="card"><h3>Library samples</h3><p class="muted">The first sample exercises of the app. They are written in the code, so nothing is stored in Firestore and nothing reappears by itself. This page only reads. Nothing is hidden or deleted until you approve the list.</p>'+
+  return '<div class="card xcard"><div class="cardhd"><h3>Library samples</h3></div><p class="muted">The first sample exercises of the app. They are written in the code, so nothing is stored in Firestore and nothing reappears by itself. This page only reads. Nothing is hidden or deleted until you approve the list.</p>'+
     '<p class="saved" aria-live="polite">'+R.length+' samples · '+ref+' used by real assignments or student work · '+(LIB_HIDE.length?LIB_HIDE.length+' hidden from the Library':'none hidden')+'</p>'+
     '<div class="tscr tcards"><table class="dtbl"><thead><tr><th>Id</th><th>Exercise</th><th>Library place</th><th>Used by assignments</th><th>Student attempts</th><th>Tester samples</th></tr></thead><tbody>'+R.map(function(r){
       return '<tr><td class="mono">'+esc(r.id)+'</td><td data-l="Exercise">'+esc(r.title)+'</td><td data-l="Library place">'+esc(r.where)+'</td><td data-l="Used by assignments">'+(r.asg.length?esc(r.asg.join(', ')):'—')+'</td><td class="mono" data-l="Student attempts">'+r.att+(r.graded?' ('+r.graded+' graded)':'')+'</td><td class="mono" data-l="Tester samples">'+r.seed+'</td></tr>'}).join('')+'</tbody></table></div>'+
@@ -10682,7 +10673,7 @@ function rdcScan(){var rows=[];customDocs.concat(localCustom).forEach(function(d
     [['medium',d.rlesson],['easy',lv.easy],['hard',lv.hard]].forEach(function(v){if(!v[1]||typeof v[1]!=='object')return;
       rmQualityItems(v[1]).forEach(function(x){rows.push({id:d.id,docId:d.docId||'',title:d.title||'(no title)',lv:v[0],f:x.f,m:x.m})})})});
   RDC.rows=rows;RDC.ts=Date.now();return rows}
-function adRdCheckHTML(){var R=RDC.rows,h='<div class="card"><h3>Reading check</h3><p class="muted">Finds broken AI text in saved Reading lessons (for example an explanation that repeats one word). Scanning changes nothing.</p>'+
+function adRdCheckHTML(){var R=RDC.rows,h='<div class="card xcard"><div class="cardhd"><h3>Reading check</h3></div><p class="muted">Finds broken AI text in saved Reading lessons (for example an explanation that repeats one word). Scanning changes nothing.</p>'+
     '<div class="row"><button type="button" class="btn pri" data-act="ad-rdc-scan">'+(R?'Scan again':'Scan saved Reading lessons')+'</button></div>';
   if(R){h+='<p class="saved" aria-live="polite">'+(R.length?R.length+' problem'+(R.length>1?'s':'')+' found.':'No problems found.')+'</p>';
     if(R.length)h+='<div class="tscr"><table class="dtbl"><thead><tr><th>Lesson</th><th>Version</th><th>Problem</th><th></th></tr></thead><tbody>'+R.map(function(r,i){
@@ -10696,7 +10687,7 @@ function rdcFix(r){var d=customDocs.concat(localCustom).filter(function(x){retur
   var done=function(){Object.assign(d,upd);rebuildCustom();rdcScan();renderAdmin();toast('Explanation cleared. A backup is kept in this browser.')};
   if(dbh&&d.docId)dbh.doc('exercises/'+d.docId).update(upd).then(done,function(){toast('Could not save. Nothing was changed.')});else done()}
 function adAiTestHTML(){
-  var h='<div class="sec" style="max-width:880px"><h3>AI test</h3><p class="sub">Check any essay with the real AI, exactly as a student sees it. Nothing is saved; no student quota is used (200 tests a day).</p>'+
+  var h='<div class="sec xcard"><div class="cardhd"><h3>AI test</h3></div><p class="sub">Check any essay with the real AI, exactly as a student sees it. Nothing is saved; no student quota is used (200 tests a day).</p>'+
     '<label class="lbl" for="atTask">Task (optional, helps the AI judge off-topic sentences)</label><input class="linkin" id="atTask" autocomplete="off" value="'+esc(AT.task)+'" placeholder="e.g. The table shows the percentage of households with internet access…">'+
     '<label class="lbl" for="atText" style="margin-top:10px">Essay</label><textarea class="wbox" id="atText" spellcheck="false" placeholder="Paste or type an essay here">'+esc(AT.text)+'</textarea>'+
     '<div class="actions" style="margin-top:8px"><button class="btn pri" data-act="ad-aitest" type="button"'+(AT.busy?' disabled':'')+'>'+(AT.busy?'Checking…':'Check with AI')+'</button>'+(AT.res||AT.err?'<button class="btn" data-act="ad-atclear" type="button">Clear result</button>':'')+
@@ -10704,7 +10695,7 @@ function adAiTestHTML(){
     (AT.err?'<p class="banner" style="background:var(--bad-bg);color:var(--bad);margin-top:10px">'+esc(AT.err)+'</p>':'')+'</div>';
   if(!AT.res)return h;
   var d=AT.res,ai=d.ai||{corrections:[]},txt=d.text||'',items=aiItems(ai),found=fixSpans(txt,items).length;
-  h+='<div class="sec" style="max-width:880px"><p class="cxnote" style="margin:0 0 8px">'+esc((d.model||'')+' · '+((d.ms||0)/1000).toFixed(1)+' s · AI returned '+(d.raw||0)+' mistake'+(d.raw===1?'':'s')+', kept '+ai.corrections.length+', highlighted '+found)+'</p>'+
+  h+='<div class="sec xcard"><p class="cxnote" style="margin:0 0 8px">'+esc((d.model||'')+' · '+((d.ms||0)/1000).toFixed(1)+' s · AI returned '+(d.raw||0)+' mistake'+(d.raw===1?'':'s')+', kept '+ai.corrections.length+', highlighted '+found)+'</p>'+
     ((d.dropped&&d.dropped.length)?'<p class="cxnote">Dropped because they are not in the essay word for word: '+d.dropped.map(function(x){return '“'+esc(x)+'”'}).join(', ')+'</p>':'')+
     '<h4 class="tk">Your answer</h4>'+(found?'<p class="cxnote">Mistakes are highlighted in red. The numbers match the corrections below.</p><div class="essay wmarked">'+answerHTML(txt,items)+'</div>':'<div class="essay">'+esc(txt)+'</div>')+
     aiHTML(ai,txt)+atPracticeHTML(ai)+'</div>';
@@ -10720,18 +10711,13 @@ function adAiTestRun(){
 }
 function renderAdmin(){
   adMenuClose(false);var el=$('#v-admin');if(!U||!U.adm){el.innerHTML='';return}
-  var subs=[['guide','Guide'],['users','Users'],['teachers','Teachers'],['students','CSV import'],['sheet','Google Sheet'],['xp','XP'],['season','Season'],['aitest','AI test'],['rdcheck','Reading check'],['samples','Library samples'],['vouchers','Voucher check'],['assist','Assistants'],['me','My account']];
   if(AD.locked&&keyGet('md-akey')){AD.locked=false;AD.loadErr='';AD.shErr=''} /* unlocked in another tab (a refused key is dropped by adminApi) */
   var needList=AD.sub==='users'||AD.sub==='teachers';
   if(needList&&!AD.locked&&!AD.users&&!AD.loadErr)adLoad();
   if(AD.sub==='sheet'&&!AD.locked&&!AD.sheet&&!AD.shErr)adSheetLoad();
   // Students = the old Students tab (section #v-roster, shown under this one); XP = the old Settings tab. Neither needs the admin key.
   var body=AD.sub==='guide'?adGuideHTML():AD.sub==='students'?'':AD.sub==='xp'?xpsHTML():AD.locked?adUnlockHTML():AD.sub==='teachers'?adTeachersHTML():AD.sub==='sheet'?adSheetHTML():AD.sub==='aitest'?adAiTestHTML():AD.sub==='rdcheck'?adRdCheckHTML():AD.sub==='samples'?adSamplesHTML():AD.sub==='vouchers'?adVouchersHTML():AD.sub==='season'?adSeasonHTML():AD.sub==='me'?adMeHTML():AD.sub==='assist'?adAssistHTML():adUsersHTML();
-  var page=(subs.filter(function(x){return x[0]===AD.sub})[0]||['',''])[1];
-  el.innerHTML='<div class="pad adm"><div class="sechead"><h2>Admin'+(page?'<span class="adpg"> · '+page+'</span>':'')+'</h2></div>'+
-    (DEMO?'<p class="adm-demo" role="note">Demo: changes are not saved.</p>':'')+
-    adNavHTML(subs)+'<p class="msg" id="adMsg" aria-live="polite">'+esc(AD.err)+'</p>'+adMadeHTML()+
-    body+'</div>';
+  el.innerHTML='<div class="pad adm">'+adHeadHTML()+'<div class="adbody"><p class="msg" id="adMsg" aria-live="polite">'+esc(AD.err)+'</p>'+adMadeHTML()+body+'</div></div>';
   adModalRoot().innerHTML=adModalHTML();
   // a confirm box that just opened gets the keyboard focus (Cancel for dangerous actions); Esc closes it (keydown listener)
   if(AD.modal&&!AD.modal.focused){AD.modal.focused=true;var mf=$(AD.modal.danger?'#adModal [data-act="ad-close"]':'#adModal [data-act="ad-ok"]');if(mf&&mf.focus){try{mf.focus({preventScroll:true})}catch(x){mf.focus()}}}
@@ -10743,7 +10729,7 @@ function adMade(email,pw){if(U&&U.adm)AD.made={sub:AD.sub,email:email,pw:pw}}
 function adMadeHTML(){var m=AD.made;if(!m)return '';if(m.sub!==AD.sub){AD.made=null;return ''}
   return '<div class="banner admade" role="status"><span>New account: <b>'+esc(m.email)+'</b></span><input id="adMadePw" class="mono" readonly aria-label="Password of the new account" value="'+esc(m.pw)+'"><button class="btn sm" type="button" data-act="ad-copy" data-for="adMadePw">Copy</button><button class="iconbtn" type="button" data-act="ad-made-x" aria-label="Hide the new password">×</button></div>'}
 function adGuideHTML(){
-  return '<div class="adm-guide">'+ADMIN_GUIDE.map(function(s,i){return '<details'+(i===0?' open':'')+'><summary>'+esc(s[0])+'</summary>'+s[1].map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+(s[2]==='tpl'?adTplHTML():'')+'</details>'}).join('')+'</div>';
+  return '<section class="xcard adm-guide"><div class="cardhd"><h3>Guide</h3></div>'+ADMIN_GUIDE.map(function(s,i){return '<details class="xfold"'+(i===0?' open':'')+'><summary>'+esc(s[0])+'</summary>'+s[1].map(function(p){return '<p>'+esc(p)+'</p>'}).join('')+(s[2]==='tpl'?adTplHTML():'')+'</details>'}).join('')+'</section>';
 }
 function adTplHTML(){
   return '<p><b>Mẫu Sheet</b> (dòng 1 là tiêu đề):</p><div class="scroll"><table><thead><tr>'+SHEET_TPL[0].map(function(c){return '<th>'+esc(c)+'</th>'}).join('')+'</tr></thead><tbody>'+
@@ -10762,27 +10748,27 @@ function adSheetHTML(){
   if(!s)return skHTML();
   var C=s.classes||[],tot=+s.total||0,open=C.reduce(function(n,c){return n+(c.open||[]).length},0);
   // left: Connection. The link box is read-only once a Sheet is linked; click it to change the link.
-  var con='<div class="ascard"><div class="ash">Connection<span class="pill '+(s.linked?'ok':'bad')+'">'+(s.linked?'Connected':'Disconnected')+'</span></div>'+
+  var con='<section class="xcard ascard"><div class="cardhd"><h3>Connection</h3><span class="pill '+(s.linked?'ok':'bad')+'">'+(s.linked?'Connected':'Disconnected')+'</span></div>'+
     '<input id="adShUrl" class="ashurl" type="url" value="'+esc(s.url||'')+'" placeholder="https://docs.google.com/spreadsheets/d/…" autocomplete="off" aria-label="Google Sheet link"'+(s.linked?' readonly data-act="ad-sh-edit" title="Click to change the link"':'')+'>'+
-    '<div class="ashbtn"><button class="btn pri" type="button" data-act="ad-sh-save">Save &amp; check</button>'+(s.linked?'<button class="btn" type="button" data-act="ad-sh-refresh">Refresh now</button>':'')+'</div>'+
+    '<div class="ashbtn">'+(s.linked?'<button class="btn pri" type="button" data-act="ad-sh-refresh">Refresh now</button>':'')+'<button class="btn'+(s.linked?' sm':' pri')+'" type="button" data-act="ad-sh-save">Save &amp; check</button></div>'+
     '<div class="ashft"><small>'+(s.linked&&s.ts?'Last read '+esc(adWhen(s.ts))+' · every 5 min':'Share the Sheet as "Anyone with the link" → Viewer first.')+'</small>'+(s.linked?'<button class="ashun" type="button" data-act="ad-sh-unlink">Unlink</button>':'')+'</div>'+
     (s.error?'<p class="msg">'+(s.stale?'Could not read the Sheet just now, so the last good copy is used. ':'')+esc(s.error)+'</p>':'')+
-    (!s.linked?'<p class="saved">No Sheet linked yet. Until you link one, the sign-in page uses the old class list (CSV in Admin › Class list › CSV import).</p>':'')+'</div>';
+    (!s.linked?'<p class="saved">No Sheet linked yet. Until you link one, the sign-in page uses the old class list (CSV in Admin › Class list › CSV import).</p>':'')+'</section>';
   // right: Registration, one card per class (click = names)
-  var reg='<div class="ascard"><div class="ash">Registration</div><div class="s">'+(tot?(tot-open)+' of '+tot+' students registered. Click a class for names.':'No students read from the Sheet yet.')+'</div>'+
+  var reg='<section class="xcard ascard"><div class="cardhd"><h3>Registration</h3></div><div class="s">'+(tot?(tot-open)+' of '+tot+' students registered. Click a class for names.':'No students read from the Sheet yet.')+'</div>'+
     (C.length?'<div class="asgc">'+C.map(function(c){
       var t=+c.total||0,np=(c.open||[]).length,pc=t?Math.round((t-np)/t*100):0,on=!!op[c.cls];
       return '<div class="ascc'+(on?' on':'')+'"><button type="button" class="asccb" data-act="ad-sh-cls" data-c="'+esc(c.cls)+'" aria-expanded="'+on+'"><span class="asct"><b>'+esc(c.cls)+'</b><span class="pill '+(np?'pend':'ok')+'">'+(np?np+' pending':'All registered')+'</span></span>'+
         '<span class="astr" aria-hidden="true"><i style="width:'+pc+'%"></i></span><small>'+(t-np)+' of '+t+' registered</small></button>'+
-        (on?'<div class="asnm">'+(np?'<p><b>Not registered:</b> '+c.open.map(esc).join(', ')+'</p>':'')+((c.done||[]).length?'<p><b>Registered:</b> '+c.done.map(esc).join(', ')+'</p>':(t-np?'<p class="saved">Registered names show after the server update (deploy functions/).</p>':''))+'</div>':'')+'</div>'}).join('')+'</div>':'')+'</div>';
+        (on?'<div class="asnm">'+(np?'<p><b>Not registered:</b> '+c.open.map(esc).join(', ')+'</p>':'')+((c.done||[]).length?'<p><b>Registered:</b> '+c.done.map(esc).join(', ')+'</p>':(t-np?'<p class="saved">Registered names show after the server update (deploy functions/).</p>':''))+'</div>':'')+'</div>'}).join('')+'</div>':'')+'</section>';
   var det=tot?'<details class="adm-cl ashdet"><summary>Columns the app reads and the first 5 rows</summary><div class="chips2" style="margin:8px 0">'+Object.keys(s.cols||{}).map(function(k){return '<span class="pill">'+esc(SHEET_COLNAME[k]||k)+' ← '+esc(s.cols[k])+'</span>'}).join('')+'</div>'+
     '<div class="scroll adt"><table><thead><tr><th>Name</th><th>Class</th><th>Grade</th><th>Teacher</th></tr></thead><tbody>'+(s.preview||[]).map(function(r){
       return '<tr><td data-l="Name">'+esc(r.name)+'</td><td data-l="Class">'+esc(r.cls)+'</td><td data-l="Grade">'+esc(r.course||'—')+'</td><td data-l="Teacher">'+esc(r.teacher||'—')+'</td></tr>'}).join('')+'</tbody></table></div></details>':'';
   return '<div class="admsheet"><div class="assplit">'+con+reg+'</div>'+det+'</div>';
 }
 function adUnlockHTML(){
-  return '<div class="sec" style="max-width:560px"><h3>Enter your admin password to continue</h3><p class="sub">This browser remembers it for 12 hours, in every tab, or until you sign out. You stay signed in to the app.</p>'+
-    '<div class="form-row" style="padding-block:6px"><label class="field" for="adUnPw">Admin password<input id="adUnPw" type="password" autocomplete="current-password"></label><button class="btn pri" type="button" data-act="ad-unlock">Continue</button></div></div>';
+  return '<section class="sec xcard adunlock"><div class="cardhd"><h3>Enter your admin password to continue</h3></div><p class="sub">This browser remembers it for 12 hours, in every tab, or until you sign out. You stay signed in to the app.</p>'+
+    '<div class="form-row" style="padding-block:6px"><label class="field" for="adUnPw">Admin password<input id="adUnPw" type="password" autocomplete="current-password"></label><button class="btn pri" type="button" data-act="ad-unlock">Continue</button></div></section>';
 }
 function adListState(){
   if(AD.loadErr)return '<p class="saved">Could not load the list. '+esc(AD.loadErr)+' <button class="btn sm" type="button" data-act="ad-reload">Try again</button></p>';
@@ -10791,13 +10777,13 @@ function adListState(){
 }
 function adOpts(list,cur){return list.map(function(o){return '<option value="'+esc(o[0])+'"'+(o[0]===cur?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')}
 function adUsersHTML(){
-  var st=adListState();if(st)return st;
+  var st=adListState();if(st)return '<section class="xcard"><div class="cardhd"><h3>Users</h3></div>'+st+'</section>';
   var seen={},classes=[];AD.users.forEach(function(u){if(adGroupOf(u)==='student'&&u.cls&&!seen[u.cls]){seen[u.cls]=1;classes.push(u.cls)}});classes.sort();
-  return '<div class="adtool">'+
+  return '<section class="xcard"><div class="cardhd"><h3>Users</h3></div><div class="adtool">'+
     '<label class="field" for="adCls">Students’ class<select id="adCls" data-adf="cls">'+adOpts([['all','All classes']].concat(classes.map(function(c){return [c,classTitle(c)]})),AD.cls)+'</select></label>'+
     '<label class="field adq" for="adQ">Search<span class="sxw"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input id="adQ" type="search" value="'+esc(AD.q)+'" placeholder="Name or email" autocomplete="off"></span></label>'+
     '<span class="adcount" id="adCount" role="status">'+esc(adCountText())+'</span></div>'+
-    '<div id="adList">'+adListHTML()+'</div><div class="adsec">'+adTesterAddHTML()+adOrphansHTML()+'</div>';
+    '<div id="adList">'+adListHTML()+'</div><div class="adsec">'+adTesterAddHTML()+adOrphansHTML()+'</div></section>';
 }
 // Admin › Users: create a shadow tester account (a student login that is not in the Google Sheet and is hidden from class lists)
 // made-up history for a tester (same list as seedTester on the server)
@@ -10909,19 +10895,19 @@ function adListHTML(){
         '<td data-l="Actions" class="c-ac">'+adMenuBtn(u,'users')+'</td></tr>'}).join('')+'</tbody></table></div></section>'}).join('');
 }
 function adTeachersHTML(){
-  var h='<section class="adform" aria-labelledby="adTcH"><h3 id="adTcH">Add a teacher</h3><div class="adform-g">'+
+  var h='<section class="xcard" aria-labelledby="adTcH"><div class="cardhd"><h3 id="adTcH">Add a teacher</h3></div><div class="fgrid">'+
     '<label class="field" for="adTcName">Name<input id="adTcName" type="text" maxlength="80" autocomplete="off"></label>'+
     '<label class="field" for="adTcEmail">Email<input id="adTcEmail" type="email" maxlength="160" autocomplete="off" placeholder="teacher@example.com"></label>'+
-    '<div class="field adpwf"><label for="adTcPw">Password</label><div class="adpw"><input id="adTcPw" type="text" autocomplete="off" spellcheck="false" placeholder="At least 6 characters"><button class="btn" type="button" data-act="ad-gen" data-for="adTcPw">Generate</button></div></div>'+
-    '<button class="btn pri adform-go" type="button" data-act="ad-teacher-add">Add teacher</button></div>'+
-    '<p class="adform-n">Give the email and password to the teacher. They use “Teacher sign in”; teachers cannot create their own password.</p></section>';
+    '<div class="field adpwf wide"><label for="adTcPw">Password</label><div class="adpw"><input id="adTcPw" type="text" autocomplete="off" spellcheck="false" placeholder="At least 6 characters"><button class="btn" type="button" data-act="ad-gen" data-for="adTcPw">Generate</button></div></div></div>'+
+    '<p class="adform-n">Give the email and password to the teacher. They use “Teacher sign in”; teachers cannot create their own password.</p>'+
+    '<div class="actions xacts"><button class="btn pri" type="button" data-act="ad-teacher-add">Add teacher</button></div></section>';
   var st=adListState();if(st)return h+st;
   var T=AD.users.filter(function(u){return u.role!=='student'});
-  return h+'<div class="scroll adt people"><table class="adtbl"><thead><tr><th class="c-nm">Name</th><th class="c-em">Email</th><th class="c-sm">Role</th><th class="c-sm">Status</th><th class="c-ac"><span class="sr">Actions</span></th></tr></thead><tbody>'+T.map(function(u){
+  return h+'<section class="xcard"><div class="cardhd"><h3>Teachers</h3></div><div class="scroll adt people"><table class="adtbl"><thead><tr><th class="c-nm">Name</th><th class="c-em">Email</th><th class="c-sm">Role</th><th class="c-sm">Status</th><th class="c-ac"><span class="sr">Actions</span></th></tr></thead><tbody>'+T.map(function(u){
     var e=esc(u.email);
     return '<tr><td data-l="Name" class="c-nm"><b>'+esc(u.name||'—')+'</b>'+(u.src==='env'&&u.role==='teacher'?'<small>Listed in Cloudflare (TEACHERS)</small>':'')+'</td>'+
       '<td data-l="Email" class="c-em mono">'+e+'</td><td data-l="Role" class="c-sm">'+adRoleHTML(u)+'</td><td data-l="Status" class="c-sm">'+adStatusHTML(u)+'</td>'+
-      '<td data-l="Actions" class="c-ac">'+adMenuBtn(u,'teachers')+'</td></tr>'}).join('')+'</tbody></table></div>';
+      '<td data-l="Actions" class="c-ac">'+adMenuBtn(u,'teachers')+'</td></tr>'}).join('')+'</tbody></table></div></section>';
 }
 /* ---------- Homework Assistant (role 'assistant'): Homework & Student Progress ----------
    Everything comes from /api/hwa/* (server checks the role and the classes the admin gave, on every call). The assistant never
@@ -11054,13 +11040,13 @@ document.addEventListener('change',function(e){var t=e.target;if(!t||!HWA.data||
 var ASI={edit:null};
 function adAssistHTML(){var L=(AD.users||[]).filter(function(u){return u.role==='assistant'}),C=classListAll();
   var cks=function(pre,sel){return '<div class="as-cls" role="group" aria-label="Classes">'+(C.length?C.map(function(c){return '<label class="ck"><input type="checkbox" data-ascls="'+pre+'" value="'+esc(c)+'"'+(sel.indexOf(c)>=0?' checked':'')+'> '+esc(c)+'</label>'}).join(''):'<span class="muted">No classes yet.</span>')+'</div>'};
-  var h='<section class="adform" aria-labelledby="asH"><h3 id="asH">Add a Homework Assistant</h3><p class="adform-n" style="margin:0 0 10px">A separate login that can only give homework, check who submitted and follow up, for the classes you tick. It cannot mark, change scores, award XP, manage accounts or see other classes.</p><div class="adform-g">'+
+  var h='<section class="xcard" aria-labelledby="asH"><div class="cardhd"><h3 id="asH">Add a Homework Assistant</h3></div><details class="xfold"><summary>What an assistant can do</summary><p class="adform-n">A separate login that can only give homework, check who submitted and follow up, for the classes you tick. It cannot mark, change scores, award XP, manage accounts or see other classes.</p></details><div class="fgrid">'+
     '<label class="field" for="asName">Name<input id="asName" maxlength="80" autocomplete="off"></label><label class="field" for="asEmail">Email<input id="asEmail" type="email" autocomplete="off"></label>'+
-    '<div class="field adpwf"><label for="asPw">Password</label><div class="adpw"><input id="asPw" type="text" autocomplete="off" spellcheck="false" placeholder="At least 6 characters"><button class="btn" type="button" data-act="ad-gen" data-for="asPw">Generate</button></div></div>'+
-    '</div><p class="lbl" style="margin-top:var(--sp-3)">Classes</p>'+cks('new',[])+'<div class="actions"><button class="btn pri" type="button" data-act="ad-as-add">Add assistant</button></div></section>';
-  h+=L.length?'<div class="scroll adt"><table class="adtbl"><thead><tr><th class="c-nm">Name</th><th class="c-em">Email</th><th>Classes</th><th class="c-sm">Status</th><th class="c-ac"><span class="sr">Actions</span></th></tr></thead><tbody>'+L.map(function(u){var ed=ASI.edit===u.email;
+    '<div class="field adpwf wide"><label for="asPw">Password</label><div class="adpw"><input id="asPw" type="text" autocomplete="off" spellcheck="false" placeholder="At least 6 characters"><button class="btn" type="button" data-act="ad-gen" data-for="asPw">Generate</button></div></div></div>'+
+    '<p class="lbl" style="margin-top:var(--sp-3)">Classes</p>'+cks('new',[])+'<div class="actions xacts"><button class="btn pri" type="button" data-act="ad-as-add">Add assistant</button></div></section>';
+  h+=L.length?'<section class="xcard"><div class="cardhd"><h3>Assistants</h3></div><div class="scroll adt"><table class="adtbl"><thead><tr><th class="c-nm">Name</th><th class="c-em">Email</th><th>Classes</th><th class="c-sm">Status</th><th class="c-ac"><span class="sr">Actions</span></th></tr></thead><tbody>'+L.map(function(u){var ed=ASI.edit===u.email;
     return '<tr><td class="c-nm"><b>'+esc(u.name)+'</b></td><td class="c-em mono">'+esc(u.email)+'</td><td>'+(ed?cks('e',u.classes||[])+'<div class="actions"><button class="btn sm pri" type="button" data-act="ad-as-save" data-email="'+esc(u.email)+'">Save classes</button><button class="btn sm" type="button" data-act="ad-as-edit" data-email="">Cancel</button></div>':((u.classes||[]).length?(u.classes||[]).map(function(c){return '<span class="pill role">'+esc(c)+'</span>'}).join(' '):'<span class="muted">No classes</span>'))+'</td>'+
-      '<td class="c-sm">'+adStatusHTML(u)+'</td><td class="c-ac"><div class="acts">'+(ed?'':'<button class="btn sm" type="button" data-act="ad-as-edit" data-email="'+esc(u.email)+'">Classes</button>')+(u.status==='paused'?'<button class="btn sm" type="button" data-act="ad-on" data-email="'+esc(u.email)+'">Resume</button>':'<button class="btn sm" type="button" data-act="ad-as-off" data-email="'+esc(u.email)+'">Pause</button>')+'<button class="btn sm bad" type="button" data-act="ad-as-rm" data-email="'+esc(u.email)+'">Remove</button></div></td></tr>'}).join('')+'</tbody></table></div>':'<p class="muted">No Homework Assistants yet.</p>';
+      '<td class="c-sm">'+adStatusHTML(u)+'</td><td class="c-ac"><div class="acts">'+(ed?'':'<button class="btn sm" type="button" data-act="ad-as-edit" data-email="'+esc(u.email)+'">Classes</button>')+(u.status==='paused'?'<button class="btn sm" type="button" data-act="ad-on" data-email="'+esc(u.email)+'">Resume</button>':'<button class="btn sm" type="button" data-act="ad-as-off" data-email="'+esc(u.email)+'">Pause</button>')+'<button class="btn sm bad" type="button" data-act="ad-as-rm" data-email="'+esc(u.email)+'">Remove</button></div></td></tr>'}).join('')+'</tbody></table></div></section>':'<section class="xcard"><p class="muted">No Homework Assistants yet.</p></section>';
   return h}
 function adAsCls(pre){return $$('[data-ascls="'+pre+'"]').filter(function(i){return i.checked}).map(function(i){return i.value})}
 function adAsAct(a,t){
@@ -11079,7 +11065,7 @@ function seasonWeeks(c){return c&&c.start?Math.max(1,Math.floor((Date.now()-c.st
 function seasonNextId(){var c=curSeason(),m=c&&c.id?/^(.*?)(\d+)$/.exec(c.id):null;return m?m[1]+(+m[2]+1):(c&&c.id?c.id+'-2':new Date().getFullYear()+'-S2')}
 function adSeasonHTML(){
   var c=curSeason(),wk=seasonWeeks(c),P=SEA.prev;
-  var h='<div class="sec season"><h3>Current season</h3>'+(c&&c.id?'<p><b>'+esc(c.name||c.id)+'</b>'+(c.name&&c.name!==c.id?' ('+esc(c.id)+')':'')+(c.start?' · started '+esc(fmtD(c.start)+'/'+new Date(c.start).getFullYear())+' · week '+wk+' of about 13':'')+'</p>'+(wk>=12?'<p class="okmsg">About 3 months have passed: time to start a new season.</p>':'')
+  var h='<div class="sec season xcard"><div class="cardhd"><h3>Current season</h3></div>'+(c&&c.id?'<p><b>'+esc(c.name||c.id)+'</b>'+(c.name&&c.name!==c.id?' ('+esc(c.id)+')':'')+(c.start?' · started '+esc(fmtD(c.start)+'/'+new Date(c.start).getFullYear())+' · week '+wk+' of about 13':'')+'</p>'+(wk>=12?'<p class="okmsg">About 3 months have passed: time to start a new season.</p>':'')
     :'<p>No season has been started yet. All XP so far counts as the first season (S1).</p>')+
     '<p class="sub">When a new season starts, each student goes back to tier I of the rank below: Explorer III/II/I → Learner I (760 XP), Learner → Beginner I (220), Master → Expert I (4490), Beginner → Beginner III (0). Lifetime XP and the peak rank of the season that ends are kept (badge in the student\'s Settings). The XP leaderboard uses season XP; the streak board does not change.</p>'+
     '<div class="actions"><button class="btn" data-act="ad-sea-prev" type="button"'+(SEA.busy?' disabled':'')+'>'+(SEA.busy?'Loading…':'Preview reset')+'</button><button class="btn bad" data-act="ad-sea-start" type="button">Start new season</button></div>'+
@@ -11107,8 +11093,8 @@ function adSeasonStart(){
   renderAdmin();var si=$('#seaId');if(si)si.focus();
 }
 function adMeHTML(){
-  return '<div class="sec" style="max-width:720px"><h3>Diagnostics</h3><p class="sub mono" id="adVer">app '+esc(APP_VERSION)+(DEMO?' · demo':' · server '+esc(AD.ver||'unknown (older server or list not loaded yet)'))+'</p>'+envDiagHTML()+'</div>'+
-    '<div class="sec" style="max-width:720px"><h3>Change my password</h3><p class="sub">Signed in as <b>'+esc(U.email)+'</b>. After this, sign in with the new password. ADMIN_PASSWORD on Cloudflare is only used for the very first sign-in.</p>'+
+  return '<div class="sec xcard"><div class="cardhd"><h3>Diagnostics</h3></div><p class="sub mono" id="adVer">app '+esc(APP_VERSION)+(DEMO?' · demo':' · server '+esc(AD.ver||'unknown (older server or list not loaded yet)'))+'</p>'+envDiagHTML()+'</div>'+
+    '<div class="sec xcard"><div class="cardhd"><h3>Change my password</h3></div><p class="sub">Signed in as <b>'+esc(U.email)+'</b>. After this, sign in with the new password. ADMIN_PASSWORD on Cloudflare is only used for the very first sign-in.</p>'+
     '<div class="form-row" style="padding-block:8px"><label class="field" for="pwOld">Current password<input type="password" id="pwOld" autocomplete="current-password"></label>'+
     '<label class="field" for="pwNew">New password<input type="password" id="pwNew" autocomplete="new-password" placeholder="At least 6 characters"></label>'+
     '<label class="field" for="pwNew2">New password again<input type="password" id="pwNew2" autocomplete="new-password"></label></div>'+
@@ -11116,28 +11102,20 @@ function adMeHTML(){
 }
 // Admin sub-pages grouped: People · Class list · Rewards · Maintenance, then Guide and My account as plain buttons (ids and pages unchanged)
 var AD_NAV=[['People',['users','teachers','assist']],['Class list',['sheet','students']],['Rewards',['xp','season','*prize']],['Maintenance',['aitest','rdcheck','samples','vouchers']]],AD_DIRECT=['guide','me'];
-var ADN=-1,ADNKB=false; // index of the open group menu (-1 = none); ADNKB = the last press came from the keyboard
-function e2kb(){var k=ADNKB;ADNKB=false;return k}
-document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.classList&&e.target.classList.contains('adngb'))ADNKB=true},true);
-function adNavHTML(subs){var nm={};subs.forEach(function(s){nm[s[0]]=s[1]});nm['*prize']='Prizes';
-  return '<nav class="adnav" aria-label="Admin sections">'+AD_NAV.map(function(g,gi){var it=g[1].filter(function(k){return nm[k]}),cur=it.indexOf(AD.sub)>=0,op=ADN===gi;
-    return '<div class="adng'+(cur?' on':'')+'"><button type="button" class="adngb" id="adngb'+gi+'" data-act="ad-nav" data-g="'+gi+'" aria-haspopup="menu" aria-expanded="'+op+'" aria-controls="adngm'+gi+'">'+
-      '<span class="adngl">'+esc(g[0])+'</span>'+(cur?'<span class="adngc"> · '+esc(nm[AD.sub])+'</span>':'')+'<svg class="adngv" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>'+
-      '<ul class="adngm" id="adngm'+gi+'" role="menu" aria-labelledby="adngb'+gi+'"'+(op?'':' hidden')+'>'+it.map(function(k){
-        var on=AD.sub===k,at=k==='*prize'?'data-act="tab" data-tab="prize"':'data-act="ad-sub" data-v="'+k+'"';
-        return '<li role="none"><button type="button" role="menuitem" '+at+(on?' aria-current="page" class="on"':'')+'>'+(on?'<span class="adngk" aria-hidden="true">✓</span>':'')+esc(nm[k])+'</button></li>'}).join('')+'</ul></div>'}).join('')+
-    AD_DIRECT.filter(function(k){return nm[k]}).map(function(k){var on=AD.sub===k;return '<div class="adng'+(on?' on':'')+'"><button type="button" class="adngd" data-act="ad-sub" data-v="'+k+'"'+(on?' aria-current="page"':'')+'>'+esc(nm[k])+'</button></div>'}).join('')+'</nav>'}
-function adNavSet(gi,focusItem){ADN=gi;$$('.adnav .adngb').forEach(function(b){var g=+b.getAttribute('data-g'),o=g===gi;b.setAttribute('aria-expanded',String(o));var m=document.getElementById('adngm'+g);if(m)m.hidden=!o});
-  if(gi>=0&&focusItem){var m=document.getElementById('adngm'+gi),L=m?m.querySelectorAll('[role="menuitem"]'):[],c=m&&m.querySelector('[aria-current]');var f=focusItem==='last'?L[L.length-1]:(c||L[0]);if(f)f.focus()}}
-document.addEventListener('click',function(e){if(ADN>=0&&!(e.target.closest&&e.target.closest('.adnav')))adNavSet(-1)});
-document.addEventListener('keydown',function(e){if(ADN<0)return;var m=document.getElementById('adngm'+ADN);if(!m)return;
-  if(e.key==='Escape'){var g=ADN;adNavSet(-1);var b=document.getElementById('adngb'+g);if(b)b.focus();e.preventDefault();return}
-  var L=[].slice.call(m.querySelectorAll('[role="menuitem"]')),i=L.indexOf(document.activeElement);
-  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!L.length)return;i=e.key==='ArrowDown'?(i+1)%L.length:(i<=0?L.length-1:i-1);L[i].focus()}
-  else if(e.key==='Home'||e.key==='End'){e.preventDefault();if(L.length)L[e.key==='Home'?0:L.length-1].focus()}
-  else if(e.key==='Tab')adNavSet(-1);
-  else if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&(i>=0||document.activeElement===document.getElementById('adngb'+ADN))){e.preventDefault();var n=AD_NAV.length,g2=(ADN+(e.key==='ArrowRight'?1:n-1))%n;adNavSet(g2,true)}});
-document.addEventListener('keydown',function(e){var b=e.target&&e.target.closest&&e.target.closest('.adnav .adngb');if(!b||(e.key!=='ArrowDown'&&e.key!=='ArrowUp'))return;e.preventDefault();adNavSet(+b.getAttribute('data-g'),e.key==='ArrowUp'?'last':true)});
+var AD_GRP={}; /* the page last viewed in each group */
+var AD_SUBS=[['guide','Guide'],['users','Users'],['teachers','Teachers'],['students','CSV import'],['sheet','Google Sheet'],['xp','XP'],['season','Season'],['aitest','AI test'],['rdcheck','Reading check'],['samples','Library samples'],['vouchers','Voucher check'],['assist','Assistants'],['me','My account']];
+function adCur(){return TAB==='prize'?'*prize':AD.sub}
+function adNavHTML(subs){var nm={};subs.forEach(function(s){nm[s[0]]=s[1]});nm['*prize']='Prizes';var cur=adCur(),gi=-1;
+  AD_NAV.forEach(function(g,i){if(g[1].indexOf(cur)>=0)gi=i});if(gi>=0&&cur!=='*prize')AD_GRP[gi]=cur;
+  var h='<div class="subtabs" role="tablist" aria-label="Admin sections">'+AD_NAV.map(function(g,i){var to=nm[AD_GRP[i]]?AD_GRP[i]:g[1].filter(function(k){return nm[k]})[0];
+    return '<button type="button" role="tab" aria-selected="'+(i===gi)+'" data-act="ad-sub" data-v="'+to+'">'+esc(g[0])+'</button>'}).join('')+'</div>';
+  if(gi>=0)h+='<div class="seg adsubs" role="group" aria-label="'+esc(AD_NAV[gi][0])+' pages">'+AD_NAV[gi][1].filter(function(k){return nm[k]}).map(function(k){
+    return '<button type="button" '+(k==='*prize'?'data-act="tab" data-tab="prize"':'data-act="ad-sub" data-v="'+k+'"')+' aria-pressed="'+(k===cur)+'">'+esc(nm[k])+'</button>'}).join('')+'</div>';
+  return h}
+/* the same head on every Admin page and on Prizes */
+function adHeadHTML(){var cur=adCur();
+  return '<div class="pagehd"><h1>Admin</h1><span class="meta">'+AD_DIRECT.map(function(k){return '<button type="button" class="btn sm" data-act="ad-sub" data-v="'+k+'"'+(cur===k?' aria-current="page"':'')+'>'+(k==='guide'?'Guide':'My account')+'</button>'}).join('')+'</span></div>'+
+    (DEMO?'<p class="adm-demo" role="note">Demo: changes are not saved.</p>':'')+adNavHTML(AD_SUBS)}
 function adModalHTML(){
   var m=AD.modal;if(!m)return '';
   return '<div class="modal" id="adModal" role="dialog" aria-modal="true" aria-labelledby="adMT"><div class="mbox"><h3 id="adMT">'+esc(m.title)+'</h3><p>'+esc(m.text)+'</p>'+(m.body||'')+
@@ -11222,8 +11200,8 @@ function adAct(a,t){
   var who=t.dataset.email||'',u=adUser(who),nm=u.name||who;
   if(adAsAct(a,t))return true;
   if(a==='ad-menu'){if(ADM&&ADM.btn===t)adMenuClose(true);else adMenuOpen(t);return true}
-  if(a==='ad-nav'){var g=+t.dataset.g;adNavSet(ADN===g?-1:g,ADN!==g&&e2kb(t));return true}
-  if(a==='ad-sub'){ADN=-1;try{localStorage.setItem('md-adsub',t.dataset.v)}catch(x){}if(AD.sub==='aitest'){var atx=$('#atText'),atk=$('#atTask');if(atx)AT.text=atx.value;if(atk)AT.task=atk.value}AD.sub=t.dataset.v;AD.err='';renderAdmin();return true}
+  
+  if(a==='ad-sub'){try{localStorage.setItem('md-adsub',t.dataset.v)}catch(x){}if(AD.sub==='aitest'){var atx=$('#atText'),atk=$('#atTask');if(atx)AT.text=atx.value;if(atk)AT.task=atk.value}AD.sub=t.dataset.v;AD.err='';if(TAB!=='admin')showTab('admin');else renderAdmin();return true}
   if(a==='ad-aitest'){adAiTestRun();return true}
   if(a==='ad-sea-prev'){SEA.busy=true;SEA.err='';renderAdmin();adminApi('admin/season',{op:'preview'}).then(function(d){SEA.busy=false;SEA.prev=d;renderAdmin()},function(e){SEA.busy=false;SEA.err=e.message;renderAdmin()});return true}
   if(a==='ad-sea-start'){adSeasonStart();return true}

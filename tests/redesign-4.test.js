@@ -146,7 +146,7 @@ const foot = (h) => (h.match(/data-act="(save-grade|mk-next)"[^>]*>[^<]*/g) || [
   await t('small things: last chart label, "Taken" slot, "Pick a slot", Admin phone layout', () => {
     assert.ok(html.includes("text-anchor=\"'+(j===wks.length-1?'end':'middle')+'\">'") && html.includes("(id?' · Taken':'')") && !html.includes('Pick a free slot'));
     assert.ok(html.includes('.adt.people td[data-l]::before{content:none}'));
-    const B = boot({ hooks: HOOKS }); B.T.showTab('admin'); assert.ok(/<h2>Admin<span class="adpg"> · \w/.test(B.el('v-admin').innerHTML));
+    const B = boot({ hooks: HOOKS }); B.T.showTab('admin'); assert.ok(/<h1>Admin<\/h1>/.test(B.el('v-admin').innerHTML) && /aria-pressed="true">Users</.test(B.el('v-admin').innerHTML));
   });
   if (failed) { console.log(failed + ' failed'); process.exit(1); }
   console.log('All redesign-4 tests passed');

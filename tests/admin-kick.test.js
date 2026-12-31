@@ -92,7 +92,7 @@ const kicks = (B) => B.W.calls.filter((c) => /\/api\/admin\/kick$/.test(c.url));
   });
   await t('Teachers: form card (Generate next to Password), ⋯ menu with Change password + Remove; the admin row is "Protected" with no menu', () => {
     const B = boot(); B.AD.sub = 'teachers'; B.T.renderAdmin(); const v = B.view();
-    assert.ok(/class="adform"[\s\S]*<div class="adpw"><input id="adTcPw"[^>]*><button class="btn" type="button" data-act="ad-gen" data-for="adTcPw">Generate<\/button>/.test(v) && v.includes('data-act="ad-teacher-add"'));
+    assert.ok(/class="fgrid"[\s\S]*<div class="adpw"><input id="adTcPw"[^>]*><button class="btn" type="button" data-act="ad-gen" data-for="adTcPw">Generate<\/button>/.test(v) && v.includes('data-act="ad-teacher-add"'));
     assert.ok(!/data-act="ad-trm"/.test(v) && !/data-act="ad-pw"/.test(v), 'no inline buttons'); assert.ok(/class="muted adprot">Protected</.test(v));
     assert.ok(!/data-act="ad-menu" data-ctx="teachers" data-email="lorenkids795/.test(v), 'no menu for the admin');
     const T1 = B.AD.users.filter((u) => u.role === 'teacher')[0]; B.press({ act: 'ad-menu', email: T1.email, ctx: 'teachers' }); const m = B.el('adMenu').innerHTML;

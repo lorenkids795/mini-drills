@@ -30,17 +30,14 @@ const HOOKS = 'get AD(){return AD},adMenuItems:adMenuItems,adNavHTML:adNavHTML,r
     has('.top{flex-wrap:nowrap}'); has('#whoName>b:first-child{position:absolute;'); has('.sbwho{display:none}'); has('.sbwho{display:block;');
   });
 
-  await t('Admin menu: every tool of before is still reachable, in 4 menus + Guide and My account', () => {
+  await t('Admin menu: every tool of before is still reachable, in 4 groups + Guide and My account', () => {
     const before = ['users', 'teachers', 'assist', 'students', 'sheet', 'xp', 'season', 'prize', 'aitest', 'rdcheck', 'samples', 'vouchers', 'guide', 'me'];
-    const B = boot({ hooks: HOOKS }); B.T.showTab('admin'); const h = B.el('v-admin').innerHTML;
-    const menus = h.split('<div class="adng').slice(1, 5).map((g) => [(g.match(/<span class="adngl">([^<]*)</) || [])[1],
-      (g.match(/role="menuitem" data-act="(?:ad-sub" data-v|tab" data-tab)="([a-z]+)"/g) || []).map((s) => s.match(/="([a-z]+)"$/)[1])]);
-    assert.deepStrictEqual(menus, [['People', ['users', 'teachers', 'assist']], ['Class list', ['sheet', 'students']], ['Rewards', ['xp', 'season', 'prize']], ['Maintenance', ['aitest', 'rdcheck', 'samples', 'vouchers']]]);
-    const direct = (h.match(/class="adngd" data-act="ad-sub" data-v="([a-z]+)"/g) || []).map((s) => s.match(/data-v="([a-z]+)"/)[1]);
-    assert.deepStrictEqual(direct, ['guide', 'me']);
-    assert.deepStrictEqual(menus.reduce((a, m) => a.concat(m[1]), []).concat(direct).sort(), before.slice().sort());
-    assert.ok(h.includes('>CSV import<'));
-    B.press({ act: 'ad-sub', v: 'guide' }); assert.ok(/class="adng on"><button type="button" class="adngd" data-act="ad-sub" data-v="guide" aria-current="page"/.test(B.el('v-admin').innerHTML));
+    const B = boot({ hooks: HOOKS }); B.T.showTab('admin'); const found = [];
+    const grab = () => (B.el('v-admin').innerHTML.match(/data-act="(?:ad-sub" data-v|tab" data-tab)="([a-z]+)"/g) || []).forEach((s) => { const k = s.match(/="([a-z]+)"$/)[1]; if (!found.includes(k)) found.push(k); });
+    ['users', 'sheet', 'xp', 'aitest'].forEach((k) => { B.press({ act: 'ad-sub', v: k }); grab(); });
+    assert.deepStrictEqual(found.slice().sort(), before.slice().sort());
+    B.press({ act: 'ad-sub', v: 'students' }); assert.ok(B.el('v-admin').innerHTML.includes('>CSV import<'));
+    B.press({ act: 'ad-sub', v: 'guide' }); assert.ok(/data-act="ad-sub" data-v="guide" aria-current="page"/.test(B.el('v-admin').innerHTML));
   });
 
   await t('forms: 720px at most, name on its own row', () => {

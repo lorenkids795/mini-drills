@@ -42,8 +42,10 @@ t('Homework Assistant: the 4 pages are sidebar tabs; opening one sets the page (
 });
 t('Admin: sub-pages in 4 labelled groups; Prizes linked from Rewards', () => {
   const B = boot({ hooks: HOOKS }); B.T.AD.users = []; B.T.showTab('admin'); const h = B.el('v-admin').innerHTML;
-  ['People', 'Class list', 'Rewards', 'Maintenance'].forEach((g) => assert.ok(h.includes('<span class="adngl">' + g + '</span>'), g));
-  assert.ok(h.includes('data-act="tab" data-tab="prize"') && h.includes('data-v="assist"') && h.includes('data-v="season"'));
+  ['People', 'Class list', 'Rewards', 'Maintenance'].forEach((g) => assert.ok(h.includes('>' + g + '</button>'), g));
+  assert.ok(h.includes('data-v="assist"'));
+  B.press({ act: 'ad-sub', v: 'season' }); const r = B.el('v-admin').innerHTML;
+  assert.ok(r.includes('data-act="tab" data-tab="prize"') && r.includes('data-v="season"'));
 });
 t('Tester: "Tester mode" pill in the header; an ordinary student has none', () => {
   const B = boot({ hooks: HOOKS, user: { name: 'T', email: 't@x.com', role: 'student', cls: 'Test' } }); B.T.setRoster([{ email: 't@x.com', name: 'T', cls: 'Test', role: 'student', tester: true }]); B.T.showTab('library');
