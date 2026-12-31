@@ -23,7 +23,7 @@ t('no 800 weight left, mono 600 is loaded',function(){
   assert.ok(H.indexOf('IBM+Plex+Mono:wght@400;500;600&')>0);
 });
 t('labels and column heads are not upper case',function(){
-  ['.field','.chip','th','.brand small','.lbl','h4.tk','.cstats span','.ens span','.enb','.enlbl','.rs-last .lbl2','.stform .field','.engn1'].forEach(function(s){
+  ['.field','.chip','th','.brand small','.lbl','h4.tk','.bnums span','.ens span','.enb','.enlbl','.rs-last .lbl2','.stform .field','.engn1'].forEach(function(s){
     var r=rules(s);assert.ok(r.length,'no rule '+s);r.forEach(function(b){assert.ok(b.indexOf('uppercase')<0,s+' is upper case')})});
 });
 t('the big faces keep their size',function(){

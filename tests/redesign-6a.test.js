@@ -24,7 +24,7 @@ t('Flashcards: numbers are not boxes; every card says n/3; nothing due says when
   B.T.setCards([card({ due: now + 1000 })]); B.T.renderCards(); assert.ok(B.el('v-cards').innerHTML.includes('Next review: ' + (new Date(Date.now() + 1000).getDate() === new Date().getDate() ? 'later today' : 'tomorrow')));
   B.T.setCards([card({ due: now - 1000 })]); B.T.renderCards(); assert.ok(B.el('v-cards').innerHTML.includes('Reviews come back after 1 day'));
   B.T.setCards([]); B.T.renderCards(); assert.ok(B.el('v-cards').innerHTML.includes('<div class="state"><h3>No cards yet</h3>'));
-  has('.cstats{display:flex;flex-wrap:wrap;gap:var(--sp-3) var(--sp-6);'); has('.cstats div{display:flex;flex-direction:column}'); assert.ok(!/\.cstats div[,{][^}]*background/.test(CSS));
+  has('.wlist{list-style:none;margin:0;padding:0;display:grid;');
   has('.cdots i{width:8px;height:8px;border-radius:50%;background:var(--line-2);');
 });
 t('Error Notebook: while practising only the question is drawn; leaving brings the list back where it was', () => {
