@@ -112,7 +112,7 @@ t('S17 changing the photo keeps what was typed; S18 S19 wording and the delete l
 });
 t('S16 touch: header buttons 44px wide, keyboard shortcuts hidden; ui.js version bumped', () => {
   const ui = fs.readFileSync(path.join(ROOT, 'dictation', 'ui.js'), 'utf8'), br = fs.readFileSync(path.join(ROOT, 'dictation', 'bridge.js'), 'utf8');
-  assert.ok(/@media \(pointer:coarse\)\{#themeBtn,#logoutBtn\{min-width:44px\}\}/.test(css) && /@media \(pointer:coarse\)\{\.dl-keys\{display:none\}\}/.test(ui) && /ui\.js\?v=2026-12-31za/.test(br));
+  assert.ok(/@media \(pointer:coarse\)\{#themeBtn,#logoutBtn\{min-width:44px\}\}/.test(css) && /@media \(pointer:coarse\)\{\.dl-keys\{display:none\}\}/.test(ui) && /ui\.js\?v=2026-12-31zd/.test(br));
 });
 
 t('sweep: a claim uses the item up only after the teacher copy is saved', async () => {
