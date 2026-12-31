@@ -1028,3 +1028,7 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 ## Dictation theo bài giao (app 2026-12-31x)
 - [ ] Một Dictation homework ở 2 bài giao đang mở, đã nộp 1: mở từ Library ra ô viết của bài còn lại; nộp xong vẫn đứng ở kết quả vừa nộp.
 - [ ] Đã luyện tập bài practice, sau đó bài thành homework nhưng chưa giao: mở từ Library thấy "Open it from your homework list", không còn "Bad request".
+
+## Admin + Prizes mới (app 2026-12-31zb)
+- [ ] Trang thật: Users, Sheet Refresh, Diagnostics (chỉ Preview) và Prizes tải được, không lỗi đỏ.
+- [ ] Điện thoại thật: menu ⋮, Edit class, nút giữ 2s (Start season: chỉ mở rồi Cancel) bấm được; gõ dở ở "Add a prize", đổi mục rồi quay lại chữ còn.

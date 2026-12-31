@@ -68,7 +68,7 @@ Hàm thêm ở đợt 122 (xem CHANGELOG 122):
 | Avatars / frames / settings / editor + **extAct** | 7254 | avatarHTML, rfPreviewHTML, rfSave, renderSettings, renderXps, renderEditor, xSave, **extAct** (~7394), actFail, APP_VERSION | RFV, FRD, XED | img-pick, rf-*, st-*, xp-*, xed-* |
 | Listening lesson | 7489 | parseLesson, lsFix, lsGrade, renderLesson, lsCheck, lsFinish, lsAct | LPROMPT, LS, STG | ls-* |
 | Reading lesson | 7772–8578 | parseReading, rlPick, renderRLesson, rmStage1–4, rmStepsHTML (thanh bước chung, 150), rmTabsHTML, rmTipHTML (tab Passage/Questions, tip trong trang, 151), rmDraw, rmKeep, rmCheck, rmFinish, hlHTML/hlFix (tô màu), rmSplitSet, rmPnPick, rmAct | RM, RMH, RMT, RFS | rm-* |
-| Admin | 8579 | adminApi, adPost, adLoad, renderAdmin, adSheetHTML, adListHTML, adMenuOpen, adMenuItems, adAiTestRun, rdcScan, demoAdminRun | AD, ADM, AD_GROUPS | ad-* |
+| Admin | 8579 | adminApi, adPost, adLoad, renderAdmin, adSheetHTML, adListHTML, adMenuOpen, adMenuItems, adAiTestRun, rdcScan, demoAdminRun, adUsersHTML (166, Add person, ad-role), adUnlockHTML, adModalHTML, xpsHTML, adSeasonHTML, adDiagHTML, adNavHTML (166: 4 nhóm, không menu thả) | AD, ADM, AD_GROUPS, AD_NAV | ad-*, ad-add, ad-role, ad-clear, pz-tab |
 | Homework Assistant | 9017 | hwaApi, hwaLoad, hwaWatch, hwaReport, renderHwa, hwaAct | HWA | hwa-* |
 | Admin › Assistants / Season / nav | 9135 | adAssistHTML, adAsAct, adSeasonHTML, adSeasonStart, adMeHTML, adNavHTML | | ad-as-*, ad-sea-*, ad-nav |
 | Environment / modal Admin | 9241 | envDiagHTML, adModalHTML, adModalRoot, adModalCheck, adAct | AD.modal | ad-stg-*, ad-ok, ad-copy |

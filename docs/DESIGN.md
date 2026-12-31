@@ -102,6 +102,12 @@ Thêm (31/12/2026): `.upb` = thanh tiến độ upload (`upBarHTML(id,p)`; `.new
 - Màn xong (`doneHTML`) dùng `.afform`, có "Assign again" và "Done".
 - Khi chưa tải xong bài: khung chờ (`skHTML`), không có nút giao.
 
+## Bộ component chung: Admin và Create (31/12/2026, CHANGELOG 166)
+Một định nghĩa duy nhất, dùng cho Admin và màn Create: `.pagehd` (tiêu đề trang), `.sechead`, `.subtabs` (nhóm), `.seg` (trang con, nút đang mở `aria-pressed="true"`), `.xfold` (`details` chữ dài, luôn nằm trong `.xcard`), `.actions.xacts`, `.xcard`, `.cardhd` (tiêu đề thẻ + một nút), `.fgrid` (form, một cột ở 390px), `.rowlist`, `.tcards` (bảng thành thẻ ở 390px), `.dockbar` (thanh nút cuối mục). CSS chỉ khai báo một lần trong `<style>`.
+- Mỗi vùng một `.btn.pri`; nút nguy hiểm `.btn.bad` đặt cuối, sau vạch ngăn; "Start new season" là nút giữ 2 giây.
+- Trạng thái: tải `skHTML`; lỗi, trống `stateHTML`.
+- Admin: `.adbody` rộng tối đa 960px; menu "Add person" dùng `.admenu` (`uxMenu`).
+
 ## Responsive
 Điện thoại `@media (max-width:640px)`, thử 390px; máy tính ≥ 1280px. Sidebar ≥ 1024px cột 208px, < 1024px drawer. Sticky ở đáy điện thoại không được che ô nhập (`:has(…:focus)`).
 

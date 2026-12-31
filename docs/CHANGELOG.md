@@ -885,3 +885,12 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
 165. **Component bài tập phía học sinh (31/12/2026)** (`APP_VERSION` `2026-12-31z`; `index.html`, `dictation/ui.js`, `dictation/bridge.js`; không đổi luồng, chấm điểm, dữ liệu). Spec: `docs/specs/2026-12-31-create-dictation-ui.md` (mục 4). Kết quả QA: PASS 90/90; làm đủ 5-stage Listening và Reading, điểm / `attempts` / XP giống bản trước; chưa thử điện thoại thật.
    - Trình phát: ở 390px thanh tua rộng hết hàng, nút ≥ 44px. Reading 390px: dock câu hỏi gọn.
    - Dấu đúng/sai của ô Reading chỉ còn một; nhãn người nói đạt tương phản ≥ 4.5:1 ở nền tối.
+
+166. **Admin và Prizes: giao diện mới (31/12/2026)** (`APP_VERSION` `2026-12-31zb`; chỉ `index.html`; không đổi server, rules, dữ liệu, quyền). Spec: `docs/specs/2026-12-31-admin-ui.md`. Kết quả QA: PASS 90/90, headless 390/1280 sáng/tối với API giả; chưa thử server thật, máy thật, tài khoản trợ lý.
+   - Khung chung cho mọi mục Admin và Prizes: tiêu đề "Admin", thanh con gồm 4 nhóm (People, Class list, Rewards, Maintenance), mỗi nhóm có trang con (`adNavHTML`, `AD_NAV`). Bỏ menu thả.
+   - Users (`adUsersHTML`, `adListHTML`): nút "Add person" (`ad-add`), lọc theo vai (`ad-role`), ô tìm và "Clear filters" (`ad-clear`). Bỏ pill "Active". Hàng gọn hơn trên 390px.
+   - Prizes (`renderPrize`): 4 mục con Claims, Prize list, Codes, Artwork (`pz-tab`); đổi mục không làm mất chữ đang gõ.
+   - XP và Season (`xpsHTML`, `adSeasonHTML`): thẻ theo nhóm; nút "Start new season" là nút đỏ giữ 2 giây, tách khối riêng.
+   - Maintenance: Diagnostics (`adDiagHTML`) và Clean up chuyển sang đây; chữ dài vào `details`.
+   - Hộp Edit class (`adModalHTML`): phần chính hiện trước, luật bài về nhà nằm trong `details`.
+   - CSS dùng chung (`.pagehd`, `.xcard`, `.cardhd`, `.subtabs`, `.seg`, `.xfold`, `.dockbar`, `.tcards`) chỉ khai báo một lần, dùng cho Admin và Create.
