@@ -50,6 +50,7 @@ t('Users: the role filter shows one group, with counts on its buttons; Clear fil
   B.T.AD.q = 'x'; B.T.AD.cls = '21h'; B.press({ act: 'ad-clear' }); assert.strictEqual([B.T.AD.q, B.T.AD.cls, B.T.AD.role].join('|'), '|all|all');
 });
 t('Users: Add person leads to the right place and creates nothing by itself', () => {
+  assert.ok(require('fs').readFileSync(require('path').join(__dirname, '..', 'index.html'), 'utf8').includes("fx=sel&&$(sel);"), 'no query with an empty selector (a browser throws)');
   [['teacher', 'teachers'], ['assist', 'assist'], ['tester', 'users'], ['student', 'students']].forEach(([v, sub]) => {
     const B = admin(); B.T.AD.sub = 'users'; B.press({ act: 'ad-add-go', v }); assert.strictEqual(B.T.AD.sub, sub, v);
     assert.strictEqual(B.T.AD.tester, v === 'tester'); assert.strictEqual(B.T.AD.hint, v === 'student');
