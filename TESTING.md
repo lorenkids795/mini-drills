@@ -1040,3 +1040,6 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 
 ## Look up: thanh chọn chữ và thẻ nghĩa (80befec)
 - [ ] iPhone/Android thật: nhấn giữ một từ ở bài Reading, thanh "Look up" không bị menu của hệ điều hành che; mở thẻ thì từ vẫn thấy phía trên tấm trượt, Save lưu được.
+
+## Bản gộp zh (Admin, Create, học sinh)
+- [ ] Điện thoại thật: Admin > XP, bấm lần lượt các ô số khi bàn phím mở, nút "Save XP values" không che ô đang gõ; học sinh làm một stage sai rồi "Try again" ở chân bài.

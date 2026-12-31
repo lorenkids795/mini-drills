@@ -108,6 +108,11 @@ Một định nghĩa duy nhất, dùng cho Admin và màn Create: `.pagehd` (ti�
 - Trạng thái: tải `skHTML`; lỗi, trống `stateHTML`.
 - Admin: `.adbody` rộng tối đa 960px; menu "Add person" dùng `.admenu` (`uxMenu`).
 
+## Create, Dictation, Look up (167)
+- Create: bốn ô chọn loại bài (`cp-skill`), các bước đánh số, một thanh Add dưới cùng (`cpAddBarHTML`). Chỉ một nút Add trên trang.
+- Dictation: một nút Add làm đủ lưu, duyệt, xuất bản; khóa khi đang lưu.
+- Thanh chọn chữ "Look up" (`rm-look`) mở thẻ nghĩa (`openVocab`). Trang học sinh dùng chung component bài tập: Traps, Try again khi chưa đạt 70%, kết quả Dictation (`dlResultHTML`).
+
 ## Responsive
 Điện thoại `@media (max-width:640px)`, thử 390px; máy tính ≥ 1280px. Sidebar ≥ 1024px cột 208px, < 1024px drawer. Sticky ở đáy điện thoại không được che ô nhập (`:has(…:focus)`).
 
