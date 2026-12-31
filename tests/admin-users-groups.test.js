@@ -44,7 +44,7 @@ t('Users: search across groups with "n of m" counts; the class filter narrows St
 });
 t('Users: actions menu per row unchanged (tester sample data, teacher Kick, assistant password only, admin My account)', () => {
   const B = admin(), m = (e) => B.T.adMenuItems(B.T.AD.users.find((u) => u.email === e), 'users').map((x) => x[0]).join();
-  assert.strictEqual(m('tst@x.com'), 'ad-pw,ad-tseed,ad-kick'); assert.strictEqual(m('tc@x.com'), 'ad-pw,ad-kick'); assert.strictEqual(m('as@x.com'), 'ad-pw'); assert.strictEqual(m('ad@x.com'), 'ad-sub');
+  assert.strictEqual(m('tst@x.com'), 'ad-pw,ad-cls,ad-tseed,ad-kick'); assert.strictEqual(m('tc@x.com'), 'ad-pw,ad-kick'); assert.strictEqual(m('as@x.com'), 'ad-pw'); assert.strictEqual(m('ad@x.com'), 'ad-sub');
   assert.ok(admin().T.adListHTML().includes('data-act="ad-menu"'));
 });
 t('Students: only real students (no MD_CONFIG teacher placeholder, no role "teacher" row, no tester, no staff email); NAME | EMAIL | CLASS', () => {

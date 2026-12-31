@@ -169,5 +169,30 @@ const CASES = [
     assert.ok(/total:total,answered:all\.filter\(function\(x\)\{return rmIdAns\(x\)\}\)\.length,required:total,/.test(html), 'Reading lesson');
     const rules = fs.readFileSync(path.join(ROOT, 'firestore.rules'), 'utf8'); assert.ok(/numIn\('answered', 0, 1000\) && numIn\('required', 0, 1000\)/.test(rules));
   });
+  await t('class change: no moves = old result; a deadline before the move is not counted, at or after it is', () => {
+    const mv = (at, from) => ({ from: from || '9h', to: '7h30', at });
+    const ev = (moves, a, atts, pass) => H.asgEval(a, { attempts: atts || [], pass, now, out: H.notMine(moves, a) });
+    CASES.forEach((c) => [undefined, [], 'x', [null, {}, { from: 5, at: now }, { from: '9h', at: 'bad' }]].forEach((moves) =>
+      assert.deepStrictEqual(ev(moves, c[2], c[1], c[3]), H.asgEval(c[2], { attempts: c[1], pass: c[3], now }), c[0])));
+    const x = ev([mv(A.due + 1)], A); assert.ok(x.st === 'none' && x.n === 0 && x.done === 0 && x.out === true && x.over && x.parts.length === 1);
+    assert.strictEqual(ev([mv(A.due)], A).st, 'missing', 'moved exactly at the deadline');
+    assert.strictEqual(ev([mv(A.due - 1)], A).st, 'missing', 'still open at the move');
+    assert.strictEqual(ev([mv(now)], OPEN).st, 'pending');
+  });
+  await t('class change: A -> B -> C, A -> B -> A, same class written differently', () => {
+    const at = (d) => now - d * DAY, a = (cls, d) => ({ cls, due: at(d) });
+    const abc = [{ from: 'A', to: 'B', at: at(20) }, { from: 'B', to: 'C', at: at(10) }];
+    assert.strictEqual(H.clsWas(abc, at(30)), 'A'); assert.strictEqual(H.clsWas(abc, at(15)), 'B'); assert.strictEqual(H.clsWas(abc, at(5)), null);
+    assert.ok(H.notMine(abc, a('C', 15)) && H.notMine(abc, a('C', 30)) && !H.notMine(abc, a('C', 5)));
+    const aba = [{ from: 'A', to: 'B', at: at(20) }, { from: 'B', to: 'A', at: at(10) }];
+    assert.ok(!H.notMine(aba, a('A', 30)), 'missing work from before stays missing'); assert.ok(H.notMine(aba, a('A', 15))); assert.ok(!H.notMine(aba, a('A', 5)));
+    assert.ok(!H.notMine([{ from: '15H', to: '9h', at: now }], a('15h', 1)));
+  });
+  await t('class change: finished work still counts; a running late pass stays pending', () => {
+    const full = [{ ex: 'l1', ts: now - 2 * DAY, answered: 1, required: 1 }];
+    assert.strictEqual(H.asgEval(A, { attempts: full, now, out: true }).st, 'done');
+    assert.strictEqual(H.asgEval(A, { attempts: [], pass: 'week', now, out: true }).st, 'pending');
+    assert.strictEqual(H.asgEval(OPEN, { attempts: [], now, out: true }).st, 'pending');
+  });
   out.forEach((l) => console.log(l)); console.log('---- ' + pass + '/' + (pass + fail) + ' passed'); if (fail) process.exitCode = 1;
 })();

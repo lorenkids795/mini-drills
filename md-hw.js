@@ -20,6 +20,9 @@
      - after the window: never credited (rules refuse new linked attempts; an older unlinked one is flagged 'unverified');
      - an attempt without asg (older, or free practice) counts only inside the window, and only when no other assignment
        of the same class with the same exercise (o.sib) was open at that time; otherwise it is flagged, never guessed.
+   (31/12/2026, class change) roster.moves = [{from, to, at}] (written by the server only). The class a student was in at
+   time t = `from` of the first move after t, else the current class. An assignment whose deadline passed while the student
+   was in another class is not counted as missing (asgEval o.out); work that is complete still counts.
    Separate from all this: Passed (score >= 70%, PASS_PCT in index.html) and the personal goal. Completed ≠ Passed. */
 (function (root) {
   'use strict';
@@ -90,7 +93,22 @@
   }
   function ok(p) { return p.st === 'done' || p.st === 'late'; }
 
-  // one student, one assignment. o = {attempts, hw (hwdone record), pass (record or kind), now, ex (exercise ids to count)}
+  // the class the student was in at time t, from the move history; null = no move after t (the current class)
+  function clsWas(moves, t) {
+    var best = null;
+    (Array.isArray(moves) ? moves : []).forEach(function (m) {
+      if (m && typeof m.from === 'string' && num(m.at) > t && (!best || num(m.at) < num(best.at))) best = m;
+    });
+    return best ? best.from : null;
+  }
+  // true = the student was not in this assignment's class at its deadline (pass to asgEval as o.out)
+  function notMine(moves, a) {
+    var c = clsWas(moves, num(a && a.due));
+    return c !== null && c.trim().toLowerCase() !== String(a.cls || '').trim().toLowerCase();
+  }
+
+  // one student, one assignment. o = {attempts, hw (hwdone record), pass (record or kind), now, ex (exercise ids to count),
+  // out (notMine: joined the class after the deadline; once over and not finished: st 'none', n 0, out true)}
   // st: 'upcoming' (not sent yet) · 'none' (nothing to do) · 'done' · 'late' (all parts in, at least one late) ·
   //     'unverified' (all parts in, some only legacy-unverified) · 'incomplete' (every part has work, some not complete) ·
   //     'pending' (before the deadline) · 'missing' (after the deadline)
@@ -110,6 +128,7 @@
     else if (!none && !inc) st = 'unverified';
     else if (!none) st = 'incomplete';
     else st = now > due ? 'missing' : 'pending';
+    if (o.out && now > due && st !== 'upcoming' && n > 0 && done < n) return { st: 'none', due: due, over: true, parts: P, n: 0, done: 0, late: false, unverified: 0, incomplete: 0, fin: false, at: 0, out: true };
     return { st: st, due: due, over: now > due, parts: P, n: n, done: done, late: late, unverified: unv, incomplete: inc, fin: n > 0 && done === n, at: done === n ? at : 0 };
   }
 
@@ -120,7 +139,7 @@
 
   // the window of each assignment for one student, to pass as o.sib: list = assignments of the student's class, passOf(id) = pass
   function sibOf(list, passOf) { return (list || []).map(function (a) { return { id: a.id, start: num(a.start), due: dueOf(a, passOf ? passOf(a.id) : null), ex: a.ex || [] }; }); }
-  var H = { BUILTIN: BUILTIN, liveEx: liveEx, PASS_DAYS: PASS_DAYS, attState: attState, exPart: exPart, extPart: extPart, shots: shots, asgEval: asgEval, dueOf: dueOf, nEm: nEm, ms: ms, tOf: tOf, linkOf: linkOf, sibOf: sibOf };
+  var H = { BUILTIN: BUILTIN, liveEx: liveEx, PASS_DAYS: PASS_DAYS, attState: attState, exPart: exPart, extPart: extPart, shots: shots, asgEval: asgEval, dueOf: dueOf, nEm: nEm, ms: ms, tOf: tOf, linkOf: linkOf, sibOf: sibOf, clsWas: clsWas, notMine: notMine };
   if (typeof module !== 'undefined' && module.exports) module.exports = H;
   else root.MDHW = H;
 })(typeof self !== 'undefined' ? self : this);

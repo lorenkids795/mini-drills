@@ -1,6 +1,6 @@
 import BUILD from '../../build-info.js'; // what this deployment is (production / staging), written by build.js
 import MDHW from '../../md-hw.js'; // the homework rules shared with the app (one source, 11/2026)
-import { dlStaff, dlAdmin, dlPractice, dlHomework, dlRaw, dlReapMaybe, dlCheck } from '../../dictation-server.js'; // Dictation Lab (contract v1.1): homework scored here, never on the device
+import { dlStaff, dlAdmin, dlPractice, dlHomework, dlRaw, dlReapMaybe, dlCheck, tNorm } from '../../dictation-server.js'; // Dictation Lab (contract v1.1): homework scored here, never on the device
 // Mini Drills auth API (Cloudflare Pages Function, served at /api/*).
 // Everyone signs in with email + password. Students pick class + name the first time;
 // teacher passwords are set by the admin (Admin › Teachers / Users). Teachers reset forgotten student passwords.
@@ -694,7 +694,7 @@ async function hwaStudents(env, classes) {
   const removed = {};
   await Promise.all(classes.map(async (c) => { const d = await fsGet(env, 'classes', slug(c)); ((d && d.data && d.data.removed) || []).forEach((e) => { removed[normEmail(e)] = 1; }); }));
   const rows = (await fsList(env, 'roster')).filter((r) => r.role !== 'teacher' && r.tester !== true && classes.indexOf(r.cls) >= 0 && !removed[normEmail(r.email || r.id)]);
-  return Promise.all(rows.map(async (r) => { const em = normEmail(r.email || r.id), raw = String(r.email || r.id || '').trim(); return { em, raw, key: await hwaKey(em), name: r.name || '', cls: r.cls }; }));
+  return Promise.all(rows.map(async (r) => { const em = normEmail(r.email || r.id), raw = String(r.email || r.id || '').trim(); return { em, raw, key: await hwaKey(em), name: r.name || '', cls: r.cls, moves: r.moves }; }));
 }
 // external tasks of an assignment: ext[{id, link, src, note}]; an old type 'external' record = one task 'x1' (link / src / note at the top level)
 function hwaExt(a) {
@@ -722,13 +722,15 @@ const PASS_DAYS = { day: 1, week: 7 };
 // status of one student for one assignment: the SAME rules as the app (md-hw.js, imported at the top). Every part counts
 // from the send date; complete after the deadline = 'late' (shown apart, still in); blank answers = 'incomplete';
 // older attempts that cannot prove every answer = 'unverified'. done | late | unverified | incomplete | missing | pending | upcoming | none
-function hwaStatus(a, atts, hw, pass, now, exIds, sib) {
-  const r = MDHW.asgEval({ id: a.id, start: a.start, due: a.due, ext: Array.isArray(a.ext) ? a.ext : hwaExt(a) }, { attempts: atts, hw, pass, now, ex: exIds || a.ex || [], sib: sib || [] });
-  const out = { st: r.st, due: r.due, ext: !!pass, done: r.done, n: r.n, parts: r.parts.map((p) => ({ k: p.kind, st: p.st })) };
-  if (r.at) out.at = r.at;
-  if (r.incomplete) out.inc = r.incomplete;
-  if (r.unverified) out.unv = r.unverified;
-  return out;
+// out = MDHW.notMine: the student joined this class after the deadline, so unfinished work is not missing
+function hwaStatus(a, atts, hw, pass, now, exIds, sib, out) {
+  const r = MDHW.asgEval({ id: a.id, start: a.start, due: a.due, ext: Array.isArray(a.ext) ? a.ext : hwaExt(a) }, { attempts: atts, hw, pass, now, ex: exIds || a.ex || [], sib: sib || [], out: !!out });
+  const res = { st: r.st, due: r.due, ext: !!pass, done: r.done, n: r.n, parts: r.parts.map((p) => ({ k: p.kind, st: p.st })) };
+  if (r.at) res.at = r.at;
+  if (r.incomplete) res.inc = r.incomplete;
+  if (r.unverified) res.unv = r.unverified;
+  if (r.out) res.out = 1;
+  return res;
 }
 async function hwaData(env, request, body) {
   const sc = await hwaScope(env, request);
@@ -763,7 +765,7 @@ async function hwaData(env, request, body) {
     const sibs = allAsg.filter((x) => x.cls === a.cls && x.id !== a.id), m = {};
     stu.filter((s) => s.cls === a.cls).forEach((s) => {
       const ps = pss[s.em] || {}, sib = MDHW.sibOf(sibs, (id) => ps[id] || null);
-      const r = a.start > now ? { st: 'upcoming', due: a.due } : hwaStatus(a, atts[s.em] || [], hw[s.em], ps[a.id] || null, now, MDHW.liveEx(a.ex, (id) => !!exHave[id]), sib);
+      const r = a.start > now ? { st: 'upcoming', due: a.due } : hwaStatus(a, atts[s.em] || [], hw[s.em], ps[a.id] || null, now, MDHW.liveEx(a.ex, (id) => !!exHave[id]), sib, MDHW.notMine(s.moves, a));
       const sh = hwaShots(hw[s.em]), us = a.ext.map((x) => sh[x.id] && String(sh[x.id].url || '')).filter((u) => /^\/api\/image\/[A-Za-z0-9_-]{22}$/.test(u || ''));
       if (us.length) { r.shots = us; r.shot = us[0]; }
       m[s.key] = r;
@@ -797,7 +799,7 @@ async function hwaAsg(env, request, body) {
   if (sc.classes.indexOf(cls) < 0) return fail('You can only give homework to your own classes.', 403);
   const start = Number(r.start), due = Number(r.due);
   if (!(start > 0 && due > start)) return fail('The deadline must be after the send date.');
-  const rec = { cls, name: String(r.name || '').trim().slice(0, 80), start, due, ts: Date.now(), by: sc.who.em };
+  const rec = { cls, name: String(r.name || '').trim().slice(0, 80), start, due, ts: Date.now(), by: 'assistant' };
   // one assignment = Library exercises (ex) and / or external tasks (ext[{id, link, src, note}]); old clients send type 'external' + link
   const ex = (Array.isArray(r.ex) ? r.ex : []).map((x) => String(x || '')).filter((x) => /^[A-Za-z0-9_-]{1,60}$/.test(x)).slice(0, 40);
   const extIn = Array.isArray(r.ext) ? r.ext : (r.type === 'external' ? [{ id: 'x1', link: r.link, src: r.src, note: r.note }] : []);
@@ -1224,13 +1226,13 @@ async function seedTester(env, email, name, cls) {
 }
 async function rosterRow(env, email) {
   const row = await fsGet(env, 'roster', email);
-  if (row) return { id: email, data: row.data };
+  if (row) return { id: email, data: row.data, updateTime: row.updateTime };
   const hit = (await fsList(env, 'roster')).filter((r) => normEmail(r.email || r.id) === email)[0];
   return hit ? { id: hit.id, data: hit } : null;
 }
 
 // Shown in Admin → Users, so the admin can see that the latest functions/ folder is deployed. Change it with each server update.
-const API_VERSION = '2026-12-25b';
+const API_VERSION = '2026-12-31a';
 
 async function adminKick(env, body) {
   const email = normEmail(body.email);
@@ -1651,13 +1653,37 @@ async function passItem(env, request, body) {
   }
   return json({ ok: true, pass: rec });
 }
+// POST /api/admin/class { email, cls, course, teacher? } (31/12/2026). teacher = the class-list "teacher" name ('' = none;
+// not sent = kept). A real class change is added to roster.moves (md-hw.js: homework of the new class that was already
+// past its deadline does not count). Saving the same values again writes no new move.
+const MOVES_KEEP = 20;
+async function teacherKnown(env, name) {
+  const k = tNorm(name);
+  if (!k) return false;
+  if (Object.values(await staffMap(env)).some((s) => tNorm(s && s.name) === k)) return true;
+  return (await fsList(env, 'roster')).some((r) => tNorm(r.teacher) === k);
+}
 async function adminClass(env, body) {
   const email = normEmail(body.email), cls = classLabel(String(body.cls || '').slice(0, 60)), course = String(body.course || '').trim().slice(0, 60);
   if (!cls) return fail('Choose a class.');
-  const row = await rosterRow(env, email);
+  const who = await roleOf(env, email);
+  if (who && who.role !== 'student') return fail('This student was not found.', 404);
+  let row = await rosterRow(env, email);
   if (!row || row.data.role === 'teacher') return fail('This student was not found.', 404);
-  if (!(await fsUpdate(env, 'roster', row.id, { cls, course }))) return fail('Could not save. Try again.', 500);
-  return json({ ok: true, cls });
+  if (!row.updateTime) { // old class-list id: read the doc itself, so two saves at once cannot drop a move
+    const doc = await fsGet(env, 'roster', row.id);
+    if (!doc) return fail('This student was not found.', 404);
+    row = { id: row.id, data: doc.data, updateTime: doc.updateTime };
+  }
+  const old = String(row.data.cls || ''), moved = classLabel(old) !== cls, upd = { cls, course };
+  if (moved) upd.moves = (Array.isArray(row.data.moves) ? row.data.moves : []).filter((m) => m && typeof m === 'object').concat({ from: old, to: cls, at: Date.now() }).slice(-MOVES_KEEP);
+  if (typeof body.teacher === 'string') {
+    const t = body.teacher.replace(/\s+/g, ' ').trim().slice(0, 80);
+    if (t && !(await teacherKnown(env, t))) return fail('Choose a teacher from the list.');
+    upd.teacher = t;
+  }
+  if (!(await fsUpdate(env, 'roster', row.id, upd, row.updateTime))) return fail('Could not save. Try again.', 500);
+  return json({ ok: true, cls, teacher: String((upd.teacher !== undefined ? upd.teacher : row.data.teacher) || ''), moved });
 }
 
 /* ---------- AI writing correction (Gemini) ---------- */

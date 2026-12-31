@@ -158,8 +158,8 @@ const HOOKS = 'get AD(){return AD},adMenuItems:adMenuItems,adNavHTML:adNavHTML,r
 
   await t('Guide says what the app does today', () => {
     const g = html.slice(html.indexOf('var ADMIN_GUIDE='), html.indexOf('var SHEET_TPL='));
-    assert.ok(!/gõ (RESET|DELETE|MOVE|RETIRE)|Edit class|KHÔNG bị xóa: nếu học sinh/.test(g));
-    ['hiện chưa có nút đổi lớp trong app', 'giữ nút Start new season 2 giây', 'bị XÓA hẳn'].forEach((w) => assert.ok(g.includes(w), w));
+    assert.ok(!/gõ (RESET|DELETE|MOVE|RETIRE)|KHÔNG bị xóa: nếu học sinh/.test(g));
+    ['bấm ⋯ ở dòng học sinh → Edit class', '→ Save class', 'giữ nút Start new season 2 giây', 'bị XÓA hẳn'].forEach((w) => assert.ok(g.includes(w), w));
   });
 
   await t('Flashcards: the date column uses the same day words as "Next review", order unchanged', () => {

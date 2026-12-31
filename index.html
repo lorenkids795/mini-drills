@@ -2198,7 +2198,7 @@ body.bye .app{pointer-events:none}
 
 <script src="md-config.js?v=2026-11-04b"></script>
 <script src="md-backend.js?v=2026-12-26c"></script>
-<script src="md-chart.js?v=2026-11-04b"></script><script src="md-hw.js?v=2026-11-12a"></script>
+<script src="md-chart.js?v=2026-11-04b"></script><script src="md-hw.js?v=2026-12-31a"></script>
 <script src="lm-content.js?v=2026-11-04b"></script>
 <script src="lm-engine.js?v=2026-11-04b"></script>
 <script src="lm-unit2.js?v=2026-11-04b"></script>
@@ -2396,6 +2396,12 @@ function allRoster(){
   (DEMO?DEMO_ROSTER:(CFG.teachers||[]).map(function(e){return {email:String(e).toLowerCase(),name:'Teacher',role:'teacher',course:'',cls:''}})).concat(src).forEach(function(r){if(!m[r.email]){m[r.email]=1;out.push(r)}});
   return out;
 }
+/* email -> roster.moves (class changes, written by the server). Rebuilt only when the roster list itself is replaced; the demo list is edited in place */
+var MOVES={src:null,m:{}};
+function movesOf(email){var k=nEm(email);
+  if(DEMO){var d=DEMO_ROSTER.filter(function(r){return nEm(r.email)===k})[0];return d&&d.moves}
+  var src=localRoster||rosterDocs;if(MOVES.src!==src){MOVES={src:src,m:{}};src.forEach(function(r){if(r.moves)MOVES.m[nEm(r.email)]=r.moves})}
+  return MOVES.m[k]}
 // Real site: the role comes from the login token (window.MD_USER, set by md-backend.js), never from the roster or CFG.teachers.
 var meFromToken=function(e){var mu=window.MD_USER;if(DEMO||!mu||String(mu.email||'').toLowerCase()!==e)return null;
   var row=allRoster().filter(function(x){return x.email===e})[0]||{};
@@ -2517,12 +2523,13 @@ function syncState(){var p=SYNC.att||SYNC.hw||Object.keys(PENDSUB||{}).some(func
 function received(a){return !a._pending&&!(DBON&&!DEMO&&String(a.id).indexOf('local-')===0)}
 /* offline when the page opens: the SDK reports no error and "Loading" would stay for ever. After 12 s without the data: say so, with Reload.
    It hides itself as soon as the data arrives. */
+var CLSMSG='';
 var SNAPK=[],SLOW=false,SLOWT=0,NETHTML='';
 function netWaiting(){return (!dbReady&&!!(window.MD_USER||lsGet('md-email')))||SNAPK.some(function(k){return !LIVE[k]})}
 function netWatch(){SLOW=false;clearTimeout(SLOWT);SLOWT=setTimeout(function(){SLOWT=0;SLOW=true;netDraw()},12000)}
 function netSettle(){if(netWaiting())return;if(SLOWT){clearTimeout(SLOWT);SLOWT=0}if(SLOW){SLOW=false;netDraw()}}
-function netDraw(){var el=$('#netBar');if(!el||OUT)return;var bad=Object.keys(LIVE).some(function(k){return LIVE[k]===-1}),lg=$('#v-login'),slow=SLOW&&netWaiting()&&!(lg&&lg.getAttribute('data-wait')!=null),btn='<button type="button" class="btn sm" data-act="ux-reload">Reload</button>';el.hidden=!(NETOFF||bad||slow);
-  var h=NETOFF?'<div class="banner netbar bad" role="alert"><span><b>Offline.</b> New work stays in this window only and is not saved. Check your internet, then reload.</span>'+btn+'</div>':bad?'<div class="banner netbar" role="alert"><span>Some information could not be loaded.</span>'+btn+'</div>':slow?'<div class="banner netbar" role="alert"><span>Still loading. Check your internet.</span>'+btn+'</div>':'';
+function netDraw(){var el=$('#netBar');if(!el||OUT)return;var bad=Object.keys(LIVE).some(function(k){return LIVE[k]===-1}),lg=$('#v-login'),slow=SLOW&&netWaiting()&&!(lg&&lg.getAttribute('data-wait')!=null),btn='<button type="button" class="btn sm" data-act="ux-reload">Reload</button>';el.hidden=!(NETOFF||bad||slow||CLSMSG);
+  var h=NETOFF?'<div class="banner netbar bad" role="alert"><span><b>Offline.</b> New work stays in this window only and is not saved. Check your internet, then reload.</span>'+btn+'</div>':bad?'<div class="banner netbar" role="alert"><span>Some information could not be loaded.</span>'+btn+'</div>':slow?'<div class="banner netbar" role="alert"><span>Still loading. Check your internet.</span>'+btn+'</div>':CLSMSG?'<div class="banner netbar" role="status"><span>'+esc(CLSMSG)+'</span><button type="button" class="btn sm" data-act="cls-ok">OK</button></div>':'';
   if(h!==NETHTML){el.innerHTML=h;NETHTML=h}} /* rewritten only when it changes: no repeated announcement, focus stays on Reload */
 var STTXT={saved:'Up to date. Your work is saved on the server.',send:'Sending your work. Keep this tab open.',unsent:'No connection. Keep this tab open until your work is sent.',cache:'Showing the last data received. It may be out of date.',local:'Not connected. New work is not saved.',wait:'Connecting…'};
 function setStatus(s){if(OUT)return;
@@ -2624,7 +2631,7 @@ function asgSib(a,email){return MDHW.sibOf(allAsgs().filter(function(x){return x
 function asgState(a,email,now){a=normAsg(a);now=now||Date.now();var p=passFor(email,a.id),ids=a.ex.filter(exOf),sc=doneMap(email,a.start,0),sh=hwShots(hwRec(email,a.id,true));
   // the parts and their states come from the shared rules (md-hw.js), the same ones the Homework Assistant's server uses:
   // done (complete on time) · late (complete after the deadline, still counted) · incomplete (blank answers) · unverified (older attempt) · none
-  var all=attemptsOf(email),got=all.filter(received),inp=function(list){return {attempts:list,hw:{shot:null,shots:sh},pass:p,now:now,ex:ids,sib:asgSib(a,email)}};
+  var all=attemptsOf(email),got=all.filter(received),inp=function(list){return {attempts:list,hw:{shot:null,shots:sh},pass:p,now:now,ex:ids,sib:asgSib(a,email),out:MDHW.notMine(movesOf(email),a)}};
   var A={id:a.id,start:a.start,due:a.due,ext:a.ext},E=MDHW.asgEval(A,inp(got)),due=new Date(E.due),P={},dm={},wait={};
   // work started but not received by the server, and not done otherwise: PENDSUB failed or a fallback kept in this tab = 'unsent'
   var mine=!!U&&nEm(U.email)===nEm(email);
@@ -2637,7 +2644,7 @@ function asgState(a,email,now){a=normAsg(a);now=now||Date.now();var p=passFor(em
   E.parts.forEach(function(q){if(q.kind==='ex'){P[q.id]=q;if(q.st==='done'||q.st==='late')dm[q.id]=sc[q.id]||{best:0,total:0,n:1,band:null}}});
   var X=a.ext.map(function(x){var q=E.parts.filter(function(o){return o.kind==='ext'&&o.id===x.id})[0]||{st:'none'};return {x:x,s:q.shot||null,late:q.st==='late',st:q.st,wait:!q.shot&&!!(mine&&HWWAIT[a.id]&&HWWAIT[a.id][x.id])}});
   var libSub=!!ids.length&&hwDone(email,a.id),extFin=X.every(function(t){return !!t.s}),libComp=ids.every(function(i){return !!dm[i]}),fin=E.fin;
-  return {a:a,due:due,ids:ids,dm:dm,P:P,wait:wait,pr:prog(ids,dm),X:X,over:E.over,st:E.st,late:E.late,unverified:E.unverified,incomplete:E.incomplete,libSub:libSub,libComp:libComp,libFin:libComp&&(!ids.length||libSub),extFin:extFin,fin:fin,turned:fin&&(!ids.length||libSub),done:E.done,n:E.n}}
+  return {a:a,due:due,ids:ids,dm:dm,P:P,wait:wait,pr:prog(ids,dm),X:X,over:E.over,st:E.st,late:E.late,unverified:E.unverified,incomplete:E.incomplete,libSub:libSub,libComp:libComp,libFin:libComp&&(!ids.length||libSub),extFin:extFin,fin:fin,turned:fin&&(!ids.length||libSub),done:E.done,n:E.n,out:!!E.out}}
 
 
 
@@ -4095,7 +4102,7 @@ function qHTML(ex){
 var PCTX='';
 function exCtx(id,want){
   var R={open:[],ctx:null,lock:null};if(!U||U.role!=='student')return R;
-  var now=Date.now(),as=allAsgs().filter(function(a){return a.cls===U.cls&&a.start<=now&&!a.tOnly&&a.ex.indexOf(id)>=0});
+  var now=Date.now(),as=allAsgs().filter(function(a){return a.cls===U.cls&&a.start<=now&&!a.tOnly&&a.ex.indexOf(id)>=0&&!(MDHW.notMine(movesOf(U.email),a)&&asgState(a,U.email).out)}); /* joined after the deadline: free practice, never locked */
   R.open=as.filter(function(a){return effDue(a,U.email).getTime()>=now}).sort(function(x,y){return effDue(x,U.email)-effDue(y,U.email)});
   var w=want&&as.filter(function(a){return a.id===want})[0];
   if(w){if(R.open.indexOf(w)>=0)R.ctx=w;else R.lock=w;return R}
@@ -4111,6 +4118,8 @@ function canAskPass(a){
   if(passFor(U.email,a.id))return false;var x=asgState(a,U.email);if(x.turned||x.libFin||(x.libSub&&!x.libComp))return false;
   return ['day','week'].some(function(k){return !passUsed(U.email,k)&&x.a.due+PASS[k].days*864e5>Date.now()});
 }
+/* a box around the homework banner, so a class change can redraw it alone (no box when there is no banner) */
+function ctxWrap(h){return h&&'<div id="ctxBox" style="display:contents">'+h+'</div>'}
 function ctxBarHTML(C,id){
   if(C.lock){var alt=C.open.filter(function(a){return a.id!==C.lock.id});
     return '<div class="banner ctxlock" role="alert" style="background:var(--bad-bg);color:var(--bad)"><b>Locked.</b> This exercise belongs to <b>'+esc(asgName(C.lock))+'</b>, which was due '+fmtDue(effDue(C.lock,U.email))+'. After the deadline it can only be opened with a late pass.'+(canAskPass(C.lock)?' Ask for one with “I need more time” on Home.':'')+
@@ -4241,7 +4250,7 @@ function renderPlayer(){
     if(ex.kind==='speaking'||ex.kind==='readaloud')keptShow(ex,true);
     return;
   }
-  var teacher=U.role==='teacher',ban=lk||PV?'':ctxBarHTML(C,ex.id); // teachers preview: nothing is saved (saveAttempt is skipped for teachers), no banner
+  var teacher=U.role==='teacher',ban=lk||PV?'':ctxWrap(ctxBarHTML(C,ex.id)); // teachers preview: nothing is saved (saveAttempt is skipped for teachers), no banner
   var head=exHeadHTML(ex),crm=!PV&&$('#crumbs');if(crm)crm.hidden=true; // the header has its own way back
   var tail='<div class="actions exdock">'+exProgHTML(ex)+'<button class="btn pri" data-act="submit" id="submit" type="button">Submit answers</button></div><span class="saved" id="saveMsg"></span><div id="result"></div>';
   if(ex.kind==='writing')return renderWriting(ex,head,ban);
@@ -4378,7 +4387,14 @@ function saveAttempt(rec){
   if(FV&&U&&U.role==='student')out=Object.assign({},rec,{sts:FV.serverTimestamp()});
   var local=function(){lastRef=null;localAttempts.unshift(Object.assign({id:'local-'+rec.ts},rec));setStatus('local');return 'local'};
   if(!dbh)return Promise.resolve(local());
-  return dbh.collection('attempts').add(out).then(function(ref){lastRef=ref;setStatus('saved');return 'db'},function(){return local()});
+  var ok=function(ref){lastRef=ref;setStatus('saved');return 'db'};
+  /* refused with a homework id: the admin may have just moved this student. Read the own roster row once; write again for the new class, as free practice */
+  var again=function(e){
+    if(!(e&&e.code==='permission-denied'&&rec.asg&&U&&U.role==='student'&&rec.email===U.email))return local();
+    var me=rosterDocs.filter(function(d){return nEm(d.email)===nEm(rec.email)&&d.role!=='teacher'})[0];
+    return dbh.doc('roster/'+(me&&me.docId||rec.email)).get({source:'server'}).then(function(d){var cl=d&&d.exists&&d.data().cls;if(!cl||cl===rec.cls)return local();
+      rec.cls=cl;rec.asg='';return dbh.collection('attempts').add(FV?Object.assign({},rec,{sts:FV.serverTimestamp()}):rec).then(ok,local)},local)};
+  return dbh.collection('attempts').add(out).then(ok,again);
 }
 
 /* ---------- Demo helper (teachers and admins only, never students, also in demo mode) ----------
@@ -4985,7 +5001,7 @@ function dashAsgs(c){return allAsgs().filter(function(a){if(a.cls!==c||a.start>D
   var n=normAsg(a);return n.ex.filter(exOf).length+n.ext.length>0}).sort(function(x,y){return y.due-x.due})}
 /* one student, one assignment: 1 done · 0 missed · 3 blank answers · 4 older attempt, not checked · -1 not due · null = the Library work of
    that time is not loaded, so "missed" cannot be said (screenshots of external tasks are always loaded) */
-function dashSt(r,a){return r.all?1:!r.over?-1:r.hasLib&&!attHas(a.start)?null:r.st==='incomplete'?3:r.st==='unverified'?4:0}
+function dashSt(r,a){return r.all?1:r.out?5:!r.over?-1:r.hasLib&&!attHas(a.start)?null:r.st==='incomplete'?3:r.st==='unverified'?4:0}
 /* redraw, but keep the focus and the sideways scroll of the tables (live data redraws this page at any time) */
 function renderDash(){
   var v=$('#v-dash'),act=document.activeElement,key=null,sc=[];
@@ -5059,7 +5075,7 @@ function dashDraw(){
       var nm='<button class="linkish" type="button" data-act="dcls" data-k="'+esc(c[0])+'" data-t="hw">'+esc(classTitle(c[0]))+'</button>';
       if(!a)return '<div class="dhw"><span>'+nm+'</span><span class="muted">No homework'+(past?' in this period':' yet')+'</span></div><div class="dseg"></div>';
       var ow=asgOweN(a);if(ow)owe+=ow.n;else if(a.start<=Date.now())noOwe=true;
-      var L=hwRows(a,F.stu).rows.map(function(r){return dashSt(r,a)}),n=L.length||1,cnt=function(v){return L.filter(function(x){return x===v}).length},ok=cnt(1),no=cnt(0),wip=cnt(-1),unk=cnt(null),inc=cnt(3)+cnt(4);if(unk)hwOld=true;
+      var L=hwRows(a,F.stu).rows.map(function(r){return dashSt(r,a)}).filter(function(v){return v!==5}),n=L.length||1,cnt=function(v){return L.filter(function(x){return x===v}).length},ok=cnt(1),no=cnt(0),wip=cnt(-1),unk=cnt(null),inc=cnt(3)+cnt(4);if(unk)hwOld=true;
       return '<div class="dhw"><span>'+nm+' · '+esc(asgName(a))+' <small class="muted">'+(a.due>=now?'due ':'was due ')+esc(fmtShort(a.due))+'</small></span><span class="muted"><i class="dt" style="background:var(--good)"></i>'+ok+' done<i class="dt" style="background:var(--bad)"></i>'+no+' missing'+(inc?'<i class="dt" style="background:var(--more)"></i>'+inc+' incomplete':'')+'<i class="dt wip"></i>'+wip+' not finished yet'+(unk?' · '+unk+' not loaded':'')+'</span></div>'+
         '<div class="dseg"><i style="width:'+ok/n*100+'%;background:var(--good)"></i><i style="width:'+no/n*100+'%;background:var(--bad)"></i><i style="width:'+inc/n*100+'%;background:var(--more)"></i><i class="wip" style="width:'+wip/n*100+'%"></i></div>'+(F.stu==='all'?asgOweHTML(a,true):'');
     }).join('');
@@ -5073,14 +5089,14 @@ function dashDraw(){
     h+=dCard('Homework','',liveHTML(HWK,''));
   }else if(F.tab==='hw'){
     var cl2=uniq(SS.filter(inF).filter(function(x){return F.stu==='all'||nEm(x.email)===F.stu}).map(function(x){return [x.cls,x.cls]}));
-    h+='<p class="muted" style="margin:0 0 14px;font-size:var(--fs-body)">'+MKI['1']+' finished everything &nbsp; '+MKI['0']+' missing &nbsp; '+MKI['3']+' blank answers &nbsp; '+MKI['4']+' older attempt, not checked &nbsp; '+MKI['-1']+' not due yet &nbsp; '+DUNK+' not loaded. Choose an assignment name for the exercise-by-exercise view.</p>';
+    h+='<p class="muted" style="margin:0 0 14px;font-size:var(--fs-body)">'+MKI['1']+' finished everything &nbsp; '+MKI['0']+' missing &nbsp; '+MKI['3']+' blank answers &nbsp; '+MKI['4']+' older attempt, not checked &nbsp; '+MKI['-1']+' not due yet &nbsp; '+MKI['5']+' joined later, not counted &nbsp; '+DUNK+' not loaded. Choose an assignment name for the exercise-by-exercise view.</p>';
     h+=cl2.length?cl2.map(function(c){
       var as=dashAsgs(c[0]).slice(0,10);
       if(!as.length)return '<div class="hwcard"><div class="sechead"><h3>'+esc(classTitle(c[0]))+'</h3></div>'+'<p class="saved">No homework'+(F.month!=='all'||F.year!=='all'?' in this period.':' yet.')+'</p>'+'</div>';
       var per=as.map(function(a){return hwRows(a,F.stu)});
       if(!per[0].rows.length)return '';
       return '<div class="hwcard"><div class="sechead"><h3>'+esc(classTitle(c[0]))+'</h3><span class="tsub">'+(as.length===1?'1 assignment':'Latest '+as.length+' assignments, newest first')+'</span></div><div class="scroll"><table class="hmx"><thead><tr><th>Student</th>'+as.map(function(a){return '<th class="c" title="'+esc(asgName(a))+'"><button type="button" class="linkish hmxa" data-act="dasg" data-k="'+esc(c[0])+'" data-id="'+esc(a.id)+'">'+esc(asgName(a))+'</button><small>Due '+fmtShort(a.due)+'</small></th>'}).join('')+'<th class="c">Done</th></tr></thead><tbody>'+per[0].rows.map(function(r0,i){
-        var ok=0,tot=0,cells=per.map(function(pr,j){var st=dashSt(pr.rows[i],as[j]);if(st===null)hwOld=true;else if(st!==-1)tot++;if(st===1)ok++;return '<td class="c">'+(st===null?DUNK:MKI[st])+'</td>'}).join('');
+        var ok=0,tot=0,cells=per.map(function(pr,j){var st=dashSt(pr.rows[i],as[j]);if(st===null)hwOld=true;else if(st!==-1&&st!==5)tot++;if(st===1)ok++;return '<td class="c">'+(st===null?DUNK:MKI[st])+'</td>'}).join('');
         return '<tr><td>'+esc(r0.name)+'</td>'+cells+'<td class="c mono">'+ok+'/'+tot+'</td></tr>';
       }).join('')+'</tbody></table></div></div>';
     }).join(''):'<p class="saved">'+(TS?'Homework is shown for real classes only.':'No classes yet.')+'</p>';
@@ -5200,22 +5216,23 @@ function hwRows(a,only){
   return {ids:ids,ext:a.ext,rows:students().filter(function(s){return s.cls===a.cls&&(!only||only==='all'||nEm(s.email)===nEm(only))}).map(function(s){
     var S=asgState(a,s.email,now),p=passFor(s.email,a.id);
     // 1 done · 2 late · 3 incomplete (blank answers) · 4 unverified (older attempt) · 0 missing · -1 not yet
-    var cell=function(st){return st==='done'?1:st==='late'?2:st==='incomplete'?3:st==='unverified'?4:(S.over?0:-1)},inn=function(c){return c===1||c===2};
+    var cell=function(st){return st==='done'?1:st==='late'?2:st==='incomplete'?3:st==='unverified'?4:(S.out?5:S.over?0:-1)},inn=function(c){return c===1||c===2};
     var cells=ids.map(function(i){return cell((S.P[i]||{}).st)}).concat(S.X.map(function(t){return cell(t.st)}));
-    return {name:s.name,email:s.email,cells:cells,P:ids.map(function(i){return S.P[i]||{}}),X:S.X,all:cells.length>0&&cells.every(inn),none:cells.every(function(c){return !inn(c)}),st:S.st,lateAny:S.late,over:S.over,pass:p?p.kind:null,fin:S.fin,sub:S.libSub,hasLib:S.ids.length>0,done:S.done,n:S.n,shot:S.X[0]&&S.X[0].s||null,late:!!(S.X[0]&&S.X[0].late)};
+    return {name:s.name,email:s.email,cells:cells,P:ids.map(function(i){return S.P[i]||{}}),X:S.X,all:cells.length>0&&cells.every(inn),none:cells.every(function(c){return !inn(c)}),st:S.st,lateAny:S.late,over:S.over,out:S.out,pass:p?p.kind:null,fin:S.fin,sub:S.libSub,hasLib:S.ids.length>0,done:S.done,n:S.n,shot:S.X[0]&&S.X[0].s||null,late:!!(S.X[0]&&S.X[0].late)};
   })};
 }
-var MKI={'2':'<span class="mk ok lt" aria-label="Done late" title="Done late">✓<small>late</small></span>','3':'<span class="mk wn" aria-label="Incomplete: blank answers" title="Submitted with blank answers">!</span>','4':'<span class="mk pd" aria-label="Legacy, unverified" title="Older attempt: cannot check every question was answered">?</span>','1':'<span class="mk ok" aria-label="Done" title="Done">✓</span>','0':'<span class="mk no" aria-label="Missing" title="Missing">✕</span>','-1':'<span class="mk pd" aria-label="Not yet" title="Not yet">–</span>'};
+var MKI={'5':'<span class="mk pd" aria-label="Joined later, not counted" title="Joined later, not counted">–</span>','2':'<span class="mk ok lt" aria-label="Done late" title="Done late">✓<small>late</small></span>','3':'<span class="mk wn" aria-label="Incomplete: blank answers" title="Submitted with blank answers">!</span>','4':'<span class="mk pd" aria-label="Legacy, unverified" title="Older attempt: cannot check every question was answered">?</span>','1':'<span class="mk ok" aria-label="Done" title="Done">✓</span>','0':'<span class="mk no" aria-label="Missing" title="Missing">✕</span>','-1':'<span class="mk pd" aria-label="Not yet" title="Not yet">–</span>'};
 // an assignment with one external task and no Library exercise: one row per student with the screenshot
 // (link, Source and instructions are in the Edit form, not repeated here)
 function extSubsHTML(a){a=normAsg(a);var d=hwRows(a);if(!d.rows.length)return '<p class="saved">No students in this class.</p>';
   return '<div class="scroll"><table class="hmx hwxt"><thead><tr><th scope="col">Student</th><th scope="col">Status</th><th scope="col">Submitted</th><th scope="col">Screenshot</th></tr></thead><tbody>'+
     d.rows.sort(function(x,y){return (x.fin?1:0)-(y.fin?1:0)||x.name.localeCompare(y.name)}).map(function(r){var u=r.shot&&(/^\/api\/image\/[A-Za-z0-9_-]{22}$/.test(r.shot.url)||/^blob:/.test(r.shot.url))?r.shot.url:'';
-      return '<tr><td>'+esc(r.name)+'</td><td>'+(r.fin?(r.late?'<span class="pill pend">Late</span>':'<span class="pill ok">Done</span>'):'<span class="pill'+(r.over?' bad':'')+'">'+(r.over?'Missing':'Not yet')+'</span>')+'</td><td class="mono">'+(r.shot?esc(fmtDue(new Date(r.shot.ts))):'—')+'</td>'+
+      return '<tr><td>'+esc(r.name)+'</td><td>'+(r.fin?(r.late?'<span class="pill pend">Late</span>':'<span class="pill ok">Done</span>'):r.out?'<span class="pill">Joined later</span>':'<span class="pill'+(r.over?' bad':'')+'">'+(r.over?'Missing':'Not yet')+'</span>')+'</td><td class="mono">'+(r.shot?esc(fmtDue(new Date(r.shot.ts))):'—')+'</td>'+
         '<td>'+(u?'<a class="hwthumb sm" href="'+esc(u)+'" target="_blank" rel="noopener" aria-label="Open the screenshot of '+esc(r.name)+'"><img loading="lazy" src="'+esc(u)+'" alt=""></a>':'—')+'</td></tr>'}).join('')+'</tbody></table></div>'}
 // Submitted ("I'm done!") and Completion (n / m parts) of one row, in words with an icon, never by colour alone
-function hwSubCell(r){return r.sub?'<span class="hwst ok">'+MKI['1']+' Submitted</span>':'<span class="hwst">'+MKI['-1']+' Not submitted</span>'}
+function hwSubCell(r){if(r.out&&!r.sub)return '<span class="hwst">'+MKI['5']+' Joined later</span>';return r.sub?'<span class="hwst ok">'+MKI['1']+' Submitted</span>':'<span class="hwst">'+MKI['-1']+' Not submitted</span>'}
 function hwCompCell(r){var t=r.done+'/'+r.n;
+  if(r.out)return '<span class="hwst">'+MKI['5']+' Joined later</span>';
   if(r.fin)return '<span class="hwst ok">'+MKI['1']+' Complete'+(r.lateAny?' · late':'')+' ('+t+')</span>';
   if(r.st==='unverified')return '<span class="hwst">'+MKI['4']+' Legacy · Unverified ('+t+')</span>';
   if(r.st==='incomplete'||r.sub)return '<span class="hwst warn"><span class="mk wn" aria-hidden="true">!</span> '+(r.st==='incomplete'?'Submitted · Incomplete':'Incomplete')+' ('+t+')</span>';
@@ -5268,7 +5285,7 @@ function hwMatrixBody(a,only){
 /* who has not finished, by the shared rules (md-hw.js through hwRows): missing = the deadline (with any late pass) is over and nothing
    was handed in; part = handed in but not complete; soon = still in time. Older unverified work is not counted as owed. Names only. */
 function asgOwe(a){a=normAsg(a);var o={missing:[],part:[],soon:[],n:0,m:0};
-  hwRows(a).rows.forEach(function(r){o.m++;if(r.fin||r.st==='unverified'||r.st==='upcoming'||r.st==='none')return;
+  hwRows(a).rows.forEach(function(r){if(r.out)return;o.m++;if(r.fin||r.st==='unverified'||r.st==='upcoming'||r.st==='none')return;
     if(r.st==='incomplete'||r.sub)o.part.push(r.name);else if(r.st==='missing')o.missing.push(r.name);else o.soon.push(r.name+(r.pass?' (được gia hạn)':''));o.n++});
   return o}
 function asgOweText(a){var o=asgOwe(a),sec=function(lead,L){return L.length?'\n\n'+lead+'\n'+L.slice().sort(function(x,y){return x.localeCompare(y,'vi')}).map(function(n,i){return (i+1)+'. '+n}).join('\n'):''};
@@ -5925,7 +5942,7 @@ function importCSV(){
   rows.slice(1).forEach(function(r){
     var e=ci.email>=0?(r[ci.email]||'').trim().toLowerCase():'',nm=(r[ci.name]||'').trim(),cl=(r[ci.cls]||'').trim(),co=ci.course>=0?(r[ci.course]||'').trim():'';
     if(!cl)return;
-    if(/^\S+@\S+\.\S+$/.test(e)){if(!seen[e]){seen[e]=1;out.push({email:e,name:nm||e,role:'student',course:co,cls:cl})}}
+    if(/^\S+@\S+\.\S+$/.test(e)){if(!seen[e]){seen[e]=1;var row={email:e,name:nm||e,role:'student',cls:cl};if(ci.course>=0)row.course=co;out.push(row)}}
     else if(nm)pend.push({id:slug(cl+'-'+nm),name:nm,course:co,cls:cl});
   });
   if(!out.length&&!pend.length){msg.textContent='No valid rows found.';return}
@@ -5938,7 +5955,7 @@ function importCSV(){
   var run=function(){
     IMPBUSY=true;impBtn(true);msg.textContent='Saving…';
     var fail=function(){IMPBUSY=false;impBtn(false);msg.textContent='Could not save everything. Part of the list may be saved. Your CSV is still in the box: check your internet and press Import list again.'};
-    var ops=out.map(function(r){return dbh.doc('roster/'+r.email).set(Object.assign({ts:Date.now()},r))});
+    var ops=out.map(function(r){return dbh.doc('roster/'+r.email).set(Object.assign({ts:Date.now()},r),{merge:true})});
     pend.forEach(function(p){ops.push(dbh.doc('names/'+p.id).set({name:p.name,course:p.course,cls:p.cls,ts:Date.now()},{merge:true}))});
     Promise.all(ops).then(function(){return Promise.all(drop.map(function(d){return dbh.doc('roster/'+d.docId).delete()}))}).then(fin,fail);
   };
@@ -6936,7 +6953,7 @@ document.addEventListener('keydown',function(e){if(!PW||UIA)return;
   else if(e.key==='Enter'&&e.target&&PW_IDS.indexOf(e.target.id)>=0){e.preventDefault();pwSend()}});
 document.addEventListener('input',function(e){if(PW&&e.target&&PW_IDS.indexOf(e.target.id)>=0)pwClear(e.target.id)});
 /* unsaved things kept in memory for the signed-in person (marking box, assignment form, notes, new passwords) */
-function dropDrafts(){AD.made=null;AG.copy=null;MK.open=false;MK.dirty=false;AG.form=null;AG.cur=null;AG.open=null;AG.sub='list';HWA.draft={};HWA.busy={}}
+function dropDrafts(){if(CLSMSG){CLSMSG='';netDraw()}AD.made=null;AG.copy=null;MK.open=false;MK.dirty=false;AG.form=null;AG.cur=null;AG.open=null;AG.sub='list';HWA.draft={};HWA.busy={}}
 /* ---------- Shell ---------- */
 function setThemeLbl(d){$('#themeBtn').setAttribute('aria-checked',String(!!d))} /* the switch stays in place, so its knob can slide */
 function applyTheme(t){document.documentElement.setAttribute('data-theme',t);lsSet('md-theme',t);setThemeLbl(t==='dark')}
@@ -7174,6 +7191,29 @@ function dashFlush(){if(!DASHD||PTRDOWN||dashBusy())return;DASHD=false;if(U&&TAB
 document.addEventListener('focusout',function(){if(DASHD)setTimeout(dashFlush,0)});
 /* loading shapes -> real content: only the new parts fade in (scrPlay); the tab bars stay still */
 function skSecs(){return scrSecs().filter(function(x){return x.querySelector&&x.querySelector('.ux-skel')})}
+/* the roster snapshot the student already listens to: the admin moved them or changed the course. Change it in place; never reload */
+function clsSync(){
+  if(DEMO||!U||U.role!=='student'||LIVE.roster!==1)return;
+  var me=rosterDocs.filter(function(d){return nEm(d.email)===nEm(U.email)&&d.role!=='teacher'})[0];if(!me)return;
+  var cls=me.cls||'',course=me.course||'';if(cls===(U.cls||'')&&course===(U.course||''))return;
+  var old=U.cls;U=Object.assign({},U,{cls:cls,course:course});
+  if(!old||!cls||old===cls)return; /* first load, or only the course: nothing to say */
+  CLSMSG='You are now in '+classTitle(cls)+'. Home shows its homework.';netDraw();
+  if(NAV.ex&&TAB==='library'&&!PV)clsCtx();
+}
+/* the open exercise: count it for the new class. Redraw only when nothing on screen could be lost; else only the banner changes */
+function clsCtx(){
+  var ex=exOf(NAV.ex);if(!ex)return;
+  var C=exCtx(NAV.ex,null);PCTX=C.ctx?C.ctx.id:'';NAV.asg=PCTX||null;
+  var typed=$$('#libBody textarea, #libBody input[type=text], #libBody input[type=url], #libBody input.gap').some(function(i){return !!String(i.value||'').trim()}),res=$('#result');
+  var busy=RECV||recUnsaved()||workDraft()||done||typed||!!(res&&res.innerHTML)||Object.keys(PENDSUB||{}).some(function(k){return PENDSUB[k].busy});
+  if(ex.kind==='dictation'){var ta=$('#dlText');
+    if(DLW.ex&&DLW.ex.id===ex.id&&DLW.mode==='hw'&&!DLW.busy&&PCTX&&PCTX!==DLW.asg){if(ta)try{lsSet(dlKey(DLW.ex,PCTX),ta.value)}catch(e){}renderPlayer()}
+    return}
+  if(!busy){renderPlayer();return}
+  var h=C.lock?'':ctxBarHTML(C,ex.id),box=$('#ctxBox');if(box)box.innerHTML=h;else if(C.ctx){CLSMSG+=' This exercise now counts for '+asgName(C.ctx)+'.';netDraw()}
+  if(LS&&LS.ex.id===ex.id)LS.ban=ctxWrap(h);if(RM&&RM.ex&&RM.ex.id===ex.id)RM.ban=ctxWrap(h);
+}
 function refreshLive(){skHand(liveDraw)}
 function skHand(draw){var W=null;if(!reducedMotion()&&skSecs().length)try{W=scrSnap()}catch(e){}draw();if(W)try{scrPlay(W)}catch(e){}}
 function liveDraw(){
@@ -7207,6 +7247,7 @@ document.addEventListener('click',function(e){
   var t=e.target.closest('[data-act]');if(!t)return;var a=t.dataset.act,au=$('#aud');
   if(t.tagName==='BUTTON'&&t.closest('summary'))e.preventDefault(); // a button in a <details> header must not open/close it
   if(a==='ux-reload'){location.reload();return}
+  if(a==='cls-ok'){CLSMSG='';netDraw();return}
   if(a==='sb-toggle'){sbSet(!SB.open,true);return}
   if(a==='sb-close'){sbSet(false,true);return}
   var leaves=a==='tab'||a==='nav'||a==='next'||a==='daily',ru=(leaves||a==='lx')&&recUnsaved(),wd=leaves&&!ru&&workDraft();
@@ -8722,7 +8763,7 @@ function xSave(){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-31k'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-31n'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;
@@ -9967,7 +10008,8 @@ var ADMIN_GUIDE=[
     'Sửa Sheet xong, tối đa 5 phút sau form đăng ký tự cập nhật. Muốn thấy ngay thì bấm Refresh now.'],'tpl'],
   ['Học sinh chuyển lớp',[
     'Học sinh CHƯA đăng ký: chỉ cần sửa cột Lớp trong Sheet.',
-    'Học sinh ĐÃ đăng ký: hiện chưa có nút đổi lớp trong app. Sửa cột Lớp trong Sheet không tự đổi lớp của tài khoản đã đăng ký.',
+    'Học sinh ĐÃ đăng ký: vào Admin → People → Users → bấm ⋯ ở dòng học sinh → Edit class → chọn lớp mới và giáo viên (app gợi ý theo lớp; để trống cũng được) → Save class, rồi sửa luôn cột Lớp và cột Giáo viên trong Google Sheet cho khớp (chỉ sửa Sheet không đổi lớp của tài khoản đã đăng ký).',
+    'Bài làm, XP và flashcard giữ nguyên. Bài của lớp mới đã quá hạn trước lúc chuyển không tính là thiếu; bài còn hạn thì làm bình thường. App của học sinh tự đổi lớp, không cần tải lại.',
     'Không đổi tên học sinh đã đăng ký trong Sheet: app sẽ hiểu là một học sinh mới chưa đăng ký.']],
   ['Mùa xếp hạng (Season)',[
     'Hết mùa (khoảng 3 tháng) → vào Admin → Rewards → Season để reset.',
@@ -10029,7 +10071,8 @@ function demoAdminRun(path,b){
   if(path==='admin/class'){
     var dr=DEMO_ROSTER.filter(function(r){return r.email===em&&r.role==='student'})[0];
     if(!dr)err('This student was not found.');if(!String(b.cls||'').trim())err('Choose a class.');
-    dr.cls=String(b.cls).trim();dr.course=String(b.course||'').trim();return {ok:true,cls:dr.cls}}
+    var nc=String(b.cls).trim(),moved=classNorm(dr.cls)!==nc;if(moved)dr.moves=(dr.moves||[]).concat({from:dr.cls,to:nc,at:Date.now()}).slice(-20);
+    dr.cls=nc;dr.course=String(b.course||'').trim();if(typeof b.teacher==='string')dr.teacher=b.teacher;return {ok:true,cls:nc,teacher:dr.teacher||'',moved:moved}}
   if(path==='admin/season'){
     var cur=curSeason(),sid=String(b.id||'').trim(),ems=students().map(function(x){return x.email}),rows=[],legacy=0,OLD=[0,200,500,1000,2000,4000];
     ems.forEach(function(e2){var pr=profFor(e2),x=+pr.xp||0,oi=0;while(oi<5&&x>=OLD[oi+1])oi++;if(LV[oi][0]!==lvOf(x).rank)legacy++;
@@ -10305,13 +10348,14 @@ function adTesterAddHTML(){
 function adCountText(){if(!AD.users)return '';var n=adFiltered().length,t=AD.users.length;return (n===t?t:n+' of '+t)+' account'+(t===1?'':'s')}
 function adListDraw(){var al=$('#adList');if(al)al.innerHTML=adListHTML();var ac=$('#adCount');if(ac)ac.textContent=adCountText();adMenuClose(false)}
 // ---------- one ⋯ menu per row (Users and Teachers). The menu lives in <body> (#adMenu, position fixed) so the table's scroll box never cuts it.
-// Its items are the same buttons as before (data-act ad-pw / ad-kick / ad-trm / ad-tseed / ad-on / ad-sub + data-email), handled by adAct as before.
+// Its items are the same buttons as before (data-act ad-pw / ad-cls (students only, in Users) / ad-kick / ad-trm / ad-tseed / ad-on / ad-sub + data-email), handled by adAct.
 var ADM=null,ICO_DOTS='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>';
 function adMenuItems(u,ctx){var I=[];if(!u)return I;
   if(u.role==='admin')return ctx==='users'?[['ad-sub','My account',0,'me']]:[];
   if(u.status==='moved')return I;
   if(u.role==='assistant')return [['ad-pw','Change password']]; // classes, pause and remove: Admin › Assistants
   I.push(['ad-pw','Change password']);
+  if(ctx==='users'&&u.role==='student'&&u.status!=='kicked')I.push(['ad-cls','Edit class']);
   if(ctx==='users'&&u.role==='student'&&u.tester)I.push(['ad-tseed','Add sample data']);
   if(ctx==='users'&&(u.status==='paused'||u.status==='kicked'))I.push(['ad-on','Resume']);
   if(ctx==='teachers'){if(u.status!=='paused')I.push(['ad-trm','Remove',1])}
@@ -10341,6 +10385,23 @@ document.addEventListener('keydown',function(e){if(!ADM)return;var m=document.ge
   else if(e.key==='Home'||e.key==='End'){e.preventDefault();if(B.length)B[e.key==='Home'?0:B.length-1].focus()}
   else if(e.key==='Tab')adMenuClose(false)},true);
 window.addEventListener('scroll',function(){if(ADM)adMenuClose(false)},true);window.addEventListener('resize',function(){if(ADM)adMenuClose(false)});
+// the way the server writes a class name (classLabel): "15H", "15:00", "3pm" = 15h; any other name as typed
+function classNorm(raw){var s=String(raw||'').trim(),m=/^(\d{1,2})\s*(?:h|g|:|\.)?\s*(\d{2})?\s*(am|pm)?$/i.exec(s);if(!m)return s;
+  var h=+m[1],mi=m[2]||'';if(m[3]&&m[3].toLowerCase()==='pm'&&h<12)h+=12;if(h>23||(mi&&+mi>59))return s;return h+'h'+(mi&&mi!=='00'?mi:'')}
+/* teacher names for Edit class: staff accounts with the teacher role + every name in the class list, one per person (tNorm) */
+function tchList(){var m={},out=[];
+  (AD.users||[]).filter(function(u){return u.role==='teacher'}).map(function(u){return u.name}).concat(allRoster().map(function(x){return x.teacher})).forEach(function(n){
+    var k=tNorm(n);if(!k||String(n).trim().toLowerCase()==='teacher'||m[k])return;m[k]=1;out.push(String(n).trim())});
+  return out.sort(function(a,b){return a.localeCompare(b,'vi')})}
+function tchPick(name){var k=tNorm(name);return k&&tchList().filter(function(n){return tNorm(n)===k})[0]||''}
+// the teacher most students of that class have (the student being moved not counted)
+function tchOf(cls,who){var n={},best='';
+  students().forEach(function(s){if(s.email===who||classNorm(s.cls)!==cls)return;var k=tNorm(s.teacher);if(!k)return;n[k]=(n[k]||0)+1;if(!best||n[k]>n[tNorm(best)])best=s.teacher});
+  return tchPick(best)}
+// Edit class box: a name nobody has yet is said at once (a typo would make a new class); saving is still allowed
+document.addEventListener('input',function(e){var t=e.target;if(t&&t.id==='adTchIn'&&AD.modal){AD.modal.tchSet=true;return}if(!t||t.id!=='adClsIn'||!AD.modal||!AD.modal.known)return;
+  var tc=$('#adTchIn'),to=classNorm(t.value),md=AD.modal;if(tc&&!md.tchSet)tc.value=!to||to===md.cls0?md.tch0:tchOf(to,md.who); /* suggested until the admin picks one */var w=$('#adClsNew');if(!w)return;
+  var c=classNorm(t.value),fresh=!!c&&AD.modal.known.indexOf(c)<0;w.hidden=!fresh;w.textContent=fresh?'New class: “'+c+'” is not in the class list. Check the spelling before you save.':''});
 // role groups of Admin › Users, from the role the server gives (admin/users: ADMIN_EMAIL, staff / TEACHERS, assist, roster) and the
 // roster tester flag; never from the name or the class. Each email is listed once (the server de-duplicates by email).
 var AD_GROUPS=[['admin','Admin'],['teacher','Teachers'],['assistant','Homework Assistants'],['tester','Testers'],['student','Students'],['other','Other accounts']];
@@ -10406,7 +10467,7 @@ function hwaLoad(cb){HWA.loading=true;HWA.err='';renderHwa();hwaApi('hwa/data',{
 function hwaA(id){var D=HWA.data;return D?(D.assignments.filter(function(a){return a.id===id})[0]||null):null}
 function hwaSel(cls){return function(x){return cls==='all'||x.cls===cls}}
 // assignment-level numbers for one assignment
-function hwaCnt(a){var m=(HWA.data.status||{})[a.id]||{},c={done:0,late:0,missing:0,pending:0,incomplete:0,unverified:0,partly:0,n:0};Object.keys(m).forEach(function(k){var r=m[k],o=hwaOwe(r);c.n++;if(r.done>0&&r.done<r.n)c.partly++;if(c[r.st]!=null&&r.st!=='missing'&&r.st!=='pending')c[r.st]++;if(o==='over')c.missing++;if(o==='soon')c.pending++});return c}
+function hwaCnt(a){var m=(HWA.data.status||{})[a.id]||{},c={done:0,late:0,missing:0,pending:0,incomplete:0,unverified:0,partly:0,n:0};Object.keys(m).forEach(function(k){var r=m[k],o=hwaOwe(r);if(r.out)return;c.n++;if(r.done>0&&r.done<r.n)c.partly++;if(c[r.st]!=null&&r.st!=='missing'&&r.st!=='pending')c[r.st]++;if(o==='over')c.missing++;if(o==='soon')c.pending++});return c}
 // follow-up priority from the last 4 assignments of the student's class whose deadline has passed (homework facts only)
 function hwaWatch(s){var D=HWA.data,now=D.now;
   var L=D.assignments.filter(function(a){return a.cls===s.cls}).map(function(a){var r=((D.status||{})[a.id]||{})[s.key];return r&&a.due<=now&&(r.st==='done'||r.st==='late'||r.st==='missing'||r.st==='incomplete'||r.st==='unverified')?{a:a,r:r}:null}).filter(Boolean)
@@ -10474,7 +10535,7 @@ function hwaWatchHTML(){var D=HWA.data,S=D.students.filter(hwaSel(HWA.cls)).map(
   var sel=HWA.stu&&S.filter(function(x){return x.s.key===HWA.stu})[0];
   return sel?'<div class="hwa-wgrid"><div class="hwa-wl">'+h+'</div><aside class="hwa-side" aria-label="'+esc(sel.s.name)+'"><div class="hwa-sideh"><h3 tabindex="-1">'+esc(sel.s.name)+' <span class="muted">· '+esc(sel.s.cls)+'</span></h3><button type="button" class="iconbtn" data-act="hwa-stu" data-k="'+esc(sel.s.key)+'" aria-label="Close '+esc(sel.s.name)+'">Close</button></div>'+hwaStuHTML(sel.s,sel.w)+'</aside></div>':h}
 function hwaStuHTML(s,w){var D=HWA.data,n=(D.notes||{})[s.key]||{status:'none',notes:[]},H=D.assignments.filter(function(a){return a.cls===s.cls}).map(function(a){return {a:a,r:((D.status||{})[a.id]||{})[s.key]}}).filter(function(x){return x.r&&x.r.st!=='upcoming'}).sort(function(x,y){return y.a.due-x.a.due});
-  return '<div class="hwa-drill"><div class="scroll tcards"><table class="hwa-t"><thead><tr><th scope="col">Homework</th><th scope="col">Due</th><th scope="col">Status</th><th scope="col">Submitted</th></tr></thead><tbody>'+H.map(function(x){return '<tr><td>'+esc(asgName(x.a))+'</td><td class="mono" data-l="Due">'+esc(hwaDue(new Date(x.r.due)))+'</td><td>'+esc(HWA_ST[x.r.st])+'</td><td class="mono" data-l="Submitted">'+(x.r.at?esc(hwaDue(new Date(x.r.at))):'—')+'</td></tr>'}).join('')+'</tbody></table></div>'+
+  return '<div class="hwa-drill"><div class="scroll tcards"><table class="hwa-t"><thead><tr><th scope="col">Homework</th><th scope="col">Due</th><th scope="col">Status</th><th scope="col">Submitted</th></tr></thead><tbody>'+H.map(function(x){return '<tr><td>'+esc(asgName(x.a))+'</td><td class="mono" data-l="Due">'+esc(hwaDue(new Date(x.r.due)))+'</td><td>'+(x.r.out?'Joined later':esc(HWA_ST[x.r.st]))+'</td><td class="mono" data-l="Submitted">'+(x.r.at?esc(hwaDue(new Date(x.r.at))):'—')+'</td></tr>'}).join('')+'</tbody></table></div>'+
     '<div class="hwa-bar"><label class="field" for="hwaFu">Follow-up<select id="hwaFu" data-k="'+esc(s.key)+'">'+HWA_FU.map(function(f){return '<option value="'+f[0]+'"'+(f[0]===n.status?' selected':'')+'>'+f[1]+'</option>'}).join('')+'</select></label></div>'+
     '<p class="lbl">Private notes (only staff can see them)</p>'+(n.notes&&n.notes.length?'<ul class="hwa-notes">'+n.notes.slice().reverse().map(function(x){return '<li><span class="muted">'+esc(hwaDue(new Date(x.ts)))+' · '+esc(x.by)+'</span><br>'+esc(x.t)+'</li>'}).join('')+'</ul>':'<p class="muted">No notes yet.</p>')+
     '<label class="sr" for="hwaNote">New note</label><textarea id="hwaNote" data-k="'+esc(s.key)+'" rows="2" maxlength="1000" placeholder="e.g. Messaged the parent on Zalo.">'+esc(HWA.draft[s.key]||'')+'</textarea><div class="actions"><button type="button" class="btn sm" data-act="hwa-note" data-k="'+esc(s.key)+'"'+(HWA.busy[s.key]?' disabled':'')+'>'+(HWA.busy[s.key]?'Saving…':'Save note')+'</button></div></div>'}
@@ -10721,13 +10782,15 @@ function adAct(a,t){
     renderAdmin();return true}
   if(a==='ad-cls'){
     var cl={},clo=[];(AD.sheet&&AD.sheet.classes||[]).concat((AD.users||[]).map(function(x){return {cls:x.cls}})).forEach(function(c){if(c.cls&&!cl[c.cls]){cl[c.cls]=1;clo.push(c.cls)}});
-    AD.modal={title:'Edit class',text:'Move '+nm+' ('+who+') to another class. Their work, XP and flashcards stay. Also change the class in the Google Sheet so both match.',ok:'Save class',
-      body:'<div class="form-row" style="padding-block:6px"><label class="field" for="adClsIn">Class<input id="adClsIn" list="adClsList" value="'+esc(u.cls||'')+'" autocomplete="off" placeholder="e.g. 15h"></label><datalist id="adClsList">'+clo.map(function(c){return '<option value="'+esc(c)+'">'}).join('')+'</datalist>'+
-        '<label class="field" for="adCrsIn">Grade / course<input id="adCrsIn" value="'+esc(u.course||'')+'" autocomplete="off"></label></div>',
-      run:function(){var nc=($('#adClsIn').value||'').trim();if(!nc)return Promise.reject(new Error('Choose a class.'));
-        var ncr=($('#adCrsIn').value||'').trim();
-        return adminApi('admin/class',{email:who,cls:nc,course:ncr}).then(function(d){return adDone(nm+' moved to '+(d.cls||nc)+'.',adSet(who,{cls:d.cls||nc,course:ncr}))})}};
-    renderAdmin();var ci2=$('#adClsIn');if(ci2)ci2.focus();return true}
+    var me=allRoster().filter(function(x){return nEm(x.email)===nEm(who)})[0],tch0=tchPick(me&&me.teacher);
+    AD.modal={title:'Edit class',who:who,cls0:classNorm(u.cls),tch0:tch0,known:clo.concat(classListAll()).map(classNorm),text:'Move '+nm+' ('+who+') to another class. Their work, XP and flashcards stay. Homework of the new class that was already past its deadline does not count as missing; homework still open is theirs to do. Their app changes by itself. Also change the class and teacher in the Google Sheet so both match.',ok:'Save class',
+      body:'<div class="form-row" style="padding-block:6px"><label class="field" for="adClsIn">Class<input id="adClsIn" list="adClsList" value="'+esc(u.cls||'')+'" maxlength="60" aria-describedby="adClsNew" autocomplete="off" placeholder="e.g. 15h"></label><datalist id="adClsList">'+clo.map(function(c){return '<option value="'+esc(c)+'">'}).join('')+'</datalist>'+
+        '<label class="field" for="adCrsIn">Grade / course<input id="adCrsIn" value="'+esc(u.course||'')+'" maxlength="60" autocomplete="off"></label><label class="field" for="adTchIn">Teacher<select id="adTchIn"><option value="">No teacher set</option>'+tchList().map(function(n){return '<option value="'+esc(n)+'"'+(n===tch0?' selected':'')+'>'+esc(n)+'</option>'}).join('')+'</select></label></div><p class="cpwarn" id="adClsNew" role="status" hidden></p>',
+      run:function(){var nc=classNorm($('#adClsIn').value);if(!nc)return Promise.reject(new Error('Choose a class.'));
+        var ncr=($('#adCrsIn').value||'').trim(),tc=$('#adTchIn').value,same=tc===tch0,moved=nc!==classNorm(u.cls);if(!moved&&ncr===String(u.course||'').trim()&&same)return Promise.reject(new Error('Nothing to change.'));
+        var body={email:who,cls:nc,course:ncr};if(me||!same)body.teacher=tc; /* class list not loaded and untouched: the server keeps the teacher */
+        return adminApi('admin/class',body).then(function(d){return adDone(moved?nm+' moved to '+(d.cls||nc)+'.':'Saved.',adSet(who,{cls:d.cls||nc,course:ncr}))})}};
+    renderAdmin();var ci2=$('#adClsIn'),ti=$('#adTchIn');if(ti)ti.value=AD.modal.tch0;if(ci2)ci2.focus();return true}
   if(a==='ad-reload'){AD.loadErr='';AD.users=null;renderAdmin();return true}
   if(a==='ad-close'){closeAdModal();return true}
   if(a==='ad-unlock'){adUnlock(t);return true}
@@ -10813,7 +10876,7 @@ populateBookTest();
     var myEm=String((window.MD_USER&&window.MD_USER.email)||lsGet('md-email')||'').toLowerCase(),isT=DEMO||!!(window.MD_USER&&window.MD_USER.role==='teacher');
     var own=function(c){return isT?db.collection(c):db.collection(c).where('email','==',myEm)};
     DBON=true;var onErr=function(k){return function(){LIVE[k]=-1;netSettle();netDraw();refreshLive()}};
-    db.collection('roster').onSnapshot(SNAPOPT,snap('roster',function(s){rosterDocs=toDocs(s);dbReady=LIVE.roster===1||dbReady;if(!U&&lsGet('md-email')){if(findUser(lsGet('md-email')))signIn(lsGet('md-email'));else if(LIVE.roster===1&&!signIn(lsGet('md-email'))){var am=$('#authMsg');if(am)am.textContent='This email is not on your class list. Ask your teacher.'}}refreshLive()}),function(){dbReady=true;LIVE.roster=-1;netSettle();netDraw();if(!U&&window.MD_USER)signIn(window.MD_USER.email);refreshLive()});
+    db.collection('roster').onSnapshot(SNAPOPT,snap('roster',function(s){rosterDocs=toDocs(s);dbReady=LIVE.roster===1||dbReady;clsSync();if(!U&&lsGet('md-email')){if(findUser(lsGet('md-email')))signIn(lsGet('md-email'));else if(LIVE.roster===1&&!signIn(lsGet('md-email'))){var am=$('#authMsg');if(am)am.textContent='This email is not on your class list. Ask your teacher.'}}refreshLive()}),function(){dbReady=true;LIVE.roster=-1;netSettle();netDraw();if(!U&&window.MD_USER)signIn(window.MD_USER.email);refreshLive()});
     db.collection('exercises').onSnapshot(SNAPOPT,snap('exercises',function(s){customDocs=toDocs(s);rebuildCustom();refreshLive()}),onErr('exercises'));
     db.collection('assignments').onSnapshot(SNAPOPT,snap('asg',function(s){asgDocs=toDocs(s);refreshLive()}),onErr('asg'));
     own('hwdone').onSnapshot(SNAPOPT,isT?snap('hwdone',function(s){hwdoneDocs=toDocs(s);refreshLive()}):pendSnap('hwdone',function(s){hwdoneDocs=toDocs(s);hwSeen=hwDocs(s)}),onErr('hwdone'));

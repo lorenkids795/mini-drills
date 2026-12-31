@@ -458,7 +458,7 @@ Trên site thật (cần deploy cả `functions/` — Users phải ghi "server 2
 ## Library · Admin · Leaderboard · Reading · Unit 2 v4 (10/2026)
 Tự động (đã chạy): `lm-unit2-ui` 37/37 · `reading` 12/12 · `misc` 6/6 · `admin-kick` 50/50 · `chart-facts` 56/56 · `lm-meta` 18/18 · `server-purge` 8/8 · `sign-in` 11/11 · `lm-check` 0 lỗi, 153 pending. Cần deploy `index.html`, `functions/`, `md-chart.js`, `lm-*.js`, `md-backend.js` (Users phải ghi "server 2026-10-24b").
 1. [ ] Học sinh: tab Library tên "Cambridge"; tài khoản chưa có sách nào có bài → dòng "No Cambridge books yet…".
-2. [ ] Admin › Users: không còn nút Edit class. Tìm tài khoản tester (kiểm đúng email; "tester@gmai.com" có thể gõ nhầm) → Add sample data 2 lần → Recent results có 5 bài + 1 Writing + 1 Speaking đã chấm, **không bị nhân đôi**. Học sinh thường không có nút này.
+2. [ ] Admin › Users: tài khoản tester có Edit class trong menu ⋯ (như học sinh). Tìm tài khoản tester (kiểm đúng email; "tester@gmai.com" có thể gõ nhầm) → Add sample data 2 lần → Recent results có 5 bài + 1 Writing + 1 Speaking đã chấm, **không bị nhân đôi**. Học sinh thường không có nút này.
 3. [ ] Leaderboard: hero có sao nhấp nháy mềm, sao băng đầu tiên sau ~1 s; thẻ #2/#3 không lặp lại người #1. Windows tắt Animation effects → đứng yên.
 4. [ ] Create › Reading: Generate → ba dòng Easy / Medium / Hard có trạng thái; câu Completion và TFNG theo thứ tự bài đọc. Thêm bài.
 5. [ ] Class settings: chọn Level cho một học sinh (Beginner) → học sinh mở bài Reading thấy pill "Easy" và nội dung bản Easy; giáo viên đổi bản bằng Easy/Medium/Hard trên thanh trên cùng.
@@ -680,7 +680,7 @@ Deploy `index.html` **và** `functions/` (Diagnostics: "app 2026-11-06b · serve
 - [ ] Làm lại đủ câu → "Completed"; bài giao của tuần đó: giáo viên thấy ✓, học sinh thấy điểm.
 - [ ] Làm một bài sau hạn → giáo viên thấy ✓ "late", cột Completion "Complete · late"; trợ lý thấy "Submitted late" — **cùng kết quả**.
 - [ ] Bài làm cũ (trước bản này), điểm chưa tuyệt đối → "Legacy · Unverified" (dấu ?), không phải Complete; điểm tuyệt đối → Complete.
-- [ ] Học sinh đổi lớp: trợ lý vẫn thấy bài đã làm trước khi đổi.
+- [ ] Học sinh đổi lớp: trợ lý thấy học sinh ở lớp MỚI (bài quá hạn chưa làm hiện missing); bài giao của lớp cũ không còn liệt kê học sinh này.
 - [ ] Giáo viên mở một bài giao cũ hơn 60 ngày → "Loading the work for this assignment…" rồi hiện đúng; Marking / Dashboard có "Showing work since … · Load older work".
 - [ ] Marking vẫn có bài Writing/Speaking cũ chưa chấm.
 
@@ -973,3 +973,9 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 
 ## Đợt 7: dọn CSS (app 2026-12-31k)
 - [ ] Lướt nhanh Home, một bài Reading, Admin và Create trên máy thật: nhìn như trước, chỉ chữ "ready" ở nút Preview đổi sang xanh.
+
+## Edit class ở Admin › Users (app 2026-12-31l)
+- [ ] ⋯ → Edit class chỉ có ở học sinh đang hoạt động/tester; gõ lớp lạ có cảnh báo; "15H", "15:00" lưu thành 15h; để trống/không đổi thì báo trong hộp.
+- [ ] Sau khi chuyển: học sinh tải lại app, Home hiện bài lớp mới; bài quá hạn chưa làm ghi Missing và bài tập đó bị khóa trong Library (kể cả đã làm ở lớp cũ).
+- [ ] (Firestore thật, tài khoản nháp) Đang mở app lúc bị chuyển rồi nộp bài lớp cũ: báo "Not saved"; Writing/Speaking còn bản nháp sau khi tải lại.
+- [ ] GV cũ, GV mới, trợ lý: kiểm danh sách lớp. roster.teacher không đổi nên GV cũ có thể thấy thêm cả lớp mới.

@@ -1,4 +1,4 @@
-// Library tab, Admin (Edit class gone, tester sample data with Writing + Speaking), Leaderboard stars + Top 3.
+// Library tab, Admin (Edit class in the menu, tester sample data with Writing + Speaking), Leaderboard stars + Top 3.
 // Run: node tests/misc.test.js
 'use strict';
 const assert = require('assert'), fs = require('fs'), path = require('path'), vm = require('vm');
@@ -26,10 +26,10 @@ const SRV = fs.readFileSync(path.join(ROOT, 'functions', 'api', '[[path]].js'), 
     const h2 = lb(2); assert.ok(h2.includes('lbcards one') && !h2.includes('3rd place')); assert.ok(lb(1).includes('lbhero') && !lb(1).includes('lbcards')); assert.ok(lb(0).includes('<div class="state"><h3>No one on the leaderboard yet'));
   });
   await t('Library: the tab is named "Cambridge"', () => { assert.ok(/tab\('cam','Cambridge'\)\+tab\('xtra','Extra practice'\)\+\(on\?tab\('lm','Learning Materials'\):''\)/.test(html)); });
-  await t('Admin › Users: no "Edit class" button any more (other buttons stay)', () => {
+  await t('Admin › Users: "Edit class" is in the ⋯ menu only, not on the row', () => {
     const B = boot({ hooks: 'get AD(){return AD},renderAdmin:renderAdmin' }); const AD = B.T.AD; AD.sub = 'users'; AD.locked = false; AD.ver = 'x';
     AD.users = [{ email: 'k@x.com', name: 'K', role: 'student', cls: '17h', status: 'active', hasPassword: true }]; B.T.showTab('admin'); const v = B.el('v-admin').innerHTML;
-    assert.ok(!v.includes('data-act="ad-cls"') && !/Edit class/.test(v)); assert.ok(v.includes('data-act="ad-menu"'), 'actions are in the ⋯ menu (Change password, Kick: tests/admin-kick.test.js)');
+    assert.ok(!v.includes('data-act="ad-cls"') && !/Edit class/.test(v), 'no inline button (tests/edit-class.test.js checks the menu)'); assert.ok(v.includes('data-act="ad-menu"'), 'actions are in the ⋯ menu (Change password, Kick: tests/admin-kick.test.js)');
   });
   // server seedTester with a fake Firestore
   const seedBoot = (DB) => {

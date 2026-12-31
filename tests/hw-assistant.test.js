@@ -77,6 +77,13 @@ function seed(S) {
     const e = st(a, [], null, { kind: 'day' }, 2000); assert.ok(e.st === 'pending' && e.ext, 'extension moves the deadline');
     assert.strictEqual(st({ start: 0, due: 1000, type: 'external' }, [], { shot: { ts: 800 } }, null, 2000).st, 'done');
   });
+  await t('server: a student who joined after the deadline is not missing (out), and moves are never sent', async () => {
+    const S = server(); seed(S); S.DB.roster['minh@x.com'].moves = [{ from: '9h', to: '7h30', at: now - DAY }];
+    const { d } = await S.call('hwaData', { days: 60 }), k = {}; d.students.forEach((s) => { k[s.name] = s.key; });
+    const x = d.status.a1[k.Minh]; assert.ok(x.st === 'none' && x.out === 1 && x.n === 0);
+    assert.ok(!('out' in d.status.a1[k.Lan]) && d.status.a1[k.Lan].st === 'done'); assert.strictEqual(d.status.a2[k.Minh].st, 'done', 'homework open at the move still counts');
+    assert.ok(!JSON.stringify(d).includes('moves'));
+  });
   await t('server: assignments only for own classes (forged class refused, other class assignment refused); cancel', async () => {
     const S = server(); seed(S); const rec = { cls: '9h', name: 'x', start: now, due: now + DAY, ex: ['l1'] };
     assert.strictEqual((await S.call('hwaAsg', { op: 'save', rec })).status, 403, 'forged class');
@@ -84,6 +91,8 @@ function seed(S) {
     assert.strictEqual((await S.call('hwaAsg', { op: 'cancel', id: 'b1' })).status, 403);
     const ok = await S.call('hwaAsg', { op: 'save', rec: Object.assign({}, rec, { cls: '7h30' }) }); assert.strictEqual(ok.status, 200);
     assert.strictEqual((await S.call('hwaAsg', { op: 'save', rec: { cls: '7h30', start: now, due: now + DAY, type: 'external', link: 'javascript:alert(1)' } })).status, 400);
+    const made = Object.values(S.DB.assignments).filter((a) => a.name === 'x' && a.cls === '7h30');
+    assert.ok(made.length === 1 && made[0].by === 'assistant', 'the role is recorded, not the email');
     assert.strictEqual((await S.call('hwaAsg', { op: 'cancel', id: 'a1' })).status, 200); assert.ok(!S.DB.assignments.a1);
   });
   await t('server: revoking a class / removing / pausing works at once (next call)', async () => {
@@ -128,6 +137,10 @@ function seed(S) {
   });
   await t('client: assistant gets only the Homework tab', () => {
     const B = asst(); assert.strictEqual(JSON.stringify(B.T.tabsFor().map((x) => x[0])), '["hwa","hwa-asg","hwa-miss","hwa-watch"]', 'the 4 pages are in the sidebar');
+  });
+  await t('client: an excused (out) student is not in the overdue report', () => {
+    const B = asst(), D = DATA(); D.status.a1.k1 = { st: 'none', out: 1, n: 0, due: now - DAY }; B.T.HWA.data = D;
+    const text = B.T.hwaReport('a1', 'overdue').text; assert.ok(!text.includes('Nguyễn An') && text.includes('Bùi Bình'));
   });
   await t('client: copy report = exact owner wording, sorted names, nothing private', () => {
     const B = asst(); B.T.HWA.data = DATA(); const R = B.T.hwaReport('a1', 'overdue');
