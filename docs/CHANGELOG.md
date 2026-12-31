@@ -858,11 +858,11 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - Không đổi XP, spin, dữ liệu, server, rules.
    - Test: cập nhật `redesign-6a`, `ui-student`, `redesign-2` theo giao diện mới.
 
-159. **Màn giao bài mới (đợt 3) (31/12/2026)** (`APP_VERSION` `2026-12-31s`; gồm cả mục 158; không đổi schema, rules, route). Spec: `docs/specs/2026-12-31-create-assign-audit.md` (D1, D2, E). Kết quả QA: đang chờ.
+159. **Màn giao bài mới (đợt 3) (31/12/2026)** (`APP_VERSION` `2026-12-31u`; `API_VERSION` `2026-12-31e`; không đổi schema, rules, route). Spec: `docs/specs/2026-12-31-create-assign-audit.md` (D1, D2, E). Kết quả QA: PASS 88/88, headless 390/1280 sáng/tối, GV/Admin/HA; chưa thử Firestore, bàn phím điện thoại thật.
    - Form giao bài chia rõ What (bài), Who (lớp), When (hạn); có tìm kiếm, lọc và mục "Assigned".
-   - Chọn lớp trên 390px mở bằng tấm chọn (`pkSheet`); cây bài và lớp đồng bộ (`treeHTML`, `syncTree`).
+   - Ở 390px, danh sách bài mở bằng tấm chọn toàn màn hình (`pkSheet`); danh sách vẽ bằng `treeHTML`, cập nhật tại chỗ bằng `syncTree`.
    - Mỗi lớp một bản ghi. Có 3 cửa vào (`asg-from`, `asgBtn`, `cpAddBarHTML`); sau khi giao có "Assign again" (`asg-again`) và màn xong (`doneHTML`, `af-done`, `af-more`).
    - Khi chưa tải xong bài, form hiện khung chờ, không cho giao.
    - Từ bản này app giáo viên cũng không cho thêm bài Listening không audio vào bài giao.
    - Sửa bài không dời được hạn về quá khứ (`saveAsg`).
-   - QA: đang chờ.
+   - Ngày gửi/hạn không hợp lệ hoặc quá một năm bị từ chối; bản ghi cũ có ngày hỏng bị bỏ qua khi vẽ. Tối đa 40 bài tập khác nhau mỗi bài giao mới (không cắt im lặng).
