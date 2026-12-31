@@ -876,3 +876,8 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - `exCtx` + `dlPick`: mở từ Library thì vào bài giao chưa nộp có hạn gần nhất; đã nộp hết thì hiện kết quả lần nộp mới nhất. Loại bài khác không đổi.
    - `renderDictation`: lần nộp luyện tập (không có `asg`) không còn bị coi là lần nộp bài về nhà; nộp xong vẫn đứng ở kết quả vừa nộp (`NAV.asg`).
    - Test: `tests/dictation-ctx.test.js`.
+
+164. **Màn Dictation của học sinh (31/12/2026)** (`APP_VERSION` `2026-12-31y`; `index.html`, `dictation/ui.js`, `dictation/bridge.js`; không đổi server, rules, dữ liệu; vẫn chỉ nộp một lần). Spec: `docs/specs/2026-12-31-create-dictation-ui.md` (3b). Kết quả QA: PASS 90/90, headless 390/1280 sáng/tối với API giả; chưa thử server Dictation thật, điện thoại thật.
+   - Màn viết: ô viết thấy ngay, trình phát gọn, thanh nộp dính đáy; hộp nộp báo số từ so với bản ghi.
+   - Kết quả: báo đã nộp ở đầu, luôn hiện chữ đã viết; quá hạn vẫn xem được kết quả.
+   - "Practise again": chấm trên máy bằng `compareScript`, không gọi server, không lưu, không đổi điểm; chỉ có khi đã nộp và có script.
