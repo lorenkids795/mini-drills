@@ -886,7 +886,7 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - Trình phát: ở 390px thanh tua rộng hết hàng, nút ≥ 44px. Reading 390px: dock câu hỏi gọn.
    - Dấu đúng/sai của ô Reading chỉ còn một; nhãn người nói đạt tương phản ≥ 4.5:1 ở nền tối.
 
-166. **Admin và Prizes: giao diện mới (31/12/2026)** (`APP_VERSION` `2026-12-31zb`; chỉ `index.html`; không đổi server, rules, dữ liệu, quyền). Spec: `docs/specs/2026-12-31-admin-ui.md`. Kết quả QA: PASS 90/90, headless 390/1280 sáng/tối với API giả; chưa thử server thật, máy thật, tài khoản trợ lý.
+166. **Admin và Prizes: giao diện mới (31/12/2026)** (`APP_VERSION` `2026-12-31zb`; chỉ `index.html`; không đổi server, rules, dữ liệu, quyền). Spec: `docs/specs/2026-12-31-admin-ui.md`. Kết quả QA và pentester: PASS 90/90, headless 390/1280 sáng/tối với API giả; chưa thử server thật, máy thật, tài khoản trợ lý.
    - Khung chung cho mọi mục Admin và Prizes: tiêu đề "Admin", thanh con gồm 4 nhóm (People, Class list, Rewards, Maintenance), mỗi nhóm có trang con (`adNavHTML`, `AD_NAV`). Bỏ menu thả.
    - Users (`adUsersHTML`, `adListHTML`): nút "Add person" (`ad-add`), lọc theo vai (`ad-role`), ô tìm và "Clear filters" (`ad-clear`). Bỏ pill "Active". Hàng gọn hơn trên 390px.
    - Prizes (`renderPrize`): 4 mục con Claims, Prize list, Codes, Artwork (`pz-tab`); đổi mục không làm mất chữ đang gõ.
