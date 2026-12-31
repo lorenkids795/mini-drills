@@ -1352,7 +1352,13 @@ mark.wch.act,mark.wch:focus-visible{outline:2px solid var(--accent);outline-offs
   .spm-rec{order:1}.spm-tr{order:2}.spm-mk{order:3}.spm-vo{order:4}.spm-nt{order:5}.spm-sv{order:6}.spm-ov{order:7}
   .spm>section{margin-bottom:var(--sp-3)}
   .spmx .nr{grid-template-columns:minmax(0,1fr)}.spmx .skc{width:100%}}
-.pzt .pzh td{background:var(--bg);font-size:var(--fs-sm)}.pzt .pzw{width:80px;height:34px;box-sizing:border-box;border:1px solid var(--line-2);border-radius:var(--r-sm);padding:0 6px;background:var(--surface);color:var(--ink);font-family:var(--mono)}
+.pzt .pzh td{background:var(--bg);font-size:var(--fs-sm)}
+.pztabs{margin-bottom:var(--sp-5);max-width:100%;overflow-x:auto}.pztabs button{white-space:nowrap}.pzsec>.xcard{margin:0 0 var(--sp-5)}.pzrm{min-width:44px;min-height:44px;color:var(--bad);display:inline-grid;place-items:center}.pzcf{padding-block:0 var(--sp-3)}.seanew{margin-top:var(--sp-5)}
+@media (max-width:640px){.pztabs{display:grid;grid-template-columns:repeat(4,auto)}.pztabs button{padding-inline:var(--sp-2)}
+ .tcards .pzt tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:var(--sp-1) var(--sp-2);align-items:center}.tcards .pzt td{padding:0;border:0}
+ .tcards .pzt td:first-child{grid-column:1/3;grid-row:1}.tcards .pzt .c-ty{display:none}.tcards .pzt .c-w{grid-column:1;grid-row:2;display:flex;align-items:center;gap:var(--sp-2)}.tcards .pzt .c-w .pzw{width:80px;min-height:44px}.tcards .pzt .c-ch{grid-column:2;grid-row:2}.tcards .pzt .c-rm{grid-column:3;grid-row:1/3}
+ .tcards .pzt .pzh{display:block;border:0;background:none;padding:var(--sp-2) 0 0}.tcards .pzt .pzh td{display:block;background:none}
+ #v-prize .inv{grid-template-columns:repeat(2,minmax(0,1fr))}#v-prize .inv .item{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;align-content:start}}.pzt .pzw{width:80px;height:34px;box-sizing:border-box;border:1px solid var(--line-2);border-radius:var(--r-sm);padding:0 6px;background:var(--surface);color:var(--ink);font-family:var(--mono)}
 .pill.tst{background:#f3e3c2;color:#6b4710;border-color:#d9b46f}
 .rmgrp{padding:2px 0 18px;margin:0 0 6px}.rmgrp+.rmgrp{border-top:1px solid var(--line);padding-top:6px}
 /* calm reading workspace: one frame per pane (passage | questions), groups split by a thin line, questions are plain rows; form controls keep their borders */
@@ -1707,19 +1713,19 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .adm-guide p,.adm-guide li{font-size:var(--fs-body)}
 .adm-guide details{border-bottom:1px solid var(--line);padding:.55rem 0}
 .adm-guide summary{cursor:pointer;font-weight:600}
-.xpset{max-width:760px}
-.xprow{display:grid;grid-template-columns:minmax(0,1fr) 180px 200px;gap:var(--sp-2) var(--sp-4);align-items:center;padding:var(--sp-2) 0;border-bottom:1px solid var(--line)} /* every row (numbers and "25, 18, 13, 8" lists) uses the same 3 columns */
-.xprow label{font-size:var(--fs-body);min-width:0}
+.xpcols{display:grid;gap:var(--sp-5);align-items:start;margin-bottom:var(--sp-5)}.xpcols>.xcard{margin:0}
+@media (min-width:1024px){.xpcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.xprow{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:var(--sp-1) var(--sp-3);align-items:center;padding:var(--sp-2) 0;border-bottom:1px solid var(--line)}
+.xprow label{font-size:var(--fs-sm);min-width:0;grid-row:1/3}
+.xprow input{width:100%;min-width:0;box-sizing:border-box;min-height:44px;border:1px solid var(--line-2);border-radius:var(--r-sm);padding:0 var(--sp-3);background:var(--surface);color:var(--ink);font-family:var(--mono);text-align:right}
+.xprow small{color:var(--muted);font-size:var(--fs-xs);text-align:right}
 /* Create › Book and test: two big selects on one row, no labels (aria-label instead) */
 .book-test-row{display:flex;gap:var(--sp-3);align-items:center;flex-wrap:wrap;margin-top:var(--sp-2)}
 .book-test-select{min-width:150px;min-height:44px;padding:10px var(--sp-4);font:inherit;font-size:var(--fs-sm);font-weight:500;box-sizing:border-box;border:1px solid var(--line-2);border-radius:var(--r-md);background-color:var(--surface);color:var(--ink)}
-.xprow input{width:100%;min-width:0;box-sizing:border-box;height:38px;border:1px solid var(--line-2);border-radius:var(--r-sm);padding:0 .6rem;background:var(--surface);color:var(--ink);font-family:var(--mono);text-align:right}
-.xprow small{color:var(--muted);font-size:var(--fs-sm);white-space:nowrap}
 .sbadges{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
 .sbadge{font-weight:700;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink)}
 .season .seatbl td,.season .seatbl th{white-space:nowrap}
 .season .seatbl .dn{color:var(--bad)}
-@media (max-width:720px){.xprow{grid-template-columns:minmax(0,1fr) 120px;gap:6px var(--sp-2)}.xprow small{grid-column:1/-1;grid-row:2}}
 .adm .subtabs{overflow-x:auto;scrollbar-width:none}
 .adm .subtabs button{white-space:nowrap;flex:none}
 .adm-cl{border-bottom:1px solid var(--line);padding:.5rem 0}
@@ -7412,7 +7418,7 @@ function showResult(box){if(!box)return;box.setAttribute('tabindex','-1');reveal
 /* Change of screen: only the NEW content fades in (SCR_MS). What was already there stays still: a part with the same HTML as before, and the bars of
    tabs / steps (SCR_BAR), where only the colours of the buttons glide from "not chosen" to "chosen". Nothing is held back and no picture of the old
    screen is kept. scrWatch() looks at the screen before the change; the rest runs in the same frame, before the browser paints the new screen. */
-var SCR_ACT={tab:1,nav:1,next:1,retry:1,dstart:1,dnext:1,dback:1,'dy-sfin':1,'dy-fin':1,'en-home':1,'en-rv':1,'en-grp':1,'en-next':1,'en-rvend':1,'lib-tab':1,'lm-open':1,'lm-back':1,'lu-go':1,'u0-go':1,
+var SCR_ACT={'ad-role':1,'pz-tab':1,tab:1,nav:1,next:1,retry:1,dstart:1,dnext:1,dback:1,'dy-sfin':1,'dy-fin':1,'en-home':1,'en-rv':1,'en-grp':1,'en-next':1,'en-rvend':1,'lib-tab':1,'lm-open':1,'lm-back':1,'lu-go':1,'u0-go':1,
   'rv-start':1,'rv-end':1,'ls-next':1,'rm-next':1,'w-new':1,'w-view':1,'sp-new':1,dtab:1,'cls-open':1,'cls-back':1,'cls-set':1,'ad-sub':1,
   'asg-new':1,'asg-edit':1,'asg-cancel':1,'asg-from':1,'asg-again':1,'af-done':1,'af-more':1,'hwa-new':1,'hwa-edit':1,'asg-del':1,dcls:1,dasg:1,'ls-retry':1,'rm-retry':1,'rm-restart':1};
 var SCR_BAR='.subtabs,.dbar,.adsubs,.lsbar,.rmtop,.dyhd,.lusteps,.lulang,.ptabs,.csnav,.crumbs',SCR_COL=['backgroundColor','color','borderTopColor','borderBottomColor'],SCR_ONE='button,p,li,tr,table,label,summary,h1,h2,h3,h4,svg',SCR_MS=170,SCRW=null;
@@ -7549,7 +7555,7 @@ function showTab(t){
   var id={library:'lib',cards:'cards',errors:'errors',ranks:'ranks',wheel:'wheel',bag:'bag',set:'set',prize:'prize',xps:'xps',dash:'dash',asg:'asg',mark:'mark',roster:'roster',create:'create',admin:'admin',hwa:'hwa','hwa-asg':'hwa','hwa-miss':'hwa','hwa-watch':'hwa'}[t];$('#v-'+id).hidden=false;updMarq();
   if(HWA_TABS[t]){HWA.view=HWA_TABS[t];HWA.msg='';renderHwa()}
   if(t==='admin')renderAdmin();
-  if(t==='library')renderLib();if(t==='cards')renderCards();if(t==='errors'){EP=null;EN.rv=null;renderErrors()}if(t==='ranks')renderRanks();if(t==='wheel')renderWheel();if(t==='bag')renderBag();if(t==='set')renderSettings();if(t==='prize'){PZ_KEEP={};renderPrize()};if(t==='xps')renderXps();if(t==='dash')renderDash();if(t==='roster')renderRoster();if(t==='create'){renderCpPrompt();renderPrev()}if(t==='mark')renderMark();
+  if(t==='library')renderLib();if(t==='cards')renderCards();if(t==='errors'){EP=null;EN.rv=null;renderErrors()}if(t==='ranks')renderRanks();if(t==='wheel')renderWheel();if(t==='bag')renderBag();if(t==='set')renderSettings();if(t==='prize'){PZ_KEEP={};PZ_TAB='claims';renderPrize()};if(t==='xps')renderXps();if(t==='dash')renderDash();if(t==='roster')renderRoster();if(t==='create'){renderCpPrompt();renderPrev()}if(t==='mark')renderMark();
   if(t==='asg'){AG.sub='list';renderAsg()} /* the open class, assignment and form are kept */
   if(t==='library'&&(NAV.ex||NAV.daily||(LIBT==='lm'&&LMV&&!onHome()))){uxStop();UXK=''}else uxEnter(id,t==='library'?t+LIBV:t);
 }
@@ -8836,7 +8842,8 @@ document.addEventListener('change',function(e){var t=e.target;if(t&&t.classList&
 document.addEventListener('change',function(e){if(e.target&&e.target.id==='prType'){var cl=$('#prCustomL');if(cl)cl.hidden=e.target.value!=='custom';if(e.target.value==='custom'){var ci=$('#prCustom');if(ci)ci.focus()}}});
 document.addEventListener('change',function(e){var id=e.target&&e.target.dataset&&e.target.dataset.pw;if(!id)return;var v=parseInt(e.target.value,10);if(!(v>0)){toast('Weight must be a whole number from 1.');renderPrize();return}
   savePrizes(prizeList().map(function(x){return x.id===id?Object.assign({},x,{weight:Math.min(1000,v)}):x}),renderPrize)});
-function savePrizes(l,fail){saveDoc(function(){return dbh.doc('config/prizes').set({list:l})},function(){localPrizes=l;toast('Prizes saved.');var f=document.activeElement;if(!(f&&/\bpzw\b/.test(f.className)))renderPrize()},fail)} /* typing in another weight box: not redrawn */
+function pzClear(ids){ids.forEach(function(id){var e=$('#'+id);if(e)e.value=''})}
+function savePrizes(l,fail,after){saveDoc(function(){return dbh.doc('config/prizes').set({list:l})},function(){localPrizes=l;toast('Prizes saved.');if(after)after();var f=document.activeElement;if(!(f&&/\bpzw\b/.test(f.className)))renderPrize()},fail)} /* typing in another weight box: not redrawn */
 var pickOf=function(a){return a[Math.floor(Math.random()*a.length)]};
 function wheelItems(){
   var by={1:[],2:[],3:[],4:[]},out=[],left=true;
@@ -9032,38 +9039,64 @@ function imgFrom(kind,file){
 /* teacher: prize setup */
 /* "Mark delivered" works on the claim's own id, never its place in the list. PZ_KEEP = claims marked while this page is open:
    'saving' | 'done'. Their rows stay where they are (folded into "Delivered" on the next visit), so nothing slides under the finger. */
-var PZ_KEEP={};
+var PZ_KEEP={},PZ_TAB='claims',PZ_TABS=[['claims','Claims'],['list','Prize list'],['codes','Codes'],['art','Artwork']];
+var PZ_FIELDS=['prType','prCustom','prTier','prName','prLink','prW','prMat','prKind','prCode'];
+var PZ_BIN='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>';
+/* sub-tabs: only hide/show, nothing is redrawn, so typing stays */
+function pzTabsHTML(R){
+  var n=liveState(['redeems'])==='ok'?R.filter(function(r){return !r.done||PZ_KEEP[pzKey(r)]==='saving'}).length:0;
+  return '<div class="seg pztabs" role="group" aria-label="Prize pages">'+PZ_TABS.map(function(t){var c=t[0]==='claims'&&n;
+    return '<button type="button" id="pzt_'+t[0]+'" data-act="pz-tab" data-v="'+t[0]+'" aria-pressed="'+(PZ_TAB===t[0])+'"'+(c?' aria-label="Claims, '+n+' to deliver"':'')+'>'+t[1]+(c?' <span class="pill pend" aria-hidden="true">'+n+'</span>':'')+'</button>'}).join('')+'</div>';
+}
+function pzShow(v){PZ_TAB=v;PZ_TABS.forEach(function(t){var sc=$('#pzs_'+t[0]),b=$('#pzt_'+t[0]);if(sc)sc.hidden=t[0]!==v;if(b)b.setAttribute('aria-pressed',String(t[0]===v))})}
+function pzSec(k){return '<div class="pzsec" id="pzs_'+k+'"'+(PZ_TAB===k?'':' hidden')+'>'}
+/* a redraw (live data, a save) keeps what is being typed, the open folds and the cursor */
+function pzKeepState(){
+  var vals={},open={},ae=document.activeElement,foc=ae&&ae.id&&(PZ_FIELDS.indexOf(ae.id)>=0||/^pzt_/.test(ae.id))?{id:ae.id,a:ae.selectionStart,b:ae.selectionEnd}:null;
+  PZ_FIELDS.forEach(function(id){var e=$('#'+id);if(!e)return;
+    if(e.options){var sel=e.options[e.selectedIndex];if(sel&&!sel.defaultSelected&&e.selectedIndex>0)vals[id]=e.value}
+    else if(typeof e.defaultValue==='string'&&e.value!==e.defaultValue)vals[id]=e.value});
+  ['pzAdd','pzCsv','pzOdds'].forEach(function(id){var d=$('#'+id);if(d&&d.open)open[id]=1});
+  return function(){
+    Object.keys(vals).forEach(function(id){var e=$('#'+id);if(e)e.value=vals[id]});
+    Object.keys(open).forEach(function(id){var d=$('#'+id);if(d)d.open=true});
+    var cl=$('#prCustomL'),ty=$('#prType');if(cl&&ty&&vals.prType)cl.hidden=ty.value!=='custom';
+    var f=foc&&$('#'+foc.id);if(f&&f.focus){f.focus();if(typeof foc.a==='number'&&f.setSelectionRange)try{f.setSelectionRange(foc.a,foc.b)}catch(e){}}
+  };
+}
 function pzKey(r){return String(r.docId||r.id||'l'+r.ts+'|'+r.email+'|'+r.label)}
 /* claims first: what still has to be handed over (longest waiting first, so a new claim is added at the bottom), then what was delivered */
 function prizeClaimsHTML(R){
-  var head='<div class="sec pzclaims xcard"><h3>Claims from students';
-  if(liveState(['redeems'])!=='ok')return head+'</h3>'+liveHTML(['redeems'],'')+'</div>';
-  var waits=function(r){return !r.done||PZ_KEEP[pzKey(r)]==='saving'},stays=function(r){return !r.done||!!PZ_KEEP[pzKey(r)]};
-  var P=R.filter(stays).reverse(),D=R.filter(function(r){return !stays(r)}),n=R.filter(waits).length,box=$('#pzDone');
+  var head='<div class="sec pzclaims xcard"><div class="cardhd"><h3>Claims from students</h3></div>';
+  if(liveState(['redeems'])!=='ok')return head+liveHTML(['redeems'],'')+'</div>';
+  var stays=function(r){return !r.done||!!PZ_KEEP[pzKey(r)]};
+  var P=R.filter(stays).reverse(),D=R.filter(function(r){return !stays(r)}),box=$('#pzDone');
   var cell=function(r){var s=PZ_KEEP[pzKey(r)];if(s==='saving')return '<button class="btn sm" type="button" disabled>Saving…</button>';
     if(r.done)return s?'<span class="okmsg">✓ Delivered</span>':'<span class="pill ok">Delivered</span>';
     return '<button class="btn sm" data-act="pr-done" data-k="'+esc(pzKey(r))+'" type="button">Mark delivered</button>'};
   var table=function(L){return '<div class="scroll tcards"><table><thead><tr><th>Student</th><th>Prize</th><th>Details</th><th></th></tr></thead><tbody>'+L.map(function(r){
     return '<tr><td>'+esc(r.name)+'<small>'+esc(r.cls)+'</small></td><td data-l="Prize">'+esc(r.label)+'</td><td class="mono" data-l="Details" style="font-size:var(--fs-sm)">'+esc(r.code||r.note||'—')+'</td><td>'+cell(r)+'</td></tr>'}).join('')+'</tbody></table></div>'};
-  return head+(n?' <span class="pill pend">'+n+' to deliver</span>':'')+'</h3>'+(P.length?table(P):'<p class="saved">'+(R.length?'Nothing to deliver.':'No claims yet.')+'</p>')+
+  return head+(P.length?table(P):'<p class="saved">'+(R.length?'Nothing to deliver.':'No claims yet.')+'</p>')+
     (D.length?'<details id="pzDone"'+(box&&box.open?' open':'')+'><summary>Delivered ('+D.length+')</summary>'+table(D)+'</details>':'')+'</div>'}
 function renderPrize(){
   var el=$('#v-prize');if(!U||U.role!=='teacher'){el.innerHTML='';return}
   var P=prizeList(),C=allCodes(),R=redDocs.concat(localRed).sort(function(a,b){return b.ts-a.ts});
   var h=(U.adm?'<div class="pad adm">'+adHeadHTML()+'<div class="adbody">':'<div class="pad">')+'<div class="sechead"><h2>Prizes</h2><span class="meta">Each prize is one slice of the wheel</span></div>';
-  h+=prizeClaimsHTML(R);
+  h+=pzTabsHTML(R)+pzSec('claims')+prizeClaimsHTML(R)+'</div>';
   var OD=prizeOdds(P),fmtP=function(v){return (Math.round(v*100)/100).toFixed(2).replace(/\.?0+$/,'')+'%'};
-  h+='<div class="sec xcard"><h3>Prize list</h3><p class="sub">The server picks the tier (Common 50%, Materials 30%, Teacher perk 15%, Real-life 5%), then a prize by weight. Rare tiers get more likely the longer a student has not won one. The chances below are the starting chances.'+(P.length>WSLOTS?' Only the first '+WSLOTS+' prizes fit on the wheel; the others can still be won.':'')+'</p>'+
-  '<div class="scroll"><table class="pzt"><thead><tr><th>Prize</th><th>Tier</th><th>Type</th><th>Weight</th><th>Chance</th><th></th></tr></thead><tbody>'+[1,2,3,4].map(function(t){var L=P.filter(function(x){return x.tier===t});if(!L.length)return '';
-    return '<tr class="pzh"><td colspan="6"><span class="tb t'+t+'" style="margin:0">'+TIERNAME[t]+'</span> <span class="muted" data-pzt="'+t+'">tier '+fmtP(OD.tier[t]||0)+' · total weight '+OD.tw[t]+'</span></td></tr>'+L.map(function(x){return '<tr><td>'+esc(x.label)+(x.url?'<small>'+esc(x.url)+'</small>':'')+(x.rnd?'<small>One random file from the study materials</small>':'')+'</td><td>'+TIERNAME[x.tier]+'</td><td>'+esc(x.kind==='custom'?'Custom'+(x.text?': '+x.text:''):(PZ[x.kind]?PZ[x.kind].n:x.kind))+'</td><td><input type="number" class="pzw" min="1" max="1000" step="1" data-pw="'+esc(x.id)+'" value="'+pW(x)+'" aria-label="Weight of '+esc(x.label)+'"></td><td class="mono" data-pzc="'+esc(x.id)+'">'+fmtP(OD.odds[x.id]||0)+'</td><td><button class="linkish" data-act="pr-rm" data-id="'+esc(x.id)+'" type="button">Remove</button></td></tr>'}).join('')}).join('')+'</tbody></table></div>'+
-  '<div class="actions rstrow"><button class="linkish rstb" data-act="pr-reset" type="button">Reset prize list</button></div><h4 class="tk">Add a prize</h4><div class="form-row" style="padding-block:4px 6px"><label class="field" for="prType">Type<select id="prType">'+Object.keys(DEFT).map(function(k){return '<option value="'+k+'">'+esc(k==='custom'?'Custom / Other…':PZ[k].n)+'</option>'}).join('')+'</select></label><label class="field" for="prCustom" id="prCustomL" hidden>Custom prize<input type="text" id="prCustom" maxlength="60" placeholder="e.g. Mini Drills T-shirt"></label><label class="field" for="prTier">Tier<select id="prTier">'+[1,2,3,4].map(function(t){return '<option value="'+t+'"'+(t===1?' selected':'')+'>'+TIERNAME[t]+'</option>'}).join('')+'</select></label><label class="field" for="prName">Name on the wheel<input type="text" id="prName" maxlength="40" placeholder="e.g. Cam 15 audio pack"></label><label class="field" for="prLink">Link (materials, optional)<input type="text" id="prLink" placeholder="https://..."></label><label class="field" for="prW">Weight<input type="number" id="prW" min="1" max="1000" step="1" placeholder="e.g. 20" style="max-width:100px"></label><button class="btn pri sm" data-act="pr-add" type="button">Add prize</button></div>'+
-  '<h4 class="tk">Add many study materials from CSV</h4><textarea class="csv" id="prMat" spellcheck="false" aria-label="Materials CSV" placeholder="Title,https://link" style="min-height:70px"></textarea><div class="actions"><button class="btn sm" data-act="pr-mat" type="button">Add materials</button><span class="saved">On the live site this reads your published Google Sheet automatically.</span></div></div>';
-  h+='<div class="sec xcard"><h3>Codes and vouchers</h3><p class="sub">Each win hands out one unused code of its kind. Keep vouchers within 40k VND.</p><div class="form-row" style="padding-block:4px 10px"><label class="field" for="prKind">Kind<select id="prKind"><option value="tea">Bubble tea / coffee voucher</option><option value="mock20">Mock Speaking 20% off</option><option value="mock25">Mock Speaking 25% off</option></select></label><label class="field" for="prCode">Code<input type="text" id="prCode" placeholder="e.g. TEA-1234"></label><button class="btn pri sm" data-act="pr-code" type="button">Add code</button></div>'+
-  '<div class="scroll"><table><thead><tr><th>Kind</th><th>Code</th><th>Status</th></tr></thead><tbody>'+C.map(function(c){return '<tr><td>'+esc(PZ[c.kind].n)+'</td><td class="mono">'+esc(c.code)+'</td><td>'+(c.to?'<span class="pill ok">Won by '+esc(nameOf(c.to))+'</span>':'<span class="pill">Available</span>')+'</td></tr>'}).join('')+'</tbody></table></div></div>';
-  h+='<div class="sec xcard"><h3>Item pictures</h3><p class="sub">Upload your own artwork for each prize. Without one, an emoji is shown.</p><div class="inv">'+Object.keys(PZ).map(function(k){return '<div class="item">'+imgPickHTML(k,iconOf(k),'Change the picture of '+PZ[k].n)+'<span><b>'+esc(PZ[k].n)+'</b></span></div>'}).join('')+'</div></div>';
-  h+='<div class="sec xcard"><h3>Rank frames</h3><div class="inv">'+LV.map(function(r,i){return '<div class="item">'+imgPickHTML('frame'+i,avatarRaw(i,'',r[0],34),'Upload the '+r[0]+' frame','fr')+'<span><b>'+r[0]+'</b><small>from '+r[1]+' XP</small></span></div>'}).join('')+'</div>'+rfPreviewHTML()+'</div>';
+  h+=pzSec('list')+'<div class="sec xcard"><div class="cardhd"><h3>Prize list</h3></div>'+(P.length>WSLOTS?'<p class="sub">Only the first '+WSLOTS+' prizes fit on the wheel; the others can still be won.</p>':'')+
+  '<details class="xfold" id="pzOdds"><summary>How the chances work</summary><p class="sub">The server picks the tier (Common 50%, Materials 30%, Teacher perk 15%, Real-life 5%), then a prize by weight. Rare tiers get more likely the longer a student has not won one. The chances below are the starting chances.</p></details>'+
+  '<div class="scroll tcards"><table class="pzt"><thead><tr><th>Prize</th><th>Type</th><th>Weight</th><th>Chance</th><th></th></tr></thead><tbody>'+[1,2,3,4].map(function(t){var L=P.filter(function(x){return x.tier===t});if(!L.length)return '';
+    return '<tr class="pzh"><td colspan="5"><span class="tb t'+t+'" style="margin:0">'+TIERNAME[t]+'</span> <span class="muted" data-pzt="'+t+'">tier '+fmtP(OD.tier[t]||0)+' · total weight '+OD.tw[t]+'</span></td></tr>'+L.map(function(x){return '<tr><td>'+esc(x.label)+(x.url?'<small>'+esc(x.url)+'</small>':'')+(x.rnd?'<small>One random file from the study materials</small>':'')+'</td><td class="c-ty">'+esc(x.kind==='custom'?'Custom'+(x.text?': '+x.text:''):(PZ[x.kind]?PZ[x.kind].n:x.kind))+'</td><td class="c-w" data-l="Weight"><input type="number" class="pzw" min="1" max="1000" step="1" data-pw="'+esc(x.id)+'" value="'+pW(x)+'" aria-label="Weight of '+esc(x.label)+'"></td><td class="mono c-ch" data-l="Chance" data-pzc="'+esc(x.id)+'">'+fmtP(OD.odds[x.id]||0)+'</td><td class="c-rm"><button class="btn sm pzrm" data-act="pr-rm" data-id="'+esc(x.id)+'" type="button" aria-label="Remove '+esc(x.label)+'" title="Remove">'+PZ_BIN+'</button></td></tr>'}).join('')}).join('')+'</tbody></table></div>'+
+  '<details class="xfold" id="pzAdd"><summary>Add a prize</summary><div class="fgrid"><label class="field" for="prType">Type<select id="prType">'+Object.keys(DEFT).map(function(k){return '<option value="'+k+'">'+esc(k==='custom'?'Custom / Other…':PZ[k].n)+'</option>'}).join('')+'</select></label><label class="field" for="prCustom" id="prCustomL" hidden>Custom prize<input type="text" id="prCustom" maxlength="60" placeholder="e.g. Mini Drills T-shirt"></label><label class="field" for="prTier">Tier<select id="prTier">'+[1,2,3,4].map(function(t){return '<option value="'+t+'"'+(t===1?' selected':'')+'>'+TIERNAME[t]+'</option>'}).join('')+'</select></label><label class="field" for="prName">Name on the wheel<input type="text" id="prName" maxlength="40" placeholder="e.g. Cam 15 audio pack"></label><label class="field" for="prLink">Link (materials, optional)<input type="text" id="prLink" placeholder="https://..."></label><label class="field" for="prW">Weight<input type="number" id="prW" min="1" max="1000" step="1" placeholder="e.g. 20"></label></div><div class="actions xacts"><button class="btn pri" data-act="pr-add" type="button">Add prize</button></div></details>'+
+  '<details class="xfold" id="pzCsv"><summary>Add from CSV</summary><textarea class="csv" id="prMat" spellcheck="false" aria-label="Materials CSV" placeholder="Title,https://link" style="min-height:70px"></textarea><div class="actions"><button class="btn sm" data-act="pr-mat" type="button">Add materials</button><span class="saved">On the live site this reads your published Google Sheet automatically.</span></div></details>'+
+  '<div class="actions rstrow"><button class="linkish rstb" data-act="pr-reset" type="button">Reset prize list</button></div></div></div>';
+  h+=pzSec('codes')+'<div class="sec xcard"><div class="cardhd"><h3>Codes and vouchers</h3></div><p class="sub">Each win uses one code. Keep vouchers within 40k VND.</p><div class="form-row pzcf"><label class="field" for="prKind">Kind<select id="prKind"><option value="tea">Bubble tea / coffee voucher</option><option value="mock20">Mock Speaking 20% off</option><option value="mock25">Mock Speaking 25% off</option></select></label><label class="field" for="prCode">Code<input type="text" id="prCode" placeholder="e.g. TEA-1234"></label><button class="btn pri sm" data-act="pr-code" type="button">Add code</button></div>'+
+  (C.length?'<div class="scroll tcards"><table><thead><tr><th>Kind</th><th>Code</th><th>Status</th></tr></thead><tbody>'+C.map(function(c){return '<tr><td>'+esc(PZ[c.kind].n)+'</td><td class="mono" data-l="Code">'+esc(c.code)+'</td><td data-l="Status">'+(c.to?'<span class="pill ok">Won by '+esc(nameOf(c.to))+'</span>':'<span class="pill">Available</span>')+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="saved">No codes yet.</p>')+'</div></div>';
+  h+=pzSec('art')+'<div class="sec xcard"><div class="cardhd"><h3>Item pictures</h3></div><p class="sub">Upload your own artwork for each prize. Without one, an emoji is shown.</p><div class="inv">'+Object.keys(PZ).map(function(k){return '<div class="item">'+imgPickHTML(k,iconOf(k),'Change the picture of '+PZ[k].n)+'<span><b>'+esc(PZ[k].n)+'</b></span></div>'}).join('')+'</div></div>';
+  h+='<div class="sec xcard"><div class="cardhd"><h3>Rank frames</h3></div><div class="inv">'+LV.map(function(r,i){return '<div class="item">'+imgPickHTML('frame'+i,avatarRaw(i,'',r[0],34),'Upload the '+r[0]+' frame','fr')+'<span><b>'+r[0]+'</b><small>from '+r[1]+' XP</small></span></div>'}).join('')+'</div>'+rfPreviewHTML()+'</div></div>';
   h+=U.adm?'</div></div>':'</div>';
-  el.innerHTML=h;
+  var back=pzKeepState();el.innerHTML=h;back();
 }
 
 /* ---------- Avatars, rank frames, settings ---------- */
@@ -9166,10 +9199,14 @@ var XPROWS=[['Daily practice',[['d_wotd','Word of the Day'],['d_syn','Pick the s
  ['Error Notebook',[['errFix','Fixing a mistake in the Error Notebook (once per mistake per day)']]]];
 // Admin → XP (was the teacher Settings tab): one aligned row per reward (label | number | default)
 function xpsHTML(){
-  var h='<div class="sec xpset xcard"><div class="cardhd"><h3>XP values</h3></div><p class="sub">Exercises: each pass in the same week earns less (e.g. 25, 18, 13, 8); under 70% earns the small amount once per exercise per week. Weeks start on Monday. Empty = default.</p>';
-  XPROWS.forEach(function(g){h+='<h4 class="tk">'+esc(g[0])+'</h4>'+g[1].map(function(r){var ls=typeof XPD[r[0]]==='string';
-    return '<div class="xprow'+(ls?' xl':'')+'"><label for="xp_'+r[0]+'">'+esc(r[1])+'</label><input type="'+(ls?'text':'number')+'"'+(ls?' spellcheck="false" autocomplete="off"':' min="0" max="1000"')+' inputmode="'+(ls?'text':'numeric')+'" id="xp_'+r[0]+'" value="'+esc(xpv(r[0]))+'"><small>XP · default '+esc(String(XPD[r[0]]).replace(/,/g,', '))+'</small></div>'}).join('')});
-  return h+'<div class="actions"><button class="btn pri" data-act="xp-save" type="button">Save XP values</button><span class="saved" id="xpMsg" aria-live="polite"></span><button class="linkish rstb" data-act="xp-reset" type="button">Reset XP values</button></div></div>';
+  var row=function(r){var ls=typeof XPD[r[0]]==='string';
+    return '<div class="xprow"><label for="xp_'+r[0]+'">'+esc(r[1])+'</label><input type="'+(ls?'text':'number')+'"'+(ls?' spellcheck="false" autocomplete="off"':' min="0" max="1000"')+' inputmode="'+(ls?'text':'numeric')+'" id="xp_'+r[0]+'" value="'+esc(xpv(r[0]))+'" aria-describedby="xpd_'+r[0]+'"><small id="xpd_'+r[0]+'">default '+esc(String(XPD[r[0]]).replace(/,/g,', '))+'</small></div>'};
+  var unused=function(r){return /\(.*not used/.test(r[1])};
+  var h='<div class="xpset"><div class="sechead"><h2>XP values</h2><span class="meta">Weeks start on Monday. Empty = default.</span></div><div class="xpcols">';
+  XPROWS.forEach(function(g,n){var off=g[1].filter(unused);
+    h+='<section class="xcard"><div class="cardhd"><h3>'+esc(n===1?'Exercises, per week':g[0])+'</h3></div>'+(n===1?'<p class="sub">1st, 2nd, 3rd, 4th+ pass (70%+). Under 70%: once per exercise.</p>':'')+
+      g[1].filter(function(r){return !unused(r)}).map(row).join('')+(off.length?'<details class="xfold"><summary>Not used ('+off.length+')</summary>'+off.map(row).join('')+'</details>':'')+'</section>'});
+  return h+'</div><div class="dockbar"><p id="xpMsg" class="saved" aria-live="polite"></p><button class="btn pri" data-act="xp-save" type="button">Save XP values</button></div><div class="actions rstrow"><button class="linkish rstb" data-act="xp-reset" type="button">Reset XP values</button></div></div>';
 }
 function renderXps(){if(TAB==='admin'&&AD.sub==='xp')renderAdmin()}
 function xpSave(reset){
@@ -9308,9 +9345,10 @@ function extAct(a,t){
   if(a==='st-save'){saveSettings();return true}
   if(a==='st-theme'){if((t.dataset.v==='dark')!==(THNEXT?THNEXT==='dark':curDark()))themeFade();return true}
   if(a==='wh-center'){if(!U||U.role!=='student'||!wheelOn())return true;/* staff preview / hidden wheel: no spin */var pc=myProf();doSpin(pc.spins<1);return true}
+  if(a==='pz-tab'){pzShow(t.dataset.v);return true}
   if(a==='pr-mat'){
     var add=($('#prMat').value||'').split(/\n/).map(function(l){var i=l.lastIndexOf(',');return i>0?{id:'p'+Date.now()+Math.floor(Math.random()*999),kind:'mat',tier:2,label:l.slice(0,i).trim(),url:l.slice(i+1).trim()}:null}).filter(function(x){return x&&x.label&&/^https?:\/\//.test(x.url)});
-    if(add.length){t.disabled=true;savePrizes(prizeList().concat(add),function(){t.disabled=false})}else toast('Add one line per material: name, link');return true;
+    if(add.length){t.disabled=true;savePrizes(prizeList().concat(add),function(){t.disabled=false},function(){t.disabled=false;pzClear(['prMat'])})}else toast('Add one line per material: name, link');return true;
   }
   if(a==='pr-add'){
     var kind=$('#prType').value,tier=+$('#prTier').value,lb=($('#prName').value||'').trim(),url=($('#prLink').value||'').trim(),cu=(($('#prCustom')||{}).value||'').trim();
@@ -9320,7 +9358,7 @@ function extAct(a,t){
     if(url&&!/^https?:\/\//.test(url)){toast('The link must start with http.');return true}
     var wv=parseInt(($('#prW')||{}).value,10),it0={id:'p'+Date.now(),kind:kind,tier:tier,label:lb||SHORT[kind]||(PZ[kind]?PZ[kind].n:'Prize'),weight:wv>0?Math.min(1000,wv):(DEF_W[kind]||20)};
     if(kind==='title'&&lb)it0.text=lb;if(kind==='custom')it0.text=cu;if(url)it0.url=url;
-    t.disabled=true;savePrizes(prizeList().concat([it0]),function(){t.disabled=false});return true;
+    t.disabled=true;savePrizes(prizeList().concat([it0]),function(){t.disabled=false},function(){t.disabled=false;pzClear(['prName','prLink','prW','prCustom'])});return true;
   }
   if(a==='pr-rm'){var L0=prizeList();if(L0.length<=3){toast('Keep at least 3 prizes on the wheel.');return true}var gone=L0.filter(function(x){return x.id===t.dataset.id})[0];if(!gone)return true;
     if(uiGate(t,{title:'Remove the prize “'+gone.label+'”?',text:'It leaves the wheel for everyone. This cannot be undone.',ok:'Remove prize',danger:true}))return true;
@@ -9329,7 +9367,7 @@ function extAct(a,t){
   if(a==='pr-code'){
     var code=($('#prCode').value||'').trim(),kind=$('#prKind').value;if(!code){toast('Type the voucher code first.');return true}
     var rec={kind:kind,code:code,to:'',ts:Date.now()};
-    t.disabled=true;saveDoc(function(){return dbh.collection('codes').add(rec)},function(){if(!dbh)localCodes.push(rec);toast('Code added.');renderPrize()},function(){t.disabled=false});
+    t.disabled=true;saveDoc(function(){return dbh.collection('codes').add(rec)},function(){if(!dbh)localCodes.push(rec);toast('Code added.');t.disabled=false;pzClear(['prCode']);renderPrize()},function(){t.disabled=false});
     return true;
   }
   if(a==='pr-done'){var k=t.dataset.k,find=function(){return redDocs.concat(localRed).filter(function(x){return pzKey(x)===k})[0]},r=find();
@@ -11085,8 +11123,8 @@ function adSeasonHTML(){
   var c=curSeason(),wk=seasonWeeks(c),P=SEA.prev;
   var h='<div class="sec season xcard"><div class="cardhd"><h3>Current season</h3></div>'+(c&&c.id?'<p><b>'+esc(c.name||c.id)+'</b>'+(c.name&&c.name!==c.id?' ('+esc(c.id)+')':'')+(c.start?' · started '+esc(fmtD(c.start)+'/'+new Date(c.start).getFullYear())+' · week '+wk+' of about 13':'')+'</p>'+(wk>=12?'<p class="okmsg">About 3 months have passed: time to start a new season.</p>':'')
     :'<p>No season has been started yet. All XP so far counts as the first season (S1).</p>')+
-    '<p class="sub">When a new season starts, each student goes back to tier I of the rank below: Explorer III/II/I → Learner I (760 XP), Learner → Beginner I (220), Master → Expert I (4490), Beginner → Beginner III (0). Lifetime XP and the peak rank of the season that ends are kept (badge in the student\'s Settings). The XP leaderboard uses season XP; the streak board does not change.</p>'+
-    '<div class="actions"><button class="btn" data-act="ad-sea-prev" type="button"'+(SEA.busy?' disabled':'')+'>'+(SEA.busy?'Loading…':'Preview reset')+'</button><button class="btn bad" data-act="ad-sea-start" type="button">Start new season</button></div>'+
+    '<p class="sub">A new season moves everyone down a rank. Lifetime XP is kept.</p><details class="xfold"><summary>How ranks move down</summary><p class="sub">When a new season starts, each student goes back to tier I of the rank below: Explorer III/II/I → Learner I (760 XP), Learner → Beginner I (220), Master → Expert I (4490), Beginner → Beginner III (0). Lifetime XP and the peak rank of the season that ends are kept (badge in the student\'s Settings). The XP leaderboard uses season XP; the streak board does not change.</p></details>'+
+    '<div class="actions"><button class="btn pri" data-act="ad-sea-prev" type="button"'+(SEA.busy?' disabled':'')+'>'+(SEA.busy?'Loading…':'Preview reset')+'</button></div>'+
     (SEA.err?'<p class="msg">'+esc(SEA.err)+'</p>':'');
   if(P){
     var rows=P.rows||[];
@@ -11097,7 +11135,7 @@ function adSeasonHTML(){
       rows.slice(0,40).map(function(r){return '<tr><td>'+esc(nameOf(r.email))+'</td><td>'+esc(r.from)+' <span class="muted mono">'+(+r.xp||0)+'</span></td><td'+(r.to!==r.from?' class="dn"':'')+'>'+esc(r.to)+' <span class="muted mono">'+(+r.toXp||0)+'</span></td></tr>'}).join('')+
       '</tbody></table></div>'+(rows.length>40?'<p class="sub">Showing 40 of '+rows.length+'.</p>':'');
   }
-  return h+'</div>';
+  return h+'</div><section class="xcard seanew"><div class="cardhd"><h3>New season</h3></div><div class="actions"><button class="btn bad" data-act="ad-sea-start" type="button">Start new season</button></div></section>';
 }
 function adSeasonStart(){
   AD.modal={title:'Start a new season?',text:'Every student\'s season XP goes down to tier I of the rank below. Lifetime XP and peak-rank badges are kept. This cannot be undone.',ok:'Start new season',busy:'Starting…',danger:true,hold:2000,

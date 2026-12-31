@@ -79,23 +79,28 @@ const HOOKS = 'get AD(){return AD},adMenuItems:adMenuItems,adNavHTML:adNavHTML,r
   const btn = (h, k) => h.includes('data-act="pr-done" data-k="' + k + '"');
   await t('Prizes: claims first (longest waiting first), delivered ones folded on the next visit', async () => {
     const R = claims().concat([{ docId: 'r3', name: 'Chi', cls: '7h30', label: 'Pen', done: true, ts: 1 }]), x = prizes(R); const h = x.h();
-    assert.ok(h.indexOf('Claims from students') < h.indexOf('Prize list'), 'claims first');
-    assert.ok(h.includes('<span class="pill pend">2 to deliver</span>') && h.includes('<summary>Delivered (1)</summary>') && count(h, /data-act="pr-done"/g) === 2);
-    assert.ok(h.indexOf('>Binh<') < h.indexOf('>An<') && h.indexOf('>An<') < h.indexOf('<details') && h.indexOf('>Chi<') > h.indexOf('<details') && h.includes('data-l="Prize"'));
-    R.forEach((r) => { r.done = true; }); x.B.T.showTab('prize'); assert.ok(x.h().includes('Nothing to deliver.') && !x.h().includes('to deliver</span>') && !btn(x.h(), 'r1'));
+    assert.ok(h.indexOf('id="pzs_claims"') > 0 && h.indexOf('id="pzs_claims"') < h.indexOf('id="pzs_list"'), 'claims first'); assert.ok(/id="pzs_list" hidden/.test(h) && !/id="pzs_claims" hidden/.test(h), 'Claims is the open sub-page');
+    assert.ok(h.includes('aria-label="Claims, 2 to deliver"') && h.includes('<summary>Delivered (1)</summary>') && count(h, /data-act="pr-done"/g) === 2);
+    assert.ok(h.indexOf('>Binh<') < h.indexOf('>An<') && h.indexOf('>An<') < h.indexOf('<details id="pzDone"') && h.indexOf('>Chi<') > h.indexOf('<details id="pzDone"') && h.includes('data-l="Prize"'));
+    R.forEach((r) => { r.done = true; }); x.B.T.showTab('prize'); assert.ok(x.h().includes('Nothing to deliver.') && !x.h().includes('to deliver"') && !btn(x.h(), 'r1'));
     x.B.T.setRed([]); x.B.T.renderPrize(); assert.ok(x.h().includes('No claims yet.'));
-    assert.ok(html.includes("if(liveState(['redeems'])!=='ok')return head+'</h3>'+liveHTML(['redeems'],'')+'</div>';"), 'no numbers while loading');
+    assert.ok(html.includes("if(liveState(['redeems'])!=='ok')return head+liveHTML(['redeems'],'')+'</div>';") && html.includes("var n=liveState(['redeems'])==='ok'?"), 'no numbers while loading');
     assert.ok(h.includes('The chances below are the starting chances.'));
   });
   await t('Prizes: slow network, presses in a row: one write, "Saving…", the row stays where it was', async () => {
     const R = claims(), x = prizes(R); x.B.press({ act: 'pr-done', k: 'r1' });
     assert.ok(x.h().includes('disabled>Saving…') && !btn(x.h(), 'r1') && btn(x.h(), 'r2') && x.h().includes('2 to deliver'));
     R[0].done = true; x.B.T.renderPrize(); /* the live snapshot shows the local write before the server answers */
-    assert.ok(x.h().includes('Saving…') && !x.h().includes('<details'));
+    assert.ok(x.h().includes('Saving…') && !x.h().includes('id="pzDone"'));
     await new Promise((ok) => setTimeout(ok, 600)); x.B.press({ act: 'pr-done', k: 'r1' }); x.B.press({ act: 'pr-done', k: 'r1' }); assert.strictEqual(x.W.length, 1);
     x.W[0].ok(); await x.B.flush(); const h = x.h();
-    assert.ok(h.includes('✓ Delivered') && h.indexOf('>Binh<') < h.indexOf('>An<') && !h.includes('<details') && h.includes('1 to deliver') && !R[1].done);
+    assert.ok(h.includes('✓ Delivered') && h.indexOf('>Binh<') < h.indexOf('>An<') && !h.includes('id="pzDone"') && h.includes('1 to deliver') && !R[1].done);
     x.B.T.showTab('prize'); assert.ok(x.h().includes('<summary>Delivered (1)</summary>') && !x.h().includes('✓ Delivered'));
+  });
+  await t('Prizes: four sub-pages; switching only hides and shows; Remove is a named icon button', async () => {
+    const x = prizes(claims()), h = x.h(); ['claims', 'list', 'codes', 'art'].forEach((k) => assert.ok(h.includes('data-act="pz-tab" data-v="' + k + '"') && h.includes('id="pzs_' + k + '"'), k));
+    x.B.press({ act: 'pz-tab', v: 'codes' }); assert.strictEqual(x.h(), h, 'nothing redrawn'); x.B.T.renderPrize(); assert.ok(/id="pzs_claims" hidden/.test(x.h()) && !/id="pzs_codes" hidden/.test(x.h()), 'the open sub-page survives a redraw');
+    assert.ok(/data-act="pr-rm" data-id="[^"]+" type="button" aria-label="Remove [^"]+"/.test(h) && !h.includes('>Tier</th>') && h.includes('id="pzAdd"') && h.includes('id="pzCsv"'));
   });
   await t('Prizes: a new claim arriving does not change who is marked', async () => {
     const R = claims(), x = prizes(R); R.push({ docId: 'r9', name: 'Dung', cls: '7h30', label: 'Pen', ts: 9 }); /* arrives before the screen is redrawn */
