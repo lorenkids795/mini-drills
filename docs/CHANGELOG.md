@@ -871,3 +871,17 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - `attFix` (`index.html`) chỉnh các trường sai kiểu (ex, audio, annotations, fixes); trường null hoặc thiếu giữ nguyên.
    - Bài nộp của bài tập đã xóa mở ở dạng chỉ xem, ghi "cannot be marked".
 161. **Không báo nhầm "Removed exercise" khi đang tải (31/12/2026)** (`APP_VERSION` `2026-12-31w`; chỉ `index.html`). Khung chấm và `exName` hiện "Loading…" / "Could not load" khi chưa có danh sách bài tập, tải xong tự cập nhật; chỉ bài đã xóa thật mới ghi "Removed exercise". Kết quả QA: PASS 88/88, headless 390/1280; chưa thử Firestore thật.
+
+163. **Dictation: mở đúng bài giao khi một bài được giao nhiều lần (31/12/2026)** (`APP_VERSION` `2026-12-31x`; chỉ `index.html`; không đổi server, rules, dữ liệu; quy tắc nộp một lần giữ nguyên). Kết quả QA: PASS 89/89, chạy với API giả; chưa thử trình duyệt, server Dictation thật.
+   - `exCtx` + `dlPick`: mở từ Library thì vào bài giao chưa nộp có hạn gần nhất; đã nộp hết thì hiện kết quả lần nộp mới nhất. Loại bài khác không đổi.
+   - `renderDictation`: lần nộp luyện tập (không có `asg`) không còn bị coi là lần nộp bài về nhà; nộp xong vẫn đứng ở kết quả vừa nộp (`NAV.asg`).
+   - Test: `tests/dictation-ctx.test.js`.
+
+164. **Màn Dictation của học sinh (31/12/2026)** (`APP_VERSION` `2026-12-31y`; `index.html`, `dictation/ui.js`, `dictation/bridge.js`; không đổi server, rules, dữ liệu; vẫn chỉ nộp một lần). Spec: `docs/specs/2026-12-31-create-dictation-ui.md` (3b). Kết quả QA: PASS 90/90, headless 390/1280 sáng/tối với API giả; chưa thử server Dictation thật, điện thoại thật.
+   - Màn viết: ô viết thấy ngay, trình phát gọn, thanh nộp dính đáy; hộp nộp báo số từ so với bản ghi.
+   - Kết quả: báo đã nộp ở đầu, luôn hiện chữ đã viết; quá hạn vẫn xem được kết quả.
+   - "Practise again": chấm trên máy bằng `compareScript`, không gọi server, không lưu, không đổi điểm; chỉ có khi đã nộp và có script.
+
+165. **Component bài tập phía học sinh (31/12/2026)** (`APP_VERSION` `2026-12-31z`; `index.html`, `dictation/ui.js`, `dictation/bridge.js`; không đổi luồng, chấm điểm, dữ liệu). Spec: `docs/specs/2026-12-31-create-dictation-ui.md` (mục 4). Kết quả QA: PASS 90/90; làm đủ 5-stage Listening và Reading, điểm / `attempts` / XP giống bản trước; chưa thử điện thoại thật.
+   - Trình phát: ở 390px thanh tua rộng hết hàng, nút ≥ 44px. Reading 390px: dock câu hỏi gọn.
+   - Dấu đúng/sai của ô Reading chỉ còn một; nhãn người nói đạt tương phản ≥ 4.5:1 ở nền tối.
