@@ -1028,3 +1028,8 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 ## Dictation theo bài giao (app 2026-12-31x)
 - [ ] Một Dictation homework ở 2 bài giao đang mở, đã nộp 1: mở từ Library ra ô viết của bài còn lại; nộp xong vẫn đứng ở kết quả vừa nộp.
 - [ ] Đã luyện tập bài practice, sau đó bài thành homework nhưng chưa giao: mở từ Library thấy "Open it from your homework list", không còn "Bad request".
+
+## Create: Dictation một nút Add (ace7893)
+- [ ] Máy thật: Add bài Dictation (save, approve, add) rồi mở bằng tài khoản học sinh; bỏ tick "checked" thì báo "practice only".
+- [ ] Ngắt mạng giữa chừng rồi bấm Try again: danh sách Saved dictations không có bản nháp trùng.
+- [ ] Điện thoại 390px: đọc được lý do nút Add bị mờ ở thanh dưới (không bị cắt "…"); đổi qua lại 4 loại bài, mỗi loại một nút Add.

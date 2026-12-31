@@ -35,15 +35,12 @@ function css() {
 @media (pointer:coarse){.dl-keys{display:none}}.dl-player{display:grid;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-lg,16px);background:var(--surface)}.dl-prow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.dl-pp{width:52px;height:52px;border-radius:50%;border:0;background:var(--ex,var(--accent));color:var(--surface);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.dl-ib{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2,var(--line));background:var(--surface);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.dl-ibt{position:absolute;font-size:12px;font-weight:800;line-height:1;top:50%;left:50%;transform:translate(-50%,-38%)}.dl-time{display:flex;justify-content:space-between;font-family:var(--mono,monospace);font-size:var(--fs-xs,.8125rem);color:var(--muted)}.dl-seg{display:inline-flex;border:1px solid var(--line-2,var(--line));border-radius:999px;overflow:hidden}.dl-sp{min-height:36px;min-width:52px;padding:0 10px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:var(--fs-sm,.9375rem);cursor:pointer}.dl-sp+.dl-sp{border-left:1px solid var(--line-2,var(--line))}.dl-sp[aria-pressed=true]{background:var(--accent);color:var(--accent-ink,#fff);font-weight:700}.dl-track{position:relative;display:flex;align-items:center;height:28px}.dl-track input[type=range]{position:relative;width:100%;margin:0;accent-color:var(--accent);background:transparent;z-index:1}.dl-band{position:absolute;top:50%;height:12px;transform:translateY(-50%);border-radius:6px;background:color-mix(in srgb,var(--accent) 28%,transparent);border:1px solid var(--accent)}.dl-loop{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:44px}.dl-lb{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2,var(--line));background:var(--surface);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}.dl-lb.on{border-color:var(--accent);background:var(--accent);color:var(--accent-ink,#fff)}.dl-lb svg{flex:none}.dl-lk{min-height:40px;padding:0 6px;border:0;background:transparent;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}.dl-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--surface-2,var(--bg));border:1px solid var(--line);font-family:var(--mono,monospace);font-size:var(--fs-sm,.9375rem)}.dl-chip.on{border-color:var(--accent);color:var(--accent)}.dl-keys{color:var(--muted);font-size:var(--fs-xs,.8125rem)}.dl-keys summary{cursor:pointer;width:max-content;min-height:28px;display:flex;align-items:center}.dl-keys ul{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px 14px}.dl-keys li{display:flex;align-items:center;gap:4px}.dl-keys li span{margin-left:6px}.dl-keys kbd{font-family:var(--mono,monospace);font-size:var(--fs-xs,.8125rem);padding:1px 6px;border:1px solid var(--line-2,var(--line));border-bottom-width:2px;border-radius:4px;background:var(--surface-2,var(--bg));color:var(--ink)}.dl-pp:focus-visible,.dl-ib:focus-visible,.dl-sp:focus-visible,.dl-lb:focus-visible,.dl-lk:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.dl-ib:hover,.dl-lb:hover{border-color:var(--accent)}.dl-prow{justify-content:flex-start;gap:8px 16px}.dl-row2{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.dl-main{display:flex;align-items:center;gap:10px}.dl-spw{display:flex;align-items:center;gap:8px}.dl-lbl{color:var(--muted);font-size:var(--fs-sm,.9375rem)}.dl-bar{display:grid;gap:2px;flex:1 1 220px}.dl-hint{color:var(--muted);font-size:var(--fs-sm,.9375rem)}.dl-lb span{white-space:nowrap}@media (pointer:coarse){.dl-sp{min-height:44px}.dl-lb,.dl-lk{min-height:44px}}@media (max-width:640px){.dl-player{gap:6px;padding:10px 12px}.dl-prow{justify-content:center}.dl-keys{display:none}.dl-bar{order:-1;flex-basis:100%}.dl-row2{justify-content:center;gap:6px 8px}.dl-lbl,.dl-loop .dl-lb:not(.on)+.dl-hint{display:none}.dl-loop .dl-lb:not(.on){width:44px;justify-content:center;padding:0}.dl-loop .dl-lb:not(.on) span{display:none}}
 .dl-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.dl-sum div{border:1px solid var(--line);border-radius:var(--r-sm,8px);padding:8px 10px}.dl-sum b{display:block;font-size:var(--fs-lg,1.3125rem)}
 .dl *{min-width:0}.dl select{min-height:44px;max-width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line-2,var(--line));border-radius:var(--r-sm,8px);background:var(--surface);color:var(--ink)}.dl input[type=file]{max-width:100%;font:inherit}
-
-.dl-pills{display:flex;flex-wrap:wrap;gap:6px}.dl-pill{font-size:var(--fs-xs,.8125rem);padding:2px 8px;border-radius:999px;border:1px solid var(--line-2,var(--line));color:var(--muted)}.dl-pill.on{border-color:var(--good);color:var(--good)}
-.dl-list label{overflow-wrap:anywhere}
-.dl-chk{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:4px 0;cursor:pointer;line-height:1.5;overflow-wrap:anywhere}.dl-chk input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent)}.dl-meta{margin:0;color:var(--muted);font-size:var(--fs-sm,.9375rem);line-height:1.5}.dl-pill.warn{border-color:var(--warn);color:var(--warn)}.dl-pill.acc{border-color:var(--accent);color:var(--accent);font-weight:700}.dl button.dl-unpub{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+.dl-chk{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:4px 0;cursor:pointer;line-height:1.5;overflow-wrap:anywhere}.dl-chk input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent)}
 /* author card (Create > Dictation): the frame comes from the app (.xcard .cardhd .fgrid .rowlist .dockbar .cpPv) */
 .dl-author .dl-script{min-height:220px;resize:vertical}.dl-author .dl-under{justify-content:space-between;margin:var(--sp-2,8px) 0}.dl-author .dl-under p{margin:0}.dl-author .dl-under .linkish{min-height:44px}
 .dl-editing{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2,8px);margin-bottom:var(--sp-3,12px);font-weight:600}.dl-editing[hidden]{display:none}.dl-editing .linkish{min-height:44px}
 .dl .btn:disabled{opacity:var(--dis-op,.5);cursor:not-allowed}.dl-pvbody{display:grid;gap:var(--sp-4,16px);align-content:start}
-.dl-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}.dl-list li{display:flex;gap:8px;align-items:flex-start}.dl-table{width:100%;border-collapse:collapse}.dl-table td,.dl-table th{border-top:1px solid var(--line);padding:6px;text-align:left;vertical-align:top;font-size:var(--fs-sm,.9375rem)}` }));
+` }));
 }
 
 /* ---------- audio player: full uncut source, ±3 s, speed, A-B loop, keyboard (not answer hints) ---------- */
@@ -249,7 +246,7 @@ export function mountAuthor(el, o) {
   const slotNow = () => (o.getSlot ? o.getSlot() : null);
   const say = (text, cls) => { S.msg = text ? { text, cls } : null; drawDock(); };
   const fail = (text) => { errBox.replaceChildren(text ? h("div", { class: "cperr", role: "alert", text }) : ""); };
-  const changed = () => { S.done = null; S.msg = null; fail(""); S.words = compareScript(src.value, "").words.script; if (o.onTitle) o.onTitle(title.value.trim(), S.lid); drawDock(); };
+  const changed = () => { S.done = null; S.msg = null; fail(""); if (S.run) S.run.failed = ""; S.words = compareScript(src.value, "").words.script; if (o.onTitle) o.onTitle(title.value.trim(), S.lid); drawDock(); };
   src.addEventListener("input", () => { checked.checked = false; /* the tick was for the earlier script */ changed(); });
   title.addEventListener("input", changed);
   attest.addEventListener("change", changed); checked.addEventListener("change", changed);
@@ -273,12 +270,14 @@ export function mountAuthor(el, o) {
     return (S.lid && slot.ex === "c_dl-" + S.lid ? "Update " : "Add to ") + where;
   }
   function drawDock() {
+    const busy = !!S.busy; title.disabled = src.disabled = attest.disabled = checked.disabled = busy;
+    if (S.wasBusy !== busy) { S.wasBusy = busy; drawList(); } /* the saved list cannot be used while a step runs */
     wc.textContent = S.words + " words";
     const has = !!audio() && S.words >= 5, few = S.words < 5;
     trn.disabled = !!S.busy || !audio(); trn.title = audio() ? "" : "Upload or record the audio first (Audio box above).";
     saveM.hidden = few; saveM.disabled = !!S.busy;
     saveM.textContent = S.lid ? "Save new version" : "Save draft";
-    editBar.hidden = !S.lid; if (S.lid) editBar.replaceChildren(h("span", {}, "Editing: " + (S.ttl || title.value || "lesson") + (S.n ? " · v " + S.n : "")), btn("Start new", newLesson, "linkish"));
+    editBar.hidden = !S.lid; if (S.lid) editBar.replaceChildren(h("span", {}, "Editing: " + (S.ttl || title.value || "lesson") + (S.n ? " · v " + S.n : "")), btn("Start new", newLesson, "linkish", S.busy ? { disabled: true } : {}));
     if (o.active && !o.active()) return; /* another lesson type owns the dock now */
     const slot = slotNow();
     if (S.done) {
@@ -288,8 +287,9 @@ export function mountAuthor(el, o) {
       dock.replaceChildren(...kids); return;
     }
     const miss = missing(slot);
-    const text = S.busy || (S.msg && S.msg.text) || miss || (checked.checked ? "Homework → " : "Practice only → ") + slot.label;
-    const kids = [h("p", { class: S.msg && !S.busy ? S.msg.cls || "saved" : "saved", role: "status", "aria-live": "polite", text })];
+    const bad = !S.busy && S.run && S.run.failed;
+    const text = S.busy || bad || (S.msg && S.msg.text) || miss || (checked.checked ? "Homework → " : "Practice only → ") + slot.label;
+    const kids = [h("p", { class: bad ? "saved bad" : S.msg && !S.busy ? S.msg.cls || "saved" : "saved", role: "status", "aria-live": "polite", text })];
     const off = (on) => (on ? {} : { disabled: true });
     if (has) kids.push(btn(S.lid ? "Save new version" : "Save draft", () => saveDraft(), "btn dsave", off(!S.busy)), btn("Preview", previewIt, "btn", off(!S.busy)), btn(addLabel(slot), () => addNow(), "btn pri", off(!S.busy && !miss)));
     dock.replaceChildren(...kids);
@@ -299,21 +299,31 @@ export function mountAuthor(el, o) {
   const sig = () => JSON.stringify([title.value.trim(), src.value, (audio() || {}).url || "", checked.checked]);
   const doSave = () => o.staffApi("dictation/staff", { op: "save", lid: S.lid || undefined, title: title.value, script: src.value, checked: checked.checked, audio: (audio() || {}).url || "" });
   const saved = (r) => { S.lid = r.lid; S.ttl = title.value; S.n = r.n; if (o.onTitle) o.onTitle(title.value.trim(), S.lid); };
-  async function saveDraft() {
-    if (S.busy) return;
-    if (!attest.checked) return say("Tick “I may use this recording and script” first.", "cperr");
-    S.busy = "Saving…"; fail(""); drawDock();
-    try { const r = await doSave(); saved(r); S.run = null; S.busy = ""; say("Draft saved (v " + r.n + ").", "okmsg"); loadList(); }
-    catch (e) { S.busy = ""; fail("Not saved: " + (e.message || e)); drawDock(); }
-  }
-  // the answer to a "new lesson" save was lost: was it saved after all? Never save a second copy blindly.
+  /* The answer to the save of a NEW lesson can be lost: before saving again, look whether it is there.
+     The same title, recording and script, not in the Library = that lesson. A failed look-up saves nothing. */
   const norm = (t) => String(t || "").replace(/\r\n?/g, "\n").replace(/\s+/g, " ").trim();
   async function findLost(lost) {
     const r = await o.staffApi("dictation/staff", { op: "list" });
-    const near = (r.lessons || []).filter((L) => norm(L.title) === norm(lost.title) && (+L.ts || 0) >= lost.at - 120000);
+    const near = (r.lessons || []).filter((L) => !L.published && norm(L.title) === norm(lost.title));
     const hit = [];
-    for (const L of near) { const g = await o.staffApi("dictation/staff", { op: "get", lid: L.lid }); const v = g.version || {}; if ((v.audio || "") === lost.audio && norm(v.script) === norm(lost.script)) hit.push({ lid: L.lid, n: v.n }); }
+    for (const L of near) { const g = await o.staffApi("dictation/staff", { op: "get", lid: L.lid }); const v = g.version || {}; if ((v.audio || "") === lost.audio && norm(v.script) === norm(lost.script)) hit.push({ lid: L.lid, n: v.n, audited: !!v.audited }); }
     return hit;
+  }
+  async function saveOnce(now) {
+    if (S.lost && !S.lid) {
+      const hit = await findLost(S.lost);
+      if (hit.length > 1) { loadList(); throw new Error("It looks saved more than once. Open the right draft below, then add it"); }
+      if (hit.length === 1) { const same = S.lost.sig === now; S.lid = hit[0].lid; S.lost = null; if (same) return hit[0]; }
+    }
+    if (!S.lid) S.lost = { sig: now, title: title.value, script: src.value, audio: (audio() || {}).url || "" };
+    const r = await doSave(); S.lost = null; return { lid: r.lid, n: r.n, audited: !!r.audited };
+  }
+  async function saveDraft() {
+    if (S.busy) return;
+    if (!attest.checked) return say("Tick “I may use this recording and script” first.", "cperr");
+    S.busy = "Saving…"; S.run = null; fail(""); drawDock();
+    try { const r = await saveOnce(sig()); saved(r); S.busy = ""; say("Draft saved (v " + r.n + ").", "okmsg"); loadList(); }
+    catch (e) { S.busy = ""; fail("Not saved: " + (e.message || e)); drawDock(); }
   }
   async function addNow() {
     if (S.busy) return;
@@ -331,20 +341,13 @@ export function mountAuthor(el, o) {
       let run = S.run && S.run.n ? S.run : null;
       if (!run) {
         step(1, "Saving");
-        if (S.lost && !S.lid && S.lost.sig === now) {
-          const hit = await findLost(S.lost);
-          if (hit.length > 1) { S.busy = ""; fail("It looks saved more than once. Open the right draft below, then add it."); loadList(); return drawDock(); }
-          if (hit.length === 1) run = { lid: hit[0].lid, n: hit[0].n, audited: checked.checked };
-        }
-        if (!run) {
-          if (!S.lid) S.lost = { sig: now, title: title.value, script: src.value, audio: audio().url, at: Date.now() };
-          const r = await doSave(); run = { lid: r.lid, n: r.n, audited: !!r.audited };
-        }
-        saved({ lid: run.lid, n: run.n }); run.sig = now; S.run = run; S.lost = null;
+        run = await saveOnce(now);
+        saved({ lid: run.lid, n: run.n }); run.sig = now; S.run = run;
       }
+      run.failed = "";
       const homework = checked.checked && run.audited;
-      at = "approve"; step(2, "Approving");
-      await o.adminApi("admin/dictation", { op: "approve", lid: run.lid, n: run.n, mode: homework ? "homework" : "practice" });
+      const mode = homework ? "homework" : "practice";
+      if (run.approved !== mode) { at = "approve"; step(2, "Approving"); await o.adminApi("admin/dictation", { op: "approve", lid: run.lid, n: run.n, mode }); run.approved = mode; }
       at = "add"; step(3, "Adding");
       const pub = await o.adminApi("admin/dictation", { op: "publish", lid: run.lid, bookId: slot.book, testId: slot.test, part: slot.part, cat: slot.cat || "" });
       S.busy = ""; S.run = null; S.done = { exId: pub.exId, homework, label: slot.label };
@@ -352,7 +355,7 @@ export function mountAuthor(el, o) {
       drawDock(); loadList();
     } catch (e) {
       const no = { save: 1, approve: 2, add: 3 }[at], m = String((e && e.message) || e).replace(/\.?$/, ".");
-      S.busy = ""; if (!S.run) S.run = { sig: now }; S.run.failed = true;
+      S.busy = ""; if (!S.run) S.run = { sig: now }; S.run.failed = "✗ Step " + no + " of 3 (" + at + ") failed";
       fail("Step " + no + " of 3 (" + at + ") failed: " + m + (at === "save" ? "" : " The lesson is saved as a draft.")); loadList(); drawDock();
     }
   }
@@ -377,7 +380,8 @@ export function mountAuthor(el, o) {
     const au = audio();
     const body = h("div", { class: "cpPvBody dl dl-pvbody", tabindex: "-1" }, h("p", { class: "dl-muted" }, "Student view · preview only, nothing is saved."), au ? audioPlayer(au.url) : h("p", { class: "dl-muted" }, "No audio yet."), box, res);
     const xb = btn("✕", closePv, "btn sm cpPvX", { "aria-label": "Close preview" });
-    const foot = h("div", { class: "cpPvFt" }, btn("Try an answer", () => { const r = compareScript(src.value, box.value); r.script = src.value; r.ai = { corrections: r.corrections, vocabulary_upgrades: [] }; if (o.renderResult) o.renderResult(res, r); else res.textContent = r.pct + "%"; }, "btn pri"));
+    const slot = slotNow(), miss = missing(slot);
+    const foot = h("div", { class: "cpPvFt" }, h("p", { class: "saved", text: miss || (checked.checked ? "Homework → " : "Practice only → ") + slot.label }), btn("Try an answer", () => { const r = compareScript(src.value, box.value); r.script = src.value; r.ai = { corrections: r.corrections, vocabulary_upgrades: [] }; if (o.renderResult) o.renderResult(res, r); else res.textContent = r.pct + "%"; }, "btn"), btn(addLabel(slot), () => { closePv(); addNow(); }, "btn pri", miss || S.busy ? { disabled: true } : {}));
     const modal = h("div", { class: "modal cpPv", role: "dialog", "aria-modal": "true", "aria-labelledby": "dlPvT" }, h("div", { class: "mbox cpPvBox" }, h("div", { class: "cpPvHd" }, h("h3", { id: "dlPvT" }, "Preview — " + (title.value.trim() || "Untitled")), xb), body, foot));
     modal.addEventListener("click", (e) => { if (e.target === modal) closePv(); });
     pvKey = (e) => {
@@ -390,7 +394,7 @@ export function mountAuthor(el, o) {
     };
     document.addEventListener("keydown", pvKey, true); document.body.style.overflow = "hidden"; document.body.append(modal); pvEl = modal; xb.focus();
   }
-  function newLesson() { S.lid = ""; S.ttl = ""; S.n = 0; S.words = 0; S.run = null; S.lost = null; S.done = null; title.value = ""; src.value = ""; attest.checked = false; checked.checked = false; closePv(); fail(""); if (o.setAudio) o.setAudio(""); if (o.onTitle) o.onTitle("", ""); S.msg = null; drawDock(); drawList(); }
+  function newLesson() { if (S.busy) return; S.lid = ""; S.ttl = ""; S.n = 0; S.words = 0; S.run = null; S.lost = null; S.done = null; title.value = ""; src.value = ""; attest.checked = false; checked.checked = false; closePv(); fail(""); if (o.setAudio) o.setAudio(""); if (o.onTitle) o.onTitle("", ""); S.msg = null; drawDock(); drawList(); }
   const adm = (body, q, ok) => o.ask({ title: q, ok, onOk: async () => { try { await o.adminApi("admin/dictation", body); o.toast && o.toast("Done."); loadList(); } catch (e) { const m = String(e.message || e); say(m, "cperr"); o.toast && o.toast(m, true); /* the line above can be off screen on a phone */ } } });
   /* Delete (admin, soft): dry run -> confirm (hold 2 s via window.uiAsk when reachable, else o.ask with danger, else confirm) -> delete */
   async function delLesson(L, bt) {
@@ -426,19 +430,21 @@ export function mountAuthor(el, o) {
     list.replaceChildren(h("section", { class: "xcard" }, head(S.lessons.length), h("ul", { class: "rowlist" }, ...S.lessons.map((L) => { const aud = ["GATE_PASS", "GATE_PASS_WITH_EXCLUSIONS", "SCRIPT_CHECKED"].includes(L.gate); const fresh = L.approved === L.cur; const mine = S.lid === L.lid;
         const meta = ["v " + L.cur, L.approved ? "Approved v" + L.approved + " (" + L.approvedMode + ")" : "Not approved", when(L.ts)].filter(Boolean).join(" · ");
         const slot = slotNow(); const why = !slot ? "Pick a slot or category at the top of Create first." : slot.ex && slot.ex !== "c_dl-" + L.lid ? "That part already has an exercise." : "";
-        const pub = () => btn("Add to Library" + (slot ? " · " + slot.label : ""), () => { const sl = slotNow(); if (!sl) return say("Pick a free Listening slot (book, test, part) or an Extra practice category first.", "cperr"); adm({ op: "publish", lid: L.lid, bookId: sl.book, testId: sl.test, part: sl.part, cat: sl.cat || "" }, "Add approved version " + L.approved + " of “" + L.title + "” to the Library at " + sl.label + "?", "Add to Library"); }, "btn sm", why ? { disabled: true } : {});
-        const approveP = () => btn("Approve for practice", () => adm({ op: "approve", lid: L.lid, n: L.cur, mode: "practice" }, "Approve version " + L.cur + " of “" + L.title + "” for practice?", "Approve"), "btn sm");
+        const pub = () => btn("Add to Library" + (slot ? " · " + slot.label : ""), () => { const sl = slotNow(); if (!sl) return say("Pick a free Listening slot (book, test, part) or an Extra practice category first.", "cperr"); adm({ op: "publish", lid: L.lid, bookId: sl.book, testId: sl.test, part: sl.part, cat: sl.cat || "" }, "Add approved version " + L.approved + " of “" + L.title + "” to the Library at " + sl.label + "?", "Add to Library"); }, "btn sm", why || S.busy ? { disabled: true } : {});
+        const approveP = () => btn("Approve for practice", () => adm({ op: "approve", lid: L.lid, n: L.cur, mode: "practice" }, "Approve version " + L.cur + " of “" + L.title + "” for practice?", "Approve"), "btn sm", S.busy ? { disabled: true } : {});
         const canPub = L.approved && L.published !== L.approved; /* the next step only when not yet in the Library at this version */
-        const next = !fresh ? approveP() : canPub ? pub() : null;
+        const off = S.busy ? { disabled: true } : {};
+        const hwB = !aud || (fresh && L.approvedMode === "homework") ? null : btn("Approve for homework", () => adm({ op: "approve", lid: L.lid, n: L.cur, mode: "homework" }, "Approve version " + L.cur + " of “" + L.title + "” for homework? Students will be marked on it.", "Approve"), "btn sm", off);
+        const prB = !fresh || L.approvedMode === "homework" ? approveP() : null;
+        const next = !fresh ? hwB || prB : canPub ? pub() : null;
         const pubOld = L.approved && !(fresh && canPub) ? pub() : null;
-        const prac = fresh && L.approvedMode === "homework" ? approveP() : null;
-        const hw = !aud ? null : (fresh && L.approvedMode === "homework") ? null : btn("Approve for homework", () => adm({ op: "approve", lid: L.lid, n: L.cur, mode: "homework" }, "Approve version " + L.cur + " of “" + L.title + "” for homework? Students will be marked on it.", "Approve"), "btn sm");
+        const hw = next === hwB ? null : hwB, prac = next === prB ? null : prB;
         const state = !L.published ? pill("Draft", "") : L.published === L.cur ? pill("In Library", "ok") : pill("In Library v" + L.published + " · newer draft", "pend");
         return h("li", { class: mine ? "editing" : "" },
           h("div", { class: "m" }, h("b", { title: "#" + String(L.lid).slice(0, 4) }, L.title), state, aud ? pill("Checked against audio", "ok") : pill("Practice only", "", "Homework needs the script checked against the audio."), h("span", { class: "meta" }, meta + (mine ? " · editing" : ""))),
-          h("div", { class: "acts" }, next, btn("Edit", () => edit(L.lid), "btn sm")),
+          h("div", { class: "acts" }, next, btn("Edit", () => edit(L.lid), "btn sm", off)),
           h("details", { class: "xfold" }, h("summary", {}, "More"), h("div", { class: "dl-row" }, hw, prac, pubOld,
-            L.published ? btn("Remove from Library", (e) => removeLesson(L, e.currentTarget), "btn sm") : null, btn("Delete", (e) => delLesson(L, e.currentTarget), "btn sm bad", { "aria-label": "Delete " + L.title })),
+            L.published ? btn("Remove from Library", (e) => removeLesson(L, e.currentTarget), "btn sm", off) : null, btn("Delete", (e) => delLesson(L, e.currentTarget), "btn sm bad", { "aria-label": "Delete " + L.title, ...off })),
             why && (canPub || pubOld) ? h("p", { class: "dl-muted" }, why) : null)); }))));
   }
   window.MD_DLSLOT = () => { drawDock(); drawList(); };
@@ -448,7 +454,8 @@ export function mountAuthor(el, o) {
     S.loaded = true; drawList(); drawDock();
   }
   async function edit(lid) {
-    try { const r = await o.staffApi("dictation/staff", { op: "get", lid }); const v = r.version; S.lid = lid; S.ttl = v.title || ""; S.n = v.n; S.run = null; S.lost = null; S.done = null; title.value = v.title || "";
+    if (S.busy) return;
+    try { const r = await o.staffApi("dictation/staff", { op: "get", lid }); if (S.busy) return; const v = r.version; S.lid = lid; S.ttl = v.title || ""; S.n = v.n; S.run = null; S.lost = null; S.done = null; title.value = v.title || "";
       if (o.setAudio) o.setAudio(v.audio || ""); attest.checked = true;
       src.value = typeof v.script === "string" ? v.script : oldScript(v); checked.checked = !!v.audited; S.words = compareScript(src.value, "").words.script; closePv(); fail(""); if (o.onTitle) o.onTitle(title.value.trim(), lid);
       S.msg = null; drawDock(); drawList(); if (editBar.scrollIntoView) editBar.scrollIntoView({ block: "center" }); } catch (e) { fail(String(e.message || e)); }
@@ -456,9 +463,9 @@ export function mountAuthor(el, o) {
   const oldScript = (v) => { try { const d = JSON.parse(v.json); const off = new Set(v.deselected || []); return d.transcript.sentences.filter((x) => x.enabled !== false && !off.has(x.id)).map((x) => x.cleanText).join(" "); } catch { return ""; } };
   const sample = btn("Fill in a sample", () => { title.value = "Sample: joining a club"; src.value = SAMPLE; attest.checked = true; checked.checked = false; changed(); }, "linkish");
   el.replaceChildren(h("section", { class: "xcard dl-author" },
-    h("div", { class: "cardhd" }, h("span", { class: "stepno", "aria-hidden": "true" }), h("h3", {}, "Script"), trn),
+    h("div", { class: "cardhd" }, h("span", { class: "stepno", "aria-hidden": "true" }), h("h3", {}, "Lesson text")),
     editBar,
-    h("div", { class: "fgrid" }, h("label", { class: "field wide", for: "dlTitle" }, "Title", title), h("label", { class: "field wide", for: "dlScript" }, "Script of the recording", src)),
+    h("div", { class: "fgrid" }, h("label", { class: "field wide", for: "dlTitle" }, "Title", title), h("div", { class: "field wide" }, h("div", { class: "lblrow" }, h("label", { for: "dlScript" }, "Script"), trn), src)),
     h("div", { class: "dl-row dl-under" }, wc, sample),
     h("label", { class: "dl-chk" }, attest, h("span", {}, "I may use this recording and script")), h("label", { class: "dl-chk" }, checked, h("span", {}, "Script checked against the audio (needed for homework)")),
     errBox, saveM));
