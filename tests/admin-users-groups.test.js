@@ -40,7 +40,20 @@ t('Users: search across groups with "n of m" counts; the class filter narrows St
   B.T.AD.q = ''; B.T.AD.cls = '21h'; h = B.T.adListHTML();
   assert.ok(/>Students <span class="adgn">1 of 2<\/span>/.test(h) && h.includes('adG_teacher') && h.includes('adG_tester') && !sec(h, 'student').includes('st2@x.com'));
   const tool = B.T.adUsersHTML(); assert.ok(!/id="adRole"/.test(tool) && /Students’ class/.test(tool) && !/<option value="Test"/.test(tool), 'class list = students only');
-  B.T.AD.q = 'nobody'; assert.ok(B.T.adListHTML().includes('No one matches.'));
+  B.T.AD.q = 'nobody'; h = B.T.adListHTML(); assert.ok(h.includes('No one matches') && h.includes('data-act="ad-clear"'));
+});
+t('Users: the role filter shows one group, with counts on its buttons; Clear filters resets; Active is only for screen readers', () => {
+  const B = admin(); B.T.AD.sub = 'users'; B.T.AD.role = 'teacher';
+  let h = B.T.adListHTML(); assert.ok(h.includes('adG_teacher') && !h.includes('adG_admin') && !h.includes('adG_student'));
+  const tool = B.T.adUsersHTML(); assert.ok(/data-v="all" aria-pressed="false">All 7</.test(tool) && /data-v="teacher" aria-pressed="true">Teachers 2</.test(tool) && /data-v="tester" aria-pressed="false">Testers 1</.test(tool));
+  assert.ok(!/class="pill ok"/.test(h) && h.includes('<span class="sr">Active</span>') && h.includes('>Paused<'));
+  B.T.AD.q = 'x'; B.T.AD.cls = '21h'; B.press({ act: 'ad-clear' }); assert.strictEqual([B.T.AD.q, B.T.AD.cls, B.T.AD.role].join('|'), '|all|all');
+});
+t('Users: Add person leads to the right place and creates nothing by itself', () => {
+  [['teacher', 'teachers'], ['assist', 'assist'], ['tester', 'users'], ['student', 'students']].forEach(([v, sub]) => {
+    const B = admin(); B.T.AD.sub = 'users'; B.press({ act: 'ad-add-go', v }); assert.strictEqual(B.T.AD.sub, sub, v);
+    assert.strictEqual(B.T.AD.tester, v === 'tester'); assert.strictEqual(B.T.AD.hint, v === 'student');
+  });
 });
 t('Users: actions menu per row unchanged (tester sample data, teacher Kick, assistant password only, admin My account)', () => {
   const B = admin(), m = (e) => B.T.adMenuItems(B.T.AD.users.find((u) => u.email === e), 'users').map((x) => x[0]).join();
