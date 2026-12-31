@@ -712,6 +712,10 @@ button.hwa-num{font:inherit;color:var(--ink);text-align:left;cursor:pointer}butt
 .pkhd{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);padding:var(--sp-2) var(--sp-4);border-bottom:1px solid var(--line);font-size:var(--fs-md)}.pkhd .iconbtn{min-width:44px;min-height:44px;font-size:var(--fs-lg)}.pkbody{flex:1;min-height:0;padding:var(--sp-3) var(--sp-4) 0}.pktools{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.pktools input,.pksk{grid-column:1/-1}.pksk button{flex:1;min-height:44px}
 .afsec .pklist{flex:1;min-height:0;max-height:none;border-width:1px 0 0;margin:0 calc(var(--sp-4)*-1)}.pkft{display:flex;padding:var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}.pkft .btn{flex:1;min-height:48px}
 .pkbulk .linkish,.aftop .linkish{min-height:44px}.affoot .saved{flex:1 1 100%}.affoot .afbtns{margin:0;width:100%}.affoot .afbtns .btn{min-height:48px}.affoot .afbtns .btn:not(.pri){flex:none}.affoot .afbtns .pri{flex:1;justify-content:center;text-align:center}}
+@media (max-width:640px){.pkr{display:grid;grid-template-columns:auto auto minmax(0,1fr);row-gap:0;align-content:center}.pkr[hidden]{display:none}.pkr input,.pkr .pkk{grid-row:span 2}.pkr .pkt{grid-column:3}.pkr .pkm{grid-column:3;text-align:left}}
+/* a low screen (phone keyboard open): the whole sheet scrolls, its title and Done stay; while searching, what does not apply makes room */
+@media (max-width:640px) and (max-height:560px){.afpick.open{overflow:auto}.afpick.open>*{flex:none}.afpick .pkhd{position:sticky;top:0;z-index:2;background:var(--surface);padding-block:0}.afpick .pkft{position:sticky;bottom:0;z-index:2;background:var(--surface);padding-block:var(--sp-2)}.afpick .pkft .btn{min-height:44px}.afsec .afpick .pklist{flex:none;overflow:visible}.afpick .pkr{padding-block:var(--sp-1)}
+.afpick:has(.pklist.q) .field,.afpick:has(.pklist.q) .pksk,.afpick:has(.pklist.q) .pkline{display:none}}
 @media (max-width:820px){.afgrid{grid-template-columns:1fr 1fr}.afgrid .afnm{grid-column:1/-1}}
 @media (max-width:480px){.afgrid,.afext{grid-template-columns:1fr}.affoot .afbtns{margin-left:0;width:100%}.affoot .afbtns .btn{flex:1}}
 .hwext .hwnote{margin:6px 0 10px;line-height:1.6}.hwxrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:var(--sp-2) 0}
@@ -5686,6 +5690,7 @@ function renderAsg(){if(U&&U.role==='assistant')return renderHwa();
   $('#v-asg').innerHTML='<div class="pad" style="padding-top:8px">'+h+'</div>';
   if(AG.form&&!AG.done){AG.form.live=true;syncTree()}
 }
+var ASG_ONCE='Work on it counts for one of them only.';
 /* L7 + L9: what saving would take from students, and exercises the class already has in other open homework */
 function asgWarn(old,rec,others){
   var w=[],now=Date.now();
@@ -5697,7 +5702,7 @@ function asgWarn(old,rec,others){
   var dup=[];rec.ex.forEach(function(id){if(old&&old.ex.indexOf(id)>=0)return;
     var o=others.filter(function(x){return x.id!==(old&&old.id)&&x.cls===rec.cls&&x.due>=now&&(x.ex||[]).indexOf(id)>=0})[0];
     if(o)dup.push('“'+((exOf(id)||{}).title||'An exercise')+'” is also in '+asgName(o)+' (due '+fmtShort(o.due)+').')});
-  if(dup.length)w=w.concat(dup.slice(0,3),dup.length>3?['And '+(dup.length-3)+' more.']:[],['Work on it counts for one of them only.']);
+  if(dup.length)w=w.concat(dup.slice(0,3),dup.length>3?['And '+(dup.length-3)+' more.']:[],[ASG_ONCE]);
   return w}
 function asgFind(id){var as=U&&U.role==='assistant',a=as?hwaA(id):allAsgs().filter(function(x){return x.id===id})[0];return a?normAsg(a):null}
 /* L8: the assignment goes; students' answers, scores, screenshots and XP stay */
@@ -5744,7 +5749,7 @@ function saveAsg(t){
     if(res.err)return say(res.err,res.at==='due'?'fDd':res.at==='name'?'fNm':/^ext\d/.test(res.at)?'fXl'+res.at.slice(3):'');
     res.rec.ts=Date.now();recs.push(res.rec)}
   var others=as?(HWA.data&&HWA.data.assignments)||[]:allAsgs(),warn=[];
-  recs.forEach(function(rec){asgWarn(old,rec,others).forEach(function(w){warn.push((recs.length>1?classTitle(rec.cls)+': ':'')+w)})});
+  var once='';recs.forEach(function(rec){asgWarn(old,rec,others).forEach(function(w){if(w===ASG_ONCE)once=w;else warn.push((recs.length>1?classTitle(rec.cls)+': ':'')+w)})});if(once)warn.push(once); /* said once, not per class */
   if(warn.length&&uiGate(t,{title:old?'Save these changes?':'Assign it again?',text:warn.join(' '),ok:old?'Save changes':'Assign anyway'}))return;
   var newId=function(c){var id=slug(c)+'_'+Date.now(),used=Object.keys(f.ids).map(function(k){return f.ids[k]});while(used.indexOf(id)>=0)id+='x';return f.ids[c]=id};
   var busy=function(on,text){f.busy=on;if(AG.form!==f)return;var b=$('[data-act="save-asg"]'),m=$('#asgMsg');if(b){b.disabled=on;b.textContent=on?(f.id?'Saving…':'Assigning…'):agBtnText();if(b.classList)b.classList.toggle('ux-load',on)}if(m)m.textContent=text};

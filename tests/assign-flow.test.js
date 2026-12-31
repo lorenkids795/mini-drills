@@ -205,3 +205,16 @@ const ADM = { email: 't@x.com', name: 'T', role: 'teacher', adm: true };
   });
   if (failed) process.exitCode = 1;
 })();
+
+(async () => {
+  await t('two classes, the same repeat: each class is named, the closing sentence is said once', () => {
+    const B = boot({ hooks: HOOKS + ',AS:AS,setAsg:function(a){localAsg=a},cls:function(){classList=function(){return ["15h","17h"]};clsStatus=function(){return "active"}}' }); B.T.setU(ADM); B.T.cls(); B.T.seed([LS], []);
+    B.T.setAsg(['15h', '17h'].map((c) => ({ id: 'o' + c, cls: c, name: 'Old', start: NOW - DAY, due: NOW + 9 * DAY, ex: ['c_zz'] })));
+    B.press({ act: 'asg-new', cls: '15h' }); const f = B.T; B.press({ act: 'af-cls', v: '17h' }); f.AS.sel = { c_zz: 1 };
+    const d = new Date(NOW + 5 * DAY), iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    B.el('fSd').value = iso; B.el('fDd').value = iso; B.el('fDt').value = '22:00'; B.el('fNm').value = ''; B.press({ act: 'save-asg' });
+    const box = B.el('uiDlg').innerHTML; assert.strictEqual(B.asking(), 'Assign it again?', box);
+    assert.ok(box.includes('15h: ') && box.includes('17h: ')); assert.strictEqual(box.split('Work on it counts for one of them only.').length, 2); assert.ok(!/h: Work on it/.test(box));
+  });
+  if (failed) process.exitCode = 1;
+})();
