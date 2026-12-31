@@ -251,6 +251,6 @@ const kicks = (B) => B.W.calls.filter((c) => /\/api\/admin\/kick$/.test(c.url));
   await t('Resume sends admin/active', async () => { const B = boot(); B.AD.users[4].status = 'paused'; B.W.calls.length = 0; B.press({ act: 'ad-on', email: 'nghiatucayfai@gmail.com' }); await B.flush(); assert.ok(B.W.calls.some((c) => /admin\/active$/.test(c.url))); });
   await t('Teachers and My account tabs render', () => { const B = boot(); B.press({ act: 'ad-sub', v: 'teachers' }); assert.ok(B.view().length > 100); B.press({ act: 'ad-sub', v: 'me' }); assert.ok(B.view().length > 100); });
   await t('versions are not on the Users page any more; Admin › My account › Diagnostics shows app + server', () => { const B = boot(); assert.ok(!/ · app \d{4}/.test(B.view()) && !/server 2026-10-23d/.test(B.view()) && /\d+ accounts/.test(B.view()));
-    B.AD.sub = 'me'; B.T.renderAdmin(); assert.ok(/id="adVer">app \d{4}-\d\d-\d\d\w? · server 2026-10-23d/.test(B.view())); });
+    B.AD.sub = 'me'; B.T.renderAdmin(); assert.ok(/id="adVer">app \d{4}-\d\d-\d\d\w* · server 2026-10-23d/.test(B.view())); });
   out.forEach((l) => console.log(l)); console.log('---- ' + pass + '/' + (pass + fail) + ' passed'); process.exit(fail ? 1 : 0);
 })();

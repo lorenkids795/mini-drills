@@ -2248,6 +2248,7 @@ body.bye .app{pointer-events:none}
   .rmdock .rmpal{flex-wrap:nowrap;overflow-x:auto;flex:1 1 100%}.rmdock .rmdact{flex:1 1 100%}.rmdock .rmdact .btn{flex:1 1 auto}
   .dockbar.dlact p:has(~.btn~.btn){flex:1 1 100%}.dockbar.dlact p:has(~.btn~.btn)~.btn{flex:1 1 40%;padding-inline:var(--sp-2)}
 }
+@media (max-height:420px){.dlw:has(#dlText) .dlaud{position:static}} /* very low screen: a pinned player would cover the writing box */
 </style>
 
 <div class="app">
@@ -9206,7 +9207,7 @@ function xSave(t){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-31z'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-31za'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;

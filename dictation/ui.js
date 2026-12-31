@@ -95,7 +95,7 @@ export function audioPlayer(url) {
   function drawLoop() {
     const dur = a.duration || 0;
     if (A !== null && B !== null && dur) { band.style.left = (A / dur) * 100 + "%"; band.style.width = ((B - A) / dur) * 100 + "%"; band.hidden = false; } else band.hidden = true;
-    if (A === null) { const lb = h("button", { type: "button", class: "dl-lb", title: "Repeat a part (Ctrl+;)", onclick: markStart }); lb.innerHTML = ICO.loop + "<span>Repeat a part</span>"; loop.replaceChildren(lb, h("span", { class: "dl-hint" }, "Play to where the part starts, then press it.")); }
+    if (A === null) { const lb = h("button", { type: "button", class: "dl-lb", "aria-label": "Repeat a part", title: "Repeat a part (Ctrl+;)", onclick: markStart }); lb.innerHTML = ICO.loop + "<span>Repeat a part</span>"; loop.replaceChildren(lb, h("span", { class: "dl-hint" }, "Play to where the part starts, then press it.")); }
     else if (B === null) loop.replaceChildren(h("span", { class: "dl-chip" }, "Start " + fmt(A)), h("button", { type: "button", class: "dl-lb on", onclick: markEnd }, "Mark the end here"), h("button", { type: "button", class: "dl-lk", onclick: stop }, "Cancel"), h("span", { class: "dl-hint" }, "Let it play to the end of the part."));
     else { const chip = h("span", { class: "dl-chip on" }); chip.innerHTML = ICO.loop; chip.append("Repeating " + fmt(A) + " – " + fmt(B)); loop.replaceChildren(chip, h("button", { type: "button", class: "dl-lk", onclick: stop }, "Stop repeating")); }
   }
