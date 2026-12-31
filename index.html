@@ -154,8 +154,8 @@ body.lg .shell{margin-top:0}
 .rmlv{margin:0}.rmlv button{padding:.25rem .6rem;font-size:var(--fs-sm)}
 .rdrv{border:1px solid var(--line-strong);border-radius:var(--r-md);padding:14px var(--sp-4);margin:0 0 var(--sp-4);background:var(--surface);display:flex;flex-direction:column;gap:10px}
 .rdrvhd{display:flex;align-items:center;gap:10px;justify-content:space-between}.rdrvhd h3{margin:0;font-size:1.05rem}.rdrv h4{margin:0 0 6px;font-size:var(--fs-md)}
-.rdflow{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0;font-size:var(--fs-sm)}.rdflow li{padding:3px 10px;border-radius:var(--r-pill);border:1px solid var(--line);color:var(--muted)}
-.rdflow li.ok{color:var(--good);border-color:var(--good)}.rdflow li.cur{color:var(--ink);border-color:var(--accent);font-weight:700}
+.rdflow{display:flex;flex-wrap:wrap;gap:var(--sp-2);color:var(--muted)}.stepbar.rdflow .stepbtn{border:0;border-bottom:2px solid transparent;border-radius:0;background:none}.stepbar.rdflow .stepbtn[aria-current]{color:var(--ink);font-weight:700;border-bottom-color:var(--accent)}@media (max-width:640px){.stepbar.rdflow .stepbtn:not([aria-current])::before{content:attr(data-n);font-size:var(--fs-sm)}}.rdrv select{min-height:44px;max-width:100%;padding:0 var(--sp-3);border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);font:inherit}
+.rdflow .stepbtn.ok{color:var(--good)}
 .rdiss ul,.rdauto ul,.rddiff,.rddiag ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:var(--fs-body);line-height:1.5}.rdiss li .btn{margin-left:6px}
 .rdpartlab{font-weight:700;color:var(--accent)}.rdack{margin-top:6px;font-size:var(--fs-body)}.rdauto summary,.rddiag summary{cursor:pointer;font-size:var(--fs-body);color:var(--muted)}
 .rdprop{border-left:4px solid var(--accent);padding:6px 0 6px var(--sp-3)}.rdfb textarea{width:100%;min-height:72px}.rdfbrow{flex-wrap:wrap;gap:var(--sp-2)}.rdfbrow select{min-width:190px}
@@ -545,32 +545,30 @@ td.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:now
 .pad h3{font-size:1.05rem;margin-bottom:6px}
 .pad p.h{margin:0 0 var(--sp-3);color:var(--muted);font-size:var(--fs-body)}
 .csv{width:100%;min-height:130px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:.7rem;font-family:var(--mono);font-size:var(--fs-sm);line-height:1.5;resize:vertical}
-#v-create{display:flex;flex-direction:column;gap:var(--sp-5);max-width:1120px;margin-inline:auto;width:100%}#v-create .cpslot{margin-top:0}
+#v-create{display:flex;flex-direction:column;gap:var(--sp-5);max-width:760px;margin-inline:auto;width:100%}#v-create[hidden]{display:none}#v-create>.pagehd{margin:0}
 .create{display:block;padding-top:0}#cpEditor{display:flex;flex-direction:column;gap:var(--sp-5)}#cpEditor>.step{margin:0}
-.cpPv{z-index:50;padding:var(--sp-4)}.cpPv[hidden]{display:none}.cpPvBox{width:min(1100px,94vw);max-height:min(88vh,900px);padding:0;display:flex;flex-direction:column;overflow:hidden}
-.cpPvHd{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-4);flex-wrap:wrap;padding:var(--sp-4) var(--sp-5);border-bottom:1px solid var(--line);background:var(--surface)}.cpPvHd h3{margin:0}.cpPvHd .cpt{margin:0}.cpPvX{min-width:44px;min-height:44px}
+.cpPv{z-index:50;padding:var(--sp-4)}.cpPv[hidden]{display:none}.mbox.cpPvBox{width:min(1100px,94vw);max-height:min(88vh,900px);padding:0;display:flex;flex-direction:column;overflow:hidden}
+.cpPvHd{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-4);flex-wrap:wrap;padding:var(--sp-4) var(--sp-5);border-bottom:1px solid var(--line);background:var(--surface)}.cpPvHd h3{margin:0}.cpPvX{min-width:44px;min-height:44px}
 .cpPvBody{flex:1 1 auto;overflow:auto;padding:var(--sp-5);min-height:120px}
-.cpPvFt{display:flex;justify-content:flex-end;padding:var(--sp-4) var(--sp-5);border-top:1px solid var(--line);background:var(--surface)}.cpPvFt:empty{display:none}.cpPvFt .cpaddbar{margin-top:0}
+.cpPvFt{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3);padding:var(--sp-4) var(--sp-5);border-top:1px solid var(--line);background:var(--surface)}.cpPvFt:empty{display:none}.cpPvFt p{margin:0 auto 0 0;font-size:var(--fs-sm)}.cpPvFt .btn{min-height:44px}
 .cprdy{color:var(--good);font-weight:600}
 body.cppvlock{overflow:hidden}
-@media (max-width:640px){.cpPv{padding:0}.cpPvBox{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:none;border-radius:0;border:0}.cpPvHd{padding:var(--sp-4)}.cpPvBody{padding:var(--sp-4)}.cpPvFt{padding:var(--sp-4)}}
+@media (max-width:640px){.cpPv{padding:0}.mbox.cpPvBox{width:100vw;max-width:100vw;height:100vh;height:100dvh;max-height:none;border-radius:0;border:0}.cpPvHd{padding:var(--sp-4)}.cpPvBody{padding:var(--sp-4)}.cpPvFt{padding:var(--sp-4)}}
 /* Create › Pick a slot (Book select + Test 1-4 + one row of Part / Passage / Task slots) */
-.cpslot{background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-lg);padding:var(--sp-4);margin-top:6px}
-.cpslot h3{margin:0 0 var(--sp-3)}
-.cptests{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+.cptests{display:flex;gap:var(--sp-2);flex-wrap:wrap;flex:1 1 280px}.cptests:not(:has(.cpxnew)){display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.cptests .cptp{min-width:0;padding-inline:var(--sp-2)}
 .cptp{min-height:44px;padding:10px var(--sp-4);font:inherit;font-size:var(--fs-sm);font-weight:500;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);color:var(--ink);cursor:pointer}
-.cpsb.f{background:var(--bg)}
-.cptp.on,.cpsb.on{border-color:var(--accent);background:var(--hl-soft);color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent);font-weight:600}
-.cpsl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.cpsb{min-height:44px}.cpsb.f{background:var(--bg)}.cpsb.f b{color:var(--ink)}.cpsb:not(.f){border-style:dashed}
+.cptp.on,.cpsb.on{border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) var(--tn-1),var(--surface));color:var(--accent);font-weight:600}
+.cpsl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-2);margin-top:var(--sp-3)}@media (max-width:640px){.cpsl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cpsb{border:1.5px solid var(--line);border-radius:var(--r-md);padding:var(--sp-3);background:var(--surface);color:var(--ink);text-align:left;font:inherit;cursor:pointer;min-width:0}
-.cpsb.on{border-width:2px}
 .cpsb b{display:block;font-size:var(--fs-xs);color:var(--accent)}
-.cpsb span{display:block;font-size:var(--fs-body);margin-top:var(--sp-1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cpsb:not(.f) span{color:var(--muted)}
+.cpsb span{font-size:var(--fs-body);margin-top:var(--sp-1);line-height:1.4;min-height:2.8em;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.cpsb:not(.f) span{display:none}
 .cpwarn{background:var(--hl-soft);color:var(--ink);border:1px solid var(--warn);border-radius:var(--r-md);padding:10px var(--sp-3);font-size:var(--fs-sm);margin-top:10px}
-.cpaddbar{display:flex;flex-direction:column;align-items:flex-end;gap:var(--sp-1);margin-top:var(--sp-3)}.cpbtns{display:flex;align-items:center;justify-content:flex-end;gap:var(--sp-2);flex-wrap:wrap}.cpbtns .btn{min-height:44px}.cpalbl{text-align:right}
-@media (max-width:640px){.cpaddbar{align-items:stretch}.cpbtns .btn{flex:1 1 auto}.cpalbl{text-align:left}}
-.cpslhd{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2) var(--sp-4);flex-wrap:wrap}.cpslhd h3{margin:0}#cpAddTop .cpaddbar{margin-top:0}#cpAddTop .cpok{margin:6px 0 0}
+#cpEditor .fgrid{margin-bottom:var(--sp-3)}#cpEditor .xcard .sr{position:absolute}#cpEditor .xfold textarea{margin-top:var(--sp-2)}
+.msave{display:none}@media (max-width:640px){.msave{display:block;width:100%;margin-top:var(--sp-3);min-height:44px}.msave[hidden]{display:none}#cpAddTop .dsave{display:none}}#dlList[hidden]{display:none}
+.cpaddbar{display:contents}#cpAddTop:empty{display:none}@media (min-width:641px){#cpAddTop p{flex:1 1 0;min-width:0}}#cpAddTop .okmsg{margin:0 auto 0 0}
 .rdrv .rdnote{margin:var(--sp-2) 0 0;color:var(--muted);font-size:var(--fs-body);line-height:1.6}.rdrv .rdnote.warn{color:var(--warn)}
 .rdrv .rdmain{margin-top:10px}
 .rdvers{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:var(--sp-1)}
@@ -599,15 +597,11 @@ pre.prompt{margin:0 0 10px;background:var(--surface);border:1px solid var(--line
 .create textarea{width:100%;min-height:220px;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-sm);padding:.8rem;font-family:var(--mono);font-size:var(--fs-sm);line-height:1.55;resize:vertical}
 .create .row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:10px}
 .errs{margin:10px 0 0;padding-left:1.1rem;color:var(--bad);font-size:var(--fs-sm)}
-.cpt{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
-.cpt button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:var(--r-pill);padding:.32rem .9rem;font:inherit;font-size:var(--fs-sm);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
-.cpt button:hover{color:var(--ink)}
-.cpt button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.cpskills{margin:0 0 14px}.cpskills button{padding:.45rem 1.1rem;font-size:var(--fs-body);min-height:40px}
+
 #rdTx{font-family:var(--font);font-size:var(--fs-md);line-height:1.6;min-height:220px}
 #rdJson{min-height:140px;margin-top:var(--sp-2)}
 .rdpr{display:block;width:100%;min-height:120px;margin-top:6px;font-family:var(--mono);font-size:var(--fs-xs);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-sm);padding:var(--sp-2)}
-.cpt.sub button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
 .create textarea.bad{border-color:var(--bad)}
 .cperr{margin:10px 0 0;border:1px solid var(--bad);background:var(--bad-bg);border-radius:var(--r-md);padding:10px 14px;color:var(--bad);font-size:var(--fs-body)}.cperr .errs{margin:6px 0 0}
 .pvframe{border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:var(--bg)}
@@ -867,14 +861,20 @@ h4.tk.sect{font-size:1.3rem;font-weight:700;text-transform:none;letter-spacing:-
 .chips2{display:flex;gap:6px;flex-wrap:wrap}
 
 /* ---- vocab popup, flashcards ---- */
-.vpop{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);width:min(480px,calc(100% - 24px));max-height:70vh;overflow:auto;background:var(--elev);border:1px solid var(--line-strong);border-radius:var(--r-md);padding:var(--sp-4);z-index:60;box-shadow:var(--elev-shadow)}
-.vpop h3{font-size:1.3rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.vpop .ipa{font-family:var(--mono);font-size:var(--fs-body);color:var(--muted);font-weight:400}
-.vpop .pos{font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-.vpop p{margin:var(--sp-2) 0 0}
-.vpop .ex{border-left:3px solid var(--hl);padding-left:10px;color:var(--ink)}
+.vpop{position:fixed;z-index:60;display:flex;flex-direction:column;width:min(360px,calc(100vw - 16px));max-height:70vh;background:var(--elev);border:1px solid var(--line-strong);border-radius:var(--r-lg);box-shadow:var(--elev-shadow);text-align:left}
+.vpop:not(.at){left:calc(50% - min(180px,50vw - 8px));bottom:14px}.vpop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.vpop.at::after{top:-6px;background:var(--elev);border-left:1px solid var(--line-strong);border-top:1px solid var(--line-strong)}.vpop.at.up::after{top:auto;bottom:-6px;transform:rotate(225deg)}.vpop.free::after{display:none}
+.vphd{padding:var(--sp-4) 56px var(--sp-2) var(--sp-4)}.vpw{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-2)}.vpw .spk{width:44px;height:44px}.vpop h3{margin:0;font-size:var(--fs-xl);line-height:var(--lh-tight);overflow-wrap:anywhere}
+.vpmeta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);margin:var(--sp-1) 0 0}.vpop .ipa{font-family:var(--mono);font-size:var(--fs-sm);color:var(--muted)}.vpop .pos{font-size:var(--fs-xs);color:var(--muted);border:1px solid var(--line);border-radius:var(--r-pill);padding:0 var(--sp-2)}
+.vpbd{overflow:auto;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:0 var(--sp-4) var(--sp-3);line-height:var(--lh-read)}.vpbd>*{margin:0;flex:none}.vpbd{background:linear-gradient(transparent,var(--elev) 70%) bottom/100% 32px no-repeat local,linear-gradient(transparent,color-mix(in srgb,var(--ink) 16%,transparent)) bottom/100% 12px no-repeat scroll}
+.vpdef{display:grid;grid-template-columns:auto 1fr;gap:var(--sp-1) var(--sp-3);align-items:baseline}.vpdef dt{font-size:var(--fs-xs);font-weight:700;color:var(--muted)}.vpdef dd{margin:0}.vpdef dd.vi{font-size:var(--fs-md);font-weight:700}
+.vpop .ex{border-left:3px solid var(--hl);padding-left:var(--sp-3)}.vprel{display:flex;flex-direction:column;gap:var(--sp-1)}.vprel>span{font-size:var(--fs-xs);color:var(--muted)}.vprel .wchips{margin:0}
+.vpft{padding:var(--sp-3) var(--sp-4) var(--sp-4);border-top:1px solid var(--line)}.vpft .btn{width:100%;min-height:44px;display:flex;align-items:center;justify-content:center;gap:var(--sp-2)}.vpft .vpsave:disabled{opacity:1;background:none;border-color:var(--good);color:var(--good)}
+.vpsk i{display:block;height:12px;border-radius:var(--r-xs);background:var(--line);margin-top:var(--sp-2)}.vpsk i+i{width:70%}
+.vx{position:absolute;right:var(--sp-2);top:var(--sp-2);width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:var(--r-sm);background:none;color:var(--muted);font-size:1.5rem;line-height:1;cursor:pointer}.vx:hover{background:var(--line);color:var(--ink)}
+@media (max-width:640px){.vpop{left:0!important;right:0;top:auto!important;bottom:0!important;width:auto;max-height:70dvh!important;border-width:1px 0 0;border-radius:var(--r-lg) var(--r-lg) 0 0}.vpop.at::after{display:none}.vpft{padding-bottom:calc(var(--sp-4) + env(safe-area-inset-bottom,0px))}}
+@media (prefers-reduced-motion:no-preference){.rmhlbar{animation:lkin .14s ease-out}.vpop.in{animation:lkin .16s ease-out}@keyframes lkin{from{opacity:0;transform:translateY(4px)}}@keyframes lksheet{from{transform:translateY(100%)}}@media (max-width:640px){.vpop.in{animation:lksheet .2s ease-out}}}
 .vpop .ex b,.fcard .ex b{background:var(--hl-soft);padding:0 .15em;border-radius:var(--r-xs)}
-.vx{position:absolute;right:10px;top:8px;border:0;background:none;font-size:1.4rem;color:var(--muted);line-height:1}
 .spk{border:1px solid var(--line-2);background:var(--surface);color:var(--ink);border-radius:50%;width:40px;height:40px;display:inline-grid;place-items:center;vertical-align:middle;cursor:pointer}.spk:hover{border-color:var(--accent);color:var(--accent)}
 .wchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--sp-1)}
 .wc{font-size:var(--fs-sm);border-radius:var(--r-pill);padding:.1rem .6rem;border:1px solid var(--line)}
@@ -921,7 +921,6 @@ h4.tk.sect{font-size:1.3rem;font-weight:700;text-transform:none;letter-spacing:-
 .fxl li[data-fn]{cursor:pointer}
 .fx-hot{outline:2px solid var(--accent);outline-offset:1px;border-radius:var(--r-xs)}
 .wmarked{max-width:100%;min-height:120px;margin-top:var(--sp-1)}
-.alstep{border:1.5px solid var(--accent);border-radius:var(--r-md);padding:var(--sp-4);background:var(--surface)}.alstep h3{margin-top:0}
 .alstep textarea{min-height:180px}
 .alstep .field{margin-bottom:var(--sp-2)}.alstep .field input{width:100%}
 .alq{margin-top:var(--sp-2)}.alq summary{cursor:pointer;color:var(--muted);font-size:var(--fs-body);padding:var(--sp-1) 0}.alq textarea{min-height:110px;margin-top:6px}
@@ -1118,36 +1117,29 @@ button.stepbtn{min-height:44px}.stepbtn[aria-current="step"]{background:var(--in
 .lsc .ex{margin:6px 0;font-style:italic}.lsc .ex b{background:var(--hl-soft);padding:0 .15em;border-radius:var(--r-xs)}
 .lsq{margin:10px 0 6px;font-weight:600;font-size:var(--fs-body)}.lsh{font-size:1.05rem;margin:18px 0 var(--sp-1)}
 .lsseg{line-height:2;background:var(--bg);border-radius:var(--r-sm);padding:var(--sp-2) 10px}.lscl{line-height:2.4}
-.lshw{cursor:pointer;border-radius:var(--r-xs);padding:1px 2px}.lshw.on{background:var(--hl);color:#14213d}.lshw.tg{outline:2px solid var(--good);background:var(--good-bg)}.lshw.wr{background:var(--bad-bg);text-decoration:line-through}
+.lshw{cursor:pointer;border-radius:var(--r-xs);padding:1px 2px}.lshw.on{background:var(--hl);color:#14213d}.lshw.tg{outline:2px dashed var(--good);background:var(--good-bg)}.lshw.wr{background:var(--bad-bg);text-decoration:line-through}
 .lsc .opts{gap:2px}.lsc .opt{border-color:transparent;padding:.4rem .8rem}.lsc .opt:hover{border-color:transparent;background:var(--hl-soft)}
 .lsc .opt:has(input:checked){border-color:transparent}.lsc .opt.good,.lsc .opt.bad{border-color:transparent}
 .lsseg .gap{margin:.2em .15em;padding:.15em .35em;vertical-align:middle}.lsseg.lscl{line-height:2.6}
 .lsflash{margin-top:10px;font-size:var(--fs-body);color:var(--accent)}.lsflash .lsfh{font-size:var(--fs-xl);font-weight:700;line-height:1.25;margin:0 0 2px}.lsflash .lsfd{margin:0 0 var(--sp-2)}.lsflash .lsfl{font-weight:700;margin:6px 0 2px}.lsflash .lsfu{list-style:none;margin:0;padding:0 0 0 22px}.lsflash .lsfu li{margin:2px 0}.lsflash .lsfe{margin-top:10px;font-style:italic}.lsflash b,.lsflash small,.lsflash i{color:var(--accent)}.lsexp{font-style:italic;color:var(--accent);margin:6px 0 0}
 .lsc .opt.good,.lsc .opt.good:has(input:checked){background:var(--good-bg);border-color:var(--good);color:var(--good);font-weight:600}.lsc .opt.bad,.lsc .opt.bad:has(input:checked){background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
-.lsw b{font-size:1.2rem}.lsscore{cursor:default;display:inline-block}.lshw.tg.on{background:var(--good);color:var(--bg)}
+.lsw b{font-size:1.2rem}.lsscore{cursor:default;display:inline-block}.lshw.tg.on{outline-style:solid;background:var(--good-bg);color:var(--good)}
 .cpxc{display:inline-flex;align-items:stretch}.cpxc .cptp{border-top-right-radius:0;border-bottom-right-radius:0;border-right:0}.cpxdel{min-width:40px;min-height:44px;padding:0 10px;font:inherit;font-size:var(--fs-lg);line-height:1;border:1px solid var(--line-2);border-radius:0 var(--r-md) var(--r-md) 0;background:var(--surface);color:var(--muted);cursor:pointer}.cpxdel:hover,.cpxdel:focus-visible{color:var(--bad);border-color:var(--bad)}.cpxc.on .cpxdel{border-color:var(--accent)}
-.cpxnew{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}.cpxnew input{min-height:40px;padding:6px 10px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);font:inherit;min-width:0;width:15em;max-width:100%}.cpxl{margin-top:var(--sp-3)}.cpxlist{margin:var(--sp-2) 0;padding-left:1.2em}.cpxd summary{cursor:pointer;color:var(--muted);min-height:44px;display:flex;align-items:center}.cptype{margin:0 0 var(--sp-3)}.cptype .seg{margin:0}.cptype .seg button{min-height:44px}.cptype .seg button[aria-pressed="true"]{background:var(--nav);color:var(--nav-ink)}.cptype .seg button:disabled{opacity:.5;cursor:not-allowed}.wsx summary{cursor:pointer;color:var(--muted);min-height:44px;display:flex;align-items:center}
+.cpxnew{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}.cpxnew input{min-height:40px;padding:6px 10px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);font:inherit;min-width:0;width:15em;max-width:100%}.cpxl{margin-top:var(--sp-3)}.cpxlist{margin:var(--sp-2) 0;padding-left:1.2em}.cpxd summary{cursor:pointer;color:var(--muted);min-height:44px;display:flex;align-items:center}
 .attcap{margin:18px 0 var(--sp-2);font-size:var(--fs-sm);display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
-.dlsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:var(--sp-1) 0 14px}.dlsum div{border:1px solid var(--line);border-radius:var(--r-md);padding:10px var(--sp-3);background:var(--surface)}.dlsum b{display:block;font-size:var(--fs-lg)}.dlsum span{color:var(--muted);font-size:var(--fs-sm)}
 .dlta{width:100%;box-sizing:border-box;padding:var(--sp-3) 14px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);color:var(--ink);resize:vertical}.dlaud{margin:0 0 var(--sp-3)}
-.dockbar{position:sticky;bottom:0;z-index:4;display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3);align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md) var(--r-md) 0 0;padding:var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom));margin-top:var(--sp-3)}
-.dockbar p{margin:0 auto 0 0}.dockbar .btn{min-height:44px}.dockbar .btn.pri:disabled{background:var(--surface);color:var(--muted);border-color:var(--line-2)}:has(textarea:focus,input[type=text]:focus)>.dockbar{position:static}
-@media (max-width:640px){.dockbar .btn{flex:1 1 100%}.dockbar.dlact .btn{flex:1 1 auto}}
 .dlraw{border:1px solid var(--line);border-radius:var(--r-md);padding:10px var(--sp-3)}.dlraw summary{cursor:pointer;min-height:32px}.dlri{padding:6px 0;border-top:1px solid var(--line);line-height:1.6}.dlans{white-space:pre-wrap;word-break:break-word}
 /* Dictation result (.dlres): scoped, so the Writing feedback (aiHTML) is unchanged. Gap --sp-5 between blocks. */
 #dlAud:not(:empty){margin-bottom:var(--sp-5)}
 .dlres{display:flex;flex-direction:column;gap:var(--sp-5)}
-.dlres .dlsum{margin:0;gap:var(--sp-3)}.dlres .dlsum div{padding:var(--sp-4);border-radius:var(--r-md)}
-.dlres .dlsum b{font-size:var(--fs-lg);line-height:1.3}
-.dlres .dlsum div>span{display:block;margin-top:var(--sp-1);color:var(--muted);font-size:var(--fs-sm)}
 .dlres h4.tk.sect{margin:0 0 var(--sp-2)}.dlres .cxnote{margin:0 0 var(--sp-3)}.dlres .essay{margin:0;padding:var(--sp-4)}
 .dlres .fxl{margin:var(--sp-4) 0 0}.dlres .cxc{display:none}
 .dlres details.aisect{margin:0}.dlres details.aisect summary{min-height:44px;display:flex;align-items:center}.dlres details.aisect summary:hover{background:var(--surface-2)}
 .dlres .dlnote,.dlres .banner,.dlres .saved{margin:0}.dlres .dlnote{color:var(--muted);font-size:var(--fs-sm);line-height:1.6}
-.dlres .okmsg,.dlres .cpwarn{margin:0}.dlres h3{margin:0 0 var(--sp-2);font-size:var(--fs-md)}.dlres .dlcta{display:flex;flex-wrap:wrap;gap:var(--sp-2);justify-content:flex-start;margin:0}.dlres .dlcta .btn{min-height:44px}
+.dlres .okmsg,.dlres .cpwarn{margin:0}.dlres h3{margin:0 0 var(--sp-2);font-size:var(--fs-md)}.dlres .dlcta{display:flex;flex-wrap:wrap;gap:var(--sp-2);justify-content:flex-end;margin:0}.dlres .actions{justify-content:flex-end}.dlres .result{margin:0}.dlres .rstate{margin:0}.dlres .rstate .pill{white-space:nowrap}.dlres .dlcta .btn{min-height:44px}
 #dlRaw:not(:empty){margin-top:var(--sp-6);padding-top:var(--sp-5);border-top:1px solid var(--line)}
 #dlRaw h3{margin:0 0 var(--sp-2)}#dlRaw .dlnote{margin:0 0 var(--sp-3);color:var(--muted);font-size:var(--fs-sm)}.dlraw{margin:0 0 var(--sp-2)}.dlraw summary{min-height:44px;display:flex;align-items:center;flex-wrap:wrap;gap:0 var(--sp-1)}
-@media (max-width:640px){.dlres .dlsum{grid-template-columns:1fr 1fr}.dlres .dlsum div:nth-child(3){grid-column:1/-1}.dlres .dlcta .btn{width:100%;min-height:48px}.dlres .actions .btn{flex:1 1 100%}}
+@media (max-width:640px){.dlres .dlcta .btn{width:100%;min-height:48px}.dlres .actions .btn{flex:1 1 100%}}
 .lsdemo{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;font-size:var(--fs-sm);color:var(--muted)}
 /* ---- Lesson layout shared by Listening (.ls) and Reading (.rm): one type scale (passage 1.06rem / 1.8–1.9, questions 1rem,
    small text >= .82rem), touch targets >= 44px with 8px gaps, sticky stage bar, full-width sticky actions on phones ---- */
@@ -1164,7 +1156,7 @@ button.stepbtn{min-height:44px}.stepbtn[aria-current="step"]{background:var(--in
 .ls .lsc .opt:has(input:checked),.rm .lsc .opt:has(input:checked){border-color:var(--accent);background:var(--hl-soft)}
 .ls .lsc .opt.good,.ls .lsc .opt.good:has(input:checked),.rm .lsc .opt.good,.rm .lsc .opt.good:has(input:checked){border-color:var(--good);background:var(--good-bg);color:var(--good)}
 .ls .lsc .opt.bad,.ls .lsc .opt.bad:has(input:checked),.rm .lsc .opt.bad,.rm .lsc .opt.bad:has(input:checked){border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
-.ls .lsc .opt.good span::before{content:'✓ ';font-weight:700}.ls .lsc .opt.bad span::before{content:'✗ ';font-weight:700} /* Reading writes ✓ / ✗ in the text */
+.ls .lsc .opt.good span::before{content:'✓\00a0';font-weight:700}.ls .lsc .opt.bad span::before{content:'✗\00a0';font-weight:700} /* Reading writes ✓ / ✗ in the text */
 .ls .lshw{padding:.3em .2em;border-radius:var(--r-xs)}
 .ls .gap,.rm .gap{min-height:44px;font-size:var(--fs-md)}
 .rm .rmp{line-height:1.9}.rm .rmpn{padding:.3em .45em}
@@ -1209,10 +1201,18 @@ button.stepbtn{min-height:44px}.stepbtn[aria-current="step"]{background:var(--in
 .rmfsm button:hover{background:var(--line)}
 mark.rmhl{color:var(--ink);border-radius:var(--r-xs);padding:0 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 mark.rmhl.y{background:var(--mk-y)}mark.rmhl.g{background:var(--mk-g)}mark.rmhl.p{background:var(--mk-p)}mark.rmhl.b{background:var(--mk-b)}
-.rmhlbar{position:fixed;z-index:60;display:flex;gap:6px;align-items:center;background:var(--elev);border:1px solid var(--line-strong);border-radius:var(--r-pill);padding:6px var(--sp-2);box-shadow:var(--elev-shadow)}
-.rmhlc{width:30px;height:30px;border-radius:50%;border:2px solid var(--line-strong);cursor:pointer}.rmhlc.y{background:var(--mk-y)}.rmhlc.g{background:var(--mk-g)}.rmhlc.p{background:var(--mk-p)}.rmhlc.b{background:var(--mk-b)}
-.rmhlx{width:30px;height:30px;border-radius:50%;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer}
-.rmhlc:focus-visible,.rmhlx:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rmhlbar{position:fixed;z-index:60;display:flex;align-items:stretch;background:var(--ink);color:var(--surface);border-radius:var(--r-md);box-shadow:var(--elev-shadow);white-space:nowrap}
+.rmhlbar::after,.vpop.at::after{content:"";position:absolute;left:var(--ax,50%);width:10px;height:10px;margin-left:-5px;transform:rotate(45deg)}
+.rmhlbar::after{bottom:-4px;background:var(--ink)}.rmhlbar.below::after{bottom:auto;top:-4px}
+.rmhlbar button{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);min-width:44px;height:44px;padding:0 var(--sp-4);border:0;background:none;color:inherit;font:inherit;font-size:var(--fs-sm);font-weight:700;cursor:pointer}
+.rmhlbar button:first-child{border-radius:var(--r-md) 0 0 var(--r-md)}.rmhlbar button:last-child{border-radius:0 var(--r-md) var(--r-md) 0}.rmhlbar button:only-child{border-radius:var(--r-md)}
+.rmhlbar button:hover{background:color-mix(in srgb,var(--surface) 16%,transparent)}.rmhlbar button:focus-visible{outline:2px solid var(--surface);outline-offset:-4px}
+.rmhlbar .rmhlc{min-width:40px;width:40px;padding:0}.rmhlbar .rmhlc:first-child{width:46px;padding-left:6px}.rmhlbar .rmhlx{padding:0}
+.rmhlbar .rmhlc::before,.rmhlbar .rmhlq::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px color-mix(in srgb,var(--surface) 55%,transparent)}.rmhlbar .rmhlq::before{width:14px;height:14px}
+.rmhlc.y,.rmhlq{--c:var(--mk-y)}.rmhlc.g{--c:var(--mk-g)}.rmhlc.p{--c:var(--mk-p)}.rmhlc.b{--c:var(--mk-b)}
+.rmhlbar .rmhlx,.rmhlbar .rmlook:not(:first-child){border-left:1px solid color-mix(in srgb,var(--surface) 28%,transparent)}
+@media (pointer:coarse){.rmhlbar .rmhlc{min-width:44px;width:44px}}
+@media (max-width:360px){.rmhlbar .rmhlc{min-width:36px;width:36px}.rmhlbar button{padding:0 var(--sp-3)}}
 .rmhrow{display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap}.rmhrow .rmlbl{margin:0;flex:none;display:flex;align-items:center;gap:var(--sp-2)}.rmhrow .rmslot{margin-top:0;flex:1 1 220px;width:auto}.rmhrow .rmfix{flex-basis:100%}
 .rmhrow .qn,.rmlbl .qn{min-width:1.6em}
 .lssyn{color:var(--muted)}
@@ -1455,7 +1455,6 @@ mark.wch.act,mark.wch:focus-visible{outline:2px solid var(--accent);outline-offs
 .rmhlhelp{margin:2px 0 0;font-size:var(--fs-sm);line-height:1.5}
 .rmfsm .rmhlclr{color:var(--bad);align-self:flex-start;padding:6px 0;min-height:0}
 .rmfsm .linkish{text-align:left;padding:6px 0;min-height:0}
-.rmlook{margin-left:var(--sp-1)}
 @media (max-width:640px){.rmtip h4,.rmtip p{flex:1 1 100%}.rmsetp{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-width:none;max-height:75dvh;border-radius:var(--r-lg) var(--r-lg) 0 0;padding-bottom:calc(12px + env(safe-area-inset-bottom))}}
 /* Admin navigation (11/2026): one row of four group menus */
 .rmslot{width:100%;margin-top:var(--sp-3);text-align:left;border:1.5px dashed var(--accent);background:var(--surface);border-radius:var(--r-sm);padding:.7rem .85rem;min-height:48px;font:inherit;font-size:var(--fs-md);color:var(--accent);font-weight:600;display:flex;gap:var(--sp-2);align-items:center}
@@ -1463,7 +1462,7 @@ mark.wch.act,mark.wch:focus-visible{outline:2px solid var(--accent);outline-offs
 .rmslot .arr{margin-left:auto;color:var(--muted);flex:none}
 .rmslot.ok{border-color:var(--good);background:var(--good-bg);color:var(--good)}.rmslot.no{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
 .rmslot:disabled{cursor:default;opacity:1}
-.rmfix{display:block;margin-top:6px}
+.rmfix{display:block;margin-top:6px;white-space:normal;overflow-wrap:anywhere}
 .rmcorr{margin:var(--sp-2) 0 0;font-size:var(--fs-body);color:var(--good)}
 .rmpn{display:inline;font:inherit;font-weight:700;border:0;background:var(--hl-soft);border-radius:var(--r-xs);padding:var(--sp-1) 6px;color:var(--ink);box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .rmpn sup{font-size:max(12px,.7em);color:var(--accent);margin-left:2px}
@@ -2110,7 +2109,7 @@ body.bye .app{pointer-events:none}
 @media (max-width:640px){.dlw:has(#dlText:focus) .dlaud :is(.dl-keys,.dl-hint,.dl-spw),.dlw:has(#dlText:focus) .dlaud .dl-loop:not(:has(.on)){display:none}}
 @media (pointer:coarse){#themeBtn,#logoutBtn{min-width:44px}}
 .pill.lsscore{font-size:var(--fs-body);font-weight:600;padding:var(--sp-1) var(--sp-3)}
-@media (pointer:coarse){.abtn,.vx,.spk,.sbbtn,.sbx,.rmhlc,.wccd .x{min-width:44px;min-height:44px}.vpop h3{padding-right:44px}}
+@media (pointer:coarse){.abtn,.vx,.spk,.sbbtn,.sbx,.wccd .x{min-width:44px;min-height:44px}}
 /* Flashcards, Inventory, Settings (docs/specs/2026-12-31-settings-cards-inventory.md) */
 .xcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-4);box-shadow:var(--sh-1),var(--edge);min-width:0}
 @media (min-width:1024px){.xcard{padding:var(--sp-5)}}
@@ -2265,7 +2264,7 @@ body.bye .app{pointer-events:none}
 .xacts>.btn.bad{margin-left:auto}
 .fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3) var(--sp-4)}
 .fgrid .wide{grid-column:1/-1}
-.fgrid .field{min-width:0}
+.fgrid .field{min-width:0}.lblrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--sp-2)}#v-create textarea,#v-create .fgrid input{font-weight:400;font-size:var(--fs-md)}
 .fgrid .field input,.fgrid .field select,.fgrid .field textarea{width:100%;box-sizing:border-box}
 .fgrid .field textarea{border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);padding:var(--sp-3);font:inherit;font-size:var(--fs-md);line-height:1.6;resize:vertical}
 .typepick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-3)}
@@ -2291,10 +2290,17 @@ body.bye .app{pointer-events:none}
 .rowlist .acts{margin-left:auto;display:flex;gap:var(--sp-2)}
 .rowlist .acts .btn{min-height:44px}
 .rowlist .xfold{flex:1 1 100%}
+.dockbar{position:sticky;bottom:0;z-index:4;display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-3);align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md) var(--r-md) 0 0;padding:var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom,0px))}
+.dockbar p{margin:0 auto 0 0;font-size:var(--fs-sm)}.dockbar p.bad{color:var(--bad)}
+.dockbar .btn{min-height:44px}
+.dockbar .btn.pri:disabled{background:var(--surface);color:var(--muted);border-color:var(--line-2)}
 @media (max-width:640px){
   .typepick{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
   .fgrid{grid-template-columns:minmax(0,1fr)}
   .rowlist .acts{margin-left:0;width:100%}.rowlist .acts .btn{flex:1}
+  .dockbar p{flex:1 1 100%;margin:0}
+  .dockbar .btn{flex:1 1 calc(50% - var(--sp-3))}.dockbar .btn.pri{flex-basis:100%}
+  body:has(textarea:focus,input[type=text]:focus,input[type=number]:focus) .dockbar{position:static}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 /* student components (design batch C4): kept at the end of the sheet so these win over the older rules above */
@@ -2303,14 +2309,24 @@ body.bye .app{pointer-events:none}
 .lsflash,.lsexp{color:var(--ink);background:var(--bg);border-radius:var(--r-sm);padding:var(--sp-3) var(--sp-4);font-style:normal}
 .lsflash .lsfh{font-size:var(--fs-md)}.lsflash b,.lsflash small,.lsflash i{color:inherit}.lsflash .lsfl{color:var(--muted);font-size:var(--fs-sm)}.lsflash .lsfe{font-style:normal;color:var(--muted)}
 .result .tag{border-color:var(--line);color:var(--ink);background:var(--bg)}.result .saved:empty{display:none}
-.dlres .dlsum b{font:500 var(--fs-2xl)/1.2 var(--mono)}.dlres .dlsum .pill{font-family:var(--font)}
 @media (min-width:1280px){.rm:not(.rmwide) .lsc .opts:not(.h){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media (max-width:640px){
   .abar .arow{flex-wrap:wrap;gap:var(--sp-2)}.abar #aRange{order:-1;flex:1 1 100%;min-height:28px}.abar .atime{margin-left:auto}
   .ls .exhd h2{font-size:var(--fs-md)}.stepbtn{min-height:44px}
   .rmdock .rmpal{flex-wrap:nowrap;overflow-x:auto;flex:1 1 100%}.rmdock .rmdact{flex:1 1 100%}.rmdock .rmdact .btn{flex:1 1 auto}
+  .dockbar.dlact p{flex:0 1 auto;margin:0 auto 0 0}.dockbar.dlact .btn{flex:1 1 auto}
   .dockbar.dlact p:has(~.btn~.btn){flex:1 1 100%}.dockbar.dlact p:has(~.btn~.btn)~.btn{flex:1 1 40%;padding-inline:var(--sp-2)}
 }
+.dockbar.dlact{margin-top:var(--sp-3)}:has(textarea:focus)>.dockbar.dlact{position:static}
+@media (max-width:640px){.modal.cpPv{padding:0}
+  #cpAddTop p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}#cpAddTop p.okmsg,#cpAddTop p.cperr{white-space:normal}#cpAddTop .btn{flex:1 1 0;min-width:0;padding-inline:var(--sp-2);white-space:nowrap}#cpAddTop .btn.pri{flex:1.4 1 0}#cpAddTop .cprdy{display:none}}
+@media (max-height:420px){.dlw:has(#dlText) .dlaud{position:static}} /* very low screen: a pinned player would cover the writing box */
+/* one audio player look (as in Dictation): flat card, round buttons */
+.pane .abar{background:var(--surface)!important;border-color:var(--line);box-shadow:none}
+.abar .abtn{width:44px;height:44px;padding:0;border-radius:50%;border-color:var(--line-2)}.abar .abtn.play{width:52px;height:52px}
+.nw{white-space:nowrap}
+.actions>.lsgate{flex:1 1 100%;margin:0;font-size:var(--fs-sm)}
+@media (max-width:640px){.opts.rmtf .opt{gap:var(--sp-1);padding-inline:var(--sp-1)}}
 </style>
 
 <div class="app">
@@ -2401,24 +2417,25 @@ body.bye .app{pointer-events:none}
   </section>
 
   <section id="v-create" hidden>
-    <div class="cpslot" id="cpSlotCard">
-      <div class="cpslhd"><h3 id="cpSlotH">Pick a slot</h3><div id="cpAddTop"></div></div>
-      <div class="cpt cpskills" id="cpSkills" role="tablist" aria-label="Skill"></div>
+    <div class="pagehd"><h1>Create</h1></div>
+    <section class="xcard" aria-labelledby="cpTypeH"><div class="cardhd"><span class="stepno" aria-hidden="true"></span><h3 id="cpTypeH">What are you making?</h3></div><div class="typepick" id="cpSkills" role="group" aria-labelledby="cpTypeH"></div></section>
+    <section class="xcard" id="cpSlotCard" aria-labelledby="cpSlotH"><div class="cardhd"><span class="stepno" aria-hidden="true"></span><h3 id="cpSlotH">Where does it go?</h3></div>
       <div class="book-test-row"><select id="cBook" class="book-test-select" aria-label="Book"></select><div class="cptests" id="cpTests" role="group" aria-label="Test"></div></div>
       <div id="cpSlots"></div>
-    </div>
+    </section>
     <div class="create" id="cpCreate">
       <div id="cpEditor">
-        <div class="cptype" id="cpTypeBox" hidden></div>
-        <div class="step alstep" id="audBox" hidden></div>
-        <div class="step alstep" id="alBox" hidden></div>
-        <div class="step alstep" id="dlBox" hidden></div>
-        <div class="step alstep" id="rdBox" hidden></div>
+        <div class="xcard alstep" id="audBox" hidden></div>
+        <div class="xcard alstep" id="alBox" hidden></div>
+        <div class="alstep" id="dlBox" hidden></div>
+        <div class="xcard alstep" id="rdBox" hidden></div>
         <div id="rdRvBox" hidden></div>
-        <div class="step alstep" id="wsBox" hidden></div>
+        <div class="xcard alstep" id="wsBox" hidden></div>
         <div id="cpRes"></div>
       </div>
     </div>
+    <div class="dockbar" id="cpAddTop"></div>
+    <div id="dlList" hidden></div>
     <div class="modal cpPv" id="cpPv" hidden role="dialog" aria-modal="true" aria-labelledby="cpPvT"><div class="mbox cpPvBox">
       <div class="cpPvHd"><h3 id="cpPvT">Preview</h3><button type="button" class="btn sm cpPvX" data-act="cp-pv-close" aria-label="Close preview">✕</button></div>
       <div class="cpPvBody"><div id="createPrev"></div></div>
@@ -4128,7 +4145,8 @@ function recFile(rid,f){
   if(!t){R.err='This file type is not supported. Use mp3, m4a, wav, webm or ogg.';recRender(rid);return}
   if(f.size>AUD_MAX){R.err='The file is too big (8 MB at most).';recRender(rid);return}
   recLocal(R,new Blob([f],{type:t}),t);R.dur=0;R.ts=Date.now();R.touched=true;keepSave(rid);
-  try{var au=new Audio();au.preload='metadata';au.onloadedmetadata=function(){if(isFinite(au.duration)){R.dur=Math.round(au.duration);keepSave(rid)}};au.src=R.url}catch(e){}
+  try{var au=new Audio();au.preload='metadata';au.onloadedmetadata=function(){if(isFinite(au.duration)){R.dur=Math.round(au.duration);keepSave(rid)}};
+    au.onerror=function(){if(REC[rid]!==R||R.st!=='done')return;try{URL.revokeObjectURL(R.url)}catch(e){}R.url='';R.blob=null;R.st='idle';R.err='This file cannot be played. Choose another one.';if(R.kk)keepDel(R.kk);recRender(rid)};au.src=R.url}catch(e){}
   recRender(rid);
 }
 function recReset(rid){
@@ -4445,12 +4463,12 @@ function dlDraw(){var m=$('#dlMain'),W=DLW;if(!m||!W.ex)return;
 }
 // the result, drawn with the Writing feedback (corrections numbered in the text, corrected text, vocabulary with + Flashcard)
 function dlResultHTML(R,S,script,mode){S=S||R||{};var w=S.words||{},pct=+S.pct||0,low=!!(R&&(R.empty||R.tooDifferent||pct<10));
-  var h='<div class="dlsum"><div><b>'+pct+'%</b><span>Words right</span></div><div><b><span class="pill '+(S.passed?'ok':'bad')+'">'+(S.passed?'✓ Passed':'✗ Not passed')+'</span></b><span>Pass mark 70%</span></div><div><b>'+(+w.right||0)+' / '+(+w.script||0)+'</b><span>Words in the recording</span></div></div>';
+  var h='<div class="result"><div class="score"><b>'+pct+'%</b><span class="muted">Words right: '+(+w.right||0)+' of '+(+w.script||0)+'</span></div><p class="rstate"><span class="pill '+(S.passed?'ok':'bad')+'">'+(S.passed?'✓ Passed':'✗ Not passed')+'</span> <span class="muted">Pass mark: 70%.</span></p></div>';
   var mine=mode==='hw'||mode==='pr',at=mine&&DLW.ex?dlSubsOf(DLW.ex.id).filter(function(s){return mode==='hw'?s.asg===DLW.asg:!s.asg})[0]:null;
   if(mine)h='<p class="okmsg">✓ Submitted'+(at&&at.ts?' on '+fmtDM(at.ts):'')+'. You can submit only once. This is your result. Your teacher can see it.</p>'+h; /* one submission per student: no redo */
   if(mode==='prac')h='<p class="cpwarn">Practice only. Your mark stays the same.</p>'+h;
   var again=mode==='pv'?'<div class="dlcta"><button class="btn pri" type="button" data-act="dl-again">Write it again</button></div>':
-    mode==='prac'?'<div class="dlcta"><button class="btn pri" type="button" data-act="dl-again">Write again</button><button class="btn" type="button" data-act="dl-back">Back to my result</button></div>':''; /* the one main action, right under the marks */
+    mode==='prac'?'<div class="dlcta"><button class="btn" type="button" data-act="dl-back">Back to my result</button><button class="btn pri" type="button" data-act="dl-again">Write again</button></div>':''; /* the one main action, right under the marks */
   var body='',sc=(R&&R.script)||script;
   if(R){
     if(R.empty)h+='<p class="banner">You did not write anything, so the score is 0.</p>';
@@ -4467,7 +4485,7 @@ function dlResultHTML(R,S,script,mode){S=S||R||{};var w=S.words||{},pct=+S.pct||
   if(sc)h+='<details class="aisect"><summary><h4 class="tk sect">Script of the recording</h4></summary><div class="essay">'+esc(sc)+'</div></details>';
   var nx=mode==='hw'&&U&&U.role==='student'&&!PV?hwNextHTML():'';
   var redo=mine&&sc&&DLW.ex&&DLW.ex.dl&&(DLW.ex.dl.audio||(DLW.info&&DLW.info.audio))?'<button class="btn" type="button" data-act="dl-practise">Practise again</button>':'';
-  if(nx||redo)h+='<div class="actions">'+nx+redo+'</div>';
+  if(nx||redo)h+='<div class="actions">'+redo+nx+'</div>';
   return '<div class="dlres">'+h+'</div>';
 }
 function dlSubmit(t){var W=DLW,ta=$('#dlText');if(!W.ex||W.busy||!ta)return;var txt=ta.value;
@@ -4502,12 +4520,15 @@ var DLB=false;
 /* open homework that uses these exercise ids (md-hw.js liveUse), said by class; null = the assignments are not loaded */
 function useNow(ids){if(dbh&&liveState(['asg'])!=='ok'){toast('Assignments are still loading. Try again in a moment.');return null}return MDHW.liveUse(allAsgs(),ids,Date.now())}
 function useText(L,end){return 'It is in open homework for '+L.slice(0,5).map(function(a){return classTitle(a.cls)+' (due '+fmtShort(a.due)+')'}).join(', ')+(L.length>5?' and '+(L.length-5)+' more':'')+'. '+(end||'Students will no longer see it.')}
-function dlSlot(){if(!CP.slot)return null;var taken=CP.book===XTRA?'':slotsOf(CP.book,CP.test,'listening')[CP.slot]||'';if(CP.book===XTRA)return CP.test?{book:XTRA,test:CP.test,cat:tName(CP.test),part:exIds(XTRA,CP.test,'listening').length+1,label:'Extra practice · '+tName(CP.test)+' · Listening'}:null;return {ex:taken,book:CP.book,test:CP.test,part:CP.slot,label:bookShort(CP.book)+' · '+tName(CP.test)+' · Listening · Part '+CP.slot}}
+function dlSlot(){if(!CP.slot)return null;var taken=CP.book===XTRA?'':slotsOf(CP.book,CP.test,'listening')[CP.slot]||'';if(CP.book===XTRA)return CP.test?{book:XTRA,test:CP.test,cat:tName(CP.test),part:exIds(XTRA,CP.test,'listening').length+1,label:'Extra practice · '+tName(CP.test)}:null;return {ex:taken,book:CP.book,test:CP.test,part:CP.slot,label:bookShort(CP.book)+' · '+tName(CP.test)+' · Part '+CP.slot}}
 function renderDlBox(){
-  var b=$('#dlBox');if(!b)return;b.hidden=!(CP.skill==='listening'&&U&&U.adm&&CP.ltype==='dl');if(b.hidden||DLB)return;DLB=true;
-  if(DEMO){b.innerHTML='<h3>Dictation lesson</h3><p class="muted">Dictation Lab needs the live site.</p>';return}
-  b.innerHTML='<h3>Dictation lesson</h3>'+skHTML();
-  dlLoad(function(){var el=$('#dlBox');if(el)window.MD_DL.mountAuthor(el,{useText:useText,staffApi:staffApi,adminApi:adminApi,uploadAudio:function(f,prog){return audioUpload(f,'lesson',prog)},getSlot:dlSlot,ask:dlAsk,toast:toast,renderResult:function(el,r){el.innerHTML=dlResultHTML(r,null,r.script,'pva')}})});
+  var b=$('#dlBox'),on=CP.skill==='listening'&&!!U&&!!U.adm&&CP.ltype==='dl',l=$('#dlList');if(l)l.hidden=!on;
+  if(!b)return;b.hidden=!on;if(b.hidden||DLB){if(on&&window.MD_DLSLOT)window.MD_DLSLOT();return}DLB=true;
+  if(DEMO){b.innerHTML='<div class="xcard"><h3>Dictation lesson</h3><p class="muted">Dictation Lab needs the live site.</p></div>';return}
+  b.innerHTML='<div class="xcard">'+skHTML()+'</div>';
+  dlLoad(function(){var el=$('#dlBox');if(!el)return;var o={useText:useText,staffApi:staffApi,adminApi:adminApi,getSlot:dlSlot,ask:dlAsk,toast:toast,dock:$('#cpAddTop'),list:$('#dlList'),active:cpDlMode,
+    onTitle:function(t,lid){DLT=t;DLL=lid;var w=$('#cpWarn');if(w)w.innerHTML=cpWarnHTML()},renderResult:function(el,r){el.innerHTML=dlResultHTML(r,null,r.script,'pva')}},a=dlAudApi(),k;
+    for(k in a)o[k]=a[k];window.MD_DL.mountAuthor(el,o)});
 }
 function libHost(){return PV?document.getElementById('pvHost'):$('#libBody')} // where an exercise is drawn: the Library page, or the Create preview popup
 /* a book was opened on Home: its panel is below the whole grid, so bring it into view (focus stays on the book) */
@@ -6520,7 +6541,7 @@ function slotsOf(b,t,sk){
   return out;
 }
 function bookShort(b){var x=bookOf(b);return x?x.short:b}
-function cpTitle(){return String((parsed&&parsed.title)||(CP.skill==='reading'?RD.title:CP.skill==='listening'?AL.title:'')||'').trim()}
+function cpTitle(){if(cpDlMode())return DLT;return String((parsed&&parsed.title)||(CP.skill==='reading'?RD.title:CP.skill==='listening'?AL.title:'')||'').trim()}
 function cpSlotInfo(){
   if(CP.book===XTRA){var cn=CP.test?tName(CP.test):'';return {label:cn?'Extra practice · '+cn+' · '+SNAME[CP.skill]:'Choose or add a category',btn:cn?'Add to '+cn:'Add',ok:!!cn&&!CP.adding&&!(CP.added&&CP.added===parsed),ex:null,built:false}}
   var pf=CP_PF[CP.skill]||'Part',sl=CP.slot,ex=sl?slotsOf(CP.book,CP.test,CP.skill)[sl]:null,o={label:'Select a slot',btn:'Add',ok:false,ex:ex,built:!!(ex&&!customMap[ex]),dl:!!(ex&&customMap[ex]&&customMap[ex].kind==='dictation')};
@@ -6534,7 +6555,9 @@ function cpIsAdded(t,p){var a=CP.addedAt;return !!(a&&CP.added&&CP.added===parse
 function cpWarnHTML(){
   if(CP.book===XTRA){var tl=cpTitle().toLowerCase();return tl&&CP.test&&exIds(XTRA,CP.test,CP.skill).some(function(id){return !cpIsAdded(CP.test,+(customMap[id]||{}).part)&&String(exOf(id).title||'').trim().toLowerCase()===tl})?'<div class="cpwarn">An exercise with this title is already in “'+esc(tName(CP.test))+'”. Adding makes a second one.</div>':''}
   var pf=CP_PF[CP.skill]||'Part',h='',o=cpSlotInfo(),t=cpTitle().toLowerCase();
-  if(o.dl)h+='<div class="cpwarn">'+esc(pf+' '+CP.slot)+' has a Dictation lesson (“'+esc(exOf(o.ex).title)+'”). Remove the Dictation lesson from Library first, or choose another slot.</div>';
+  if(!CP.slot&&slotsOf(CP.book,CP.test,CP.skill).slice(1).every(function(x){return !!x}))h+='<div class="cpwarn">All '+pf.toLowerCase()+'s of this test are taken. '+(cpDlMode()?'Choose another test.':'Pick one to see which lesson it replaces.')+'</div>';
+  if(cpDlMode()){if(o.ex&&o.ex!=='c_dl-'+DLL)h+='<div class="cpwarn">'+esc(pf+' '+CP.slot)+' already has “'+esc(exOf(o.ex).title)+'”. Dictation cannot replace it: choose another part or remove it first.</div>'}
+  else if(o.dl)h+='<div class="cpwarn">'+esc(pf+' '+CP.slot)+' has a Dictation lesson (“'+esc(exOf(o.ex).title)+'”). Remove the Dictation lesson from Library first, or choose another slot.</div>';
   else if(o.ex&&o.built)h+='<div class="cpwarn">'+esc(pf+' '+CP.slot)+' has a built-in exercise (“'+esc(exOf(o.ex).title)+'”) that cannot be replaced. Choose another slot.</div>';
   else if(o.ex)h+='<div class="cpwarn"><b>'+esc(pf+' '+CP.slot)+' is taken</b> by “'+esc(exOf(o.ex).title)+'”. Adding will replace it.</div>';
   if(t)TESTS.some(function(tt){var S=slotsOf(CP.book,tt,CP.skill);for(var i=1;i<S.length;i++)if(S[i]&&!(tt===CP.test&&i===CP.slot)&&!((!CP.slot||CP.slot===i)&&cpIsAdded(tt,i))&&String(exOf(S[i]).title||'').trim().toLowerCase()===t){
@@ -6542,15 +6565,13 @@ function cpWarnHTML(){
   return h;
 }
 function renderSlotMap(){
-  if(window.MD_DLSLOT)window.MD_DLSLOT();
   var b=$('#cBook');if(b&&b.value!==CP.book)b.value=CP.book;
-  var sh=$('#cpSlotH');if(sh)sh.textContent=CP.book===XTRA?'Pick a category':'Pick a slot';
   if(CP.book===XTRA)return renderXSlot();
   var tb=$('#cpTests');if(tb)tb.innerHTML=TESTS.map(function(t){var on=CP.test===t;return '<button type="button" class="cptp'+(on?' on':'')+'" data-act="cp-test" data-t="'+t+'" aria-pressed="'+on+'">'+esc(tName(t))+'</button>'}).join('');
   var box=$('#cpSlots');if(!box)return;
   var S=slotsOf(CP.book,CP.test,CP.skill),pf=CP_PF[CP.skill]||'Part',h='<div class="cpsl">';
   for(var i=1;i<S.length;i++){var id=S[i],on=CP.slot===i,tt=id?String(exOf(id).title||''):'';
-    h+='<button type="button" class="cpsb'+(id?' f':'')+(on?' on':'')+'" data-act="cp-slot" data-p="'+i+'" aria-pressed="'+on+'" aria-label="'+esc(pf+' '+i+': '+(id?'Taken: '+tt:'empty'))+'"><b>'+esc(pf+' '+i)+(id?' · Taken':'')+'</b><span>'+(id?esc(tt):'+ Add here')+'</span></button>'}
+    h+='<button type="button" class="cpsb'+(id?' f':'')+(on?' on':'')+'" data-act="cp-slot" data-p="'+i+'" aria-pressed="'+on+'" aria-label="'+esc(pf+' '+i+': '+(id?'Taken: '+tt:'empty'))+'"><b>'+esc(pf+' '+i)+(id?' · Taken':' · Empty')+'</b><span>'+esc(tt)+'</span></button>'}
   box.innerHTML=h+'</div><div id="cpWarn" aria-live="polite">'+cpWarnHTML()+'</div>';
   renderAddTop();
 }
@@ -6576,21 +6597,18 @@ function cpHasPrev(){return !!CP.last}
 function cpPvBtnHTML(){if(CP.skill==='listening'&&CP.ltype==='dl')return ''; /* Dictation has its own Preview inside its box */
   var h=cpHasPrev(),need=CP.skill==='writing'?'check the JSON first':'generate first';
   var ne=h?CP.last.errs.length:0;
-  return '<button type="button" class="btn sm" data-act="cp-pv-open" aria-haspopup="dialog"'+(h?'':' disabled title="Nothing to preview yet: '+need+'"')+'>'+(h?(ne?'Preview · '+ne+' error'+(ne>1?'s':''):'Preview · <span class="cprdy">ready</span>'):'Preview ('+need+')')+'</button>'}
+  return '<button type="button" class="btn" data-act="cp-pv-open" aria-haspopup="dialog"'+(h?'':' disabled title="Nothing to preview yet: '+need+'"')+'>'+(h?(ne?'Preview · '+ne+' error'+(ne>1?'s':''):'Preview<span class="cprdy"> · ready</span>'):'Preview ('+need+')')+'</button>'}
 function cpErrHTML(r){return '<div class="cperr" role="alert"><b>Invalid format: fix '+r.errs.length+' issue'+(r.errs.length>1?'s':'')+' before adding.</b><ul class="errs">'+r.errs.map(function(e){return '<li>'+esc(e)+'</li>'}).join('')+'</ul></div>'}
-/* #cpRes, right under the box the lesson came from: its problems, or "Ready to add" with Preview and Add. Then the top bar is left empty
-   (one Add button on the page). Dictation and the Reading review panel show their own result, so nothing is drawn here for them. */
+/* #cpRes, right under the box the lesson came from, shows only what is wrong with it. The status line and the only Add button live in
+   the dock at the bottom (#cpAddTop). Dictation draws its own buttons. */
 function cpResHTML(){var r=CP.last;if(!r||(CP.skill==='listening'&&CP.ltype==='dl')||(CP.skill==='reading'&&rdRvHTML()))return '';
-  if(r.errs.length)return cpErrHTML(r);
-  if(!cpValid())return '';
-  var o=cpSlotInfo(),why=o.dl?'Remove the Dictation lesson from Library first.':o.built?'This slot already has a built-in exercise. Pick another slot.':o.ok||CP.adding||CP.msg?'':CP.book===XTRA?'Choose or add a category to add this lesson.':'Pick a slot to add this lesson.';
-  return (why?'<p class="cpwarn" role="status">'+why+'</p>':CP.msg?'':'<p class="okmsg" role="status">✓ Ready to add</p>')+cpAddBarHTML(cpPvBtnHTML()).replace('id="cpAddBar"','')}
+  return r.errs.length?cpErrHTML(r):''}
 function cpDlMode(){return CP.skill==='listening'&&CP.ltype==='dl'}
 function renderAddTop(){var box=$('#cpAddTop');if(!box)return;
-  if(cpDlMode()){box.innerHTML='';var rd=$('#cpRes');if(rd)rd.innerHTML='';var fd=$('#cpPvFt');if(fd)fd.innerHTML='';cpPvClose();return} /* Dictation has its own buttons */var res=cpResHTML(),rb=$('#cpRes');if(rb)rb.innerHTML=res;
-  box.innerHTML=res&&!CP.last.errs.length?'':cpAddBarHTML(cpPvBtnHTML());
-  if(CP.skill==='reading'&&/data-act="add-ex"/.test(rdRvHTML()))box.innerHTML='<div class="cpaddbar" id="cpAddBar"><div class="cpbtns">'+cpPvBtnHTML()+'</div></div>';
-  var fb=cpAddBarHTML(''),ft=$('#cpPvFt'),cut=fb.indexOf('<'+'p class="okmsg');if(ft)ft.innerHTML=(cut<0?fb:fb.slice(0,cut)).replace('id="cpAddBar"','');
+  if(cpDlMode()){if(window.MD_DLSLOT)window.MD_DLSLOT();else box.innerHTML='';var rd=$('#cpRes');if(rd)rd.innerHTML='';var fd=$('#cpPvFt');if(fd)fd.innerHTML='';cpPvClose();return} /* Dictation has its own buttons */
+  var rb=$('#cpRes');if(rb)rb.innerHTML=cpResHTML();
+  box.innerHTML=cpAddBarHTML(cpPvBtnHTML());cpGenBtns();
+  var ft=$('#cpPvFt');if(ft)ft.innerHTML=CP.msg&&CP.addedId?'':cpAddBarHTML('').replace('id="cpAddBar"','');
   if(!cpHasPrev())cpPvClose()}
 var CPPV_BACK=null;
 function cpPvOpen(){var m=$('#cpPv');if(!m||!cpHasPrev())return;CPPV_BACK=document.activeElement;m.hidden=false;document.body.classList.add('cppvlock');pvStart();var x=$('#cpPv [data-act="cp-pv-close"]');if(x){try{x.focus({preventScroll:true})}catch(e){}}}
@@ -6600,11 +6618,14 @@ document.addEventListener('keydown',function(e){var m=$('#cpPv');if(!m||m.hidden
   if(e.key==='Tab'){if($('#uiDlg')||$('#rmSheet'))return;var q=m.querySelectorAll('button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'),L=[];for(var i=0;i<q.length;i++){if(q[i].offsetParent!==null||q[i]===document.activeElement)L.push(q[i])}
     if(!L.length)return;var a=document.activeElement,first=L[0],last=L[L.length-1];if(!m.contains(a)){e.preventDefault();first.focus();return}
     if(e.shiftKey&&a===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&a===last){e.preventDefault();first.focus()}}});
-function cpAddBarHTML(pv){ /* pv = Preview button HTML, drawn left of Add on the same row (top bar only) */
-  var o=cpSlotInfo(),ok=o.ok&&cpValid();
-  if(CP.msg&&CP.addedId&&U&&U.role==='teacher'){return '<div class="cpaddbar" id="cpAddBar"><div class="cpbtns">'+(pkLock(CP.addedId)?'':'<button class="btn pri" type="button" data-act="asg-from" data-ex="'+esc(CP.addedId)+'" data-from="create">Assign it</button>')+'<button class="btn" type="button" data-act="cp-another">Make another</button></div></div><p class="okmsg cpok" role="status">'+esc(CP.msg)+'</p>'}
-  if(!cpValid()){o.label=CP.skill==='reading'&&(RD.busy||RV.busy)?'Wait until every part is written':CP.skill==='reading'&&RD.job&&cpOk()&&!rdApproved()?'Approve Medium first (Review Medium)':CP.last&&CP.last.errs.length?'Fix the lesson before adding':(CP.slot?o.label+' · generate a lesson first':'')}
-  return '<div class="cpaddbar" id="cpAddBar"><div class="cpbtns">'+(pv||'')+'<button class="btn pri" data-act="add-ex" type="button"'+(ok?'':' disabled')+'>'+esc(CP.adding?'Adding…':o.btn)+'</button></div>'+(o.label?'<small class="muted cpalbl">→ '+esc(o.label)+'</small>':'')+'</div>'+(CP.msg?'<p class="okmsg cpok" role="status">'+esc(CP.msg)+'</p>':'');
+function cpAddBarHTML(pv){ /* the dock: one line of status, then (only once there is a lesson) Preview and Add */
+  var o=cpSlotInfo(),ok=o.ok&&cpValid(),has=!!CP.last||(CP.skill==='reading'&&!!(RD.busy||RD.job));
+  if(CP.msg&&CP.addedId&&U&&U.role==='teacher'){return '<div class="cpaddbar" id="cpAddBar"><p class="okmsg cpok" role="status">'+esc(CP.msg)+'</p><button class="btn" type="button" data-act="cp-another">Make another</button>'+(pkLock(CP.addedId)?'':'<button class="btn pri" type="button" data-act="asg-from" data-ex="'+esc(CP.addedId)+'" data-from="create">Assign it</button>')+'</div>'}
+  var st;
+  if(ok)st='Ready to add → '+o.label;
+  else if(cpValid())st=o.dl?'Remove the Dictation lesson from Library first.':o.built?'This slot already has a built-in exercise. Pick another slot.':CP.adding?'Adding…':CP.book===XTRA?'Choose or add a category':'Pick a slot';
+  else st=CP.skill==='reading'&&(RD.busy||RV.busy)?'Wait until every part is written':CP.skill==='reading'&&RD.job&&cpOk()&&!rdApproved()?'Approve Medium first (Review Medium)':CP.last&&CP.last.errs.length?'Fix the lesson before adding':!CP.slot?(CP.book===XTRA?'Choose or add a category':'Pick a slot'):CP.skill==='writing'?'Check the task first':'Generate a lesson first';
+  return '<div class="cpaddbar" id="cpAddBar"><p class="'+(CP.msg?'okmsg cpok':'saved')+'" role="status">'+esc(CP.msg||st)+'</p>'+(has?(pv||'')+'<button class="btn pri" data-act="add-ex" type="button"'+(ok?'':' disabled')+'>'+esc(CP.adding?'Adding…':o.btn)+'</button>':'')+'</div>';
 }
 function cpWideSync(){CP.wide=false} /* old wide mode removed: the preview is a popup now (#cpPv) */
 // CP.raw = the JSON text of the exercise (written by Auto-create; there is no hand-pasted JSON box any more)
@@ -6667,30 +6688,32 @@ function tplGet(){try{return JSON.parse(lsGet('md-ptpl')||'{}')||{}}catch(e){ret
 function cpCur(){var l=cpPresets()[CP.skill]||[],i;for(i=0;i<l.length;i++)if(l[i].id===CP.preset)return l[i];return l[0]}
 // Create, one tab per skill: Listening = Audio + Auto-create 5-stage lesson; Reading = Auto-create reading lesson (rdBox);
 // Writing / Speaking = coming later (their prompts stay in cpPresets). Each skill keeps its own generated JSON (CP.rawBy).
-var CP_SK=[['listening','Listening'],['reading','Reading'],['writing','Writing'],['speaking','Speaking']];
 CP.skill=(function(){var v=lsGet('md-cpskill');return /^(listening|reading|writing)$/.test(v||'')?v:'listening'})();CP.rawBy={};
 /* Listening has two editors, one shown at a time: CP.ltype 'l5' = 5-stage lesson (audio + auto-create), 'dl' = Dictation (admins only). It does not depend on the slot: dlSlot() takes any slot / category. */
 CP.ltype='l5';
 function ltypeOK(){return !!(U&&U.adm)}
-function renderLType(){
-  var b=$('#cpTypeBox');if(!b)return;if(CP.ltype==='dl'&&!ltypeOK())CP.ltype='l5';
-  b.hidden=CP.skill!=='listening'||!ltypeOK();if(b.hidden)return;
-  b.innerHTML='<div class="seg" role="group" aria-label="Listening exercise type"><button type="button" data-act="cp-ltype" data-v="l5" aria-pressed="'+(CP.ltype==='l5')+'">5-stage lesson</button><button type="button" data-act="cp-ltype" data-v="dl" aria-pressed="'+(CP.ltype==='dl')+'">Dictation</button></div>';
+function renderLType(){ /* the four kinds of lesson, one row of tiles; Dictation is for admins */
+  var box=$('#cpSkills');if(!box)return;if(CP.ltype==='dl'&&!ltypeOK())CP.ltype='l5';
+  box.innerHTML=[['listening','l5','l','Listening lesson','5 stages'],['listening','dl','l','Dictation','Write what you hear'],['reading','','r','Reading lesson','4 steps, 3 levels'],['writing','','w','Writing task','Task 1 or Task 2 question']]
+    .filter(function(x){return x[1]!=='dl'||ltypeOK()}).map(function(x){var on=CP.skill===x[0]&&(!x[1]||CP.ltype===x[1]);
+      return '<button type="button" class="typet" data-sk="'+x[2]+'" data-act="cp-skill" data-v="'+x[0]+'"'+(x[1]?' data-lt="'+x[1]+'"':'')+' aria-pressed="'+on+'"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(x[1]==='dl'?'<path d="M12 19l7-7 3 3-7 7zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18zM2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/>':SKSVG[x[0]])+'</svg></i><b>'+x[3]+'</b><small>'+x[4]+'</small></button>'}).join('');
 }
 function cpLType(v){if(v!=='l5'&&v!=='dl')return;if(v==='dl'&&!ltypeOK())return;CP.ltype=v;renderLType();renderAudBox();renderAutoL();renderDlBox();renderAddTop()}
 function renderCpPrompt(){
   CP.preset=CP.skill==='listening'?'l5':(cpPresets()[CP.skill]||[{id:''}])[0].id;
-  if(CP.skill==='speaking')CP.skill='listening';var sk=$('#cpSkills');if(sk)sk.innerHTML=CP_SK.filter(function(x){return x[0]!=='speaking'}).map(function(x){return '<button type="button" role="tab" data-act="cp-skill" data-v="'+x[0]+'" aria-selected="'+(CP.skill===x[0])+'">'+x[1]+'</button>'}).join('');
+  if(CP.skill==='speaking')CP.skill='listening';
   renderSlotMap();renderLType();renderAudBox();renderAutoL();renderRdBox();renderDlBox();
   var ws=$('#wsBox');if(ws){ws.hidden=CP.skill!=='writing';if(!ws.hidden)ws.innerHTML=wsWriteHTML()}
 }
 // Create › Writing: a Writing task as JSON (title, prompt, minWords, optional table, optional line chart + writingModule "t1-overview")
 var WSD={json:lsGet('md-ws')||''};
 function wsWriteHTML(){
-  return '<h3>Writing task</h3><p class="muted">Paste the task as JSON. Start from the example below.</p>'+
+  return '<div class="cardhd"><span class="stepno" aria-hidden="true"></span><h3>Task (JSON)</h3><button class="btn sm" data-act="ws-ex" type="button">Fill in an example</button></div>'+
     '<textarea class="csv" id="wsJson" spellcheck="false" aria-label="Writing task JSON" style="min-height:220px" placeholder="{&quot;title&quot;: …, &quot;skill&quot;: &quot;writing&quot;, &quot;prompt&quot;: …}">'+esc(WSD.json)+'</textarea>'+
-    '<div class="actions"><button class="btn pri" data-act="ws-check" type="button">Check and preview</button></div><details class="wsx"><summary>Show example</summary><div class="actions"><button class="btn sm" data-act="ws-ex" type="button">Fill in a line-chart example</button></div></details>';
+    '<div class="actions"><button class="btn'+(cpOk()?'':' pri')+'" data-act="ws-check" id="wsGo" type="button">Check and preview</button></div>';
 }
+/* one solid button per state: until there is a good lesson it is the one that makes it, after that the Add in the dock */
+function cpGenBtns(){var has=cpOk(),w=$('#wsGo'),r=$('#rdGo');if(w)w.className='btn'+(has?'':' pri');if(r)r.className='btn'+(has||RD.job?'':' pri');if($('#alGo'))alStatus()}
 function cpSkill(v){
   if(v==='speaking')v='listening';if(v===CP.skill)return;CP.rawBy[CP.skill]=CP.raw||'';CP.skill=v;lsSet('md-cpskill',v);CP.slot=null;CP.msg='';cpPvClose();
   CP.raw=CP.rawBy[v]||'';if(CP.raw)checkJSON();else{CP.last=null;parsed=null;renderPrev()}
@@ -6698,11 +6721,18 @@ function cpSkill(v){
 }
 // CP.aud = {id, url, ...}: audio uploaded in Create, added as audio_url to the Listening exercise (kept in localStorage md-craud)
 CP.aud=(function(){try{var o=JSON.parse(lsGet('md-craud')||'null');return o&&o.url?o:null}catch(e){return null}})();
+/* Dictation keeps its own recording (DLAU), so the 5-stage one is never attached to it by accident */
+var DLAU=null,DLAUF=null,DLT='',DLL='';
+function dlAudApi(){return {getAudio:function(){return DLAU},audioPending:function(){var R=REC.dl_aud;return !!R&&(R.st==='rec'||R.st==='done'||R.st==='up'||R.st==='err')},
+  setAudio:function(url){DLAU=url?{url:url,id:String(url).split('/').pop()}:null;recReset('dl_aud');renderAudBox()},onAudio:function(f){DLAUF=f}}}
+function dlAudChanged(rid){var R=REC[rid],was=DLAU&&DLAU.url;DLAU=R&&R.st==='saved'?{url:R.saved.url,id:R.saved.id||String(R.saved.url).split('/').pop()}:null;
+  if((DLAU&&DLAU.url)!==was&&DLAUF)DLAUF();else if(window.MD_DLSLOT)window.MD_DLSLOT()}
 function renderAudBox(){
-  var b=$('#audBox');if(!b)return;b.hidden=CP.skill!=='listening'||CP.ltype==='dl';if(b.hidden)return;
-  if(REC.cr_aud&&$('#rec_cr_aud'))return; // already drawn (and the recorder state is alive)
-  b.innerHTML='<h3>Audio <small class="muted">(optional)</small></h3><p class="muted">mp3 / m4a / wav, 8 MB at most, or record here.</p>'+
-    recorderHTML('cr_aud',{max:600,kind:'lesson',upload:true,saved:CP.aud,onChange:cpAudChanged})+'<p class="saved" id="audNote" style="margin:4px 0 0"></p>';
+  var b=$('#audBox');if(!b)return;b.hidden=CP.skill!=='listening';if(b.hidden)return;
+  var dl=CP.ltype==='dl',rid=dl?'dl_aud':'cr_aud';
+  if(REC[rid]&&$('#rec_'+rid))return; // already drawn (and the recorder state is alive)
+  b.innerHTML='<div class="cardhd"><span class="stepno" aria-hidden="true"></span><h3>Audio'+(dl?'':' <small class="muted">(optional)</small>')+'</h3></div><p class="muted">mp3 / m4a / wav, 8 MB at most, or record here.</p>'+
+    recorderHTML(rid,{max:600,kind:'lesson',upload:true,saved:dl?DLAU:CP.aud,onChange:dl?dlAudChanged:cpAudChanged})+(dl?'':'<p class="saved" id="audNote" style="margin:4px 0 0"></p>');
   cpAudNote();
 }
 function cpAudNote(){var n=$('#audNote');if(n)n.textContent=CP.aud?'Attached to the next Listening exercise you add from here.':''}
@@ -6727,18 +6757,18 @@ var AL=(function(){var o={};try{o=JSON.parse(lsGet('md-al')||'{}')||{}}catch(e){
 function alShow(){return CP.skill==='listening'&&CP.ltype!=='dl'&&cpCur().id==='l5'}
 function renderAutoL(){
   var b=$('#alBox');if(!b)return;b.hidden=!alShow();if(b.hidden)return;
-  if(!$('#alTr'))b.innerHTML='<h3>Auto-create a 5-stage lesson (AI)</h3>'+
-    '<label class="field" for="alTitle">Title (optional)<input id="alTitle" maxlength="120" autocomplete="off" value="'+esc(AL.title||'')+'"></label>'+
-    '<div class="row" style="justify-content:space-between;align-items:end;margin:6px 0 0"><label class="lbl" for="alTr" style="margin:0">Transcript</label><button class="btn sm" type="button" data-act="al-trn" id="alTrn">Transcribe from audio (AI)</button></div><textarea id="alTr" spellcheck="false" placeholder="AMBER: Hello William, this is Amber…">'+esc(AL.tr||'')+'</textarea>'+
-    '<details class="alq"'+(AL.q?' open':'')+'><summary>Original questions and answer key (optional, recommended)</summary><textarea id="alQ" aria-label="Original questions and answer key" spellcheck="false" placeholder="1. Name of the agency: ______  Answer: Bankside">'+esc(AL.q||'')+'</textarea>'+
+  if(!$('#alTr'))b.innerHTML='<div class="cardhd"><span class="stepno" aria-hidden="true"></span><h3>Lesson text</h3></div>'+
+    '<div class="fgrid"><label class="field wide" for="alTitle">Title (optional)<input id="alTitle" maxlength="120" autocomplete="off" value="'+esc(AL.title||'')+'"></label>'+
+    '<div class="field wide"><div class="lblrow"><label for="alTr">Transcript</label><button class="btn sm" type="button" data-act="al-trn" id="alTrn">Transcribe from audio (AI)</button></div><textarea id="alTr" spellcheck="false" placeholder="AMBER: Hello William, this is Amber…">'+esc(AL.tr||'')+'</textarea></div></div>'+
+    '<details class="xfold"'+(AL.q?' open':'')+'><summary>Original questions and answer key (optional, recommended)</summary><textarea id="alQ" aria-label="Original questions and answer key" spellcheck="false" placeholder="1. Name of the agency: ______  Answer: Bankside">'+esc(AL.q||'')+'</textarea>'+
     '</details>'+
-    '<div class="row" style="margin-top:10px"><button class="btn pri" type="button" data-act="al-gen" id="alGo">Generate 5-stage lesson</button><span class="saved" id="alMsg" aria-live="polite"></span></div>';
+    '<div class="row"><button class="btn pri" type="button" data-act="al-gen" id="alGo">Generate 5-stage lesson</button><span class="saved" id="alMsg" aria-live="polite"></span></div>';
   alStatus();
 }
 function alStatus(){
   var m=$('#alMsg'),g=$('#alGo');
   if(m){m.textContent=AL.msg||'';m.className='saved'+(AL.bad?' alerr':'')}
-  if(g){g.disabled=!!AL.busy;g.textContent=AL.busy&&AL.busy!=='tr'?'Generating…':(AL.bad&&AL.tried?'Try again':'Generate 5-stage lesson')}
+  if(g){g.disabled=!!AL.busy;g.textContent=AL.busy&&AL.busy!=='tr'?'Generating…':(AL.bad&&AL.tried?'Try again':cpOk()?'Generate again':'Generate 5-stage lesson');g.className='btn'+(cpOk()?'':' pri')}
   var tb=$('#alTrn');if(tb){tb.disabled=!!AL.busy||!CP.aud;tb.title=CP.aud?'':'Upload or record the audio first (Audio box above).';tb.textContent=AL.busy==='tr'?'Transcribing…':'Transcribe from audio (AI)'}
 }
 // the AI writes the transcript of the audio in the Audio box; the teacher can edit it before generating
@@ -6780,12 +6810,12 @@ function rdCountHTML(){
 }
 function renderRdBox(){
   var b=$('#rdBox');if(!b)return;b.hidden=CP.skill!=='reading';if(b.hidden){rdRvDraw();return}
-  if(!$('#rdTx'))b.innerHTML='<h3>Auto-create a reading lesson (AI)</h3>'+
-    '<label class="lbl" for="rdTx">1. Passage</label><textarea id="rdTx" spellcheck="false" placeholder="Paste the reading passage. Leave a blank line between paragraphs.">'+esc(RD.tx||'')+'</textarea>'+
+  if(!$('#rdTx'))b.innerHTML='<div class="cardhd"><span class="stepno" aria-hidden="true"></span><h3>Lesson text</h3></div>'+
+    '<div class="fgrid"><label class="field wide" for="rdTitle">Title (optional)<input id="rdTitle" maxlength="120" autocomplete="off" value="'+esc(RD.title||'')+'"></label>'+
+    '<label class="field wide" for="rdTx">Passage<textarea id="rdTx" spellcheck="false" placeholder="Paste the reading passage. Leave a blank line between paragraphs.">'+esc(RD.tx||'')+'</textarea></label></div>'+
     '<div class="wmeta" id="rdCnt"></div>'+
-    '<label class="lbl" for="rdTitle">2. Title (optional)</label><input class="linkin" id="rdTitle" maxlength="120" autocomplete="off" value="'+esc(RD.title||'')+'">'+
-    '<p class="lbl">3. Generate</p><div class="row" style="margin-top:0"><button class="btn pri" type="button" data-act="rd-gen" id="rdGo">Generate reading lesson</button><span class="saved" id="rdMsg" aria-live="polite"></span></div><div id="rdLv">'+rdLvHTML()+'</div>'+
-    '<details class="alq"><summary>Advanced (JSON)</summary>'+
+    '<div class="row"><button class="btn pri" type="button" data-act="rd-gen" id="rdGo">Generate reading lesson</button><span class="saved" id="rdMsg" aria-live="polite"></span></div><div id="rdLv">'+rdLvHTML()+'</div>'+
+    '<details class="xfold alq"><summary>Advanced (JSON)</summary>'+
     '<div class="row" style="margin-top:4px"><button class="btn sm" type="button" data-act="rd-copy">Copy prompt (3 versions)</button><button class="btn sm" type="button" data-act="rd-file">Upload JSON file</button><input type="file" id="rdFile" accept=".json,application/json,text/plain" hidden aria-label="Lesson JSON file"><span class="saved" id="rdCopyMsg" aria-live="polite"></span></div>'+
     '<textarea id="rdJson" spellcheck="false" aria-label="Lesson JSON" placeholder="{&quot;title&quot;: &quot;…&quot;, &quot;sums&quot;: […], &quot;prons&quot;: […], …}">'+esc(RD.json||'')+'</textarea>'+
     '<div class="row"><button class="btn sm" type="button" data-act="rd-check">Check and preview</button></div></details>';
@@ -6903,7 +6933,7 @@ function rdFails(){var J=RD.job,f=[];if(J)rdSteps().forEach(function(q){if(J.pt[
 function rdImpHTML(){var I=RD.imp;if(!I)return '';
   return '<p class="lbl" style="margin-top:10px">Versions in the file</p><ul class="rdlvs">'+RD_ORDER.map(function(l){var x=I[l];var st=!x?'wait':x==='ok'?'ok':'err';
     return '<li class="rdlv '+st+'"><b>'+({ok:'✓',err:'✗',wait:'·'})[st]+' '+RLV_NAME[l]+'</b> '+(st==='ok'?'<span class="rdpts">checked</span>':st==='wait'?'<span class="rdpts">not in the file'+(l==='medium'?'':' (students of this level get Medium)')+'</span>':'<span class="alerr rdperr">'+esc(x)+'</span>')+'</li>'}).join('')+'</ul>'}
-function rdLvHTML(){var J=RD.job;if(!J)return rdImpHTML();if(rdMedDone(J))return '<p class="saved" style="margin:8px 0 0">Medium is ready. Review it and follow the steps in the panel above the preview.</p>';var ic={ok:'✓',err:'✗',busy:'…',wait:'○',idle:'–'};
+function rdLvHTML(){var J=RD.job;if(!J)return rdImpHTML();if(rdMedDone(J))return '';var ic={ok:'✓',err:'✗',busy:'…',wait:'○',idle:'–'};
   var row=function(l){var P=J.pt[l],st=RD_PARTS.every(function(k){return P[k].st==='ok'})?'ok':RD_PARTS.some(function(k){return P[k].st==='err'})?'err':RD_PARTS.some(function(k){return P[k].st==='busy'})?'busy':'wait';
     return '<li class="rdlv '+st+'"><b>'+ic[st]+' '+RLV_NAME[l]+'</b> <span class="rdpts">'+RD_PARTS.map(function(k){var x=P[k];return '<span class="rdpt '+x.st+'">'+ic[x.st]+' '+RD_PNAME[k]+'</span>'}).join(' · ')+'</span>'+
       RD_PARTS.filter(function(k){return P[k].st==='err'}).map(function(k){return '<span class="alerr rdperr">'+RLV_NAME[l]+' · '+RD_PNAME[k]+': '+esc(P[k].msg||'Failed.')+'</span>'}).join('')+'</li>'};
@@ -7010,9 +7040,6 @@ function rdDiff(a,b){var out=[],walk=function(x,y,p){if(out.length>=12)return;
     var sh=function(v){v=v===undefined?'(none)':typeof v==='string'?'“'+v+'”':JSON.stringify(v);return v.length>90?v.slice(0,87)+'…':v};
     out.push(lab+': '+sh(x)+' → '+sh(y))};
   walk(a,b,[]);return out}
-function rdRvFlowHTML(J){var ok=rdApproved(),der=RD_ORDER.filter(function(l){return l!=='medium'&&RD.lv&&RD.lv[l]&&!rdOutdated(l)}).length,I=rdIssues(),fix=!I.errs.length&&(!I.left.length||J.ackLeft===rdMedSig(J));
-  var S=[['Medium draft',rdMedDone(J)],['Fix issues',fix],['Approve Medium',ok],['Easy / Hard',ok&&der===2],['Add',false]],cur=-1;S.forEach(function(s,i){if(cur<0&&!s[1])cur=i});
-  return '<ol class="rdflow">'+S.map(function(s,i){return '<li class="'+(s[1]?'ok':i===cur?'cur':'')+'"'+(i===cur?' aria-current="step"':'')+'>'+(s[1]?'✓ ':'')+esc(s[0])+'</li>'}).join('')+'</ol>'}
 // Lesson workflow (one panel above the preview): the visible main action follows the state of the lesson.
 // review = Medium not approved (fix issues, feedback, Approve) · derive = approved, no Easy / Hard yet (Generate Easy & Hard)
 // versions = Easy / Hard being written, failed or outdated · ready = every version checked (Add to Library).
@@ -7031,7 +7058,7 @@ function rdVerState(J,l){var pt=J.pt[l],x=RD.lv&&RD.lv[l],any=function(st){retur
   return {k:'none',t:'Not made yet'}}
 function rdRvFlowHTML(J){var st=rdStage(J),cur={review:1,derive:2,versions:2,ready:3}[st];
   var S=['Medium draft','Review & approve Medium','Easy & Hard','Add to Library'];
-  return '<ol class="rdflow">'+S.map(function(n,i){var done=i<cur;return '<li class="'+(done?'ok':i===cur?'cur':'')+'"'+(i===cur?' aria-current="step"':'')+'>'+(done?'✓ ':'')+esc(n)+'</li>'}).join('')+'</ol>'}
+  return '<div class="stepbar rdflow">'+S.map(function(n,i){var done=i<cur;return '<span class="stepbtn '+(done?'ok':i===cur?'cur':'')+'" data-n="'+(done?'✓':i+1)+'"'+(i===cur?' aria-current="step"':'')+'>'+(done?'✓ ':'')+esc(n)+'</span>'}).join('')+'</div>'}
 // the review tools (issues, AI proposal, teacher feedback, Undo): the main view while Medium is a draft, folded after approval
 function rdRvToolsHTML(J){var I=rdIssues(),sig=rdMedSig(J),bl=I.errs.length>0,busy=!!(RD.busy||RV.busy),P=J.prop,h='';
   var iss=I.errs.map(function(m){return {m:m,b:1}}).concat(I.left.map(function(m){return {m:m,b:0}}));
@@ -7062,21 +7089,20 @@ function rdRvHTML(){var J=RD.job;if(!J||!rdMedDone(J))return '';
   var I=rdIssues(),sig=rdMedSig(J),st=rdStage(J),bl=I.errs.length>0,lo=I.left.length>0&&J.ackLeft!==sig,busy=!!(RD.busy||RV.busy),P=J.prop;
   if(st!=='review'&&!rdApproved())RV.edit=false;
   var pill=st==='review'?((bl||lo)?['bad','Draft']:['pend','Needs review']):st==='ready'?['ok','Ready to add']:st==='versions'&&['easy','hard'].some(function(l){return rdVerState(J,l).k==='err'})?['bad','Needs attention']:['ok','Medium approved'];
-  var h='<section class="rdrv" id="rdRv" aria-labelledby="rdRvH"><div class="rdrvhd"><h3 id="rdRvH">Reading lesson</h3><span class="pill '+pill[0]+'">'+pill[1]+'</span></div>'+rdRvFlowHTML(J);
-  var main='',note='',sl=cpSlotInfo();
+  var h='<section class="rdrv xcard" id="rdRv" aria-labelledby="rdRvH"><div class="rdrvhd"><h3 id="rdRvH">Reading lesson</h3><span class="pill '+pill[0]+'">'+pill[1]+'</span></div>'+rdRvFlowHTML(J);
+  var main='',note='',sl=cpSlotInfo(),pc='btn'+(sl.ok&&cpValid()?'':' pri'); /* the dock's Add is the solid one once it can be pressed */
   if(st==='review'){
     var n=I.errs.length+(lo?I.left.length:0);
     note=busy?'':P?'An AI proposal is waiting for you below.':bl?n+' problem'+(n>1?'s':'')+' to fix before approving.':lo?'Some items were left out: fix them, or tick “Keep the lesson without…”.':'Check the lesson in Preview, then approve it.';
     main='<button type="button" class="btn pri" data-act="rd-appr"'+(busy||P||bl||lo?' disabled':'')+'>Approve Medium</button>';
   }else if(st==='derive'){note='Easy and Hard are made from the approved Medium. You can also add the lesson now: students of every level then get Medium.';
-    main='<button type="button" class="btn pri" data-act="rd-der" data-v="both"'+(busy?' disabled':'')+'>Generate Easy &amp; Hard</button>';
+    main='<button type="button" class="'+pc+'" data-act="rd-der" data-v="both"'+(busy?' disabled':'')+'>Generate Easy &amp; Hard</button>';
   }else if(st==='versions'){var E=['easy','hard'].map(function(l){return [l,rdVerState(J,l)]});
     if(E.some(function(x){return x[1].k==='busy'}))note='Writing the other versions… Stay on this page. Medium stays as it is.';
-    else if(E.some(function(x){return x[1].k==='err'})){note='A part failed. Finished parts are kept: only the failed part is sent again.';main='<button type="button" class="btn pri" data-act="rd-retry"'+(busy?' disabled':'')+'>Retry failed part</button>'}
+    else if(E.some(function(x){return x[1].k==='err'})){note='A part failed. Finished parts are kept: only the failed part is sent again.';main='<button type="button" class="'+pc+'" data-act="rd-retry"'+(busy?' disabled':'')+'>Retry failed part</button>'}
     else if(E.some(function(x){return x[1].k==='old'}))note='Medium changed after a version was made. Make it again from the new Medium, or keep it.';
-    else{var miss=E.filter(function(x){return x[1].k==='none'}).map(function(x){return x[0]});if(miss.length){note='One version is still missing.';main='<button type="button" class="btn pri" data-act="rd-der" data-v="'+miss[0]+'"'+(busy?' disabled':'')+'>Generate '+RLV_NAME[miss[0]]+'</button>'}}
-  }else{note='Every version is checked. Students get the version of their level (set in Classes › Class settings).';
-    main=sl.ok&&cpValid()?'<button type="button" class="btn pri" data-act="add-ex"'+(CP.adding?' disabled':'')+'>'+esc(CP.adding?'Adding…':sl.btn+' · '+sl.label)+'</button>':'<button type="button" class="btn pri" data-act="cp-goadd">Pick a slot to add it ↑</button>'}
+    else{var miss=E.filter(function(x){return x[1].k==='none'}).map(function(x){return x[0]});if(miss.length){note='One version is still missing.';main='<button type="button" class="'+pc+'" data-act="rd-der" data-v="'+miss[0]+'"'+(busy?' disabled':'')+'>Generate '+RLV_NAME[miss[0]]+'</button>'}}
+  }else{note='Every version is checked. Students get the version of their level (set in Classes › Class settings).'}
   if(st!=='review')h+=rdVersHTML(J);
   h+=(note?'<p class="rdnote">'+esc(note)+'</p>':'')+(RV.busy?'<p class="saved" role="status">'+esc(RV.busy)+'</p>':RV.err?'<p class="alerr" role="alert">'+esc(RV.err)+'</p>':'');
   var sec=st!=='review'?'<button type="button" class="btn" data-act="rd-edit" aria-expanded="'+!!RV.edit+'">'+(RV.edit?'Close Medium editing':'Edit approved Medium')+'</button>':'';
@@ -7085,7 +7111,7 @@ function rdRvHTML(){var J=RD.job;if(!J||!rdMedDone(J))return '';
     if(st!=='review')h+='<p class="rdnote warn">Editing Medium: any accepted change needs a new approval, and Easy / Hard made from this Medium become outdated.</p>';
     h+=rdRvToolsHTML(J)}
   var dg=rdSteps().filter(function(q){var x=J.pt[q[0]][q[1]];return x.msg||x.model});
-  if(dg.length)h+='<details class="rddiag"><summary>Technical details</summary><ul>'+dg.map(function(q){var x=J.pt[q[0]][q[1]];return '<li>'+RLV_NAME[q[0]]+' · '+RD_PNAME[q[1]]+': '+esc(x.st)+(x.code?' · code '+esc(x.code):'')+(x.model?' · '+esc(x.model):'')+(x.msg?' · '+esc(x.msg):'')+'</li>'}).join('')+'</ul></details>';
+  if(dg.length)h+='<details class="xfold rddiag"><summary>Technical details</summary><ul>'+dg.map(function(q){var x=J.pt[q[0]][q[1]];return '<li>'+RLV_NAME[q[0]]+' · '+RD_PNAME[q[1]]+': '+esc(x.st)+(x.code?' · code '+esc(x.code):'')+(x.model?' · '+esc(x.model):'')+(x.msg?' · '+esc(x.msg):'')+'</li>'}).join('')+'</ul></details>';
   return h+'</section>'}
 function rdRvDraw(){var b=$('#rdRvBox');if(!b)return;var h=CP.skill==='reading'?rdRvHTML():'';b.hidden=!h;b.innerHTML=h} // the review panel lives on the Create page (not in the Preview popup)
 // revise some Medium parts (teacher feedback or check problems), one request per part; the result is a proposal, never applied by itself
@@ -7113,7 +7139,7 @@ function rdRvAct(a,t){var J=RD.job;if(!J)return false;
     P.parts.forEach(function(k){J.pt.medium[k].out=P.outs[k]});J.prop=null;rdLevelDone(J,'medium');rdJobSave();rdStatus();rdRvDraw();toast('Revision accepted. Medium needs approval again.');return true}
   if(a==='rd-prej'){J.prop=null;rdRvDraw();return true}
   if(a==='rd-undo'){var hs=J.hist||[];if(!hs.length||J.prop)return true;var last=hs.pop();RD_PARTS.forEach(function(k){if(last.outs[k])J.pt.medium[k].out=last.outs[k]});rdLevelDone(J,'medium');rdJobSave();rdStatus();rdRvDraw();toast('Previous Medium version restored.');return true}
-  if(a==='rd-appr'){var I2=rdIssues();if(RD.busy||J.prop||I2.errs.length||(I2.left.length&&J.ackLeft!==rdMedSig(J)))return true;J.appr={sig:rdMedSig(J),ts:Date.now()};RV.edit=false;rdJobSave();rdStatus();rdRvDraw();toast('Medium approved. Generate Easy and Hard next, or add the lesson.');return true}
+  if(a==='rd-appr'){var I2=rdIssues();if(RD.busy||J.prop||I2.errs.length||(I2.left.length&&J.ackLeft!==rdMedSig(J)))return true;J.appr={sig:rdMedSig(J),ts:Date.now()};RV.edit=false;RD.msg='';RD.bad=false;rdJobSave();rdStatus();rdRvDraw();toast('Medium approved. Generate Easy and Hard next, or add the lesson.');return true}
   if(a==='rd-der'){if(!rdApproved()||RD.busy)return true;var ls=t.dataset.v==='both'?['easy','hard']:[t.dataset.v];
     ls.forEach(function(l){if(!J.pt[l])return;J.der[l]=J.appr.sig;J.runs[l]=rdRid();RD_PARTS.forEach(function(k){J.pt[l][k]={st:'wait',n:0}});if(RD.lv)delete RD.lv[l]});
     J.skip={};J.stop='';rdJobSave();rdRun();return true}
@@ -7797,8 +7823,7 @@ document.addEventListener('click',function(e){
   if(a==='asg-del')return asgDelete(t);
   if(a==='import-csv')return importCSV();
   if(a==='cp-another'){CP.raw='';CP.rawBy[CP.skill]='';CP.last=null;parsed=null;CP.msg='';CP.added=null;CP.addedId='';renderPrev();renderAddTop();return true}
-  if(a==='cp-skill')return cpSkill(t.dataset.v);
-  if(a==='cp-ltype')return cpLType(t.dataset.v);
+  if(a==='cp-skill'){var lt=t.dataset.lt;if(lt)CP.ltype=lt;if(t.dataset.v===CP.skill){if(lt){CP.msg='';cpLType(lt)}}else cpSkill(t.dataset.v);var tile=$('#cpSkills [aria-pressed="true"]');if(tile&&tile.focus)tile.focus();return true}
   if(a==='ws-check'){var wj=$('#wsJson');WSD.json=wj?wj.value:'';lsSet('md-ws',WSD.json);checkJSON(WSD.json);reveal($('#cpRes'));return}
   if(a==='ws-ex'){WSD.json=JSON.stringify(CH_EXAMPLE,null,2);lsSet('md-ws',WSD.json);var wj2=$('#wsJson');if(wj2)wj2.value=WSD.json;return}
   if(a==='cp-xcat'){var xi=$('#cpXCat'),xn=String(xi&&xi.value||'').replace(/\s+/g,' ').trim().slice(0,40),xk=xKey(xn);
@@ -7830,7 +7855,6 @@ document.addEventListener('click',function(e){
   if(a==='al-trn')return alTranscribe();
   if(a==='cp-pv-open')return cpPvOpen();
   if(a==='cp-pv-close')return cpPvClose();
-  if(a==='cp-goadd'){cpPvClose();var sc0=$('#cpSlotCard');if(sc0&&sc0.scrollIntoView)sc0.scrollIntoView({block:'start'});var ab=$('#cpAddTop [data-act="add-ex"]')||$('#cpRes [data-act="add-ex"]');if(ab){try{ab.focus({preventScroll:true})}catch(x){}}return}
   if(a==='cp-lv'){if(!(U&&U.role==='teacher'))return;RM_TLV=t.dataset.v;return renderPrev()}
   if(a==='cp-pv-retry')return pvRender();
   if(a==='add-ex')return addExercise(t);
@@ -7894,6 +7918,7 @@ document.addEventListener('keydown',function(e){
   }
   if(e.key==='Enter'&&e.target&&e.target.id==='enIn'){e.preventDefault();enCheck(e.target.dataset.enid);return}
   if(e.key==='Escape'&&EN.confirm&&TAB==='errors'){EN.confirm=false;renderErrorsKeep();return}
+  if(e.key==='Escape'&&RHL){rmHlHide();return}
   if(e.key==='Escape'&&VP){VP=null;showPop();return}
   if(e.key==='Escape'&&MK.open&&!UIA){mkTryClose();return}
   if(e.key==='Escape'&&AD.modal&&TAB==='admin'){closeAdModal();return}
@@ -7993,23 +8018,48 @@ function heartHTML(id,on){var d='M12 20.5C5 15.5 3 12 3 8.8A4.8 4.8 0 0112 6.6 4
 /* popup */
 var VP=null;
 function popHTML(){
-  var e=VP.entry,h='<div class="vpop" id="vpop" role="dialog" aria-label="Vocabulary"><button class="vx" data-act="vp-close" type="button" aria-label="Close">×</button>';
+  var e=VP.entry,w=e?e.w:VP.word,
+    h='<div class="vpop'+(VP.at?' at':'')+(VP.fresh?' in':'')+'" id="vpop" role="dialog" aria-label="Word: '+esc(w)+'" tabindex="-1"><button class="vx" data-act="vp-close" type="button" aria-label="Close">×</button>';
   if(!e){
-    h+='<h3>'+esc(VP.word)+'</h3><p class="muted">This word is not in the dictionary yet.</p>'+(VP.busy?'<p class="saved">Looking it up…</p>':'<div class="actions" style="margin-top:10px"><button class="btn pri sm" data-act="vp-ai" type="button">Look it up with AI</button></div>')+(VP.err?'<p class="err" role="alert">'+esc(VP.err)+'</p>':'');
+    h+='<div class="vphd"><div class="vpw"><h3>'+esc(w)+'</h3></div></div><div class="vpbd">'+
+      (VP.busy?'<div class="vpsk" aria-hidden="true"><i></i><i></i></div>':VP.err?'<p class="err" role="alert">'+esc(VP.err)+'</p>':'<p class="muted">Not in the dictionary yet.</p>')+'</div><div class="vpft">'+
+      (VP.busy?'<button class="btn pri" type="button" disabled>Looking it up…</button>':'<button class="btn pri" data-act="vp-ai" type="button">Look it up with AI</button>')+'</div>';
     return h+'</div>';
   }
   var saved=U&&U.role==='student'&&cardList(U.email).some(function(c){return c.word===e.w});
-  h+='<h3>'+esc(e.w)+' <span class="ipa">'+esc(e.ipa||'')+'</span><button class="spk" data-act="vp-say" type="button" aria-label="Pronounce">'+ICO_SPK+'</button></h3><span class="pos">'+esc(e.pos||'')+'</span>'+
-  '<p><b>EN</b> · '+esc(e.en)+'</p><p><b>VI</b> · '+esc(e.vi)+'</p>'+(e.ex?'<p class="ex">'+hlWord(e.ex,e.w)+'</p>':'')+
-  ((e.syn&&e.syn.length)?'<p class="muted" style="font-size:var(--fs-sm);margin-bottom:0">Synonyms</p><div class="wchips">'+e.syn.map(function(s){return '<span class="wc s">'+esc(s)+'</span>'}).join('')+'</div>':'')+
-  ((e.ant&&e.ant.length)?'<p class="muted" style="font-size:var(--fs-sm);margin:8px 0 0">Antonyms</p><div class="wchips">'+e.ant.map(function(s){return '<span class="wc a">'+esc(s)+'</span>'}).join('')+'</div>':'')+
-  '<div class="actions" style="margin-top:14px"><button class="btn pri sm" data-act="vp-save" type="button"'+(saved?' disabled':'')+'>'+heartHTML('vp',saved)+(saved?'Saved ✓':'Save to Flashcard')+'</button></div></div>';
+  var rel=function(label,list,cls){return list&&list.length?'<div class="vprel"><span>'+label+'</span><div class="wchips">'+list.map(function(x){return '<span class="wc '+cls+'">'+esc(x)+'</span>'}).join('')+'</div></div>':''};
+  h+='<div class="vphd"><div class="vpw"><h3>'+esc(e.w)+'</h3><button class="spk" data-act="vp-say" type="button" aria-label="Pronounce">'+ICO_SPK+'</button></div>'+
+    '<p class="vpmeta">'+(e.ipa?'<span class="ipa">'+esc(e.ipa)+'</span>':'')+(e.pos?'<span class="pos">'+esc(e.pos)+'</span>':'')+'</p></div><div class="vpbd">'+
+    '<dl class="vpdef">'+(e.vi?'<dt>VI</dt><dd class="vi" lang="vi">'+esc(e.vi)+'</dd>':'')+'<dt>EN</dt><dd>'+esc(e.en)+'</dd></dl>'+(e.ex?'<p class="ex">'+hlWord(e.ex,e.w)+'</p>':'')+
+    rel('Synonyms',e.syn,'s')+rel('Antonyms',e.ant,'a')+'</div>'+
+    '<div class="vpft"><button class="btn pri'+(saved?' vpsave':'')+'" data-act="vp-save" type="button"'+(saved?' disabled':'')+'>'+heartHTML('vp',saved)+(saved?'Saved ✓':'Save to Flashcard')+'</button></div></div>';
   return h;
 }
-function showPop(){var o=$('#vpop');if(o)o.remove();if(!VP)return;document.body.insertAdjacentHTML('beforeend',popHTML())}
+/* VPAT: where the looked-up word is on screen, so the card opens beside it (phones: bottom sheet) */
+var VPAT=null;
+function showPop(){
+  var o=$('#vpop'),a=document.activeElement,held=o&&a&&o.contains&&o.contains(a)?(a.getAttribute('data-act')||''):null;
+  if(o)o.remove();if(!VP)return;document.body.insertAdjacentHTML('beforeend',popHTML());VP.fresh=false;
+  var p=$('#vpop');if(!p)return;vpPlace(p);
+  if(held!==null){var f=(held&&p.querySelector&&p.querySelector('[data-act="'+held+'"]:not([disabled])'))||p;if(f&&f.focus)f.focus({preventScroll:true})}
+}
+function vpPlace(p){
+  var r=VP.at;if(!r||!p.style)return;
+  var vw=window.innerWidth,vh=window.innerHeight,w=p.offsetWidth||360;
+  if(vw<=640){if(!VP.placed){var d=r.bottom-(vh-p.offsetHeight-16);if(d>0&&window.scrollBy)window.scrollBy(0,d)}VP.placed=true;return}
+  var cx=r.left+r.width/2,x=Math.max(8,Math.min(vw-w-8,cx-w/2)),sb=vh-r.bottom-18,sa=r.top-18;
+  if(!VP.placed){var need=p.offsetHeight||360;VP.up=!(sb>=need||sb>=sa);
+    /* neither above nor below holds the whole card: put it beside the word, so nothing is hidden */
+    VP.side=need>sb&&need>sa&&need<=vh-16?(r.left+r.width+12+w<=vw-8?r.left+r.width+12:r.left-12-w>=8?r.left-12-w:0):0;VP.top=Math.max(8,Math.min(r.top-40,vh-need-8))}VP.placed=true;
+  if(VP.side){if(p.classList)p.classList.add('free');p.style.left=VP.side+'px';p.style.top=VP.top+'px';p.style.maxHeight=(vh-VP.top-8)+'px';return}
+  p.style.left=x+'px';if(VP.up){if(p.classList)p.classList.add('up');p.style.top='auto';p.style.bottom=(vh-r.top+10)+'px'}else p.style.top=(r.bottom+10)+'px';
+  p.style.maxHeight=Math.max(220,VP.up?sa:sb)+'px';if(p.style.setProperty)p.style.setProperty('--ax',Math.max(18,Math.min(w-18,cx-x))+'px');
+}
+/* the page moved under the card: it stays where it is, without the arrow */
+window.addEventListener('scroll',function(e){if(VP&&!VP.fresh&&!(e.target&&e.target.closest&&e.target.closest('.vpop'))){var p=$('#vpop');if(p&&p.classList)p.classList.add('free')}},true);
 function openVocab(raw){
-  var w=wordKey(raw);if(!w||w.length<2)return;
-  VP={word:w,entry:lookupWord(w),busy:false,err:''};showPop();
+  var w=wordKey(raw),at=VPAT;VPAT=null;if(!w||w.length<2)return;
+  VP={word:w,entry:lookupWord(w),busy:false,err:'',at:at||null,fresh:true};showPop();
 }
 function aiLookup(){
   if(!VP||VP.busy)return;
@@ -8038,15 +8088,17 @@ function wordAtPoint(x,y){
 }
 function vocabTarget(el){return el&&el.closest&&el.closest('#libBody')&&!el.closest('input,textarea,select,button,.vpop,.abar,.rm')} // Reading: selecting is for highlighting; look up with the bar's "Look up" button
 var LPT=null,LPXY=null;
+function vpRect(x,y){var s=window.getSelection&&window.getSelection(),r=s&&s.rangeCount&&s.getRangeAt&&!s.isCollapsed&&s.getRangeAt(0).getBoundingClientRect();
+  return r&&r.width?r:{left:x,width:0,top:y-12,bottom:y+12}}
 document.addEventListener('dblclick',function(e){
   if(!U||!vocabTarget(e.target))return;
   var s=window.getSelection?String(getSelection()):'';var w=(s&&s.trim().split(/\s+/).length===1)?s:wordAtPoint(e.clientX,e.clientY);
-  if(w)openVocab(w);
+  if(w){VPAT=vpRect(e.clientX,e.clientY);openVocab(w)}
 });
 document.addEventListener('touchstart',function(e){
   if(!U||!vocabTarget(e.target)||!e.touches[0])return;
   var t=e.touches[0];LPXY=[t.clientX,t.clientY];clearTimeout(LPT);
-  LPT=setTimeout(function(){var w=wordAtPoint(LPXY[0],LPXY[1]);if(w)openVocab(w)},550);
+  LPT=setTimeout(function(){var w=wordAtPoint(LPXY[0],LPXY[1]);if(w){VPAT=vpRect(LPXY[0],LPXY[1]);openVocab(w)}},550);
 },{passive:true});
 ['touchend','touchmove','touchcancel'].forEach(function(n){document.addEventListener(n,function(){clearTimeout(LPT)},{passive:true})});
 
@@ -9553,7 +9605,7 @@ function lsRadios(id,opts,order,correct){
 }
 function lsGap(id,ans){
   var chk=LS.chk[LS.st],lock=chk||LS.fail===LS.st,g=LS.ans[id]==null?'':LS.ans[id],ok=chk&&LS.res[id];
-  return '<input class="gap'+(chk?(ok?' ok':' bad'):'')+'" data-id="'+id+'" style="--w:'+gapW({ans:[ans]})+'ch" value="'+esc(g)+'"'+(lock?' readonly':'')+' autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer'+(chk?(ok?', correct':', wrong'):'')+'">'+(chk?'<span class="fix">'+(ok?'✓':'✗ → '+esc(ans))+'</span>':'');
+  return (chk&&ok?'<span class="nw">':'')+'<input class="gap'+(chk?(ok?' ok':' bad'):'')+'" data-id="'+id+'" style="--w:'+gapW({ans:chk?[ans,g]:[ans]})+'ch" value="'+esc(g)+'"'+(lock?' readonly':'')+' autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer'+(chk?(ok?', correct':', wrong'):'')+'">'+(chk?'<span class="fix">'+(ok?'✓':'✗ → '+esc(ans))+'</span>'+(ok?'</span>':''):'');
 }
 function lsLab(s){return esc(s).replace(/(^|\n)([A-Z][A-Z .]{0,20}):/g,'$1<b>$2:</b>').replace(/\n/g,'<br>')}
 function lsText(s,fn){
@@ -9613,7 +9665,7 @@ function lsDraw(){
     return PV?'<button type="button" class="stepbtn lsstep'+(i===st?' cur':(LS.chk[i]?' dn':''))+'" data-act="ls-goto" data-i="'+i+'"'+(i===st?' aria-current="step"':'')+' title="'+n+'">'+lb+'</button>':'<span class="stepbtn lsstep'+(i===st?' cur':(LS.chk[i]?' dn':''))+'"'+(i===st?' aria-current="step"':'')+' title="'+n+'">'+lb+'</span>'}).join('')+'</div>';
   var ids=lsIds(st),sc=ids.filter(function(x){return LS.res[x]}).length,chk=LS.chk[st],act;
   var rv=chk&&!LS.final?reviewBtnHTML(ids.length-sc):'',chip='<span class="pill lsscore">Stage '+(st+1)+': '+sc+'/'+ids.length+'</span> ',demo=!chk?demoBarHTML('ls'):'';
-  if(LS.fail===st)act='<div class="actions exdock">'+chip+'<button class="btn" data-act="ls-retry" type="button">Try again</button></div><p class="muted" style="margin:6px 0 0">You need at least 70% to move on. The correct answers stay hidden until you reach it, so listen again and retry.</p>';
+  if(LS.fail===st)act='<div class="actions exdock">'+chip+'<p class="muted lsgate">You need at least 70% to move on. The correct answers stay hidden until you reach it, so listen again and retry.</p><button class="btn pri" data-act="ls-retry" type="button">Try again</button></div>';
   else if(!chk)act='<div class="actions exdock">'+(PV&&st<4?'<button class="btn" data-act="ls-goto" data-i="'+(st+1)+'" type="button">Next: '+STG[st+1]+' →</button>':'')+'<button class="btn pri" data-act="ls-check" type="button">Check answers</button></div>';
   else act='<div class="actions exdock">'+chip+rv+(st<4?'<button class="btn pri" data-act="ls-next" type="button">Next: '+STG[st+1]+' →</button>':'')+'</div>';
   var old=$('#aud'),same=!!old&&LS.aSt===st; /* a redraw of the same stage (Check, Try again) must not stop the recording */
@@ -10046,7 +10098,7 @@ function rmOutOk(){var t=RM.wtext.trim(),n=wordCount(t),u=rmUsed(t).length;retur
 function rmRadios(name,opts,order,cur,correct,chk,lock){
   return '<div class="opts">'+order.map(function(k){
     var cl='opt'+(chk?(k===correct?' good':(cur===k?' bad':'')):'');
-    return '<label class="'+cl+'"><input type="radio" name="'+name+'" value="'+k+'"'+(cur===k?' checked':'')+(lock?' disabled':'')+'><span>'+(chk&&k===correct?'✓ ':(chk&&cur===k?'✗ ':''))+hlEl('o_'+name+'_'+k,String(opts[k]))+'</span></label>'}).join('')+'</div>';
+    return '<label class="'+cl+'"><input type="radio" name="'+name+'" value="'+k+'"'+(cur===k?' checked':'')+(lock?' disabled':'')+'><span>'+(chk&&k===correct?'✓\u00a0':(chk&&cur===k?'✗\u00a0':''))+hlEl('o_'+name+'_'+k,String(opts[k]))+'</span></label>'}).join('')+'</div>';
 }
 // a passage paragraph of Pronouns: plain text (highlightable) + one button per question word (its number is not text)
 function rmPara(i,chips){
@@ -10188,13 +10240,15 @@ function rmHlHide(){var b=$('#rmHlBar');if(b)b.remove();RHL=null}
 function hlTouch(){return !!(window.matchMedia&&window.matchMedia('(hover: none)').matches)}
 // the small bar: Choose colors = 4 colours + remove; Quick on a touch screen = "Highlight" (+ remove when it overlaps one)
 function rmOneWord(o){var w=String(o&&o.q||'').trim();return /^[A-Za-z][A-Za-z'’-]*$/.test(w)&&w.length>1?w:''}
-function rmHlShow(o,lookOnly){RHL=o;rmHlHide();RHL=o;var q=rmHlMode()==='quick',ov=hlOver(o),lw=rmOneWord(o);if(lookOnly&&!lw)return;
-  document.body.insertAdjacentHTML('beforeend','<div id="rmHlBar" class="rmhlbar" role="toolbar" aria-label="Highlight">'+
-    (lookOnly?'':(q?'<button type="button" class="btn sm" data-act="rm-hl" data-c="y">Highlight</button>':RHC.map(function(c){return '<button type="button" class="rmhlc '+c[0]+'" data-act="rm-hl" data-c="'+c[0]+'" aria-label="Highlight '+c[1]+'" title="'+c[1]+'"></button>'}).join(''))+
+var ICO_LOOK='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>';
+function rmHlShow(o,lookOnly){RHL=o;rmHlHide();RHL=o;var q=rmHlMode()==='quick',ov=hlOver(o),lw=rmOneWord(o);if(lookOnly&&!lw){RHL=null;return}
+  document.body.insertAdjacentHTML('beforeend','<div id="rmHlBar" class="rmhlbar" role="toolbar" aria-label="Selected text">'+
+    (lookOnly?'':(q?'<button type="button" class="rmhlq" data-act="rm-hl" data-c="y">Highlight</button>':RHC.map(function(c){return '<button type="button" class="rmhlc '+c[0]+'" data-act="rm-hl" data-c="'+c[0]+'" aria-label="Highlight '+c[1]+'" title="'+c[1]+'"></button>'}).join(''))+
     (ov||!q?'<button type="button" class="rmhlx" data-act="rm-hl" data-c="x" aria-label="Remove highlight" title="Remove highlight">✕</button>':''))+
-    (lw?'<button type="button" class="btn sm rmlook" data-act="rm-look" data-w="'+esc(lw)+'">Look up</button>':'')+'</div>');
-  var b=$('#rmHlBar');if(!b)return;var touch=hlTouch(),w=b.offsetWidth||190,x=Math.max(8,Math.min(window.innerWidth-w-8,o.rect.left+o.rect.width/2-w/2)),y=touch?o.rect.bottom+10:o.rect.top-48;
-  if(y<8)y=o.rect.bottom+10;if(y>window.innerHeight-56)y=Math.max(8,o.rect.top-48);b.style.left=x+'px';b.style.top=y+'px'}
+    (lw?'<button type="button" class="rmlook" data-act="rm-look" data-w="'+esc(lw)+'">'+ICO_LOOK+'<span>Look up</span></button>':'')+'</div>');
+  var b=$('#rmHlBar');if(!b)return;var r=o.rect,vw=window.innerWidth,vh=window.innerHeight,w=b.offsetWidth||190,h=b.offsetHeight||44,cx=r.left+r.width/2,x=Math.max(8,Math.min(vw-w-8,cx-w/2)),
+    up=r.top-h-8,dn=r.bottom+8,below=hlTouch()?dn+h<=vh-8:up<8;
+  b.style.left=x+'px';b.style.top=Math.max(8,below?dn:up)+'px';if(b.style.setProperty)b.style.setProperty('--ax',Math.max(14,Math.min(w-14,cx-x))+'px');if(below&&b.classList)b.classList.add('below')}
 // mouse: Quick applies (or removes) at once; Choose shows the bar. Touch: the bar after the selection settles (native handles keep working).
 function rmHlAfter(touch){if(!RM)return;var o=hlSel();if(!o){if(!touch)rmHlHide();return}
   if(rmHlMode()==='off'){rmHlShow(o,true);return}
@@ -10237,7 +10291,7 @@ function rmStage1(){
       h+=sec(ttl,'k')+'<p class="muted rmins" data-hl="ins_k">'+hlHTML('ins_k',String(Q.comp.ins))+'</p><div class="lsc">'+Q.comp.items.map(function(x,i){
         var v=RM.k[i]||'',ok=chk&&RM.res['k'+i],pt=x.q.split(/_{2,}/);
         var inp='<input type="text" class="gap rmk'+(chk?(ok?' ok':' bad'):'')+'" data-i="'+i+'" value="'+esc(v)+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer '+(i+1)+(chk?(ok?', correct':', wrong'):'')+'" aria-describedby="rmkw'+i+'"'+(lock?' readonly':'')+'>';
-        return '<div class="qrow" data-rmq="k'+i+'"><span class="qn">'+rmNo('k'+i)+'</span><span>'+hlEl('k'+i+'a',String(pt[0]))+inp+hlEl('k'+i+'b',String(pt.slice(1).join(' ')))+(chk?' <span class="fix">'+(ok?'✓':'✗ → '+esc(x.a[0]))+'</span>':'')+
+        return '<div class="qrow" data-rmq="k'+i+'"><span class="qn">'+rmNo('k'+i)+'</span><span>'+hlEl('k'+i+'a',String(pt[0]))+inp+hlEl('k'+i+'b',String(pt.slice(1).join(' ')))+(chk?'&nbsp;<span class="fix">'+(ok?'✓':'✗ → '+esc(x.a[0]))+'</span>':'')+
           '<small class="rmkw" id="rmkw'+i+'" aria-live="polite">'+(lock?'':esc(rmLimMsg(v)))+'</small></span></div>'}).join('')+'</div>';
     }
     if(Q.tfng){
@@ -10345,7 +10399,7 @@ function rmDraw(){
   var pv=!!RM.root;
   var chip='<span class="pill lsscore">Stage '+(st+1)+': '+rmScore(st)+'</span> ',act,rv=chk?reviewBtnHTML(rmIds(D,st).filter(function(x){return !RM.res[x]}).length):'';
   if(RM.fin)act='';
-  else if(RM.fail===st)act='<div class="actions exdock">'+chip+'<button class="btn" data-act="rm-retry" type="button">Try again</button></div><p class="muted" style="margin:6px 0 0">You need at least 70% to move on. The correct answers stay hidden until you reach it, so read again and retry.</p>';
+  else if(RM.fail===st)act='<div class="actions exdock">'+chip+'<p class="muted lsgate">You need at least 70% to move on. The correct answers stay hidden until you reach it, so read again and retry.</p><button class="btn pri" data-act="rm-retry" type="button">Try again</button></div>';
   else if(!chk)act=rmDockHTML('<div class="actions rmdact">'+(pv&&st<3?'<button class="btn" data-act="rm-next" type="button">Next: '+RST[st+1]+' →</button>':'')+'<button class="btn pri" data-act="rm-check" type="button">Check answers</button></div><p class="err" id="rmMsg" role="alert"></p>');
   else if(st<3)act='<div class="actions exdock">'+chip+rv+(pv?'<button class="btn" data-act="rm-retry" type="button">Try this stage again</button>':'')+'<button class="btn pri" data-act="rm-next" type="button">Next: '+RST[st+1]+' →</button></div>';
   else{var s=rmOutOk();act='<div class="actions exdock">'+chip+rv+'<button class="btn pri" id="rmFin" data-act="rm-finish" type="button"'+(s.ok?'':' disabled')+'>Finish lesson</button></div><p class="muted" id="rmWhy" aria-live="polite">'+esc(s.why)+'</p>'}
@@ -10512,7 +10566,7 @@ function rmAct(a,t){
   if(a==='rm-fs'){RM.fsOpen=!RM.fsOpen;RM.pop='fs';rmToolsDraw();RM.pop='';var fm=RM.fsOpen?$('.rm .rmsetp .rmsetx'):$('.rm .rmgear');if(fm)fm.focus();return true}
   if(a==='rm-fsv'){var fi=Math.max(0,Math.min(RFS.length-1,+t.dataset.i));lsSet('md-rmfs',String(fi));var pn=$('.pane.rm');if(pn)pn.style.setProperty('--rmfs',RFS[fi][1]);rmToolsDraw();rmFit();var fb2=$('.rm .rmfst [aria-label="'+(t.getAttribute&&t.getAttribute('aria-label')||'')+'"]:not([disabled])')||$('.rm .rmfst button:not([disabled])');if(fb2)fb2.focus();return true}
   if(a==='rm-hl'){hlApply(RHL,t.dataset.c);return true}
-  if(a==='rm-look'){var lw2=t.dataset.w;rmHlHide();try{window.getSelection().removeAllRanges()}catch(x){}openVocab(lw2);return true}
+  if(a==='rm-look'){var lw2=t.dataset.w;VPAT=RHL&&RHL.rect;rmHlHide();try{window.getSelection().removeAllRanges()}catch(x){}openVocab(lw2);return true}
   if(a==='rm-pc'){rmPcToggle(+t.dataset.pi,true);return true}
   if(a==='rm-hlm'){rdPrefSet({hl:t.dataset.v});if(t.dataset.v==='off')rmHlHide();rmToolsDraw();var hb=$('.rm .rmhlm [data-v="'+t.dataset.v+'"]');if(hb)hb.focus();return true}
   if(a==='rm-hlclr'){if(uiGate(t,{title:'Remove every highlight in this lesson?',text:'Only your highlights change. Your answers stay.',ok:'Remove highlights',danger:true}))return true;RM.hl={};var hk2=RM.root?'pv:'+RM.ex.id+':'+RM.lv:RM.ex.id+':'+RM.lv;RMH[hk2]=RM.hl;rmHlSave();rmKeep(rmDraw);toast('Highlights removed.');return true}

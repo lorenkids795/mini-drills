@@ -6,7 +6,7 @@ const assert = require('assert'), fs = require('fs'), path = require('path');
 const { boot, ROOT } = require('./app-harness.js');
 let pass = 0, fail = 0; const out = [];
 async function t(name, fn) { try { await fn(); pass++; out.push('PASS ' + name); } catch (e) { fail++; out.push('FAIL ' + name + ' -> ' + e.message); } }
-const HOOKS = 'get RD(){return RD},get CP(){return CP},get RV(){return RV},get RM(){return RM},get PV(){return PV},rdGen:rdGen,rdRvAct:rdRvAct,rdRvHTML:rdRvHTML,rdStage:rdStage,rdLvHTML:rdLvHTML,rdLevels:rdLevels,rdIssues:rdIssues,rdMedSig:rdMedSig,' +
+const HOOKS = 'get RD(){return RD},get CP(){return CP},get RV(){return RV},get RM(){return RM},get PV(){return PV},rdGen:rdGen,rdRvAct:rdRvAct,rdRvHTML:rdRvHTML,cpAddBarHTML:cpAddBarHTML,rdStage:rdStage,rdLvHTML:rdLvHTML,rdLevels:rdLevels,rdIssues:rdIssues,rdMedSig:rdMedSig,' +
   'cpValid:cpValid,cpLvHTML:cpLvHTML,renderPrev:renderPrev,EXAMPLE_R:EXAMPLE_R,rdBuildDemoTx:rdBuildDemoTx,get parsed(){return parsed},get AD(){return AD},adListHTML:adListHTML,setRM:function(x){RM_TLV=x}';
 const PARTS = { deep: ['deep'], vocab: ['title', 'prons', 'words'], output: ['pairs', 'pdist', 'cloze', 'wprompt', 'wguide'] };
 const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -51,8 +51,9 @@ const gen = async (A) => { A.T.rdGen(); await settle(A); const J = A.T.RD.job, I
     assert.strictEqual((h.match(/class="rdvers"/g) || []).length, 1, 'version status in one place'); assert.ok(!/Easy/.test(A.T.rdLvHTML()), 'not repeated in the editor column');
     act(A, 'rd-edit'); h = A.T.rdRvHTML(); assert.ok(/id="rdFb"/.test(h) && /needs a new approval/.test(h) && /Close Medium editing/.test(h));
     act(A, 'rd-edit'); act(A, 'rd-der', { v: 'both' }); await settle(A); assert.strictEqual(A.T.rdStage(A.T.RD.job), 'ready');
-    h = A.T.rdRvHTML(); assert.ok(/class="pill ok">Ready to add/.test(h) && /data-act="cp-goadd">Pick a slot/.test(h) && A.T.cpValid(), 'no book picked: points to the slot');
-    A.T.CP.book = 'cam21'; A.T.CP.test = 't4'; h = A.T.rdRvHTML(); assert.ok(/data-act="add-ex">Add to Passage 1 · Cam 14 · Test 1/.test(h) || /data-act="add-ex">(Add|Replace)/.test(h), h.slice(h.indexOf('rdmain'), h.indexOf('rdmain') + 200));
+    h = A.T.rdRvHTML(); assert.ok(/class="pill ok">Ready to add/.test(h) && !/data-act="add-ex"/.test(h) && A.T.cpValid(), 'the panel has no Add of its own');
+    assert.ok(/data-act="add-ex" type="button" disabled/.test(A.T.cpAddBarHTML()), A.T.cpAddBarHTML());
+    A.T.CP.book = 'cam21'; A.T.CP.test = 't4'; A.T.CP.slot = 1; assert.ok(/data-act="add-ex" type="button">(Add|Replace)/.test(A.T.cpAddBarHTML()), A.T.cpAddBarHTML());
   });
   await t('Review Medium panel (D2) is on the Create page (#rdRvBox), full size, and not in the Preview popup', async () => {
     const A = app(); await gen(A); let h = A.B.el('rdRvBox').innerHTML;
