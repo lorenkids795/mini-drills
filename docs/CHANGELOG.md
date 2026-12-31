@@ -851,7 +851,7 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - `API_VERSION` `2026-12-31d` (`functions/api/[[path]].js`).
    - Test: `tests/assign-flow.test.js`, `tests/create-dup-warn.test.js`.
 
-158. **Flashcards, Inventory, Settings: giao diện mới (phiên bản app đặt khi phát hành)**. Spec: `docs/specs/2026-12-31-settings-cards-inventory.md`. Kết quả QA: chưa thử máy cảm ứng thật.
+158. **Flashcards, Inventory, Settings: giao diện mới (31/12/2026)** (`APP_VERSION` `2026-12-31t`). Spec: `docs/specs/2026-12-31-settings-cards-inventory.md`. Kết quả QA: PASS 88/88, headless 390/1280 sáng/tối; chưa thử máy cảm ứng, Firestore thật. Gồm cả phần escape dữ liệu dùng chung và xử lý bản ghi hỏng.
    - Flashcards: chồng thẻ và số đến hạn ở đầu trang; thanh tiến độ 4 đoạn; danh sách "Due now" và "Later" dạng thẻ; màn ôn có mặt thẻ lật, tổng kết kiểu vòng tròn. Không đổi lịch ôn (`INTV`, `rateCard`).
    - Inventory: hàng đầu cho biết món dùng được ngay (Ready to use), có nhóm "With your teacher" và "History"; thẻ cùng hàng cao bằng nhau; tài liệu có nút Open file mở đúng link. Hạng hiện màu riêng; 🧋 hiển thị thành ☕.
    - Settings: thẻ hồ sơ ở đầu trang; chọn sáng/tối bằng hai nút hình thu nhỏ (`st-theme`); gõ chưa lưu hiện "Not saved yet.".
