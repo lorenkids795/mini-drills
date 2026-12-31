@@ -987,3 +987,22 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 - [ ] Học sinh đang làm Reading dở lúc bị chuyển: hiện thông báo, câu trả lời còn nguyên, nộp được, XP cộng một lần; Writing/Speaking/Dictation giữ chữ.
 - [ ] Chuyển đi rồi chuyển lại: bài thiếu thật trước đó vẫn thiếu. Ô Teacher gợi ý theo lớp, đã tự chọn thì không bị ghi đè.
 - [ ] Import CSV không làm mất Teacher / lịch sử chuyển lớp.
+
+## Tạo / giao bài đợt 1 (app 2026-12-31o)
+- [ ] Trợ lý (staging): New assignment thấy bài Library tải lên (kể cả Extra practice, Dictation homework); chọn, Save, Edit, đổi hạn rồi Save vẫn đủ bài.
+- [ ] Create: Add xong không còn nút Replace; bấm lại slot rồi Replace vẫn được; Extra practice không thêm hai lần.
+- [ ] Slot đang có Dictation: báo gỡ Dictation trước, không thay được; tab Dictation không có thanh Add.
+- [ ] Xóa bài / category đang giao: hộp nêu đúng lớp và hạn, phải giữ; bài không giao thì như cũ.
+- [ ] Dictation đang là homework: duyệt "practice" bị từ chối (đọc được lý do trên điện thoại); Remove from Library / Delete nêu lớp; em đã nộp vẫn xem được kết quả.
+- [ ] Library › dòng Dictation chỉ còn "Manage in Create" (Admin), mở đúng tab Dictation.
+
+## Màn giao bài mới (đợt 3, app 2026-12-31q)
+- [ ] Trang lớp → New assignment: chỉ còn "← Back", ba phần What / Who / When, không thấy danh sách bài cũ; đúng một nút đặc "Assign to …".
+- [ ] 390px: Choose exercises mở tấm toàn màn hình; đóng bằng ×, Done, Esc; không cuộn ngang. Gõ tìm và tick: danh sách không nhảy, ô tìm giữ con trỏ.
+- [ ] Chọn 2 lớp → Assign: mỗi lớp có một bài giao. Tắt mạng giữa chừng / lỗi một lớp: báo lớp nào đã lưu, bấm Try … again không tạo trùng.
+- [ ] Giao lại bài lớp đang làm: có hỏi "Assign it again?", vẫn lưu được.
+- [ ] Library → Assign; Create → Add → Assign it và Make another; bài giao mở → Assign again. Cancel đưa về đúng chỗ cũ.
+- [ ] Listening không audio: mờ, chữ "No recording"; Add ở Create có hỏi "Add without a recording?". Lớp Archived không có New assignment.
+- [ ] Đang soạn dở bấm Back / Cancel: hỏi Discard. Bật reduced motion: không còn chuyển động.
+- [ ] Homework Assistant thật (trên site): cùng màn, chỉ lớp của mình, giao được bài Listening có audio.
+- [ ] Sửa bài giao cũ: nút "Save changes", không có chọn lớp, Delete assignment ở cuối.

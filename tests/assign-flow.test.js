@@ -106,3 +106,69 @@ const ADM = { email: 't@x.com', name: 'T', role: 'teacher', adm: true };
   });
   if (failed) process.exitCode = 1;
 })();
+
+/* ---------- batch 3: the new assign screen (What, Who, When) ---------- */
+(async () => {
+  const H3 = HOOKS + ',saveAsg:saveAsg,AG:AG,AS:AS,renderAsg:renderAsg,formHTML:formHTML,treeHTML:treeHTML,pkLock:pkLock,pickedHTML:pickedHTML,libBtn:asgBtn,local:function(){return localAsg},setAsg:function(a){localAsg=a},' +
+    'cls:function(){classList=function(){return ["15h","17h"]};clsStatus=function(){return "active"}}';
+  const EX = [LS, { id: 'na', skill: 'listening', title: 'Silent', bookId: 'cam14', testId: 't1', part: 2, qs: [], material: 'x' }, { id: 'au', skill: 'listening', title: 'Loud', bookId: 'cam14', testId: 't1', part: 3, qs: [], audio: 'https://a.example.com/x.mp3' }];
+  const app = (asg) => { const B = boot({ hooks: H3 }); B.T.setU(ADM); B.T.cls(); B.T.seed(EX, []); B.T.setAsg(asg || []); return B; };
+  const fill = (B) => { const f = B.T.AG.form; B.el('fSd').value = f.sd; B.el('fDd').value = f.dd; B.el('fDt').value = f.dt; B.el('fNm').value = f.nm; f.ext.forEach((x, i) => { B.el('fXl' + i).value = x.link; B.el('fXs' + i).value = x.src; B.el('fXn' + i).value = x.note; }); };
+  const open = (B) => { B.T.AG.cur = '15h'; B.press({ act: 'asg-new', cls: '15h' }); fill(B); };
+
+  await t('one class: the saved record has exactly the same fields and values as before', () => {
+    const B = app(); open(B); B.T.AS.sel = { c_zz: 1 }; B.press({ act: 'ax-add' }); fill(B); B.el('fXl0').value = 'https://f.example.com/1'; B.el('fXs0').value = ' Form '; B.el('fXn0').value = 'Do it'; B.el('fNm').value = ' Week 1 ';
+    B.el('fSd').value = '2027-11-01'; B.el('fDd').value = '2027-11-07'; B.press({ act: 'save-asg' });
+    const L = B.T.local(); assert.strictEqual(L.length, 1); const r = JSON.parse(JSON.stringify(L[0]));
+    assert.ok(/^15h_\d+$/.test(r.id) && r.ts > 0); delete r.id; delete r.ts;
+    assert.deepStrictEqual(r, { cls: '15h', name: 'Week 1', start: new Date(2027, 10, 1).getTime(), due: new Date(2027, 10, 7, 22, 0).getTime(), ex: ['c_zz'], ext: [{ id: 'x1', link: 'https://f.example.com/1', src: 'Form', note: 'Do it' }], type: 'mixed', link: 'https://f.example.com/1', src: 'Form', note: 'Do it' });
+    assert.ok(B.el('v-asg').innerHTML.includes('Assigned to 15h') && !B.el('v-asg').innerHTML.includes('data-act="asg-new"'), 'result screen, nothing behind it');
+    B.press({ act: 'af-done' }); assert.ok(!B.T.AG.done && B.el('v-asg').innerHTML.includes('data-act="asg-new"'));
+  });
+  await t('two classes: one record each; a failure names both and the retry saves only the missing one, under the same id', async () => {
+    const B = app(); const got = []; let fail = true;
+    B.T.setDb({ doc: (p) => ({ set: (r) => { got.push([p, r.cls]); return fail && r.cls === '17h' ? Promise.reject(new Error('x')) : Promise.resolve(); } }) });
+    open(B); B.T.AS.sel = { c_zz: 1 }; B.press({ act: 'af-cls', v: '17h' }); assert.strictEqual(B.T.AG.form.classes.join(), '15h,17h'); fill(B);
+    B.press({ act: 'save-asg' }); await B.flush();
+    assert.strictEqual(got.length, 2); assert.ok(B.el('asgMsg').textContent.includes('Saved for 15h. Could not save for 17h.'), B.el('asgMsg').textContent);
+    assert.ok(B.T.AG.form && B.T.AG.form.saved.join() === '15h');
+    fail = false; fill(B); B.press({ act: 'save-asg' }); await B.flush();
+    assert.strictEqual(got.length, 3); assert.strictEqual(got[2][0], got[1][0], 'same document'); assert.ok(!B.T.AG.form && B.T.AG.done.classes.join() === '15h,17h');
+  });
+  await t('leaving asks only when something was filled in; choosing a class counts', () => {
+    const B = app(); open(B); B.press({ act: 'asg-cancel' }); assert.ok(!B.asking() && !B.T.AG.form);
+    open(B); B.press({ act: 'af-cls', v: '17h' }); fill(B); B.press({ act: 'asg-cancel' }); assert.strictEqual(B.asking(), 'Discard this assignment?');
+  });
+  await t('Listening without a recording is locked with the reason, in the picker and in the Library', () => {
+    const B = app(); open(B); assert.strictEqual(B.T.pkLock('c_na'), 'No recording'); assert.strictEqual(B.T.pkLock('c_au'), '');
+    const h = B.T.treeHTML(); assert.ok(/data-ck="c_na" disabled/.test(h) && h.includes('>No recording<'));
+    assert.ok(/data-ex="c_na"[^>]* disabled/.test(B.T.libBtn('c_na', B.T.exOf('c_na'))) && !/ disabled/.test(B.T.libBtn('c_au', B.T.exOf('c_au'))));
+  });
+  await t('"Assign" in the Library opens the screen with that exercise chosen; "Assign again" copies exercises and tasks with new dates', () => {
+    let B = app(); B.press({ act: 'asg-from', ex: 'c_zz' });
+    assert.ok(B.T.AG.form && Object.keys(B.T.AS.sel).join() === 'c_zz' && B.T.AG.form.from === 'library' && B.el('v-asg').innerHTML.includes('Back to Library'));
+    B = app([{ id: 'old', cls: '17h', name: 'HW', start: NOW - 30 * DAY, due: NOW - 20 * DAY, ex: ['c_zz'], ext: [{ id: 'x1', link: 'https://a.example.com', src: '', note: '' }] }]);
+    B.press({ act: 'asg-again', id: 'old' }); const f = B.T.AG.form; assert.ok(f && f.id === null && f.classes.join() === '17h' && f.ext.length === 1 && Object.keys(B.T.AS.sel).join() === 'c_zz');
+    fill(B); B.press({ act: 'save-asg' }); if (B.asking()) B.ok(); assert.strictEqual(B.T.local().length, 2);
+  });
+  await t('assistant: hasAudio from hwa/data is kept, so a Listening lesson can be given', async () => {
+    const B = boot({ hooks: H3, user: { role: 'assistant', name: 'A', email: 'as@x.com' } }); B.T.setU({ role: 'assistant', name: 'A', email: 'as@x.com' });
+    B.T.setHwa(() => Promise.resolve({ now: NOW, from: NOW, classes: ['15h'], assignments: [], students: [], status: {}, library: [{ id: 'au', title: 'Loud', skill: 'listening', bookId: 'cam14', testId: 't1', part: 1, hasAudio: true }, { id: 'na', title: 'Silent', skill: 'listening', bookId: 'cam14', testId: 't1', part: 2, hasAudio: false }] }));
+    B.T.hwaLoad(); await B.flush(); assert.strictEqual(B.T.pkLock('c_au'), ''); assert.strictEqual(B.T.pkLock('c_na'), 'No recording');
+  });
+  if (failed) process.exitCode = 1;
+})();
+
+(async () => {
+  await t('assistant: the same screen, its own classes only; two classes send two saves and end on the result', async () => {
+    const B = boot({ hooks: HOOKS + ',renderHwa:renderHwa,HWA:HWA,AG:AG,AS:AS', user: { role: 'assistant', name: 'A', email: 'as@x.com' } });
+    B.T.setU({ role: 'assistant', name: 'A', email: 'as@x.com' }); B.T.seed([LS], []);
+    const sent = []; B.T.setHwa((p, body) => { if (p === 'hwa/asg') { sent.push(body); return Promise.resolve({}); } return Promise.resolve({ now: NOW, from: NOW, classes: ['15h', '17h'], assignments: [], students: [], status: {} }); });
+    B.T.hwaLoad(); await B.flush(); B.T.HWA.view = 'assign'; B.T.renderHwa(); B.el('hwaNewCls').value = '15h'; B.press({ act: 'hwa-new' });
+    let h = B.el('v-hwa').innerHTML; assert.ok(h.includes('>Assign to 1 class<') && h.includes('data-v="17h"') && !h.includes('hwa-asgs') && !h.includes('id="hwaNewCls"'), h.slice(0, 300));
+    const f = B.T.AG.form; B.el('fSd').value = f.sd; B.el('fDd').value = f.dd; B.el('fDt').value = f.dt; B.el('fNm').value = ''; B.T.AS.sel = { c_zz: 1 }; B.press({ act: 'af-cls', v: '17h' }); B.press({ act: 'save-asg' }); await B.flush();
+    assert.strictEqual(sent.map((x) => x.op + ':' + x.rec.cls).join(), 'save:15h,save:17h'); assert.notStrictEqual(sent[0].id, sent[1].id);
+    assert.ok(B.el('v-hwa').innerHTML.includes('Assigned to 15h and 17h'), B.el('v-hwa').innerHTML.slice(0, 300));
+  });
+  if (failed) process.exitCode = 1;
+})();

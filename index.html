@@ -279,7 +279,7 @@ body.lg .shell{margin-top:0}
 /* Learning Materials lesson (.lu) */
 .lu .lubody{display:flex;flex-direction:column;gap:10px}
 .lusteps{display:flex;gap:6px;flex-wrap:wrap;margin:var(--sp-3) 0 var(--sp-4);padding-bottom:10px;border-bottom:1px solid var(--line)}
-.lustep{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:var(--r-pill);padding:6px var(--sp-3);min-height:44px;font-weight:600;cursor:pointer}
+.lustep{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:var(--r-pill);padding:6px var(--sp-3);min-height:44px;min-width:44px;font-weight:600;cursor:pointer}
 .lustep.on{background:var(--nav);color:var(--nav-ink);border-color:var(--nav)}
 .lustep:disabled{opacity:var(--dis-op);cursor:not-allowed}
 .luh{margin:14px 0 2px;font-size:var(--fs-md)}
@@ -660,7 +660,7 @@ button.hwa-num{font:inherit;color:var(--ink);text-align:left;cursor:pointer}butt
 .alist .bar{flex:1;height:6px;background:var(--line);border-radius:var(--r-xs);overflow:hidden}
 .alist .bar i{display:block;height:100%}
 .adet{border:1px solid var(--line);border-radius:var(--r-sm);padding:14px;margin:-2px 0 10px;background:var(--surface)}
-.afform{max-width:720px;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:18px 20px;margin:0 0 var(--sp-4);background:var(--surface);display:flex;flex-direction:column;gap:18px}
+.afform{max-width:720px;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:var(--sp-4);margin:0 auto var(--sp-4);background:var(--surface);display:flex;flex-direction:column;gap:var(--sp-5)}
 .hwa-top{display:flex;flex-wrap:wrap;align-items:end;gap:var(--sp-3);margin:0 0 14px}.hwa-top .field{margin:0}
 .hwa-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-3)}.hwa-num{border:1px solid var(--line);border-radius:var(--r-md);padding:var(--sp-3) 14px;background:var(--surface);display:flex;flex-direction:column;gap:2px}.hwa-num b{font-size:1.6rem;line-height:1.1}.hwa-num small{color:var(--muted);font-size:var(--fs-xs)}
 .hwa-def{font-size:var(--fs-sm);margin:var(--sp-2) 0 14px}.hwa-sec{margin:var(--sp-4) 0}.hwa-sec h3{font-size:var(--fs-md);margin:0 0 var(--sp-2)}
@@ -683,18 +683,35 @@ button.hwa-num{font:inherit;color:var(--ink);text-align:left;cursor:pointer}butt
 .hmxa{display:block;max-width:100%;margin:0 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;text-transform:none;letter-spacing:0}
 .as-cls{display:flex;flex-wrap:wrap;gap:6px 14px}
 @media (max-width:720px){.hwa-sum{grid-template-columns:1fr 1fr}}
-.afh{margin:0;font-size:var(--fs-lg)}.afsec{display:flex;flex-direction:column;gap:10px}.afsec h4{margin:0;font-size:var(--fs-md);font-weight:700;color:var(--ink)}
+.afh{margin:0;font-size:var(--fs-lg)}.afsec{display:flex;flex-direction:column;gap:var(--sp-3)}.afsec h4{margin:0;font-size:var(--fs-md);font-weight:700;color:var(--ink)}
 .afgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3)}.afgrid .afnm{grid-column:1/-1}.afgrid .field{margin:0;min-width:0}.afgrid input,.afgrid textarea{width:100%}
 .afext{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.afext .afnm:last-child{grid-column:1/-1}.afhelp{margin:0;font-size:var(--fs-body)}
 .afc{border-top:1px solid var(--line);padding-top:var(--sp-4)}.afch{display:flex;align-items:center;flex-wrap:wrap;gap:6px var(--sp-3)}.afch .btn{margin-left:auto}.afcn{font-size:var(--fs-sm)}
-.pksum{display:flex;flex-wrap:wrap;align-items:center;gap:6px var(--sp-3)}.pksum .chips:empty{display:none}.pkclr{font-size:var(--fs-sm);min-height:36px}
-.pkbulk{display:flex;flex-wrap:wrap;gap:6px;align-self:end}.pkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 var(--sp-4)}
+.pksum{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3)}.pksum .chips{margin:0}.pksum:not(:has(.xchip)),.pksum .chips:empty{display:none}.pkclr{font-size:var(--fs-sm);min-height:36px}
+.pkbulk{display:flex;flex-wrap:wrap;gap:var(--sp-3);margin-left:auto}.pkbulk .linkish{min-height:36px}
+.lsn .act.asgw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-1);white-space:nowrap}
+.aftop{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-2)}.aftop .linkish{min-height:36px}
+.afsec h4{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}.afsec h4 .afcn{font-weight:400}.afno{display:inline-grid;place-items:center;width:28px;height:28px;flex:none;border-radius:50%;border:2px solid var(--line-strong);font-size:var(--fs-sm);font-weight:700}.afno.ok{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.afpkopen,.pkhd,.pkft{display:none}.afpick,.pkbody{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.pktools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-2) var(--sp-3);align-items:end}.pktools .field{margin:0;min-width:0}.pktools select,.pktools input{width:100%;min-width:0}.pktools input{font:inherit;min-height:44px;padding:var(--sp-2) var(--sp-3);border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface);color:var(--ink)}.pksk{margin:0;align-self:stretch}.pksk button{min-width:44px}
+.pkline{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3);font-size:var(--fs-sm)}
+.pkr{display:flex;align-items:center;gap:var(--sp-3);min-height:52px;padding:var(--sp-2) var(--sp-3);border-bottom:1px solid var(--line);cursor:pointer}.pkr[hidden]{display:none}.pkr input{width:20px;height:20px;flex:none}.pkr:has(input:checked){background:var(--hl-soft)}.pkr:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:-2px}.pkr.lk{cursor:default;color:var(--muted)}
+.pkk{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:var(--r-xs);border:2px solid var(--c);font-size:var(--fs-sm);font-weight:700}.pkt{display:flex;flex-direction:column;min-width:0;flex:1}.pkt b{font-weight:600;overflow-wrap:anywhere}.pkt small{font-size:var(--fs-sm);color:var(--muted)}.pkm{flex:none;font-size:var(--fs-xs);color:var(--muted);text-align:right}.pkm:empty{display:none}
+.afchips{display:flex;flex-wrap:wrap;gap:var(--sp-2)}.afchip{min-height:44px;min-width:56px;padding:var(--sp-2) var(--sp-4);border:1px solid var(--line-2);border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}.afchip[aria-pressed="true"]{border-color:var(--accent);background:var(--hl-soft);box-shadow:inset 0 0 0 1px var(--accent)}.afchip[aria-pressed="true"]::before{content:"✓ "}.afchip:disabled{opacity:.6;cursor:default}
+.afdd{margin:0;max-width:240px}.afdd input{width:100%}.afmore summary{min-height:44px;display:flex;align-items:center;gap:var(--sp-2);cursor:pointer;font-weight:600}.afmore summary::before{content:"▸"}.afmore[open] summary::before{content:"▾"}.afmore .afgrid{margin-top:var(--sp-2)}.aflink{align-self:flex-start}.xchip.na{border-style:dashed}
+.affoot .btn.pri[aria-disabled="true"]{opacity:.55}.afdone{align-items:flex-start;gap:var(--sp-3)}.afdone p{margin:0}.afdone .afbtns,.adact{display:flex;flex-wrap:wrap;gap:var(--sp-2)}.adact{justify-content:flex-end;margin-bottom:var(--sp-2)}
 .afxt{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-1) 0 var(--sp-1) 14px;border-left:3px solid var(--line-strong)}.afxth{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2)}
 .affoot{position:sticky;bottom:0;z-index:3;background:var(--surface);margin:0 -20px -18px;padding:var(--sp-3) 20px;border-radius:0 0 14px 14px}
 .hwxd{padding:var(--sp-1) var(--sp-3) 14px;border-bottom:1px solid var(--line);background:var(--bg)}.hwxd .hwnote{margin:var(--sp-2) 0 var(--sp-1);line-height:1.6}.hwxd .hwact{margin-top:var(--sp-2)}
 .arow{display:flex;align-items:center;gap:6px}.arow>.alist{flex:1;min-width:0}.aedit{flex:none;width:40px;height:40px;display:grid;place-items:center}
-.afsec .pk{margin:0}.afsec .pklist{max-height:none;overflow:visible;border:0;background:none;padding:0}.afsec .pklist .tl{display:flex;gap:var(--sp-2);align-items:center;min-height:36px}
-.affoot{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}.affoot .afbtns{margin-left:auto;display:flex;gap:var(--sp-2)}
+.afsec .pklist{max-height:min(52vh,460px);overflow:auto;padding:0}.pklist #pkNone{margin:var(--sp-3)}
+.affoot{display:flex;align-items:center;gap:var(--sp-2) var(--sp-3);flex-wrap:wrap;border-top:1px solid var(--line);padding-top:var(--sp-3)}.affoot .afbtns{margin-left:auto;display:flex;gap:var(--sp-2)}.affoot .saved{font-weight:600}.affoot .err:empty{display:none}
+.affoot{margin:0 calc(var(--sp-4)*-1) calc(var(--sp-4)*-1);padding:var(--sp-3) var(--sp-4)}
+@media (min-width:1024px){.afform{padding:var(--sp-5)}.affoot{margin:0 calc(var(--sp-5)*-1) calc(var(--sp-5)*-1);padding:var(--sp-3) var(--sp-5)}}
+@media (max-width:640px){body.pklock{overflow:hidden}.afpkopen{display:inline-flex;justify-content:center;min-height:44px}.afpick{display:none}.afpick.open{display:flex;position:fixed;inset:0;z-index:60;gap:0;background:var(--surface)}
+.pkhd{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);padding:var(--sp-2) var(--sp-4);border-bottom:1px solid var(--line);font-size:var(--fs-md)}.pkhd .iconbtn{min-width:44px;min-height:44px;font-size:var(--fs-lg)}.pkbody{flex:1;min-height:0;padding:var(--sp-3) var(--sp-4) 0}.pktools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pktools input,.pksk{grid-column:1/-1}.pksk button{flex:1;min-height:44px}
+.afsec .pklist{flex:1;min-height:0;max-height:none;border-width:1px 0 0;margin:0 calc(var(--sp-4)*-1)}.pkft{display:flex;padding:var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}.pkft .btn{flex:1;min-height:48px}
+.pkbulk .linkish,.aftop .linkish{min-height:44px}.affoot .saved{flex:1 1 100%}.affoot .afbtns{margin:0;width:100%}.affoot .afbtns .btn{min-height:48px}.affoot .afbtns .btn:not(.pri){flex:none}.affoot .afbtns .pri{flex:1;justify-content:center;text-align:center}}
 @media (max-width:820px){.afgrid{grid-template-columns:1fr 1fr}.afgrid .afnm{grid-column:1/-1}}
 @media (max-width:480px){.afgrid,.afext{grid-template-columns:1fr}.affoot .afbtns{margin-left:0;width:100%}.affoot .afbtns .btn{flex:1}}
 .hwext .hwnote{margin:6px 0 10px;line-height:1.6}.hwxrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:var(--sp-2) 0}
@@ -2006,6 +2023,9 @@ body.wtaskopen{overflow:hidden}
   #uiDlg .mbox{animation:uxRise var(--t-med) var(--ease) backwards}
   .fbbox{animation:uxFade var(--t-med) ease backwards}
   .msheet{animation:uxSheet var(--t-slow) var(--ease) backwards}
+  .afpick.open{animation:uxSheet var(--t-slow) var(--ease) backwards}
+  .afno.ok,.xchip.new,.afdone.new .mk{animation:uxPop var(--t-slow) var(--ease) backwards}
+  .afdone.new{animation:uxRise var(--t-slow) var(--ease) backwards}
   .toast{animation:uxToast var(--t-med) var(--ease) backwards}
   .result{animation:uxFade var(--t-slow) ease backwards}
   #v-login[data-wait] .lgform::before{animation:uxSpin .8s linear infinite}
@@ -2203,7 +2223,7 @@ body.bye .app{pointer-events:none}
 
 <script src="md-config.js?v=2026-11-04b"></script>
 <script src="md-backend.js?v=2026-12-26c"></script>
-<script src="md-chart.js?v=2026-11-04b"></script><script src="md-hw.js?v=2026-12-31c"></script>
+<script src="md-chart.js?v=2026-11-04b"></script><script src="md-hw.js?v=2026-12-31d"></script>
 <script src="lm-content.js?v=2026-11-04b"></script>
 <script src="lm-engine.js?v=2026-11-04b"></script>
 <script src="lm-unit2.js?v=2026-11-04b"></script>
@@ -2368,7 +2388,7 @@ function exJSON(d){
 // one exercises document -> one Library exercise (null for Dictation, which has its own entry); rebuildCustom and the Create preview (PV) share it
 function exFromDoc(d){
   if(d.kind==='dictation'){ // Dictation Lab: the lesson and its answers stay on the server; this is only the Library entry
-    return {id:'c_'+d.id,bookId:d.bookId,testId:d.testId,cat:String(d.cat||''),skill:'listening',title:d.title,kind:'dictation',hint:'',qs:[],dl:{lid:String(d.dlId||''),ver:+d.dlVer||0,homework:d.dlMode==='homework',label:String(d.dlLabel||''),audio:String(d.audio||'')},part:+d.part||0,docId:d.docId||null};
+    return {id:'c_'+d.id,bookId:d.bookId,testId:d.testId,cat:String(d.cat||''),skill:'listening',title:d.title,kind:'dictation',hint:'',qs:[],dl:{lid:String(d.dlId||''),ver:+d.dlVer||0,homework:d.dlMode==='homework',label:String(d.dlLabel||''),audio:String(d.audio||'')},hasAudio:d.hasAudio===true,part:+d.part||0,docId:d.docId||null};
   }
   var skill=d.skill==='listening'?'listening':(d.skill==='writing'||d.skill==='speaking'?d.skill:'reading');
   if(d.kind==='writing'||d.kind==='speaking'){
@@ -2377,7 +2397,7 @@ function exFromDoc(d){
     w.part=+d.part||0;w.docId=d.docId||null;return w;
   }
   var o={id:'c_'+d.id,bookId:d.bookId,testId:d.testId,cat:String(d.cat||''),skill:skill,title:d.title,kind:'list',hint:'',qs:d.qs||[],material:{type:skill==='listening'?'audio':'passage',labelled:true,paras:String(d.material||'').split(/\n\s*\n/).filter(Boolean),lines:String(d.material||'').split(/\n+/).filter(Boolean).map(function(t){var m=t.match(/^([A-Za-z ]{1,14}):\s*(.*)$/);return m?[m[1],m[2]]:['',t]})}};
-  o.audio=d.audio||'';
+  o.audio=d.audio||'';if(d.hasAudio!==undefined)o.hasAudio=d.hasAudio===true; /* the assistant's list carries no audio link, only this */
   if(d.lesson){o.kind='lesson';o.lesson=d.lesson}
   if(d.rlesson){o.kind='reading-ms';o.rl=d.rlesson;o.qs=rmQs(d.rlesson);o.hint=RM_HINT;if(d.rlevels&&typeof d.rlevels==='object')o.rlv=d.rlevels}
   o.part=+d.part||0;o.docId=d.docId||null;return o;
@@ -2927,11 +2947,14 @@ function libTestHTML(bk,t,dm,stu){
     var e=exOf(id),d=dm[id],tch=U.role==='teacher',own=tch&&rawEx(id),bi=' disabled title="Built-in exercise: it cannot be edited or deleted"';
     return '<div class="lsn" style="--c:'+(SKC[cur]||'var(--accent)')+'"><button class="lsnb" type="button" data-act="nav" data-book="'+bk.id+'" data-test="'+t+'" data-skill="'+cur+'" data-ex="'+id+'">'+skIco(cur)+
       '<span class="m"><span class="n">'+esc(e.title)+'</span><span class="d">'+exSub(e)+'</span></span>'+lpvHTML(e,d,id)+'</button>'+
+      (tch?asgBtn(id,e):'')+
       (tch&&e.kind==='dictation'?(U.adm?'<span class="act"><button class="linkish" data-act="ex-dl" type="button">Manage in Create</button></span>':''):tch&&!own?'<span class="act"><small class="muted">Built-in</small></span>':tch?'<span class="act"><button class="ib" data-act="ex-edit" data-ex="'+id+'" type="button" aria-label="Edit exercise"'+(own?' title="Edit"':bi)+'>'+ICO_EDIT+'</button>'+
         (own&&DELC===id?'<button class="btn bad sm hold" data-act="ex-del" data-ex="'+id+'" type="button">Hold to delete</button>':'<button class="ib" data-act="ex-del" data-ex="'+id+'" type="button" aria-label="Delete exercise"'+(own?' title="Delete"':bi)+'>'+ICO_DEL+'</button>')+'</span>':'')+'</div>';
   }).join('');
   return h+'</div></div>';
 }
+/* "Assign" on a Library row: not for practice-only Dictation; a Listening lesson without a recording says why */
+function asgBtn(id,e){var lk=pkLock(id);if(lk==='Practice only')return '';return '<span class="act asgw">'+(lk?'<small class="muted">'+lk+'</small>':'')+'<button class="btn sm" type="button" data-act="asg-from" data-ex="'+esc(id)+'" aria-label="Assign '+esc(e.title)+'"'+(lk?' disabled':'')+'>Assign</button></span>'}
 /* ---------- Library › Learning Materials (built-in lessons from lm-content.js, not tied to Cambridge books) ---------- */
 // LIBT = which Library tab is open ('cam' | 'lm', localStorage md-libt). LMV = id of the lesson opened in the Learning Materials tab.
 // A lesson with status 'unpublished' is only shown to the admin (preview); lmVisible is the only gate, checked when listing AND when opening.
@@ -5144,84 +5167,161 @@ function classList(){return uniq(students().filter(function(s){return clsOk(s.cl
 function idsForKey(k){var p=k.split(':');if(p[0]==='b')return allIdsBook(p[1]);if(p[0]==='t')return allIdsTest(p[1],p[2]);return exIds(p[1],p[2],p[3])}
 function asgName(a){if(a.name)return a.name;var d=new Date(a.due);return 'HW '+DAYS[d.getDay()].toUpperCase()+' '+pad(d.getDate())+'.'+pad(d.getMonth()+1)}
 function pickBooks(){return BOOKS.concat([XBOOK]).filter(function(b){return allIdsBook(b.id).length})}
+/* every exercise of the Library, once: the picker draws them all and filtering only hides rows, so typing and ticking never redraw the list */
+function pkAllRows(){var out=[];pickBooks().forEach(function(b){testsOf(b.id).forEach(function(t){SKILLS.forEach(function(sk){exIds(b.id,t,sk).forEach(function(id){var e=exOf(id);if(!e)return;
+  var sub=(b.id===XTRA?tName(t)+' · '+SNAME[sk]:bookShort(b.id)+' · '+tName(t)+' · '+(e.part?CP_PF[sk]+' '+e.part:SNAME[sk]));
+  out.push({id:id,b:b.id,t:t,s:sk,title:e.title,sub:sub,q:(e.title+' '+sub).toLowerCase()})})})})});return out}
+/* a search looks in every book; without one the Book and Test filters apply. Skill applies always. */
+function pkShown(r){var pk=AS.pk;if(pk.skill!=='all'&&r.s!==pk.skill)return false;var q=String(pk.q||'').trim().toLowerCase();
+  if(q)return q.split(/\s+/).every(function(w){return r.q.indexOf(w)>=0});
+  return r.b===pk.book&&(pk.test==='all'||r.t===pk.test)}
+// the shown exercises, grouped by test and skill; all = also the locked ones
 function pickIds(all){
-  var pk=AS.pk,out=[];
-  testsOf(pk.book).forEach(function(t){if(pk.test!=='all'&&pk.test!==t)return;SKILLS.forEach(function(sk){if(pk.skill!=='all'&&pk.skill!==sk)return;var ids=exIds(pk.book,t,sk);if(!all)ids=ids.filter(dlAssignable);if(ids.length)out.push({t:t,s:sk,ids:ids})})});
+  var out=[],m={};pkAllRows().forEach(function(r){if(!pkShown(r)||(!all&&pkLock(r.id)))return;var k=r.b+'|'+r.t+'|'+r.s,g=m[k];if(!g){g=m[k]={t:r.t,s:r.s,ids:[]};out.push(g)}g.ids.push(r.id)});
   return out;
 }
+/* why an exercise cannot be given as homework (same rules as MDHW.asgRec); '' = it can */
 function dlAssignable(id){var e=exOf(id);return !(e&&e.kind==='dictation'&&!e.dl.homework)}
-function pickedHTML(){
+function pkLock(id){var e=exOf(id);if(!e)return '';if(!dlAssignable(id))return 'Practice only';
+  if(/^c_/.test(id)&&e.skill==='listening'&&!(e.hasAudio===true||String(e.audio||(e.dl&&e.dl.audio)||'').trim()))return 'No recording';return ''}
+function pickedHTML(fresh){
   var ids=Object.keys(AS.sel).filter(function(k){return AS.sel[k]});
-  return ids.map(function(id){var e=exOf(id);return e?'<span class="xchip">'+esc(locLabel(locOf(id)))+' · '+esc(e.title)+'<button data-act="pk-rm" data-id="'+esc(id)+'" type="button" aria-label="Remove '+esc(e.title)+'">×</button></span>':
-    '<span class="xchip">Exercise not available here<button data-act="pk-rm" data-id="'+esc(id)+'" type="button" aria-label="Remove exercise not available here">×</button></span>'}).join('');
+  return ids.map(function(id){var e=exOf(id),c='xchip'+(id===fresh?' new':'');return e?'<span class="'+c+'">'+esc(locLabel(locOf(id)))+' · '+esc(e.title)+'<button data-act="pk-rm" data-id="'+esc(id)+'" type="button" aria-label="Remove '+esc(e.title)+'">×</button></span>':
+    '<span class="'+c+' na">Exercise not available here<button data-act="pk-rm" data-id="'+esc(id)+'" type="button" aria-label="Remove exercise not available here">×</button></span>'}).join('');
 }
 // select / unselect act on the exercises the filters show (never on the whole assignment; that is "Remove all")
 function pkBulkHTML(){var L=[];pickIds().forEach(function(g){L=L.concat(g.ids)});var m=L.length,k=L.filter(function(i){return AS.sel[i]}).length;if(!m)return '';
-  return (k<m?'<button class="btn sm" data-act="pk-all" type="button">Select all '+m+' shown</button>':'')+(k?'<button class="btn sm" data-act="pk-none" type="button">Unselect '+k+' shown</button>':'')}
+  return (k<m?'<button class="linkish" data-act="pk-all" type="button">Select all '+m+' shown</button>':'')+(k?'<button class="linkish" data-act="pk-none" type="button">Unselect '+k+' shown</button>':'')}
+/* the classes of the open form, and when one of them already has this exercise (latest deadline) */
+function pkWhen(){var f=AG.form,m={};if(!f)return m;var cls=f.id?[f.cls]:f.classes,L=U&&U.role==='assistant'?(HWA.data&&HWA.data.assignments)||[]:allAsgs();
+  L.forEach(function(a){if(a.id===f.id||cls.indexOf(a.cls)<0)return;(a.ex||[]).forEach(function(i){if(!m[i]||a.due>m[i])m[i]=a.due})});return m}
+var pkWhenText=function(due){if(!due)return '';var d=new Date(due);return 'Assigned · '+d.getDate()+' '+MONTHS[d.getMonth()]};
+function pkOptions(){var pk=AS.pk,xb=pk.book===XTRA;return '<option value="all">'+(xb?'All categories':'All tests')+'</option>'+testsOf(pk.book).filter(function(t){return allIdsTest(pk.book,t).length}).map(function(t){return '<option value="'+t+'"'+(t===pk.test?' selected':'')+'>'+tName(t)+'</option>'}).join('')}
 function treeHTML(){
   var bs=pickBooks();if(!bs.length)return '<p class="saved">The Library has no exercises yet.</p>';
-  var pk=AS.pk;if(!pk||!bs.some(function(b){return b.id===pk.book}))pk=AS.pk={book:bs[0].id,test:pkFirstTest(bs[0].id),skill:'all'};
-  var tests=testsOf(pk.book).filter(function(t){return allIdsTest(pk.book,t).length}),xb=pk.book===XTRA;
-  var h='<div class="pk"><label class="field">Book<select data-pk="book">'+bs.map(function(b){return '<option value="'+b.id+'"'+(b.id===pk.book?' selected':'')+'>'+esc(b.title)+'</option>'}).join('')+'</select></label>'+
-   '<label class="field">'+(xb?'Category':'Test')+'<select data-pk="test"><option value="all">'+(xb?'All categories':'All tests')+'</option>'+tests.map(function(t){return '<option value="'+t+'"'+(t===pk.test?' selected':'')+'>'+tName(t)+'</option>'}).join('')+'</select></label>'+
-   '<label class="field">Skill<select data-pk="skill"><option value="all">All skills</option>'+SKILLS.map(function(k){return '<option value="'+k+'"'+(k===pk.skill?' selected':'')+'>'+SNAME[k]+'</option>'}).join('')+'</select></label>'+
-   '<span class="pkbulk" id="pkBulk">'+pkBulkHTML()+'</span></div>';
-  var groups=pickIds(true);
-  return h+'<div class="pklist">'+(groups.length?groups.map(function(g){return '<h5>'+tName(g.t)+' · '+SNAME[g.s]+'</h5><div class="pkg">'+g.ids.map(function(id){var lk=!dlAssignable(id);return '<label class="tl"><input type="checkbox" data-ck="'+esc(id)+'"'+(AS.sel[id]?' checked':'')+(lk?' disabled':'')+'> '+esc(exOf(id).title)+(lk?' <small class="muted">Practice only</small>':'')+'</label>'}).join('')+'</div>'}).join(''):'<p class="saved">No exercises match these filters.</p>')+'</div>';
+  var pk=AS.pk;if(!pk||!bs.some(function(b){return b.id===pk.book}))pk=AS.pk={book:bs[0].id,test:pkFirstTest(bs[0].id),skill:'all',q:''};
+  var rows=pkAllRows(),when=pkWhen(),any=false;
+  var list=rows.map(function(r){var lk=pkLock(r.id),on=!!AS.sel[r.id],show=pkShown(r);if(show)any=true;
+    return '<label class="pkr'+(lk?' lk':'')+'" data-b="'+esc(r.b)+'" data-t="'+esc(r.t)+'" data-s="'+r.s+'" data-q="'+esc(r.q)+'"'+(show?'':' hidden')+'><input type="checkbox" data-ck="'+esc(r.id)+'"'+(on?' checked':'')+(lk&&!on?' disabled':'')+'>'+
+      '<span class="pkk" style="--c:'+SKC[r.s]+'" aria-label="'+SNAME[r.s]+'">'+SKL[r.s]+'</span><span class="pkt"><b>'+esc(r.title)+'</b><small>'+esc(r.sub)+'</small></span>'+
+      (lk?'<span class="pkm">'+lk+'</span>':'<span class="pkm" data-w="'+esc(r.id)+'">'+pkWhenText(when[r.id])+'</span>')+'</label>'}).join('');
+  var xb=pk.book===XTRA;
+  return '<div class="pktools"><label class="sr" for="pkQ">Search exercises</label><input type="search" id="pkQ" value="'+esc(pk.q||'')+'" placeholder="Search by title…" autocomplete="off">'+
+    '<div class="seg pksk" role="group" aria-label="Skill">'+['all'].concat(SKILLS).map(function(k){return '<button type="button" data-act="af-skill" data-v="'+k+'" aria-pressed="'+(k===pk.skill)+'"'+(k==='all'?'':' aria-label="'+SNAME[k]+'"')+'>'+(k==='all'?'All':SKL[k])+'</button>'}).join('')+'</div>'+
+    '<label class="field">Book<select data-pk="book">'+bs.map(function(b){return '<option value="'+b.id+'"'+(b.id===pk.book?' selected':'')+'>'+esc(b.title)+'</option>'}).join('')+'</select></label>'+
+    '<label class="field">'+(xb?'Category':'Test')+'<select data-pk="test" id="pkTest">'+pkOptions()+'</select></label></div>'+
+    '<div class="pkline"><span class="muted" id="pkNote"'+(String(pk.q||'').trim()?'':' hidden')+'>Searching all books</span><span class="pkbulk" id="pkBulk">'+pkBulkHTML()+'</span></div>'+
+    '<div class="pklist" id="pkList">'+list+'<p class="saved" id="pkNone"'+(any?' hidden':'')+'>No exercises match these filters.</p></div>';
 }
+function pkApply(){var any=false;$$('#pkList .pkr').forEach(function(el){var d=el.dataset,show=pkShown({b:d.b,t:d.t,s:d.s,q:d.q});el.hidden=!show;if(show)any=true});
+  var no=$('#pkNone');if(no&&$$('#pkList .pkr').length)no.hidden=any;var nt=$('#pkNote');if(nt)nt.hidden=!String(AS.pk.q||'').trim();var pb=$('#pkBulk');if(pb)pb.innerHTML=pkBulkHTML()}
+function pkChecks(){$$('#pkList [data-ck]').forEach(function(c){c.checked=!!AS.sel[c.dataset.ck]})}
+function pkMarks(){var w=pkWhen();$$('#pkList [data-w]').forEach(function(el){el.textContent=pkWhenText(w[el.dataset.w])})}
+/* phone: the picker is a full-screen sheet; wider screens show it in the form (CSS) */
+function pkSheet(on){var f=AG.form;if(!f)return;f.pick=!!on;var p=$('#afPick'),b=$('#afPkOpen');
+  if(p){if(p.classList)p.classList.toggle('open',!!on);if(on){p.setAttribute('role','dialog');p.setAttribute('aria-modal','true')}else{p.removeAttribute('role');p.removeAttribute('aria-modal')}}
+  document.body.classList.toggle('pklock',!!on);if(b)b.setAttribute('aria-expanded',String(!!on));
+  var el=on?$('#afPkX'):b;if(el&&el.focus)try{el.focus({preventScroll:true})}catch(x){}}
+document.addEventListener('keydown',function(e){if(!AG.form||!AG.form.pick||$('#uiDlg'))return;var p=$('#afPick');if(!p)return;
+  if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();pkSheet(false);return}
+  if(e.key!=='Tab'||!p.querySelectorAll)return;var F=dlgList(p),i=F.indexOf(document.activeElement);if(!F.length)return;
+  if(e.shiftKey&&i<=0){e.preventDefault();F[F.length-1].focus()}else if(!e.shiftKey&&(i<0||i===F.length-1)){e.preventDefault();F[0].focus()}},true);
 // the picker opens on the first test that has exercises (the whole book is still one choice away: "All tests")
 function pkFirstTest(b){return testsOf(b).filter(function(t){return allIdsTest(b,t).length})[0]||'all'}
 /* every chosen id, also one exOf() does not know here (assistant, exercises not loaded yet): saving must never drop it, only × does */
 function agSel(){return Object.keys(AS.sel).filter(function(k){return AS.sel[k]})}
-function agCountText(){var f=AG.form,n=agSel().length,x=f?f.ext.length:0,p=[];if(n)p.push(plural(n,'exercise'));if(x)p.push(plural(x,'external task'));return p.length?p.join(' · '):'Nothing added yet'}
-function syncTree(){
-  var cnt=$('#asgCount');if(cnt&&AG.form)cnt.textContent=agCountText();
-  var n=agSel().length,ln=$('#afLibN');if(ln)ln.textContent=n?n+' selected':'None';
-  var ps=$('#pkSel');if(ps)ps.innerHTML=pickedHTML();var pb=$('#pkBulk');if(pb)pb.innerHTML=pkBulkHTML();
-  var pc=$('#pkClr');if(pc)pc.hidden=n<2;
+/* ---------- the footer of the form: what will happen, in words ---------- */
+var clsList=function(L){var n=L.map(classTitle);return n.length<2?n.join(''):n.slice(0,-1).join(', ')+' and '+n[n.length-1]};
+function agWhat(n,x){var p=[];if(n)p.push(plural(n,'exercise'));if(x)p.push(plural(x,'external task'));return p.join(' · ')}
+function agDueText(dd,dt){if(!/^\d{4}-\d{2}-\d{2}$/.test(dd||''))return '';var p=dd.split('-');return 'due '+fmtShort(new Date(+p[0],+p[1]-1,+p[2]).getTime())+' '+(dt||'22:00')}
+function agMissing(){var f=AG.form;if(!agSel().length&&!f.ext.length)return 'Choose at least one exercise';if(!f.id&&!f.classes.length)return 'Choose at least one class';if(!f.dd)return 'Pick a deadline';return ''}
+function agSumText(){var f=AG.form,m=agMissing();if(m)return m;return [agWhat(agSel().length,f.ext.length),f.id?'':f.classes.map(classTitle).join(', '),agDueText(f.dd,f.dt)].filter(Boolean).join(' · ')}
+function agBtnText(){var f=AG.form;if(f.id)return 'Save changes';var left=f.classes.filter(function(c){return f.saved.indexOf(c)<0});
+  if(f.saved.length&&left.length)return 'Try '+clsList(left)+' again';return left.length?'Assign to '+left.length+(left.length===1?' class':' classes'):'Assign'}
+function agStep(i,done){var el=$('#afN'+i);if(!el)return;var t=done?'✓':String(i);if(el.textContent===t)return;el.textContent=t;if(el.classList)el.classList.toggle('ok',!!done)}
+function syncTree(fresh){
+  var f=AG.form;if(!f)return;var n=agSel().length,ln=$('#afLibN');if(ln)ln.textContent=n?n+' selected':'None';
+  var ps=$('#pkSel');if(ps)ps.innerHTML=pickedHTML(fresh);var pb=$('#pkBulk');if(pb&&AS.pk)pb.innerHTML=pkBulkHTML();
+  var pc=$('#pkClr');if(pc)pc.hidden=n<2;var dn=$('#pkDone');if(dn)dn.textContent='Done · '+n+' selected';
+  var miss=agMissing(),cnt=$('#asgCount');if(cnt)cnt.textContent=agSumText();
+  var b=$('[data-act="save-asg"]');if(b&&!f.busy){b.textContent=agBtnText();b.setAttribute('aria-disabled',String(!!miss))}
+  agStep(1,n+f.ext.length>0);agStep(2,!!f.id||f.classes.length>0);agStep(3,!!f.dd);
+  $$('[data-act="af-due"]').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.v===f.when))});
+  var dw=$('#afDdW');if(dw)dw.hidden=f.when!=='other';
 }
 // the form fields -> AG.form (before any redraw), so adding / removing a section never loses what was typed
-function agCollect(){var f=AG.form;if(!f||!f.live||!$('#fSd'))return;f.sd=$('#fSd').value;f.dd=$('#fDd').value;f.dt=$('#fDt').value;f.nm=$('#fNm').value;
+function agCollect(){var f=AG.form;if(!f||!f.live||!$('#fSd'))return;f.sd=$('#fSd').value;f.dd=$('#fDd').value;f.dt=$('#fDt').value;f.nm=$('#fNm').value;var m=$('#afMore');if(m)f.more=!!m.open;
   f.ext.forEach(function(x,i){var l=$('#fXl'+i),r=$('#fXs'+i),n=$('#fXn'+i);if(l)x.link=l.value;if(r)x.src=r.value;if(n)x.note=n.value})}
 var AG={open:null,form:null,cur:null,sub:'list'};
 var inDate=function(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 var fmtShort=function(ts){var d=new Date(ts);return DAYS[d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()]};
 function nextSunday(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+((7-x.getDay())%7));return x}
 function asgShots(id){return hwdoneDocs.concat(localHwdone).filter(function(d){return d.asgId===id})}
-function openForm(cls,a){
-  AS.sel={};AS.pk=null;
+/* the two quick deadlines: the coming Sunday 22:00 (after Sunday 22:00: next week) and the one after */
+function agSundays(){var n=new Date(),a=nextSunday(n);if(a.getTime()+22*36e5<=n.getTime())a.setDate(a.getDate()+7);var b=new Date(a.getTime());b.setDate(b.getDate()+7);return [inDate(a),inDate(b)]}
+function agWhen(f){var S=agSundays();return f.dt!=='22:00'?'other':f.dd===S[0]?'this':f.dd===S[1]?'next':'other'}
+/* the book the class was given homework from last */
+function pkRecent(cls){var L=(U&&U.role==='assistant'?(HWA.data&&HWA.data.assignments)||[]:allAsgs()).filter(function(a){return a.cls===cls}).sort(function(a,b){return b.start-a.start});
+  for(var i=0;i<L.length;i++)for(var j=0;j<(L[i].ex||[]).length;j++){var l=locOf(L[i].ex[j]);if(l)return l}return null}
+/* opt: {ex, ext} = what the new assignment starts with, from = the tab to go back to */
+function openForm(cls,a,opt){
+  opt=opt||{};AS.sel={};AS.pk=null;AG.done=null;var at=null;
   if(a){a=normAsg(a);a.ex.forEach(function(i){AS.sel[i]=1});var du=new Date(a.due),X=a.ext.map(function(x){return {id:x.id,link:x.link,src:x.src,note:x.note}});
-    AG.form={id:a.id,cls:a.cls,nm:a.name||'',sd:inDate(new Date(a.start)),dd:inDate(du),dt:pad(du.getHours())+':'+pad(du.getMinutes()),ext:X,pick:!a.ex.length&&!X.length,nid:Math.max(+a.extNext||0,MDHW.extNext(a.ext,asgShots(a.id)))}} /* above every id that already has a screenshot */
-  else{var n=new Date(),su=nextSunday(n);if(su.getTime()+22*36e5<=n.getTime())su.setDate(su.getDate()+7); /* Sunday after 22:00: next week */
-    AG.form={id:null,cls:cls,nm:'',sd:inDate(n),dd:inDate(su),dt:'22:00',ext:[],pick:true,nid:1}}
-  AG.form.sig=agSig();
+    AG.form={id:a.id,cls:a.cls,classes:[a.cls],nm:a.name||'',sd:inDate(new Date(a.start)),dd:inDate(du),dt:pad(du.getHours())+':'+pad(du.getMinutes()),ext:X,nid:Math.max(+a.extNext||0,MDHW.extNext(a.ext,asgShots(a.id)))}; /* above every id that already has a screenshot */
+    at=a.ex.length?locOf(a.ex[0]):null}
+  else{(opt.ex||[]).forEach(function(i){AS.sel[i]=1});var E=(opt.ext||[]).map(function(x){return {id:x.id,link:x.link,src:x.src,note:x.note}});
+    AG.form={id:null,cls:cls,classes:cls?[cls]:[],nm:'',sd:inDate(new Date()),dd:agSundays()[0],dt:'22:00',ext:E,nid:MDHW.extNext(E,[])};
+    at=(opt.ex&&opt.ex.length&&locOf(opt.ex[0]))||pkRecent(cls)}
+  var f=AG.form;f.pick=false;f.saved=[];f.ids={};f.from=opt.from||'';f.when=agWhen(f);
+  if(at&&pickBooks().some(function(b){return b.id===at.book}))AS.pk={book:at.book,test:at.test,skill:'all',q:''};
+  f.sig=agSig();
 }
 /* what the form holds, to know whether leaving it would lose something */
-function agSig(){var f=AG.form;return JSON.stringify([f.nm,f.sd,f.dd,f.dt,f.ext.map(function(x){return [x.link,x.src,x.note]}),agSel().sort()])}
+function agSig(){var f=AG.form;return JSON.stringify([f.nm,f.sd,f.dd,f.dt,f.ext.map(function(x){return [x.link,x.src,x.note]}),agSel().sort(),f.classes.slice().sort()])}
 function agDrop(t){if(!AG.form)return false;agCollect();return agSig()!==AG.form.sig&&uiGate(t,{title:'Discard this assignment?',text:'What you filled in is lost.',ok:'Discard',danger:true,cancel:'Keep editing'})}
 function asgStatus(a){var n=Date.now();return n<a.start?'Upcoming':(n>a.due?'Closed':'Active')}
+/* the classes a new assignment can go to: the assistant's own, or the active ones (and the one it was opened from) */
+function agClasses(){var f=AG.form,L=U&&U.role==='assistant'?((HWA.data&&HWA.data.classes)||[]).slice():classListAll().filter(function(c){return clsStatus(c)==='active'});
+  f.classes.forEach(function(c){if(L.indexOf(c)<0)L.push(c)});return L}
+function agBackText(){var f=AG.form;return f.from==='library'?'Back to Library':f.from==='create'?'Back to Create':U&&U.role!=='assistant'&&AG.cur?'Back to '+classTitle(AG.cur):'Back'}
+var afHead=function(i,t,x){return '<h4><span class="afno" id="afN'+i+'">'+i+'</span> '+t+(x||'')+'</h4>'};
 function formHTML(){
   var f=AG.form,X=f.ext,n=agSel().length,dn=/^\d{4}-\d{2}-\d{2}$/.test(f.dd||'')?asgName({due:(function(){var p=f.dd.split('-');return new Date(+p[0],+p[1]-1,+p[2]).getTime()})()}):''; // an empty deadline field must not break the form
-  var h='<section class="afform" aria-labelledby="afH"><h3 id="afH" class="afh" tabindex="-1">'+(f.id?'Edit assignment':'New assignment')+' <span class="muted">· '+esc(classTitle(f.cls))+'</span></h3>'+
-    '<div class="afsec"><h4>Assignment details</h4><div class="afgrid"><label class="field afnm" for="fNm">Name<input type="text" id="fNm" value="'+esc(f.nm)+'" placeholder="'+esc(dn)+'"></label>'+
-    '<label class="field" for="fSd">Send date<input type="date" id="fSd" value="'+f.sd+'"></label>'+
-    '<label class="field" for="fDd">Deadline<input type="date" id="fDd" value="'+f.dd+'"></label>'+
-    '<label class="field" for="fDt">Time<input type="time" id="fDt" value="'+f.dt+'"></label></div></div>';
-  // Library exercises: the selected list stays visible; the picker opens and closes
-  h+='<div class="afsec afc" role="group" aria-labelledby="afLibH"><div class="afch"><h4 id="afLibH">Exercises from Library</h4><span class="muted afcn" id="afLibN">'+(n?n+' selected':'None')+'</span>'+
-    '<button class="btn sm" type="button" data-act="pk-toggle" aria-expanded="'+!!f.pick+'" aria-controls="afPick">'+(f.pick?'Hide the list':n?'Change exercises':'Choose exercises')+'</button></div>'+
+  var h='<section class="afform" aria-labelledby="afH"><div class="aftop"><button class="linkish" data-act="asg-cancel" type="button">← '+esc(agBackText())+'</button><h3 id="afH" class="afh" tabindex="-1">'+(f.id?'Edit assignment <span class="muted">· '+esc(classTitle(f.cls))+'</span>':'New assignment')+'</h3></div>';
+  // 1 What: the chosen exercises stay visible; the picker is in the form, on a phone it is a sheet
+  h+='<div class="afsec" role="group" aria-label="What">'+afHead(1,'What',' <span class="muted afcn" id="afLibN">'+(n?n+' selected':'None')+'</span>')+
     '<div class="pksum"><div class="chips" id="pkSel">'+pickedHTML()+'</div><button class="linkish pkclr" type="button" id="pkClr" data-act="pk-clear"'+(n<2?' hidden':'')+'>Remove all selected</button></div>'+
-    (f.pick?'<div id="afPick">'+treeHTML()+'</div>':'')+'</div>';
+    '<button class="btn afpkopen" type="button" id="afPkOpen" data-act="pk-toggle" aria-expanded="'+!!f.pick+'" aria-controls="afPick">Choose exercises</button>'+
+    '<div class="afpick'+(f.pick?' open':'')+'" id="afPick"'+(f.pick?' role="dialog" aria-modal="true"':'')+' aria-label="Choose exercises"><div class="pkhd"><b>Choose exercises</b><button class="iconbtn" type="button" id="afPkX" data-act="pk-toggle" aria-label="Close">×</button></div>'+
+    '<div class="pkbody">'+treeHTML()+'</div><div class="pkft"><button class="btn pri" type="button" id="pkDone" data-act="pk-toggle">Done · '+n+' selected</button></div></div>';
   // external tasks: as many as needed, each with its own link, source and instructions
-  h+='<div class="afsec afc" role="group" aria-labelledby="afExtH"><div class="afch"><h4 id="afExtH">External tasks</h4><span class="muted afcn">'+(X.length?X.length+' added':'None')+'</span><button class="btn sm" type="button" data-act="ax-add">Add external task</button></div>'+
-    (X.length?'<p class="muted afhelp">Students open the link, do the task, then upload a screenshot. The screenshot shows it was submitted; it is not marked right or wrong.</p>'+X.map(function(x,i){
+  h+=(X.length?'<p class="muted afhelp">Students open the link, do the task, then upload a screenshot. The screenshot shows it was submitted; it is not marked right or wrong.</p>'+X.map(function(x,i){
       return '<div class="afxt"><div class="afxth"><b>External task '+(i+1)+'</b><button class="btn sm" type="button" data-act="ax-rm" data-i="'+i+'" aria-label="Remove external task '+(i+1)+'">Remove</button></div>'+
         '<div class="afgrid afext"><label class="field afnm" for="fXl'+i+'">Link<input type="url" id="fXl'+i+'" value="'+esc(x.link||'')+'" placeholder="https://…" inputmode="url" autocomplete="off"></label>'+
         '<label class="field" for="fXs'+i+'">Source (optional)<input type="text" id="fXs'+i+'" list="fSrcL" maxlength="40" value="'+esc(x.src||'')+'" placeholder="Google Form"></label>'+
         '<label class="field afnm" for="fXn'+i+'">Instructions for students (optional)<textarea id="fXn'+i+'" rows="2" maxlength="600" placeholder="e.g. Do all 20 questions, then take a screenshot of your score.">'+esc(x.note||'')+'</textarea></label></div></div>'}).join('')+
-      '<datalist id="fSrcL"><option value="Google Form"><option value="Website"><option value="YouTube"><option value="PDF task"></datalist>':'')+'</div>';
-  return h+'<div class="affoot"><span class="saved" id="asgCount" role="status">'+esc(agCountText())+'</span><span class="err" id="asgMsg" style="margin:0" aria-live="polite"></span><span class="afbtns"><button class="btn" data-act="asg-cancel" type="button">Cancel</button><button class="btn pri" data-act="save-asg" type="button"'+(f.busy?' disabled':'')+'>Save assignment</button></span></div>'+(f.id?'<p class="afdel"><button type="button" class="linkish hwa-del" data-act="asg-del" data-id="'+esc(f.id)+'">Delete assignment</button></p>':'')+'</section>';
+      '<datalist id="fSrcL"><option value="Google Form"><option value="Website"><option value="YouTube"><option value="PDF task"></datalist>':'')+
+    '<button class="btn sm aflink" type="button" data-act="ax-add">+ Link task</button></div>';
+  // 2 Who (a saved assignment belongs to one class, named in the title)
+  if(!f.id){var C=agClasses();h+='<div class="afsec afc" role="group" aria-label="Who">'+afHead(2,'Who')+'<div class="afchips">'+(C.length?C.map(function(c){var sv=f.saved.indexOf(c)>=0;
+    return '<button type="button" class="afchip" data-act="af-cls" data-v="'+esc(c)+'" aria-pressed="'+(f.classes.indexOf(c)>=0)+'"'+(sv?' disabled':'')+'>'+esc(classTitle(c))+(sv?' · saved':'')+'</button>'}).join(''):'<span class="muted">No active class.</span>')+'</div></div>'}
+  // 3 When
+  h+='<div class="afsec afc" role="group" aria-label="When">'+afHead(f.id?2:3,'When')+'<div class="afchips">'+[['this','This Sunday'],['next','Next Sunday'],['other','Other date']].map(function(o){return '<button type="button" class="afchip" data-act="af-due" data-v="'+o[0]+'" aria-pressed="'+(f.when===o[0])+'">'+o[1]+'</button>'}).join('')+'</div>'+
+    '<div id="afDdW"'+(f.when==='other'?'':' hidden')+'><label class="field afdd" for="fDd">Deadline<input type="date" id="fDd" value="'+f.dd+'"></label></div>'+
+    '<details class="afmore" id="afMore"'+(f.more?' open':'')+'><summary>More options</summary><div class="afgrid"><label class="field" for="fSd">Send date<input type="date" id="fSd" value="'+f.sd+'"></label>'+
+    '<label class="field" for="fDt">Time<input type="time" id="fDt" value="'+f.dt+'"></label>'+
+    '<label class="field" for="fNm">Name<input type="text" id="fNm" value="'+esc(f.nm)+'" placeholder="'+esc(dn)+'" maxlength="80"></label></div></details></div>';
+  return h+'<div class="affoot"><span class="saved" id="asgCount" role="status">'+esc(agSumText())+'</span><span class="err" id="asgMsg" style="margin:0" aria-live="polite"></span><span class="afbtns"><button class="btn" data-act="asg-cancel" type="button">Cancel</button><button class="btn pri'+(f.busy?' ux-load':'')+'" data-act="save-asg" type="button" aria-disabled="'+!!agMissing()+'"'+(f.busy?' disabled':'')+'>'+esc(f.busy?(f.id?'Saving…':'Assigning…'):agBtnText())+'</button></span></div>'+(f.id?'<p class="afdel"><button type="button" class="linkish hwa-del" data-act="asg-del" data-id="'+esc(f.id)+'">Delete assignment</button></p>':'')+'</section>';
 }
+function doneHTML(){var d=AG.done,fresh=d.fresh;d.fresh=false;
+  return '<section class="afform afdone'+(fresh?' new':'')+'" aria-labelledby="afOk"><h3 id="afOk" class="afh" tabindex="-1"><span class="mk ok" aria-hidden="true">✓</span> Assigned to '+esc(clsList(d.classes))+'</h3><p class="muted">'+esc(d.text)+'</p>'+
+    '<div class="afbtns"><button class="btn pri" data-act="af-done" type="button">Done</button><button class="btn" data-act="af-more" type="button">Assign more</button></div></section>'}
+/* open the form from anywhere (Library, Create, "Assign again"): it is drawn in the Classes tab, or in Assignments for the assistant */
+function asgOpen(t,cls,opt){if(agDrop(t))return;var as=U.role==='assistant';
+  if(!as){if(!cls){var C=classListAll().filter(function(c){return clsStatus(c)==='active'});cls=AG.cur&&C.indexOf(AG.cur)>=0?AG.cur:C.length===1?C[0]:''}
+    if(opt.from){AG.cur=cls&&!opt.ex?cls:AG.cur}else AG.cur=cls;AG.sub='list';openForm(cls,null,opt);if(TAB!=='asg')showTab('asg');else renderAsg()}
+  else{HWA.newCls=cls;openForm(cls,null,opt);renderHwa()}
+  afReveal()}
 function hwRows(a,only){
   a=normAsg(a);var ids=a.ex.filter(exOf),now=Date.now();
   return {ids:ids,ext:a.ext,rows:students().filter(function(s){return s.cls===a.cls&&(!only||only==='all'||nEm(s.email)===nEm(only))}).map(function(s){
@@ -5316,7 +5416,7 @@ function asgRow(a){
     (a.demo?'':'<button class="iconbtn aedit" type="button" data-act="asg-edit" data-id="'+esc(a.id)+'" aria-label="Edit assignment: '+esc(asgName(a))+'" title="Edit assignment">'+ICO_EDIT+'</button>');
   r='<div><div class="arow">'+r.slice(5); // the header row: the open / close button, then the pencil next to the status
   r+='</div>';
-  if(open)r+='<div class="adet">'+asgOweHTML(a)+hwMatrixHTML(a)+'</div>';
+  if(open)r+='<div class="adet">'+(a.demo||clsStatus(a.cls)==='archived'?'':'<div class="adact"><button class="btn sm" type="button" data-act="asg-again" data-id="'+esc(a.id)+'">Assign again</button></div>')+asgOweHTML(a)+hwMatrixHTML(a)+'</div>';
   return r+'</div>';
 }
 /* the assignment a class card speaks about: the running one, else the newest one that closed within the last 14 days (its missing list still matters) */
@@ -5425,7 +5525,10 @@ function renderAsg(){if(U&&U.role==='assistant')return renderHwa();
   if(U&&U.adm&&!AD.sheet&&!AD.shErr&&!AD.locked&&!DEMO)adSheetLoad(); // pending classes come from the Sheet
   var cls=classListAll(),h='';
   if(AG.cur&&cls.indexOf(AG.cur)<0){AG.cur=null;AG.sub='list'}
-  if(!AG.cur){
+  document.body.classList.toggle('pklock',!!(AG.form&&AG.form.pick));
+  if(AG.done)h=doneHTML(); /* giving homework is its own screen: no class header, no list of older work behind it */
+  else if(AG.form)h=formHTML();
+  else if(!AG.cur){
     var act=cls.filter(function(c){return clsStatus(c)==='active'}),pen=cls.filter(function(c){return clsStatus(c)==='pending'}),arc=cls.filter(function(c){return clsStatus(c)==='archived'});
     h=myClsNote()+(cls.length?'<div class="sechead"><h3 style="font-size:var(--fs-lg)">Your classes</h3></div>'+
       (act.length?'<div class="cgrid">'+act.map(function(c){return classCard(c)}).join('')+'</div>':liveHTML(['cls'],'<p class="saved">No active class.</p>'))+
@@ -5435,14 +5538,13 @@ function renderAsg(){if(U&&U.role==='assistant')return renderHwa();
   }else if(AG.sub==='settings')h=settingsHTML(AG.cur);
   else{
     var c=AG.cur,list=allAsgs().filter(function(a){return a.cls===c}).sort(function(a,b){return b.due-a.due||b.start-a.start});
-    h='<div class="sechead"><div><button class="linkish" data-act="cls-back" type="button">← All classes</button><h3 style="font-size:1.3rem;margin-top:4px">'+esc(classTitle(c))+'</h3></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="cls-set" data-cls="'+esc(c)+'" type="button">Class settings</button><button class="btn pri sm" data-act="asg-new" data-cls="'+esc(c)+'" type="button">New assignment</button></div></div>';
-    if(AG.form&&AG.form.cls===c)h+=formHTML();
+    h='<div class="sechead"><div><button class="linkish" data-act="cls-back" type="button">← All classes</button><h3 style="font-size:1.3rem;margin-top:4px">'+esc(classTitle(c))+'</h3></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="cls-set" data-cls="'+esc(c)+'" type="button">Class settings</button>'+(clsStatus(c)==='archived'?'<span class="muted">Archived class: no new assignments</span>':'<button class="btn pri sm" data-act="asg-new" data-cls="'+esc(c)+'" type="button">New assignment</button>')+'</div></div>';
     if(!list.length)h+=liveHTML(['asg'],'<p class="saved">No assignments yet.</p>');
     var cur=null;
     list.forEach(function(a){var mk=monthKey(a.due);if(mk!==cur){cur=mk;h+='<h4 class="mhead">'+monthLabel(mk)+'</h4>'}h+=asgRow(a)});
   }
   $('#v-asg').innerHTML='<div class="pad" style="padding-top:8px">'+h+'</div>';
-  if(AG.cur&&AG.sub!=='settings'&&AG.form){AG.form.live=true;syncTree()}
+  if(AG.form&&!AG.done){AG.form.live=true;syncTree()}
 }
 /* L7 + L9: what saving would take from students, and exercises the class already has in other open homework */
 function asgWarn(old,rec,others){
@@ -5473,35 +5575,54 @@ function asgDelete(t){
   else if(dbh)dbh.doc('assignments/'+id).delete().then(function(){asgDocs=asgDocs.filter(function(x){return x.id!==id});fin()},bad);
   else if(DBON)bad();else{localAsg=localAsg.filter(function(x){return x.id!==id});fin()}
 }
+function asgWrite(as,id,rec,ok,bad){
+  if(as)hwaApi('hwa/asg',{op:'save',id:id,rec:rec}).then(ok,bad);
+  else if(dbh)dbh.doc('assignments/'+id).set(rec).then(ok,bad);
+  else if(DBON)bad();else{localAsg=localAsg.filter(function(a){return a.id!==id});localAsg.push(Object.assign({id:id},rec));ok()}
+}
+/* one record per class (the same shape as before), one id per class per form: pressing again never makes a second assignment */
 function saveAsg(t){
   agCollect();var f=AG.form;if(!f||f.busy)return;var sd=$('#fSd').value,dd=$('#fDd').value,dt=$('#fDt').value||'22:00',msg=$('#asgMsg'),ids=agSel();
-  if(!sd||!dd){msg.textContent='Pick a send date and a deadline.';return}
+  var say=function(text,id){msg.textContent=text;var el=id&&$('#'+id);if(el){var m=$('#afMore');if(m&&(id==='fSd'||id==='fNm'||id==='fDt'))m.open=true;if(el.focus)el.focus()}};
+  if(!sd||!dd)return say('Pick a send date and a deadline.',sd?'fDd':'fSd');
   var sp=sd.split('-'),dp=dd.split('-'),tp=dt.split(':');
   var start=new Date(+sp[0],+sp[1]-1,+sp[2],0,0).getTime(),due=new Date(+dp[0],+dp[1]-1,+dp[2],+tp[0],+tp[1]).getTime();
-  if(isNaN(start)||isNaN(due)){msg.textContent='Check the send date, the deadline and the time.';return}
-  if(due<=start){msg.textContent='The deadline must be after the send date.';return}
-  if(!f.id&&due<Date.now()){msg.textContent='This deadline has already passed. Pick a later date or time.';return}
+  if(isNaN(start)||isNaN(due))return say('Check the send date, the deadline and the time.');
   var X=[],bad=-1;
   f.ext.forEach(function(x,i){var lk=safeLink(x.link);if(!lk&&bad<0)bad=i;X.push({id:x.id,link:lk,src:String(x.src||'').trim().slice(0,40),note:String(x.note||'').trim().slice(0,600)})});
-  if(bad>=0){msg.textContent='External task '+(bad+1)+': paste the full link, starting with https:// (or remove the task).';var li=$('#fXl'+bad);if(li&&li.focus)li.focus();return}
-  if(!ids.length&&!X.length){msg.textContent='Add at least one exercise from the Library or one external task.';return}
+  if(bad>=0)return say('External task '+(bad+1)+': paste the full link, starting with https:// (or remove the task).','fXl'+bad);
+  var L=f.id?[f.cls]:f.classes.filter(function(c){return f.saved.indexOf(c)<0});
+  if(!L.length)return say('Choose at least one class.');
   var as=U&&U.role==='assistant',old=f.id?asgFind(f.id):null;
   if(old&&!as){ /* a task added now must not take the id of a removed one that has a screenshot (the server does the same for assistants) */
     var docs=asgShots(f.id),shot={},next=MDHW.extNext(old.ext.concat(X),docs);docs.forEach(function(d){Object.keys(MDHW.shots(d)).forEach(function(k){shot[k]=1})});
     X.forEach(function(x){if(shot[x.id]&&!old.ext.some(function(o){return o.id===x.id}))x.id='x'+next++})}
-  var rec={cls:f.cls,name:($('#fNm').value||'').trim(),start:start,due:due,ex:ids,ext:X,type:X.length?(ids.length?'mixed':'external'):'mini',ts:Date.now()};
-  if(X.length){rec.link=X[0].link;rec.src=X[0].src;rec.note=X[0].note} // the first task also at the top level, for older app versions
-  // one id per form and one save at a time: a second press never makes a second assignment
-  var warn=asgWarn(old,rec,as?(HWA.data&&HWA.data.assignments)||[]:allAsgs());
+  var recs=[],i,res;
+  for(i=0;i<L.length;i++){res=MDHW.asgRec({cls:L[i],name:$('#fNm').value,start:start,due:due,ex:ids,ext:X},old,{exOf:exOf});
+    if(res.err)return say(res.err,res.at==='due'?'fDd':res.at==='name'?'fNm':/^ext\d/.test(res.at)?'fXl'+res.at.slice(3):'');
+    res.rec.ts=Date.now();recs.push(res.rec)}
+  var others=as?(HWA.data&&HWA.data.assignments)||[]:allAsgs(),warn=[];
+  recs.forEach(function(rec){asgWarn(old,rec,others).forEach(function(w){warn.push((recs.length>1?classTitle(rec.cls)+': ':'')+w)})});
   if(warn.length&&uiGate(t,{title:old?'Save these changes?':'Assign it again?',text:warn.join(' '),ok:old?'Save changes':'Assign anyway'}))return;
-  var id=f.id||f.newId||(f.newId=slug(f.cls)+'_'+Date.now());
-  var busy=function(on,text){f.busy=on;if(AG.form!==f)return;var b=$('[data-act="save-asg"]'),m=$('#asgMsg');if(b)b.disabled=on;if(m)m.textContent=text};
-  var bad=function(e){busy(false,(as&&e&&e.message)||'Could not save. Check your internet and try again.');if(AG.form!==f)toast('The assignment was not saved.')};
-  if(as){busy(true,'Saving…');hwaApi('hwa/asg',{op:'save',id:id,rec:rec}).then(function(){f.busy=false;AG.form=null;toast('Assignment saved.');hwaLoad()},bad);return}
-  var fin=function(){f.busy=false;if(AG.form===f){AG.form=null;AG.open=id}if(!AG.form)renderAsg();toast('Assignment saved.')};
-  var loc=function(){localAsg=localAsg.filter(function(a){return a.id!==id});localAsg.push(Object.assign({id:id},rec));fin()};
-  if(dbh){busy(true,'Saving…');setTimeout(function(){if(f.busy)busy(true,'Not saved yet. Keep this tab open.')},10000);dbh.doc('assignments/'+id).set(rec).then(fin,bad)}
-  else if(DBON)bad();else loc();
+  var newId=function(c){var id=slug(c)+'_'+Date.now(),used=Object.keys(f.ids).map(function(k){return f.ids[k]});while(used.indexOf(id)>=0)id+='x';return f.ids[c]=id};
+  var busy=function(on,text){f.busy=on;if(AG.form!==f)return;var b=$('[data-act="save-asg"]'),m=$('#asgMsg');if(b){b.disabled=on;b.textContent=on?(f.id?'Saving…':'Assigning…'):agBtnText();if(b.classList)b.classList.toggle('ux-load',on)}if(m)m.textContent=text};
+  var failed=[],err=null,first='';
+  var end=function(){
+    f.busy=false;
+    if(!failed.length){toast('Assignment saved.');
+      if(AG.form===f){AG.form=null;document.body.classList.remove('pklock');
+        if(f.id)AG.open=f.id;else{AG.open=first;AG.done={classes:f.saved.slice(),ids:f.ids,from:f.from,fresh:true,text:agWhat(ids.length,X.length)+' · '+agDueText(dd,dt)}}}
+      if(as)hwaLoad();else if(!AG.form)renderAsg();var h=$('#afOk');if(h&&h.focus)h.focus();return}
+    var why=(as&&err&&err.message)||'Could not save. Check your internet and try again.';
+    if(AG.form!==f){toast('The assignment was not saved'+(f.saved.length?' for '+clsList(failed):'')+'.',true);return}
+    busy(false,f.saved.length?'Saved for '+clsList(f.saved)+'. Could not save for '+clsList(failed)+'. '+(as&&err&&err.message?err.message:''):why);
+    if(f.saved.length){$$('[data-act="af-cls"]').forEach(function(x){if(f.saved.indexOf(x.dataset.v)>=0){x.disabled=true;x.textContent=classTitle(x.dataset.v)+' · saved'}});if(!as)renderAsg();var m=$('#asgMsg');if(m)m.textContent='Saved for '+clsList(f.saved)+'. Could not save for '+clsList(failed)+'.'}
+  };
+  var step=function(k){
+    if(k>=recs.length)return end();var rec=recs[k],id=f.id||f.ids[rec.cls]||newId(rec.cls);
+    asgWrite(as,id,rec,function(){f.saved.push(rec.cls);if(!first||rec.cls===AG.cur)first=id;step(k+1)},function(e){failed.push(rec.cls);err=e;step(k+1)})};
+  if(as||dbh){busy(true,'Saving…');setTimeout(function(){if(f.busy)busy(true,'Not saved yet. Keep this tab open.')},10000)}
+  step(0);
 }
 
 /* ---------- Marking (Writing and Speaking, rubric) ---------- */
@@ -5986,7 +6107,7 @@ function importCSV(){
   if(ci.name<0||ci.cls<0){msg.textContent='Header needs at least: name, class. Email and course are optional.';return}
   var out=[],pend=[],seen={},slug=function(t){return String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')};
   rows.slice(1).forEach(function(r){
-    var e=ci.email>=0?(r[ci.email]||'').trim().toLowerCase():'',nm=(r[ci.name]||'').trim(),cl=(r[ci.cls]||'').trim(),co=ci.course>=0?(r[ci.course]||'').trim():'';
+    var e=ci.email>=0?(r[ci.email]||'').trim().toLowerCase():'',nm=(r[ci.name]||'').trim(),cl=classNorm((r[ci.cls]||'').trim()),co=ci.course>=0?(r[ci.course]||'').trim():'';
     if(!cl)return;
     if(/^\S+@\S+\.\S+$/.test(e)){if(!seen[e]){seen[e]=1;var row={email:e,name:nm||e,role:'student',cls:cl};if(ci.course>=0)row.course=co;out.push(row)}}
     else if(nm)pend.push({id:slug(cl+'-'+nm),name:nm,course:co,cls:cl});
@@ -6217,6 +6338,7 @@ document.addEventListener('keydown',function(e){var m=$('#cpPv');if(!m||m.hidden
     if(e.shiftKey&&a===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&a===last){e.preventDefault();first.focus()}}});
 function cpAddBarHTML(pv){ /* pv = Preview button HTML, drawn left of Add on the same row (top bar only) */
   var o=cpSlotInfo(),ok=o.ok&&cpValid();
+  if(CP.msg&&CP.addedId&&U&&U.role==='teacher'){return '<div class="cpaddbar" id="cpAddBar"><div class="cpbtns">'+(pkLock(CP.addedId)?'':'<button class="btn pri" type="button" data-act="asg-from" data-ex="'+esc(CP.addedId)+'" data-from="create">Assign it</button>')+'<button class="btn" type="button" data-act="cp-another">Make another</button></div></div><p class="okmsg cpok" role="status">'+esc(CP.msg)+'</p>'}
   if(!cpValid()){o.label=CP.skill==='reading'&&(RD.busy||RV.busy)?'Wait until every part is written':CP.skill==='reading'&&RD.job&&cpOk()&&!rdApproved()?'Approve Medium first (Review Medium)':CP.last&&CP.last.errs.length?'Fix the lesson before adding':(CP.slot?o.label+' · generate a lesson first':'')}
   return '<div class="cpaddbar" id="cpAddBar"><div class="cpbtns">'+(pv||'')+'<button class="btn pri" data-act="add-ex" type="button"'+(ok?'':' disabled')+'>'+esc(CP.adding?'Adding…':o.btn)+'</button></div>'+(o.label?'<small class="muted cpalbl">→ '+esc(o.label)+'</small>':'')+'</div>'+(CP.msg?'<p class="okmsg cpok" role="status">'+esc(CP.msg)+'</p>':'');
 }
@@ -6818,10 +6940,11 @@ function addExercise(gate){ // gate = the Add button (the replace question is as
     var use=useNow([old.id]);if(!use)return;
     var rq={title:'Replace “'+old.title+'”?',text:[na?'Students already have '+na+' attempt'+(na>1?'s':'')+' on it; they will point to the new lesson.':'',use.length?useText(use,'Students will see the new lesson.'):''].filter(Boolean).join(' '),ok:'Replace',danger:true};if(use.length)rq.hold=2000;
     if(gate?uiGate(gate,rq):!confirm(rq.title+(rq.text?' '+rq.text:'')))return}
-  var xb=CP.book===XTRA,rec=Object.assign({bookId:CP.book,testId:CP.test,part:xb?exIds(XTRA,CP.test,CP.skill).length+1:CP.slot,ts:Date.now()},cpDocOf(parsed));
+  var xb=CP.book===XTRA,top=xb?exIds(XTRA,CP.test,CP.skill).reduce(function(m,i){var x=exOf(i);return Math.max(m,(x&&x.part)||0)},0):0,rec=Object.assign({bookId:CP.book,testId:CP.test,part:xb?top+1:CP.slot,ts:Date.now()},cpDocOf(parsed));
   if(xb)rec.cat=tName(CP.test);
+  if(gate&&rec.skill==='listening'&&!String(rec.audio||'').trim()&&uiGate(gate,{title:'Add without a recording?',text:'It cannot be given as homework until you add one.',ok:'Add anyway',cancel:'Keep editing'}))return;
   var where=bookShort(CP.book)+' · '+tName(CP.test)+' · '+SNAME[CP.skill]+(xb?'':' · '+CP_PF[CP.skill]+' '+CP.slot);
-  var fin=function(){cpPvClose();CP.adding=false;CP.added=parsed;
+  var fin=function(ref){cpPvClose();CP.adding=false;CP.added=parsed;CP.addedId=old?old.id:'c_'+((ref&&ref.id)||'l'+rec.ts);
     if(rec.skill==='listening'&&CP.aud&&rec.audio===CP.aud.url){CP.aud=null;lsSet('md-craud','');recReset('cr_aud');renderAudBox()} /* the next lesson never takes this recording by itself */
     if(!xb)CP.slot=null; /* so the button does not turn into "Replace" for what was just added */CP.msg='Added “'+rec.title+'” to '+where+'.';if(xb)CP.xnew=null;rebuildCustom();renderSlotMap();cpWarnUpdate()};
   var loc=function(){
@@ -7007,7 +7130,7 @@ document.addEventListener('keydown',function(e){if(!PW||UIA)return;
   else if(e.key==='Enter'&&e.target&&PW_IDS.indexOf(e.target.id)>=0){e.preventDefault();pwSend()}});
 document.addEventListener('input',function(e){if(PW&&e.target&&PW_IDS.indexOf(e.target.id)>=0)pwClear(e.target.id)});
 /* unsaved things kept in memory for the signed-in person (marking box, assignment form, notes, new passwords) */
-function dropDrafts(){if(CLSMSG){CLSMSG='';netDraw()}AD.made=null;AG.copy=null;MK.open=false;MK.dirty=false;AG.form=null;AG.cur=null;AG.open=null;AG.sub='list';HWA.draft={};HWA.busy={}}
+function dropDrafts(){if(CLSMSG){CLSMSG='';netDraw()}AD.made=null;AG.copy=null;MK.open=false;MK.dirty=false;AG.form=null;AG.done=null;AG.cur=null;AG.open=null;AG.sub='list';HWA.draft={};HWA.busy={}}
 /* ---------- Shell ---------- */
 function setThemeLbl(d){$('#themeBtn').setAttribute('aria-checked',String(!!d))} /* the switch stays in place, so its knob can slide */
 function applyTheme(t){document.documentElement.setAttribute('data-theme',t);lsSet('md-theme',t);setThemeLbl(t==='dark')}
@@ -7066,7 +7189,7 @@ function showResult(box){if(!box)return;box.setAttribute('tabindex','-1');reveal
    screen is kept. scrWatch() looks at the screen before the change; the rest runs in the same frame, before the browser paints the new screen. */
 var SCR_ACT={tab:1,nav:1,next:1,retry:1,dstart:1,dnext:1,dback:1,'dy-sfin':1,'dy-fin':1,'en-home':1,'en-rv':1,'en-grp':1,'en-next':1,'en-rvend':1,'lib-tab':1,'lm-open':1,'lm-back':1,'lu-go':1,'u0-go':1,
   'rv-start':1,'rv-flip':1,'rv-yes':1,'rv-no':1,'rv-end':1,'ls-next':1,'rm-next':1,'w-new':1,'w-view':1,'sp-new':1,dtab:1,'cls-open':1,'cls-back':1,'cls-set':1,'ad-sub':1,
-  'asg-new':1,'asg-edit':1,'asg-cancel':1,'hwa-new':1,'hwa-edit':1,'asg-del':1,dcls:1,dasg:1,'ls-retry':1,'rm-retry':1,'rm-restart':1};
+  'asg-new':1,'asg-edit':1,'asg-cancel':1,'asg-from':1,'asg-again':1,'af-done':1,'af-more':1,'hwa-new':1,'hwa-edit':1,'asg-del':1,dcls:1,dasg:1,'ls-retry':1,'rm-retry':1,'rm-restart':1};
 var SCR_BAR='.subtabs,.dbar,.adnav,.lsbar,.rmtop,.dyhd,.lusteps,.lulang,.ptabs,.csnav,.crumbs',SCR_COL=['backgroundColor','color','borderTopColor','borderBottomColor'],SCR_ONE='button,p,li,tr,table,label,summary,h1,h2,h3,h4,svg',SCR_MS=170,SCRW=null;
 function scrSecs(){return $$('section[id^="v-"]').filter(function(x){return !x.hidden})}
 function scrKids(el){return [].slice.call(el.children||[])}
@@ -7343,7 +7466,7 @@ document.addEventListener('click',function(e){
   if(a==='stu'){F.sel=t.dataset.k;renderDash();var dd=$('#dDet');if(dd&&dd.getBoundingClientRect&&dd.getBoundingClientRect().top>window.innerHeight-120&&dd.scrollIntoView)dd.scrollIntoView({block:'start',behavior:reducedMotion()?'auto':'smooth'});return}
   if(a==='dcls'){F.cls=t.dataset.k;F.stu='all';if(t.dataset.t)F.tab=t.dataset.t;return renderDash()}
   if(a==='dclr'){F.course=F.cls=F.stu=F.month=F.year='all';return renderDash()}
-  if(a==='dasg'){if(agDrop(t))return;AG.cur=t.dataset.k;AG.sub='list';AG.form=null;AG.open=t.dataset.id;showTab('asg');var da=actBtn('asg-open','id',t.dataset.id);return reveal(da,da)}
+  if(a==='dasg'){if(agDrop(t))return;AG.cur=t.dataset.k;AG.sub='list';AG.form=null;AG.done=null;AG.open=t.dataset.id;showTab('asg');var da=actBtn('asg-open','id',t.dataset.id);return reveal(da,da)}
   if(a==='dtab'){F.tab=t.dataset.t;return renderDash()}
   if(a==='dmore'){F.more=!F.more;return renderDash()}
   if(a==='toast-x'){$('#toast').hidden=true;return}
@@ -7361,9 +7484,9 @@ document.addEventListener('click',function(e){
   if(a==='mclose'){if(mkDirty()&&uiGate(t,MKASK))return;return mkShut()}
   if(a==='stk-file'){var sf=$('#stkFile');if(sf)sf.click();return}
   if(a==='stk-clear'){MK.sticker='';MK.dirty=true;return setStk()}
-  if(a==='cls-open'){AG.cur=t.dataset.cls;AG.sub='list';AG.form=null;AG.open=null;return renderAsg()}
-  if(a==='cls-back'){if(agDrop(t))return;AG.cur=null;AG.sub='list';AG.form=null;return renderAsg()}
-  if(a==='cls-set'){if(agDrop(t))return;AG.cur=t.dataset.cls;AG.sub='settings';AG.form=null;return renderAsg()}
+  if(a==='cls-open'){AG.cur=t.dataset.cls;AG.sub='list';AG.form=null;AG.done=null;AG.open=null;return renderAsg()}
+  if(a==='cls-back'){if(agDrop(t))return;AG.cur=null;AG.sub='list';AG.form=null;AG.done=null;return renderAsg()}
+  if(a==='cls-set'){if(agDrop(t))return;AG.cur=t.dataset.cls;AG.sub='settings';AG.form=null;AG.done=null;return renderAsg()}
   if(a==='cs-save'){var nm=$('#csName').value.trim();return saveClass(AG.cur,{title:nm||AG.cur,color:$('#csColor').value})}
   if(a==='cs-cover'){var cf=$('#csFile');if(cf)cf.click();return}
   if(a==='cs-covclr'){CE=null;if(!AG.cur)return;return saveClass(AG.cur,{cover:'',coverPos:null})}
@@ -7383,24 +7506,32 @@ document.addEventListener('click',function(e){
   if(a==='asg-edit'){if(AG.form&&AG.form.id===t.dataset.id)return renderAsg();if(agDrop(t))return;var ea=allAsgs().filter(function(x){return x.id===t.dataset.id})[0];if(ea)openForm(ea.cls,ea);renderAsg();return afReveal()}
   if(a==='asg-copy')return asgCopy(t.dataset.id);
   if(a==='asg-open'){AG.open=AG.open===t.dataset.id?null:t.dataset.id;return renderAsg()}
-  if(a==='asg-cancel'){if(agDrop(t))return;var fid=AG.form&&AG.form.id;AG.form=null;renderAsg();var fb=fid?actBtn('asg-open','id',fid)||actBtn('hwa-edit','id',fid):$('[data-act="asg-new"],[data-act="hwa-new"]');return reveal(fb,fb,true)}
+  if(a==='asg-cancel'){if(agDrop(t))return;var fid=AG.form&&AG.form.id,from=AG.form&&AG.form.from;AG.form=null;document.body.classList.remove('pklock');if(from){showTab(from);return}renderAsg();var fb=fid?actBtn('asg-open','id',fid)||actBtn('hwa-edit','id',fid):$('[data-act="asg-new"],[data-act="hwa-new"]');return reveal(fb,fb,true)}
   if(a==='hw-xopen'){var hk=t.dataset.k;HWX[hk]=!HWX[hk];renderLib();return true}
   if(a==='hw-shot'){var hs=$('#hwShot_'+t.dataset.asg+'_'+(t.dataset.x||'x1'));if(hs){hs.value='';hs.click()}return true}
   // form sections: read the fields first, then change the content (live=false: the redraw must not read the old fields again)
-  if(a==='pk-toggle'||a==='ax-add'||a==='ax-rm'||a==='pk-clear'){var AF=AG.form;if(!AF)return true;agCollect();
-    if(a==='pk-clear'){var nn=agSel().length;if(!nn||uiGate(t,{title:'Remove all '+nn+' selected exercises?',text:'External tasks stay. Nothing is saved until you press Save assignment.',ok:'Remove all',danger:true}))return true;AS.sel={}}
-    if(a==='pk-toggle')AF.pick=!AF.pick;
+  if(a==='asg-from'){asgOpen(t,'',{ex:[t.dataset.ex],from:t.dataset.from||'library'});return true}
+  if(a==='asg-again'){var ag=asgFind(t.dataset.id);if(ag)asgOpen(t,ag.cls,{ex:ag.ex,ext:ag.ext});return true}
+  if(a==='af-done'){var dn=AG.done;if(!dn)return true;AG.done=null;if(dn.from){showTab(dn.from);return true}if(U.role==='assistant')renderHwa();else{if(!AG.cur||dn.classes.indexOf(AG.cur)<0)AG.cur=dn.classes[0];AG.open=dn.ids[AG.cur]||AG.open;AG.sub='list';renderAsg()}return true}
+  if(a==='af-more'){var dm=AG.done;if(!dm)return true;openForm(dm.classes[0],null,{from:dm.from});AG.form.classes=dm.classes.slice();AG.form.sig=agSig();if(U.role==='assistant')renderHwa();else renderAsg();afReveal();return true}
+  if(a==='pk-toggle'){if(AG.form){agCollect();pkSheet(!AG.form.pick)}return true}
+  if(a==='af-cls'){var cf=AG.form;if(!cf)return true;agCollect();var cv=t.dataset.v,ci=cf.classes.indexOf(cv);if(ci<0)cf.classes.push(cv);else cf.classes.splice(ci,1);t.setAttribute('aria-pressed',String(ci<0));pkMarks();syncTree();return true}
+  if(a==='af-due'){var df=AG.form;if(!df)return true;agCollect();df.when=t.dataset.v;if(df.when!=='other'){df.dd=agSundays()[df.when==='next'?1:0];df.dt='22:00';var fd=$('#fDd'),ft=$('#fDt'),fn=$('#fNm');if(fd)fd.value=df.dd;if(ft)ft.value=df.dt;if(fn)fn.placeholder=asgName({due:new Date(df.dd+'T12:00').getTime()})}syncTree();if(df.when==='other'){var od=$('#fDd');if(od&&od.focus)od.focus()}return true}
+  if(a==='af-skill'){if(AS.pk){AS.pk.skill=t.dataset.v;$$('[data-act="af-skill"]').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.v===AS.pk.skill))});pkApply()}return true}
+  if(a==='ax-add'||a==='ax-rm'||a==='pk-clear'){var AF=AG.form;if(!AF)return true;agCollect();
+    if(a==='pk-clear'){var nn=agSel().length;if(!nn||uiGate(t,{title:'Remove all '+nn+' selected exercises?',text:'External tasks stay. Nothing is saved until you press '+(AF.id?'Save changes':'Assign')+'.',ok:'Remove all',danger:true}))return true;AS.sel={};pkChecks()}
     if(a==='ax-add')AF.ext.push({id:'x'+(AF.nid++),link:'',src:'',note:''});
-    if(a==='ax-rm'){var xi=+t.dataset.i,xx=AF.ext[xi];if(!xx)return true;if((xx.link||xx.note||xx.src)&&uiGate(t,{title:'Remove external task '+(xi+1)+'?',text:'Nothing is saved until you press Save assignment.',ok:'Remove',danger:true}))return true;AF.ext.splice(xi,1)}
+    if(a==='ax-rm'){var xi=+t.dataset.i,xx=AF.ext[xi];if(!xx)return true;if((xx.link||xx.note||xx.src)&&uiGate(t,{title:'Remove external task '+(xi+1)+'?',text:'Nothing is saved until you press '+(AF.id?'Save changes':'Assign')+'.',ok:'Remove',danger:true}))return true;AF.ext.splice(xi,1)}
     AF.live=false;renderAsg();
     if(a==='ax-add'){var nl=$('#fXl'+(AF.ext.length-1));if(nl&&nl.focus)try{nl.focus({preventScroll:false})}catch(x){}}
     return true}
-  if(a==='pk-rm'){AS.sel[t.dataset.id]=0;renderAsg();return}
-  if(a==='pk-all'||a==='pk-none'){pickIds().forEach(function(g){g.ids.forEach(function(i){AS.sel[i]=a==='pk-all'?1:0})});return renderAsg()}
+  if(a==='pk-rm'){AS.sel[t.dataset.id]=0;pkChecks();syncTree();return}
+  if(a==='pk-all'||a==='pk-none'){pickIds().forEach(function(g){g.ids.forEach(function(i){AS.sel[i]=a==='pk-all'?1:0})});pkChecks();syncTree();return}
   if(a==='save-grade'){if(t.dataset.id&&t.dataset.id!==MK.sel)return;return saveGrade()} // a button saves only the work it was drawn for
   if(a==='save-asg')return saveAsg(t);
   if(a==='asg-del')return asgDelete(t);
   if(a==='import-csv')return importCSV();
+  if(a==='cp-another'){CP.raw='';CP.rawBy[CP.skill]='';CP.last=null;parsed=null;CP.msg='';CP.added=null;CP.addedId='';renderPrev();renderAddTop();return true}
   if(a==='cp-skill')return cpSkill(t.dataset.v);
   if(a==='cp-ltype')return cpLType(t.dataset.v);
   if(a==='ws-check'){var wj=$('#wsJson');WSD.json=wj?wj.value:'';lsSet('md-ws',WSD.json);checkJSON(WSD.json);reveal($('#cpRes'));return}
@@ -7455,19 +7586,21 @@ document.addEventListener('change',function(e){
   // Send date -> Deadline = the Sunday of that week (local calendar; a Sunday stays the same day). The teacher can still change it.
   if(e.target.id==='cBook'){CP.book=e.target.value;CP.test=CP.book===XTRA?(CP.xnew?CP.xnew.k:''):(TESTS.indexOf(CP.test)<0?'t1':CP.test);CP.slot=null;CP.msg='';cpBtSave();renderSlotMap();cpWarnUpdate()}
   if(e.target.id==='fSd'&&/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)){var sq=e.target.value.split('-'),sdd=new Date(+sq[0],+sq[1]-1,+sq[2]),fdd=$('#fDd');sdd.setDate(sdd.getDate()+(7-sdd.getDay())%7);
-    if(fdd){fdd.value=iso(sdd);var nmS=$('#fNm');if(nmS)nmS.placeholder=asgName({due:sdd.getTime()})}}
+    if(fdd){fdd.value=iso(sdd);var nmS=$('#fNm');if(nmS)nmS.placeholder=asgName({due:sdd.getTime()});if(AG.form){AG.form.sd=e.target.value;AG.form.dd=fdd.value;AG.form.when=agWhen(AG.form);syncTree()}}}
+  if((e.target.id==='fDd'||e.target.id==='fDt')&&AG.form){if(e.target.id==='fDd')AG.form.dd=e.target.value;else AG.form.dt=e.target.value;syncTree()}
   if(e.target.id==='fDd'){var nmC=$('#fNm'),dq=e.target.value.split('-');if(nmC&&dq.length===3)nmC.placeholder=asgName({due:new Date(+dq[0],+dq[1]-1,+dq[2]).getTime()})}
   if(d.m){MK[d.m]=e.target.value;renderMark()}
-  if(d.pk){AS.pk=AS.pk||{};AS.pk[d.pk]=e.target.value;if(d.pk==='book'){AS.pk.test=pkFirstTest(AS.pk.book)}renderAsg()}
+  if(d.pk){AS.pk=AS.pk||{};AS.pk[d.pk]=e.target.value;if(d.pk==='book'){AS.pk.test=pkFirstTest(AS.pk.book);var pt2=$('#pkTest');if(pt2)pt2.innerHTML=pkOptions()}pkApply()}
   if(d.hw!==undefined){HWSEL[d.hw]=e.target.value;renderDash()}
   if(d.adf){AD[d.adf]=e.target.value;adListDraw()}
   if(d.gk){idsForKey(d.gk).forEach(function(i){AS.sel[i]=e.target.checked?1:0});$$('[data-ck]').forEach(function(c){c.checked=!!AS.sel[c.dataset.ck]});syncTree()}
-  if(d.ck){AS.sel[d.ck]=e.target.checked?1:0;syncTree()}
+  if(d.ck){AS.sel[d.ck]=e.target.checked?1:0;syncTree(e.target.checked?d.ck:'')}
 });
 document.addEventListener('input',function(e){
   if(e.target.id==='aRange'){var a=$('#aud');if(a)a.currentTime=+e.target.value}
   if(e.target.id==='rstQ'){RSTQ=e.target.value;rstDraw()}
   if(e.target.id==='adQ'){AD.q=e.target.value;adListDraw()}
+  if(e.target.id==='pkQ'&&AS.pk){AS.pk.q=e.target.value;pkApply()}
   if(e.target.dataset&&e.target.dataset.crit!==undefined){bandPick(e.target);MK.wgt=true;updBand()}
   if(e.target.id==='fDd'){var nmI=$('#fNm'),dp=e.target.value.split('-');if(nmI&&dp.length===3)nmI.placeholder=asgName({due:new Date(+dp[0],+dp[1]-1,+dp[2]).getTime()})}
   if(e.target.id==='csColor'||e.target.id==='csName'){var pc=$('#csPrev');if(pc){var cc=$('#csColor').value;pc.querySelector('.covl').style.background=cc;pc.querySelector('.cn').textContent=$('#csName').value}}
@@ -8821,7 +8954,7 @@ function xSave(t){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-31p'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-31q'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;
@@ -10074,6 +10207,12 @@ var ADMIN_GUIDE=[
     'Học sinh ĐÃ đăng ký: vào Admin → People → Users → bấm ⋯ ở dòng học sinh → Edit class → chọn lớp mới và giáo viên (app gợi ý theo lớp; để trống cũng được) → Save class, rồi sửa luôn cột Lớp và cột Giáo viên trong Google Sheet cho khớp (chỉ sửa Sheet không đổi lớp của tài khoản đã đăng ký).',
     'Bài làm, XP và flashcard giữ nguyên. Bài của lớp mới đã quá hạn trước lúc chuyển không tính là thiếu; bài còn hạn thì làm bình thường. App của học sinh tự đổi lớp, không cần tải lại.',
     'Không đổi tên học sinh đã đăng ký trong Sheet: app sẽ hiểu là một học sinh mới chưa đăng ký.']],
+  ['Giao bài về nhà',[
+    'Ba cửa vào cùng một màn: trang lớp → New assignment; Library → nút Assign ở dòng bài; Create → Assign it ngay sau khi Add. Bài giao đang mở có Assign again (giao lại cùng bài với hạn mới).',
+    '1 What: tìm theo tên hoặc lọc L / R / W / S, Book, Test rồi tick bài (điện thoại: bấm Choose exercises). Chữ Assigned là lớp đang chọn đã được giao bài đó. + Link task để thêm bài làm ở trang ngoài.',
+    '2 Who: chọn một hoặc nhiều lớp, mỗi lớp thành một bài giao riêng. Nếu lớp nào lưu lỗi, bấm Try … again: lớp đã lưu không bị giao lại.',
+    '3 When: This Sunday / Next Sunday (22:00) hoặc Other date. Ngày gửi, giờ và tên nằm trong More options.',
+    'Bài Listening chưa có audio (No recording) và Dictation chỉ luyện tập (Practice only) không giao được. Muốn sửa hoặc xóa bài đã giao: bấm bút chì ở dòng bài giao.']],
   ['Mùa xếp hạng (Season)',[
     'Hết mùa (khoảng 3 tháng) → vào Admin → Rewards → Season để reset.',
     'Bấm Preview reset để xem trước: tên → rank hiện tại → rank mùa mới. Chưa có gì thay đổi.',
@@ -10564,10 +10703,10 @@ function hwaOverviewHTML(){var D=HWA.data,now=D.now,cs=hwaSel(HWA.cls),stu=D.stu
     '<section class="hwa-sec"><h3>Recently due</h3>'+(rec.length?'<ul class="hwa-list">'+rec.map(row).join('')+'</ul>':'<p class="muted">No assignment was due in this period.</p>')+'</section>'}
 function hwaAssignHTML(){var D=HWA.data,now=D.now,A=D.assignments.filter(hwaSel(HWA.cls)).sort(function(x,y){return y.due-x.due}),cl=HWA.cls!=='all'?HWA.cls:(HWA.newCls||D.classes[0]||'');
   var h='<div class="hwa-bar"><label class="field" for="hwaNewCls">New assignment for<select id="hwaNewCls">'+D.classes.map(function(c){return '<option'+(c===cl?' selected':'')+'>'+esc(c)+'</option>'}).join('')+'</select></label><button class="btn pri" type="button" data-act="hwa-new">New assignment</button></div>';
-  if(AG.form)h+=formHTML();
+  if(AG.done)return doneHTML();if(AG.form)return formHTML();
   return h+(A.length?'<ul class="hwa-list hwa-asgs">'+A.map(function(a){var c=hwaCnt(a),st=now<a.start?'Upcoming':now>a.due?'Closed':'Active';
     return '<li><span><b>'+esc(asgName(a))+'</b> <span class="muted">· '+esc(a.cls)+' · '+esc(asgSummary(a))+'</span><small class="muted">Sent '+esc(hwaDay(a.start))+' · Due '+esc(hwaDue(new Date(a.due)))+'</small></span><span>'+(c.done+c.late)+' / '+c.n+' submitted</span><span class="pill'+(st==='Active'?' ok':'')+'">'+st+'</span>'+
-      '<span class="hwa-acts"><button type="button" class="iconbtn aedit" data-act="hwa-edit" data-id="'+esc(a.id)+'" aria-label="Edit assignment: '+esc(asgName(a))+'" title="Edit assignment">'+ICO_EDIT+'</button></span></li>'}).join('')+'</ul>':'<p class="muted">No assignments in this period.</p>')}
+      '<span class="hwa-acts"><button type="button" class="btn sm" data-act="asg-again" data-id="'+esc(a.id)+'">Assign again</button><button type="button" class="iconbtn aedit" data-act="hwa-edit" data-id="'+esc(a.id)+'" aria-label="Edit assignment: '+esc(asgName(a))+'" title="Edit assignment">'+ICO_EDIT+'</button></span></li>'}).join('')+'</ul>':'<p class="muted">No assignments in this period.</p>')}
 // the report opens on a homework that has someone to list: a chosen one that is still in the list, else the newest closed one with missing
 // work (reminder: the open one with the nearest deadline and someone still to submit). due = sent homework, latest deadline first.
 function hwaRepPick(due,rp){if(due.some(function(a){return a.id===rp.asg}))return rp.asg;var now=HWA.data.now,rem=rp.mode==='reminder';
@@ -10604,14 +10743,16 @@ function hwaStuHTML(s,w){var D=HWA.data,n=(D.notes||{})[s.key]||{status:'none',n
     '<label class="sr" for="hwaNote">New note</label><textarea id="hwaNote" data-k="'+esc(s.key)+'" rows="2" maxlength="1000" placeholder="e.g. Messaged the parent on Zalo.">'+esc(HWA.draft[s.key]||'')+'</textarea><div class="actions"><button type="button" class="btn sm" data-act="hwa-note" data-k="'+esc(s.key)+'"'+(HWA.busy[s.key]?' disabled':'')+'>'+(HWA.busy[s.key]?'Saving…':'Save note')+'</button></div></div>'}
 function renderHwa(){var el=$('#v-hwa');if(!el)return;if(!U||U.role!=='assistant'){el.innerHTML='';return}
   agCollect();
-  var D=HWA.data,h='<div class="pad hwa"><div class="sechead"><h2>'+({overview:'Homework dashboard',assign:'Assignments',missing:'Missing homework',watch:'Students to watch'}[HWA.view]||'Homework')+'</h2><button type="button" class="btn sm" data-act="hwa-ref"'+(HWA.loading?' disabled':'')+'>'+(HWA.loading?'Loading…':'Refresh')+'</button></div>';
+  var D=HWA.data,own=HWA.view==='assign'&&!!(AG.form||AG.done);document.body.classList.toggle('pklock',!!(AG.form&&AG.form.pick));
+  if(D&&own){el.innerHTML='<div class="pad hwa">'+(HWA.err?'<p class="err" role="alert">'+esc(HWA.err)+'</p>':'')+hwaAssignHTML()+'</div>';if(AG.form){AG.form.live=true;syncTree()}return}
+  var h='<div class="pad hwa"><div class="sechead"><h2>'+({overview:'Homework dashboard',assign:'Assignments',missing:'Missing homework',watch:'Students to watch'}[HWA.view]||'Homework')+'</h2><button type="button" class="btn sm" data-act="hwa-ref"'+(HWA.loading?' disabled':'')+'>'+(HWA.loading?'Loading…':'Refresh')+'</button></div>';
   if(HWA.err)h+='<p class="err" role="alert">'+esc(HWA.err)+'</p>';
   if(!D){el.innerHTML=h+(HWA.loading?skHTML('Loading your classes…'):'')+'</div>';if(!HWA.loading&&!HWA.err)hwaLoad();return}
   if(!D.classes.length){el.innerHTML=h+'<p class="lmempty" role="status"><b>No classes yet.</b><span>The admin has not given you a class. Ask the admin to add one.</span></p></div>';return}
   h+='<div class="hwa-top"><label class="field" for="hwaCls">Class<select id="hwaCls"><option value="all">All my classes</option>'+D.classes.map(function(c){return '<option'+(c===HWA.cls?' selected':'')+'>'+esc(c)+'</option>'}).join('')+'</select></label>'+
     '</div>';
   h+=HWA.view==='assign'?hwaAssignHTML():HWA.view==='missing'?hwaMissingHTML():HWA.view==='watch'?hwaWatchHTML():hwaOverviewHTML();
-  el.innerHTML=h+'</div>';if(AG.form){AG.form.live=true;syncTree()}}
+  el.innerHTML=h+'</div>'}
 function hwaAct(a,t){if(a.indexOf('hwa-')!==0)return false;
   if(a==='hwa-ref'){HWA.msg='';hwaLoad();return true}
   if(a==='hwa-new'){var nc=$('#hwaNewCls'),cl=nc?nc.value:'';if(!cl||agDrop(t))return true;HWA.newCls=cl;openForm(cl);renderHwa();afReveal();return true}

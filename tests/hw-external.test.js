@@ -14,13 +14,13 @@ const stu = (em) => { const B = boot({ samples: true, hooks: HOOKS, user: { name
 const tea = () => { const B = boot({ samples: true, hooks: HOOKS }); B.T.setRoster(ROSTER); return B; };
 
 (async () => {
-  await t('form: Assignment details → Exercises from Library + External tasks (both addable, no type switch) → footer "Save assignment"', () => {
+  await t('form: 1 What (Library picker + link tasks, no type switch) → 2 Who → 3 When → one main button', () => {
     const B = tea(); B.T.openForm('7h30'); B.T.AG.cur = '7h30'; let h = B.T.formHTML();
     assert.ok(!/aria-label="Assignment type"|data-act="asg-type"/.test(h), 'no either / or switch');
-    assert.ok(h.includes('>Assignment details<') && h.includes('>Exercises from Library<') && h.includes('>External tasks<') && h.includes('class="pk"') && h.includes('data-act="ax-add"') && h.includes('>Save assignment<') && !h.includes('id="fXl0"'));
-    assert.ok(h.includes('>Nothing added yet<'), 'one empty summary in the footer');
+    assert.ok(/> What </.test(h) && /> Who</.test(h) && /> When</.test(h) && h.includes('id="pkList"') && h.includes('data-act="ax-add"') && h.includes('>Assign to 1 class<') && !h.includes('id="fXl0"'));
+    assert.ok(h.includes('>Choose at least one exercise<'), 'the footer says what is missing');
     B.T.renderAsg(); B.press({ act: 'ax-add' }); h = B.T.formHTML();
-    assert.ok(h.includes('id="fXl0"') && h.includes('id="fXs0"') && h.includes('id="fXn0"') && h.includes('class="pk"') && /screenshot/.test(h), 'the external task is added next to the picker, not instead of it');
+    assert.ok(h.includes('id="fXl0"') && h.includes('id="fXs0"') && h.includes('id="fXn0"') && h.includes('id="pkList"') && /screenshot/.test(h), 'the external task is added next to the picker, not instead of it');
   });
   await t('save External only: link required (http/https only); saved record = ext [{x1, link, note, source}], ex [], type external', () => {
     const B = tea(); B.T.AG.cur = '7h30'; B.T.openForm('7h30'); B.T.renderAsg(); B.press({ act: 'ax-add' });

@@ -38,7 +38,7 @@ const hasAtt = (B) => { try { return B.T.setAttempts; } catch (e) { return null;
     const B = tea(); newForm(B); B.T.AS.sel = { l1: 1, r1: 1, l2: 1 }; B.press({ act: 'ax-add' }); B.el('fXl0').value = 'https://f.example.com/1'; B.el('fXn0').value = 'First';
     B.press({ act: 'ax-add' }); assert.strictEqual(B.T.AG.form.ext[0].note, 'First', 'kept when a task is added');
     B.el('fXl1').value = 'https://f.example.com/2'; B.press({ act: 'ax-add' }); B.el('fXl2').value = 'https://f.example.com/3'; dates(B);
-    B.press({ act: 'pk-toggle' }); assert.ok(B.T.AG.form.ext[2].link === 'https://f.example.com/3' && !B.T.AG.form.pick, 'kept when the picker closes');
+    B.press({ act: 'pk-toggle' }); assert.ok(B.T.AG.form.pick, 'the phone sheet opens'); B.press({ act: 'pk-toggle' }); assert.ok(B.T.AG.form.ext[2].link === 'https://f.example.com/3' && !B.T.AG.form.pick, 'kept when the picker closes');
     B.T.saveAsg(); const r = B.T.localAsg[0];
     assert.ok(r.ex.length === 3 && r.ext.map((x) => x.id).join() === 'x1,x2,x3' && r.ext[0].note === 'First' && r.type === 'mixed');
     assert.strictEqual(B.T.asgSummary(r), '3 exercises · 3 external tasks');
@@ -110,9 +110,9 @@ const hasAtt = (B) => { try { return B.T.setAttempts; } catch (e) { return null;
     B.T.AS.sel.l1 = 1; B.press({ act: 'pk-clear' }); assert.ok(/Remove all 2 selected exercises\?/.test(B.asking())); B.cancel(); assert.ok(B.T.agSel().length === 2, 'cancel keeps them');
     B.press({ act: 'pk-clear' }); B.ok(); assert.strictEqual(B.T.agSel().length, 0);
   });
-  await t('12. layout: no inner scroll box in the picker, sticky footer, no type switch CSS hooks left in the form', () => {
+  await t('12. layout: the picker list scrolls in its own box (full-screen sheet on a phone), sticky footer, no type switch CSS hooks left in the form', () => {
     const src = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-    assert.ok(/\.afsec \.pklist\{max-height:none;overflow:visible/.test(src) && /\.affoot\{position:sticky;bottom:0/.test(src) && !/data-act="asg-type"/.test(src));
+    assert.ok(/\.afsec \.pklist\{max-height:min\(52vh,460px\);overflow:auto/.test(src) && /\.afpick\.open\{display:flex;position:fixed;inset:0/.test(src) && /\.affoot\{position:sticky;bottom:0/.test(src) && !/data-act="asg-type"/.test(src));
   });
   await t('server: assistant saves Library + several links for its own class; bad link refused by position; status needs every part', async () => {
     const SRC = fs.readFileSync(path.join(ROOT, 'functions', 'api', '[[path]].js'), 'utf8').replace(/^export async function onRequest/m, 'async function onRequest').replace(/^import BUILD from .*$/m, 'const BUILD = {};').replace(/^import \{ dlStaff[^\n]*$/m, 'const dlStaff = null, dlAdmin = null, dlPractice = null, dlHomework = null, dlRaw = null, dlReapMaybe = null, dlCheck = null;').replace(/^import MDHW from .*$/m, () => fs.readFileSync(path.join(__dirname, '..', 'md-hw.js'), 'utf8'));
