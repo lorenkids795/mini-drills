@@ -987,3 +987,10 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 - [ ] Học sinh đang làm Reading dở lúc bị chuyển: hiện thông báo, câu trả lời còn nguyên, nộp được, XP cộng một lần; Writing/Speaking/Dictation giữ chữ.
 - [ ] Chuyển đi rồi chuyển lại: bài thiếu thật trước đó vẫn thiếu. Ô Teacher gợi ý theo lớp, đã tự chọn thì không bị ghi đè.
 - [ ] Import CSV không làm mất Teacher / lịch sử chuyển lớp.
+
+## Flashcards, Inventory, Settings làm mới (app 2026-12-31r)
+- [ ] Điện thoại thật: ôn thẻ bằng chạm và "Got it"/"Forgot"; lật mượt, không lật khi bấm loa; tổng kết liệt kê đúng từ đã quên. Máy tính: Space, Backspace, Backspace x2.
+- [ ] Inventory (Firestore thật): Claim xong món sang "With your teacher"; GV đánh dấu done thì sang History ("Received") không cần tải lại.
+- [ ] Open file mở đúng tài liệu; Extension giữ để dùng, thả sớm không trừ; mở cùng lúc nhiều ô nhập thì bố cục vẫn đọc được.
+- [ ] Settings: Light/Dark khớp công tắc trên header; gõ rồi thấy "Not saved yet."; đổi ảnh đại diện, chữ đang gõ còn nguyên.
+- [ ] Bật giảm chuyển động: không có lật/trượt; Tab bằng bàn phím thấy viền focus.
