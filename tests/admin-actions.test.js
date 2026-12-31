@@ -35,7 +35,7 @@ const SECRET = 'S3cret!pass';
     B.el('adTcName').value = 'A'; B.el('adTcEmail').value = 'a@b.co'; B.el('adTcPw').value = '123'; B.press({ act: 'ad-teacher-add' }); await B.flush(); assert.strictEqual(B.W.calls.length, 0);
   });
   await t('Create tester still works: only admin/tester {op:create}', async () => {
-    const B = open('users'); assert.ok(B.el('v-admin').innerHTML.includes('data-act="ad-tester-create"'));
+    const B = open('users'); assert.ok(!B.el('v-admin').innerHTML.includes('ad-tester-create'), 'form only on request'); B.press({ act: 'ad-add-go', v: 'tester' }); assert.ok(B.el('v-admin').innerHTML.includes('data-act="ad-tester-create"'));
     B.el('adTsName').value = 'Tester'; B.el('adTsEm').value = 'tester@gmail.com'; B.el('adTsCls').value = 'Test'; B.el('adTsPw').value = SECRET; B.press({ act: 'ad-tester-create' }); await B.flush();
     const u = urls(B); assert.strictEqual(u[0], 'admin/tester'); assert.ok(!u.includes('admin/teachers')); assert.strictEqual(JSON.parse(B.W.calls[0].opt.body).op, 'create');
   });

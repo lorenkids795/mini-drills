@@ -1686,17 +1686,18 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 #v-login[data-wait] .login::before{content:'Loading…';color:var(--muted);font-size:var(--fs-md)}
 .adm .msg{min-height:1.4em;font-size:var(--fs-body);color:var(--bad);font-weight:500;margin:var(--sp-2) 0 0}
 .adm .adbody{display:flex;flex-direction:column;gap:var(--sp-4);max-width:960px;margin-top:var(--sp-4)}.adm .adbody>*{margin:0;max-width:none;min-width:0}.adm .adbody>.msg:empty{position:absolute;min-height:0}
-.adm .pagehd{justify-content:space-between;align-items:center}.adm .pagehd .meta{display:flex;gap:var(--sp-2)}.adm .pagehd .btn{min-height:44px}.adm .pagehd .btn[aria-current]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.adm .pagehd{justify-content:space-between;align-items:center}.adm .pagehd .meta{display:flex;gap:var(--sp-2)}.adm .pagehd .btn{min-height:44px}.adm .pagehd .btn[aria-current]{background:var(--surface);color:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.adm>.pagehd,.adm>.adm-demo,.adm>.subtabs,.adm>.adsubs{max-width:960px}
 .adm .subtabs{margin-bottom:0}.adsubs{margin:var(--sp-3) 0 0}.adsubs button{flex:none;white-space:nowrap}
 @media (max-width:640px){.adm .adsubs{display:flex;flex-wrap:wrap;gap:var(--sp-1);border:0;background:none;overflow:visible}.adm .adsubs button{border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface)}.adm .adsubs button[aria-pressed="true"]{background:var(--ink)}}
 .adm .xcard .fgrid,.adm .xcard .form-row,.adm .xcard .linkin,.adm .xcard .wbox{max-width:720px}.adm .xcard .adt{border:0;background:none;margin:0}.adm .xcard .adpw .btn{min-height:44px}
 .adm .adunlock{width:100%;max-width:420px;align-self:center}.adm .adunlock .field,.adm .adunlock .field input,.adm .adunlock .btn{width:100%}
-.adm .adtool{align-items:end}.adm .adtool .adq{order:0;flex:1 1 260px;max-width:none}.adroles{margin:0;flex:1 1 100%}.adroles button{flex:none;white-space:nowrap}
-@media (min-width:641px){.adm .adtool .field .sxw input:placeholder-shown:not(:focus){width:min(400px,100%)}.adm .adt.people .adtbl th.c-nm{width:26%}.adm .adt.people .adtbl th.c-sm{width:128px}.adm .adt.people .adtbl th.c-ac{width:104px}.adm .adt.people td.c-sm{white-space:nowrap}}
+.adm .adtool{align-items:end}.adm .adtool .adq{order:0;flex:1 1 260px;max-width:none}.adm .adroles{display:flex;flex-wrap:wrap;gap:var(--sp-2);flex:1 1 100%;margin:0;border:0;background:none;overflow:visible}.adm .adroles button{flex:none;white-space:nowrap;border:1px solid var(--line);border-radius:var(--r-pill);background:none}.adm .adroles button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 12%,var(--surface));border-color:var(--accent);color:var(--accent)}
+@media (min-width:641px){.adm .adtool .adq{flex:0 1 400px}.adm .adtool .field .sxw input{width:100%}.adm .adt.people .adtbl th.c-nm{width:26%}.adm .adt.people .adtbl th.c-sm{width:128px}.adm .adt.people .adtbl th.c-ac{width:104px}.adm .adt.people td.c-sm{white-space:nowrap}}
 .adm .xcard .adform{border:0;background:none;padding:0;margin:0}
 @media (min-width:561px){.adm .xcard .adform-t{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px}.adm .xcard .adform-t .adform-go{grid-column:1/-1;justify-self:start}}
 .adm .adgrp+.adgrp thead th{height:0;padding-block:0;border:0;font-size:0;line-height:0}.adm .adt.people td{padding-block:var(--sp-1)}.admi.bad{border-top:1px solid var(--line);border-radius:0}
-@media (max-width:640px){.adm .adroles{flex:0 1 auto}
+@media (max-width:640px){.adm .adroles{flex:1 1 100%}
   .adm .adt.people tr{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;column-gap:var(--sp-2);align-items:center;padding:var(--sp-2) 0;position:static}
   .adm .adt.people td{display:block;padding:0;min-width:0}
   .adm .adt.people td.c-nm{grid-area:1/1}.adm .adt.people td[data-l="Status"]{grid-area:1/2;justify-self:end}.adm .adt.people td.c-ac{grid-area:1/3/3/4;position:static}
@@ -1706,13 +1707,13 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .adm .xcard .adtool{background:var(--surface);margin-top:0}
 .adm .mbox .adfr{padding-block:var(--sp-2)}.adm .mbox .adfr .field{flex:1 1 100%;min-width:0}.adm .mbox .adfr .field input,.adm .mbox .adfr .field select{width:100%;box-sizing:border-box}
 #adModal .mbox{width:min(520px,100%)}#adModal h3{font-size:var(--fs-lg);margin:0 0 var(--sp-3)}
-.adm-demo{background:var(--hl-soft);border:1px solid var(--line);border-radius:var(--r-sm);padding:.5rem .8rem;font-size:var(--fs-sm);margin:0 0 6px}
+.adm-demo{background:var(--hl-soft);border:1px solid var(--line);border-radius:var(--r-sm);padding:.5rem .8rem;font-size:var(--fs-sm);margin:0 0 var(--sp-3)}
 .pill.acc{border-color:var(--accent);color:var(--accent)}
 .pill.bad{border-color:var(--bad);color:var(--bad)}
 .adm-guide{max-width:760px}
 .adm-guide h3{margin:22px 0 var(--sp-2)}
 .adm-guide p,.adm-guide li{font-size:var(--fs-body)}
-.adm-guide details{border-bottom:1px solid var(--line);padding:.55rem 0}
+.adm-guide details{padding:.55rem 0}
 .adm-guide summary{cursor:pointer;font-weight:600}
 .xpcols{display:grid;gap:var(--sp-5);align-items:start;margin-bottom:var(--sp-5)}.xpcols>.xcard{margin:0}
 @media (min-width:1024px){.xpcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -10544,7 +10545,7 @@ var ADMIN_GUIDE=[
     '"Google did not let the app read this Sheet": Sheet chưa chia sẻ. Mở Sheet → Share → "Anyone with the link" → Viewer, rồi bấm Save & check lại.',
     '"The Sheet needs a header row…": thiếu cột Họ và tên hoặc cột Lớp, hoặc dòng tiêu đề nằm dưới dòng 20.',
     'Học sinh báo không thấy tên mình: kiểm tra tên có trong Sheet, đúng lớp, và chưa bị ai đăng ký. Admin → Class list → Google Sheet hiện danh sách tên chưa đăng ký theo từng lớp.',
-    'Giáo viên có nhãn "Listed in Cloudflare (TEACHERS)": được khai báo bằng biến TEACHERS (cách cũ). Remove sẽ tạm khóa họ ở đây; muốn gỡ hẳn thì xóa email khỏi TEACHERS trên Cloudflare.']]
+    'Giáo viên có nhãn "Set on the server": được khai báo bằng biến TEACHERS (cách cũ). Remove sẽ tạm khóa họ ở đây; muốn gỡ hẳn thì xóa email khỏi TEACHERS trên Cloudflare.']]
 ];
 // Sheet template shown in the Guide (header row is copyable)
 var SHEET_TPL=[['STT','Giáo viên','Lớp','Họ và tên','Khối'],['1','Cô Nhi','7H30','NGUYỄN MAI TRANG','11'],['2','Cô Nhi','15H','TRẦN GIA HUY','12'],['3','Cô Nhi','17PM','LÊ KHÁNH NAM','10']];
@@ -10861,7 +10862,8 @@ function adOrphansHTML(){var O=AD.orph;
         return '<tr><td>'+esc(o.email)+'</td><td>'+esc((o.names||[]).join(', '))+'</td><td>'+esc((o.classes||[]).join(', '))+'</td><td class="mono">'+(o.attempts|0)+'</td><td><button class="btn sm bad" type="button" data-act="ad-orph-del" data-email="'+esc(o.email)+'">Delete data</button></td></tr>'}).join('')+'</tbody></table></div>'}
   return h+'</details>'}
 function adTesterAddHTML(){
-  return '<details class="adm-tadd xfold"'+(AD.tester?' open':'')+'><summary>Add a tester account</summary><p class="sub">A student login for testing (with the Demo helper). Hidden from Classes, Students, Dashboard and the Leaderboard; not in the Google Sheet. Sample results are added.</p>'+
+  if(!AD.tester)return ''; /* opened from Add person › Tester account */
+  return '<details class="adm-tadd xfold" open><summary>Add a tester account</summary><p class="sub">A student login for testing (with the Demo helper). Hidden from Classes, Students, Dashboard and the Leaderboard; not in the Google Sheet. Sample results are added.</p>'+
     '<div class="adform adform-g adform-t"><label class="field" for="adTsName">Name<input id="adTsName" value="Tester" maxlength="80" autocomplete="off"></label><label class="field" for="adTsEm">Email<input id="adTsEm" type="email" autocomplete="off" spellcheck="false" placeholder="tester@gmail.com"></label>'+
     '<label class="field" for="adTsCls">Class<input id="adTsCls" value="Test" maxlength="40" autocomplete="off"></label><div class="field adpwf"><label for="adTsPw">Password</label><div class="adpw"><input id="adTsPw" type="text" autocomplete="off" spellcheck="false" placeholder="At least 6 characters"><button class="btn" type="button" data-act="ad-gen" data-for="adTsPw">Generate</button></div></div>'+
     '<button class="btn pri adform-go" type="button" data-act="ad-tester-create">Create tester</button></div></details>';
@@ -10952,7 +10954,7 @@ function adListHTML(){
     var stu=g[0]==='student',hid='adG_'+g[0];
     return '<section class="adgrp" aria-labelledby="'+hid+'"><h3 class="adgh" id="'+hid+'">'+g[1]+' <span class="adgn">'+(on&&G.length!==all.length?G.length+' of '+all.length:G.length)+'</span></h3>'+
       '<div class="scroll adt people"><table class="adtbl"><thead><tr><th class="c-nm" scope="col">Name</th><th class="c-em" scope="col">Email</th><th class="c-sm" scope="col">Class</th><th class="c-sm" scope="col">Status</th><th class="c-ac" scope="col"><span class="sr">Actions</span></th></tr></thead><tbody>'+G.map(function(u){
-      return '<tr><td data-l="Name" class="c-nm"><b>'+esc(u.name||'—')+'</b>'+(u.src==='env'&&u.role==='teacher'?'<small>Listed in Cloudflare (TEACHERS)</small>':'')+'</td>'+
+      return '<tr><td data-l="Name" class="c-nm"><b>'+esc(u.name||'—')+'</b>'+(u.src==='env'&&u.role==='teacher'?'<small>Set on the server</small>':'')+'</td>'+
         '<td data-l="Email" class="c-em mono">'+esc(u.email)+'</td>'+
         '<td data-l="Class" class="c-sm">'+(stu&&u.cls?esc(classTitle(u.cls)):'—')+'</td>'+ // Class only for students (a tester's "Test" class is kept, just not shown)
         '<td data-l="Status" class="c-sm">'+adStatusHTML(u)+'</td>'+
@@ -10969,7 +10971,7 @@ function adTeachersHTML(){
   var T=AD.users.filter(function(u){return u.role!=='student'});
   return h+'<section class="xcard"><div class="cardhd"><h3>Teachers</h3></div><div class="scroll adt people"><table class="adtbl"><thead><tr><th class="c-nm">Name</th><th class="c-em">Email</th><th class="c-sm">Role</th><th class="c-sm">Status</th><th class="c-ac"><span class="sr">Actions</span></th></tr></thead><tbody>'+T.map(function(u){
     var e=esc(u.email);
-    return '<tr><td data-l="Name" class="c-nm"><b>'+esc(u.name||'—')+'</b>'+(u.src==='env'&&u.role==='teacher'?'<small>Listed in Cloudflare (TEACHERS)</small>':'')+'</td>'+
+    return '<tr><td data-l="Name" class="c-nm"><b>'+esc(u.name||'—')+'</b>'+(u.src==='env'&&u.role==='teacher'?'<small>Set on the server</small>':'')+'</td>'+
       '<td data-l="Email" class="c-em mono">'+e+'</td><td data-l="Role" class="c-sm">'+adRoleHTML(u)+'</td><td data-l="Status" class="c-sm">'+adStatusHTML(u)+'</td>'+
       '<td data-l="Actions" class="c-ac">'+adMenuBtn(u,'teachers')+'</td></tr>'}).join('')+'</tbody></table></div></section>';
 }
