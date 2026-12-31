@@ -277,7 +277,7 @@ export function mountAuthor(el, o) {
     trn.disabled = !!S.busy || !audio(); trn.title = audio() ? "" : "Upload or record the audio first (Audio box above).";
     saveM.hidden = few; saveM.disabled = !!S.busy;
     saveM.textContent = S.lid ? "Save new version" : "Save draft";
-    editBar.hidden = !S.lid; if (S.lid) editBar.replaceChildren(h("span", {}, "Editing: " + (S.ttl || title.value || "lesson") + (S.n ? " · v" + S.n : "")), btn("Start new", newLesson, "linkish", S.busy ? { disabled: true } : {}));
+    editBar.hidden = !S.lid; if (S.lid) editBar.replaceChildren(h("span", {}, "Editing: " + (S.ttl || title.value || "lesson") + (S.n ? " · v " + S.n : "")), btn("Start new", newLesson, "linkish", S.busy ? { disabled: true } : {}));
     if (o.active && !o.active()) return; /* another lesson type owns the dock now */
     const slot = slotNow();
     if (S.done) {
@@ -428,7 +428,7 @@ export function mountAuthor(el, o) {
     if (!S.lessons.length) { list.replaceChildren(h("section", { class: "xcard" }, head(0), h("p", { class: "dl-muted" }, "No dictations yet."))); return; }
     const pill = (t, cls, tip) => h("span", { class: "pill" + (cls ? " " + cls : ""), title: tip || null }, t);
     list.replaceChildren(h("section", { class: "xcard" }, head(S.lessons.length), h("ul", { class: "rowlist" }, ...S.lessons.map((L) => { const aud = ["GATE_PASS", "GATE_PASS_WITH_EXCLUSIONS", "SCRIPT_CHECKED"].includes(L.gate); const fresh = L.approved === L.cur; const mine = S.lid === L.lid;
-        const meta = ["v" + L.cur, L.approved ? "Approved v" + L.approved + " (" + L.approvedMode + ")" : "Not approved", when(L.ts)].filter(Boolean).join(" · ");
+        const meta = ["v " + L.cur, L.approved ? "Approved v" + L.approved + " (" + L.approvedMode + ")" : "Not approved", when(L.ts)].filter(Boolean).join(" · ");
         const slot = slotNow(); const why = !slot ? "Pick a slot or category at the top of Create first." : slot.ex && slot.ex !== "c_dl-" + L.lid ? "That part already has an exercise." : "";
         const pub = () => btn("Add to Library" + (slot ? " · " + slot.label : ""), () => { const sl = slotNow(); if (!sl) return say("Pick a free Listening slot (book, test, part) or an Extra practice category first.", "cperr"); adm({ op: "publish", lid: L.lid, bookId: sl.book, testId: sl.test, part: sl.part, cat: sl.cat || "" }, "Add approved version " + L.approved + " of “" + L.title + "” to the Library at " + sl.label + "?", "Add to Library"); }, "btn sm", why || S.busy ? { disabled: true } : {});
         const approveP = () => btn("Approve for practice", () => adm({ op: "approve", lid: L.lid, n: L.cur, mode: "practice" }, "Approve version " + L.cur + " of “" + L.title + "” for practice?", "Approve"), "btn sm", S.busy ? { disabled: true } : {});

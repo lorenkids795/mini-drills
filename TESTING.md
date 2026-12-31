@@ -1037,3 +1037,6 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 - [ ] Máy thật: Add bài Dictation (save, approve, add) rồi mở bằng tài khoản học sinh; bỏ tick "checked" thì báo "practice only".
 - [ ] Ngắt mạng giữa chừng rồi bấm Try again: danh sách Saved dictations không có bản nháp trùng.
 - [ ] Điện thoại 390px: đọc được lý do nút Add bị mờ ở thanh dưới (không bị cắt "…"); đổi qua lại 4 loại bài, mỗi loại một nút Add.
+
+## Look up: thanh chọn chữ và thẻ nghĩa (80befec)
+- [ ] iPhone/Android thật: nhấn giữ một từ ở bài Reading, thanh "Look up" không bị menu của hệ điều hành che; mở thẻ thì từ vẫn thấy phía trên tấm trượt, Save lưu được.
