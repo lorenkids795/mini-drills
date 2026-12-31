@@ -1006,3 +1006,4 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 - [ ] Đang soạn dở bấm Back / Cancel: hỏi Discard. Bật reduced motion: không còn chuyển động.
 - [ ] Homework Assistant thật (trên site): cùng màn, chỉ lớp của mình, giao được bài Listening có audio.
 - [ ] Sửa bài giao cũ: nút "Save changes", không có chọn lớp, Delete assignment ở cuối.
+- [ ] Mạng chậm: mở New assignment trước khi Library tải xong → "Loading the exercises…", nút mờ; tải xong tự hiện danh sách. Sửa bài đã quá hạn: đổi tên / ghi chú vẫn lưu được.

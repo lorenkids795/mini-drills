@@ -203,7 +203,7 @@ t('T7 To mark: longest wait first, and Next unmarked follows it; All: newest fir
 
 // ---- T8 / T9 / T13
 async function form() {
-  const x = await app(); const { B } = x; B.T.showTab('asg'); B.press({ act: 'cls-open', cls: '7h30' }); B.press({ act: 'asg-new', cls: '7h30' });
+  const x = await app(); const { B } = x; x.F.L.exercises.ok([]); B.T.showTab('asg'); B.press({ act: 'cls-open', cls: '7h30' }); B.press({ act: 'asg-new', cls: '7h30' });
   x.sync = () => { const f = B.T.AG.form; B.el('fSd').value = f.sd; B.el('fDd').value = f.dd; B.el('fDt').value = f.dt; B.el('fNm').value = f.nm; };
   x.sync(); return x;
 }

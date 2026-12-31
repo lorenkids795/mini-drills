@@ -110,7 +110,7 @@ async function writing() {
     assert.strictEqual(B.el('mkMsg').textContent, 'Could not save. Try again.'); assert.ok(!B.T.gradesLocal.sub1); assert.strictEqual(B.el('mkFb').value, 'Good work');
   });
   const form = async () => {
-    const x = await start(TEA), { B } = x; x.F.L.roster.ok(ROSTER); B.T.AG.cur = '7h30'; B.T.openForm('7h30'); B.T.renderAsg();
+    const x = await start(TEA), { B } = x; x.F.L.roster.ok(ROSTER); x.F.L.exercises.ok([]); B.T.AG.cur = '7h30'; B.T.openForm('7h30'); B.T.renderAsg();
     B.el('fSd').value = '2027-11-01'; B.el('fDd').value = '2027-11-08'; B.el('fDt').value = '22:00'; B.el('fNm').value = 'HW'; B.T.AS.sel = { l1: 1 };
     return Object.assign(x, { asg: () => x.W.filter((w) => /^assignments\//.test(w.path)) });
   };

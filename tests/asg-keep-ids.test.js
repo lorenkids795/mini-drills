@@ -14,7 +14,7 @@ function start(role) {
   B.role = role; return B;
 }
 function edit(B, a) {
-  if (B.T.HWA && B.role === 'assistant') { B.T.HWA.data = { now: Date.now(), from: Date.now(), classes: ['7h30'], assignments: [], students: [], status: {} }; B.T.HWA.view = 'assign'; }
+  if (B.T.HWA && B.role === 'assistant') { B.T.HWA.data = { now: Date.now(), from: Date.now(), classes: ['7h30'], assignments: [], students: [], status: {}, library: [] }; B.T.HWA.view = 'assign'; }
   else { a.cls = B.T.cls(); B.T.AG.cur = a.cls; }
   B.T.openForm(a.cls, a); B.T.renderAsg();
 }

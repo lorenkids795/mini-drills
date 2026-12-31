@@ -163,12 +163,33 @@ const ADM = { email: 't@x.com', name: 'T', role: 'teacher', adm: true };
   await t('assistant: the same screen, its own classes only; two classes send two saves and end on the result', async () => {
     const B = boot({ hooks: HOOKS + ',renderHwa:renderHwa,HWA:HWA,AG:AG,AS:AS', user: { role: 'assistant', name: 'A', email: 'as@x.com' } });
     B.T.setU({ role: 'assistant', name: 'A', email: 'as@x.com' }); B.T.seed([LS], []);
-    const sent = []; B.T.setHwa((p, body) => { if (p === 'hwa/asg') { sent.push(body); return Promise.resolve({}); } return Promise.resolve({ now: NOW, from: NOW, classes: ['15h', '17h'], assignments: [], students: [], status: {} }); });
+    const sent = []; B.T.setHwa((p, body) => { if (p === 'hwa/asg') { sent.push(body); return Promise.resolve({}); } return Promise.resolve({ now: NOW, from: NOW, classes: ['15h', '17h'], assignments: [], students: [], status: {}, library: [] }); });
     B.T.hwaLoad(); await B.flush(); B.T.HWA.view = 'assign'; B.T.renderHwa(); B.el('hwaNewCls').value = '15h'; B.press({ act: 'hwa-new' });
     let h = B.el('v-hwa').innerHTML; assert.ok(h.includes('>Assign to 1 class<') && h.includes('data-v="17h"') && !h.includes('hwa-asgs') && !h.includes('id="hwaNewCls"'), h.slice(0, 300));
     const f = B.T.AG.form; B.el('fSd').value = f.sd; B.el('fDd').value = f.dd; B.el('fDt').value = f.dt; B.el('fNm').value = ''; B.T.AS.sel = { c_zz: 1 }; B.press({ act: 'af-cls', v: '17h' }); B.press({ act: 'save-asg' }); await B.flush();
     assert.strictEqual(sent.map((x) => x.op + ':' + x.rec.cls).join(), 'save:15h,save:17h'); assert.notStrictEqual(sent[0].id, sent[1].id);
     assert.ok(B.el('v-hwa').innerHTML.includes('Assigned to 15h and 17h'), B.el('v-hwa').innerHTML.slice(0, 300));
+  });
+  if (failed) process.exitCode = 1;
+})();
+
+/* ---------- E6 (exercises not here yet) and editing a late assignment ---------- */
+(async () => {
+  const H6 = HOOKS + ',renderAsg:renderAsg,AG:AG,AS:AS,LIVE:LIVE,dbon:function(){DBON=true},local:function(){return localAsg},setAsg:function(a){localAsg=a},cls:function(){classList=function(){return ["15h"]}}';
+  const fill = (B) => { const f = B.T.AG.form; B.el('fSd').value = f.sd; B.el('fDd').value = f.dd; B.el('fDt').value = f.dt; B.el('fNm').value = f.nm; f.ext.forEach((x, i) => { B.el('fXl' + i).value = x.link; B.el('fXs' + i).value = x.src; B.el('fXn' + i).value = x.note; }); };
+  await t('E6: while the exercises load (or failed) the form says so and nothing is saved', () => {
+    const B = boot({ hooks: H6 }); B.T.setU(ADM); B.T.cls(); B.T.seed([LS], []); B.T.dbon(); B.T.AG.cur = '15h';
+    B.press({ act: 'asg-new', cls: '15h' }); fill(B); let h = B.el('v-asg').innerHTML;
+    assert.ok(h.includes('Loading the exercises…') && !h.includes('id="pkList"') && /data-act="save-asg"[^>]*aria-disabled="true"/.test(h));
+    B.T.AS.sel = { c_zz: 1 }; B.press({ act: 'save-asg' }); assert.strictEqual(B.el('asgMsg').textContent, 'Wait until the exercises have loaded.'); assert.ok(B.T.AG.form);
+    B.T.LIVE.exercises = -1; B.T.renderAsg(); h = B.el('v-asg').innerHTML; assert.ok(h.includes('Could not load the exercises') && h.includes('data-act="ux-reload"'));
+    B.T.LIVE.exercises = 1; fill(B); B.T.renderAsg(); assert.ok(B.el('v-asg').innerHTML.includes('id="pkList"'));
+  });
+  await t('a late assignment can be renamed and its task note changed: same times, no question', () => {
+    const B = boot({ hooks: H6 }); B.T.setU(ADM); B.T.cls(); B.T.seed([LS], []);
+    const old = { id: 'late', cls: '15h', name: 'Old', start: NOW - 20 * DAY, due: NOW - 10 * DAY + 12345, ex: ['c_zz'], ext: [{ id: 'x1', link: 'https://a.example.com', src: '', note: 'a' }] };
+    B.T.setAsg([old]); B.T.AG.cur = '15h'; B.press({ act: 'asg-edit', id: 'late' }); fill(B); B.el('fNm').value = 'New name'; B.el('fXn0').value = 'b'; B.press({ act: 'save-asg' });
+    assert.strictEqual(B.asking(), ''); const r = B.T.local()[0]; assert.ok(r.name === 'New name' && r.ext[0].note === 'b' && r.due === old.due && r.start === old.start, B.el('asgMsg').textContent);
   });
   if (failed) process.exitCode = 1;
 })();

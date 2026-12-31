@@ -695,7 +695,7 @@ button.hwa-num{font:inherit;color:var(--ink);text-align:left;cursor:pointer}butt
 .afpkopen,.pkhd,.pkft{display:none}.afpick,.pkbody{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
 .pktools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-2) var(--sp-3);align-items:end}.pktools .field{margin:0;min-width:0}.pktools select,.pktools input{width:100%;min-width:0}.pktools input{font:inherit;min-height:44px;padding:var(--sp-2) var(--sp-3);border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface);color:var(--ink)}.pksk{margin:0;align-self:stretch}.pksk button{min-width:44px}
 .pkline{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2) var(--sp-3);font-size:var(--fs-sm)}
-.pkr{display:flex;align-items:center;gap:var(--sp-3);min-height:52px;padding:var(--sp-2) var(--sp-3);border-bottom:1px solid var(--line);cursor:pointer}.pkr[hidden]{display:none}.pkr input{width:20px;height:20px;flex:none}.pkr:has(input:checked){background:var(--hl-soft)}.pkr:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:-2px}.pkr.lk{cursor:default;color:var(--muted)}
+.pkr{display:flex;align-items:center;gap:var(--sp-3);min-height:52px;padding:var(--sp-2) var(--sp-3);border-bottom:1px solid var(--line);cursor:pointer}.pkr[hidden]{display:none}.pkf,.pklist.q .pks{display:none}.pklist.q .pkf{display:block}.pkr input{width:20px;height:20px;flex:none}.pkr:has(input:checked){background:var(--hl-soft)}.pkr:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:-2px}.pkr.lk{cursor:default;color:var(--muted)}
 .pkk{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:var(--r-xs);border:2px solid var(--c);font-size:var(--fs-sm);font-weight:700}.pkt{display:flex;flex-direction:column;min-width:0;flex:1}.pkt b{font-weight:600;overflow-wrap:anywhere}.pkt small{font-size:var(--fs-sm);color:var(--muted)}.pkm{flex:none;font-size:var(--fs-xs);color:var(--muted);text-align:right}.pkm:empty{display:none}
 .afchips{display:flex;flex-wrap:wrap;gap:var(--sp-2)}.afchip{min-height:44px;min-width:56px;padding:var(--sp-2) var(--sp-4);border:1px solid var(--line-2);border-radius:var(--r-pill);background:var(--surface);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}.afchip[aria-pressed="true"]{border-color:var(--accent);background:var(--hl-soft);box-shadow:inset 0 0 0 1px var(--accent)}.afchip[aria-pressed="true"]::before{content:"✓ "}.afchip:disabled{opacity:.6;cursor:default}
 .afdd{margin:0;max-width:240px}.afdd input{width:100%}.afmore summary{min-height:44px;display:flex;align-items:center;gap:var(--sp-2);cursor:pointer;font-weight:600}.afmore summary::before{content:"▸"}.afmore[open] summary::before{content:"▾"}.afmore .afgrid{margin-top:var(--sp-2)}.aflink{align-self:flex-start}.xchip.na{border-style:dashed}
@@ -709,7 +709,7 @@ button.hwa-num{font:inherit;color:var(--ink);text-align:left;cursor:pointer}butt
 .affoot{margin:0 calc(var(--sp-4)*-1) calc(var(--sp-4)*-1);padding:var(--sp-3) var(--sp-4)}
 @media (min-width:1024px){.afform{padding:var(--sp-5)}.affoot{margin:0 calc(var(--sp-5)*-1) calc(var(--sp-5)*-1);padding:var(--sp-3) var(--sp-5)}}
 @media (max-width:640px){body.pklock{overflow:hidden}.afpkopen{display:inline-flex;justify-content:center;min-height:44px}.afpick{display:none}.afpick.open{display:flex;position:fixed;inset:0;z-index:60;gap:0;background:var(--surface)}
-.pkhd{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);padding:var(--sp-2) var(--sp-4);border-bottom:1px solid var(--line);font-size:var(--fs-md)}.pkhd .iconbtn{min-width:44px;min-height:44px;font-size:var(--fs-lg)}.pkbody{flex:1;min-height:0;padding:var(--sp-3) var(--sp-4) 0}.pktools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pktools input,.pksk{grid-column:1/-1}.pksk button{flex:1;min-height:44px}
+.pkhd{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);padding:var(--sp-2) var(--sp-4);border-bottom:1px solid var(--line);font-size:var(--fs-md)}.pkhd .iconbtn{min-width:44px;min-height:44px;font-size:var(--fs-lg)}.pkbody{flex:1;min-height:0;padding:var(--sp-3) var(--sp-4) 0}.pktools{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.pktools input,.pksk{grid-column:1/-1}.pksk button{flex:1;min-height:44px}
 .afsec .pklist{flex:1;min-height:0;max-height:none;border-width:1px 0 0;margin:0 calc(var(--sp-4)*-1)}.pkft{display:flex;padding:var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}.pkft .btn{flex:1;min-height:48px}
 .pkbulk .linkish,.aftop .linkish{min-height:44px}.affoot .saved{flex:1 1 100%}.affoot .afbtns{margin:0;width:100%}.affoot .afbtns .btn{min-height:48px}.affoot .afbtns .btn:not(.pri){flex:none}.affoot .afbtns .pri{flex:1;justify-content:center;text-align:center}}
 @media (max-width:820px){.afgrid{grid-template-columns:1fr 1fr}.afgrid .afnm{grid-column:1/-1}}
@@ -5170,7 +5170,7 @@ function pickBooks(){return BOOKS.concat([XBOOK]).filter(function(b){return allI
 /* every exercise of the Library, once: the picker draws them all and filtering only hides rows, so typing and ticking never redraw the list */
 function pkAllRows(){var out=[];pickBooks().forEach(function(b){testsOf(b.id).forEach(function(t){SKILLS.forEach(function(sk){exIds(b.id,t,sk).forEach(function(id){var e=exOf(id);if(!e)return;
   var sub=(b.id===XTRA?tName(t)+' · '+SNAME[sk]:bookShort(b.id)+' · '+tName(t)+' · '+(e.part?CP_PF[sk]+' '+e.part:SNAME[sk]));
-  out.push({id:id,b:b.id,t:t,s:sk,title:e.title,sub:sub,q:(e.title+' '+sub).toLowerCase()})})})})});return out}
+  out.push({id:id,b:b.id,t:t,s:sk,title:e.title,sub:sub,short:b.id===XTRA?sub:'T'+t.slice(1)+' · '+(e.part?CP_PF[sk]+' '+e.part:SNAME[sk]),q:(e.title+' '+sub).toLowerCase()})})})})});return out}
 /* a search looks in every book; without one the Book and Test filters apply. Skill applies always. */
 function pkShown(r){var pk=AS.pk;if(pk.skill!=='all'&&r.s!==pk.skill)return false;var q=String(pk.q||'').trim().toLowerCase();
   if(q)return q.split(/\s+/).every(function(w){return r.q.indexOf(w)>=0});
@@ -5203,7 +5203,7 @@ function treeHTML(){
   var rows=pkAllRows(),when=pkWhen(),any=false;
   var list=rows.map(function(r){var lk=pkLock(r.id),on=!!AS.sel[r.id],show=pkShown(r);if(show)any=true;
     return '<label class="pkr'+(lk?' lk':'')+'" data-b="'+esc(r.b)+'" data-t="'+esc(r.t)+'" data-s="'+r.s+'" data-q="'+esc(r.q)+'"'+(show?'':' hidden')+'><input type="checkbox" data-ck="'+esc(r.id)+'"'+(on?' checked':'')+(lk&&!on?' disabled':'')+'>'+
-      '<span class="pkk" style="--c:'+SKC[r.s]+'" aria-label="'+SNAME[r.s]+'">'+SKL[r.s]+'</span><span class="pkt"><b>'+esc(r.title)+'</b><small>'+esc(r.sub)+'</small></span>'+
+      '<span class="pkk" style="--c:'+SKC[r.s]+'" aria-label="'+SNAME[r.s]+'">'+SKL[r.s]+'</span><span class="pkt"><b>'+esc(r.title)+'</b><small class="pks">'+esc(r.short)+'</small><small class="pkf">'+esc(r.sub)+'</small></span>'+
       (lk?'<span class="pkm">'+lk+'</span>':'<span class="pkm" data-w="'+esc(r.id)+'">'+pkWhenText(when[r.id])+'</span>')+'</label>'}).join('');
   var xb=pk.book===XTRA;
   return '<div class="pktools"><label class="sr" for="pkQ">Search exercises</label><input type="search" id="pkQ" value="'+esc(pk.q||'')+'" placeholder="Search by title…" autocomplete="off">'+
@@ -5211,10 +5211,10 @@ function treeHTML(){
     '<label class="field">Book<select data-pk="book">'+bs.map(function(b){return '<option value="'+b.id+'"'+(b.id===pk.book?' selected':'')+'>'+esc(b.title)+'</option>'}).join('')+'</select></label>'+
     '<label class="field">'+(xb?'Category':'Test')+'<select data-pk="test" id="pkTest">'+pkOptions()+'</select></label></div>'+
     '<div class="pkline"><span class="muted" id="pkNote"'+(String(pk.q||'').trim()?'':' hidden')+'>Searching all books</span><span class="pkbulk" id="pkBulk">'+pkBulkHTML()+'</span></div>'+
-    '<div class="pklist" id="pkList">'+list+'<p class="saved" id="pkNone"'+(any?' hidden':'')+'>No exercises match these filters.</p></div>';
+    '<div class="pklist'+(String(pk.q||'').trim()?' q':'')+'" id="pkList">'+list+'<p class="saved" id="pkNone"'+(any?' hidden':'')+'>No exercises match these filters.</p></div>';
 }
 function pkApply(){var any=false;$$('#pkList .pkr').forEach(function(el){var d=el.dataset,show=pkShown({b:d.b,t:d.t,s:d.s,q:d.q});el.hidden=!show;if(show)any=true});
-  var no=$('#pkNone');if(no&&$$('#pkList .pkr').length)no.hidden=any;var nt=$('#pkNote');if(nt)nt.hidden=!String(AS.pk.q||'').trim();var pb=$('#pkBulk');if(pb)pb.innerHTML=pkBulkHTML()}
+  var no=$('#pkNone');if(no&&$$('#pkList .pkr').length)no.hidden=any;var pl=$('#pkList');if(pl&&pl.classList)pl.classList.toggle('q',!!String(AS.pk.q||'').trim());var nt=$('#pkNote');if(nt)nt.hidden=!String(AS.pk.q||'').trim();var pb=$('#pkBulk');if(pb)pb.innerHTML=pkBulkHTML()}
 function pkChecks(){$$('#pkList [data-ck]').forEach(function(c){c.checked=!!AS.sel[c.dataset.ck]})}
 function pkMarks(){var w=pkWhen();$$('#pkList [data-w]').forEach(function(el){el.textContent=pkWhenText(w[el.dataset.w])})}
 /* phone: the picker is a full-screen sheet; wider screens show it in the form (CSS) */
@@ -5234,7 +5234,10 @@ function agSel(){return Object.keys(AS.sel).filter(function(k){return AS.sel[k]}
 var clsList=function(L){var n=L.map(classTitle);return n.length<2?n.join(''):n.slice(0,-1).join(', ')+' and '+n[n.length-1]};
 function agWhat(n,x){var p=[];if(n)p.push(plural(n,'exercise'));if(x)p.push(plural(x,'external task'));return p.join(' · ')}
 function agDueText(dd,dt){if(!/^\d{4}-\d{2}-\d{2}$/.test(dd||''))return '';var p=dd.split('-');return 'due '+fmtShort(new Date(+p[0],+p[1]-1,+p[2]).getTime())+' '+(dt||'22:00')}
-function agMissing(){var f=AG.form;if(!agSel().length&&!f.ext.length)return 'Choose at least one exercise';if(!f.id&&!f.classes.length)return 'Choose at least one class';if(!f.dd)return 'Pick a deadline';return ''}
+/* 'load' | 'err' | 'ok': the Library of the screen (the assistant gets it with hwa/data) */
+function agLib(){return U&&U.role==='assistant'?(HWA.data&&Array.isArray(HWA.data.library)?'ok':'err'):liveState(['exercises'])}
+function agLibText(){var s=agLib();return s==='load'?'Wait until the exercises have loaded.':s==='err'?'The exercises could not be loaded, so nothing can be saved yet.':''}
+function agMissing(){var f=AG.form;if(agLib()!=='ok')return agLibText();if(!agSel().length&&!f.ext.length)return 'Choose at least one exercise';if(!f.id&&!f.classes.length)return 'Choose at least one class';if(!f.dd)return 'Pick a deadline';return ''}
 function agSumText(){var f=AG.form,m=agMissing();if(m)return m;return [agWhat(agSel().length,f.ext.length),f.id?'':f.classes.map(classTitle).join(', '),agDueText(f.dd,f.dt)].filter(Boolean).join(' · ')}
 function agBtnText(){var f=AG.form;if(f.id)return 'Save changes';var left=f.classes.filter(function(c){return f.saved.indexOf(c)<0});
   if(f.saved.length&&left.length)return 'Try '+clsList(left)+' again';return left.length?'Assign to '+left.length+(left.length===1?' class':' classes'):'Assign'}
@@ -5285,15 +5288,17 @@ function agClasses(){var f=AG.form,L=U&&U.role==='assistant'?((HWA.data&&HWA.dat
   f.classes.forEach(function(c){if(L.indexOf(c)<0)L.push(c)});return L}
 function agBackText(){var f=AG.form;return f.from==='library'?'Back to Library':f.from==='create'?'Back to Create':U&&U.role!=='assistant'&&AG.cur?'Back to '+classTitle(AG.cur):'Back'}
 var afHead=function(i,t,x){return '<h4><span class="afno" id="afN'+i+'">'+i+'</span> '+t+(x||'')+'</h4>'};
+/* what part 1 shows instead of the picker while the exercises are not here */
+function pkStateHTML(st){return st==='load'?skHTML('Loading the exercises…'):'<div role="alert">'+stateHTML('Could not load the exercises','Check your internet.','<button class="btn sm" type="button" data-act="'+(U.role==='assistant'?'hwa-ref':'ux-reload')+'">Try again</button>')+'</div>'}
 function formHTML(){
-  var f=AG.form,X=f.ext,n=agSel().length,dn=/^\d{4}-\d{2}-\d{2}$/.test(f.dd||'')?asgName({due:(function(){var p=f.dd.split('-');return new Date(+p[0],+p[1]-1,+p[2]).getTime()})()}):''; // an empty deadline field must not break the form
+  var f=AG.form,lib=f.lib=agLib(),X=f.ext,n=agSel().length,dn=/^\d{4}-\d{2}-\d{2}$/.test(f.dd||'')?asgName({due:(function(){var p=f.dd.split('-');return new Date(+p[0],+p[1]-1,+p[2]).getTime()})()}):''; // an empty deadline field must not break the form
   var h='<section class="afform" aria-labelledby="afH"><div class="aftop"><button class="linkish" data-act="asg-cancel" type="button">← '+esc(agBackText())+'</button><h3 id="afH" class="afh" tabindex="-1">'+(f.id?'Edit assignment <span class="muted">· '+esc(classTitle(f.cls))+'</span>':'New assignment')+'</h3></div>';
   // 1 What: the chosen exercises stay visible; the picker is in the form, on a phone it is a sheet
   h+='<div class="afsec" role="group" aria-label="What">'+afHead(1,'What',' <span class="muted afcn" id="afLibN">'+(n?n+' selected':'None')+'</span>')+
-    '<div class="pksum"><div class="chips" id="pkSel">'+pickedHTML()+'</div><button class="linkish pkclr" type="button" id="pkClr" data-act="pk-clear"'+(n<2?' hidden':'')+'>Remove all selected</button></div>'+
-    '<button class="btn afpkopen" type="button" id="afPkOpen" data-act="pk-toggle" aria-expanded="'+!!f.pick+'" aria-controls="afPick">Choose exercises</button>'+
-    '<div class="afpick'+(f.pick?' open':'')+'" id="afPick"'+(f.pick?' role="dialog" aria-modal="true"':'')+' aria-label="Choose exercises"><div class="pkhd"><b>Choose exercises</b><button class="iconbtn" type="button" id="afPkX" data-act="pk-toggle" aria-label="Close">×</button></div>'+
-    '<div class="pkbody">'+treeHTML()+'</div><div class="pkft"><button class="btn pri" type="button" id="pkDone" data-act="pk-toggle">Done · '+n+' selected</button></div></div>';
+    (lib==='ok'?'':pkStateHTML(lib))+'<div class="pksum"'+(lib==='ok'?'':' hidden')+'><div class="chips" id="pkSel">'+pickedHTML()+'</div><button class="linkish pkclr" type="button" id="pkClr" data-act="pk-clear"'+(n<2?' hidden':'')+'>Remove all selected</button></div>'+
+    '<button class="btn afpkopen" type="button" id="afPkOpen" data-act="pk-toggle" aria-expanded="'+!!f.pick+'" aria-controls="afPick"'+(lib==='ok'?'':' hidden')+'>Choose exercises</button>'+
+    '<div class="afpick'+(f.pick?' open':'')+'" id="afPick"'+(lib==='ok'?'':' hidden')+(f.pick?' role="dialog" aria-modal="true"':'')+' aria-label="Choose exercises"><div class="pkhd"><b>Choose exercises</b><button class="iconbtn" type="button" id="afPkX" data-act="pk-toggle" aria-label="Close">×</button></div>'+
+    '<div class="pkbody">'+(lib==='ok'?treeHTML():'')+'</div><div class="pkft"><button class="btn pri" type="button" id="pkDone" data-act="pk-toggle">Done · '+n+' selected</button></div></div>';
   // external tasks: as many as needed, each with its own link, source and instructions
   h+=(X.length?'<p class="muted afhelp">Students open the link, do the task, then upload a screenshot. The screenshot shows it was submitted; it is not marked right or wrong.</p>'+X.map(function(x,i){
       return '<div class="afxt"><div class="afxth"><b>External task '+(i+1)+'</b><button class="btn sm" type="button" data-act="ax-rm" data-i="'+i+'" aria-label="Remove external task '+(i+1)+'">Remove</button></div>'+
@@ -5584,10 +5589,12 @@ function asgWrite(as,id,rec,ok,bad){
 function saveAsg(t){
   agCollect();var f=AG.form;if(!f||f.busy)return;var sd=$('#fSd').value,dd=$('#fDd').value,dt=$('#fDt').value||'22:00',msg=$('#asgMsg'),ids=agSel();
   var say=function(text,id){msg.textContent=text;var el=id&&$('#'+id);if(el){var m=$('#afMore');if(m&&(id==='fSd'||id==='fNm'||id==='fDt'))m.open=true;if(el.focus)el.focus()}};
+  if(agLib()!=='ok')return say(agLibText());
   if(!sd||!dd)return say('Pick a send date and a deadline.',sd?'fDd':'fSd');
   var sp=sd.split('-'),dp=dd.split('-'),tp=dt.split(':');
   var start=new Date(+sp[0],+sp[1]-1,+sp[2],0,0).getTime(),due=new Date(+dp[0],+dp[1]-1,+dp[2],+tp[0],+tp[1]).getTime();
   if(isNaN(start)||isNaN(due))return say('Check the send date, the deadline and the time.');
+  var was=f.id?asgFind(f.id):null;if(was){if(inDate(new Date(was.start))===sd)start=was.start;if(Math.abs(was.due-due)<60000)due=was.due}
   var X=[],bad=-1;
   f.ext.forEach(function(x,i){var lk=safeLink(x.link);if(!lk&&bad<0)bad=i;X.push({id:x.id,link:lk,src:String(x.src||'').trim().slice(0,40),note:String(x.note||'').trim().slice(0,600)})});
   if(bad>=0)return say('External task '+(bad+1)+': paste the full link, starting with https:// (or remove the task).','fXl'+bad);
@@ -7408,7 +7415,7 @@ function liveDraw(){
   else if(TAB==='wheel'&&!WH.busy)renderWheel();
   else if(TAB==='bag'){var bc=document.activeElement;if(!(bc&&bc.closest&&bc.closest('#v-bag')&&/INPUT|SELECT/.test(bc.tagName)))renderBag()}
   else if(TAB==='prize'){var pc=document.activeElement;if(!(pc&&pc.closest&&pc.closest('#v-prize')&&/INPUT|SELECT|TEXTAREA/.test(pc.tagName)))renderPrize()}
-  else if(TAB==='asg'){if(!AG.form&&AG.sub!=='settings')renderAsg()}
+  else if(TAB==='asg'){if(AG.form?AG.form.lib!==agLib():AG.sub!=='settings')renderAsg()} /* an open form is redrawn only when the exercises arrive or fail */
   else if(TAB==='create'){renderSlotMap()} // new / replaced exercises show in the slot map at once
   else if(TAB==='mark'){var ac=document.activeElement;if(!MK.open&&!(ac&&ac.closest&&ac.closest('#v-mark')))renderMark()}
 }
