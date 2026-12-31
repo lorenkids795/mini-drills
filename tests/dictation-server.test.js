@@ -67,9 +67,10 @@ const t = (name, fn) => T.push([name, fn]);
   });
   t('approval: homework only for a script checked against the audio; only the newest version', async () => {
     const { D } = mk(); const env = ENV(); const sv = await S.dlStaff(D, env, staff, { op: 'save', script: SCRIPT });
+    const au = '/api/audio/AAAAAAAAAAAAAAAAAAAAAA';
     const h = await S.dlAdmin(D, env, { op: 'approve', lid: sv.data.lid, n: 1, mode: 'homework' }); assert.strictEqual(h.status, 409); assert.strictEqual(h.data.code, 'not_audited');
     assert.strictEqual((await S.dlAdmin(D, env, { op: 'approve', lid: sv.data.lid, n: 1, mode: 'practice' })).status, 200);
-    await S.dlStaff(D, env, staff, { op: 'save', lid: sv.data.lid, script: SCRIPT, checked: true });
+    await S.dlStaff(D, env, staff, { op: 'save', lid: sv.data.lid, script: SCRIPT, checked: true, audio: au });
     assert.strictEqual((await S.dlAdmin(D, env, { op: 'approve', lid: sv.data.lid, n: 1, mode: 'homework' })).status, 409, 'old version');
     assert.strictEqual((await S.dlAdmin(D, env, { op: 'approve', lid: sv.data.lid, n: 2, mode: 'homework' })).status, 200);
   });
@@ -103,6 +104,23 @@ const t = (name, fn) => T.push([name, fn]);
     const d = await S.dlAdmin(D, env, { op: 'unpublish', lid: X.lid, dry: true });
     assert.deepStrictEqual(d.data.live.map((a) => a.id), ['A3', 'A1', 'A2']); assert.ok(d.data.published === 1 && X.db.exercises[X.exId]);
     assert.strictEqual((await S.dlAdmin(D, env, { op: 'unpublish', lid: X.lid })).status, 200); assert.ok(!X.db.exercises[X.exId]);
+  });
+  t('no recording: practice only, never approved for homework', async () => {
+    const { D, db } = mk(); const env = ENV(); const sv = await S.dlStaff(D, env, staff, { op: 'save', title: 'Quiet', script: SCRIPT, checked: true }); const lid = sv.data.lid;
+    const h = await S.dlAdmin(D, env, { op: 'approve', lid, n: 1, mode: 'homework' }); assert.ok(h.status === 409 && h.data.code === 'no_audio' && h.data.error.includes('Quiet')); assert.strictEqual(db.dlLessons[lid].data.approved, 0);
+    assert.strictEqual((await S.dlAdmin(D, env, { op: 'approve', lid, n: 1, mode: 'practice' })).status, 200);
+  });
+  t('publish: an occupied slot is refused; the lesson already there may be published again; Extra practice has no slot limit', async () => {
+    const X = await setup(); const D = X.D, env = X.env; const pub = (lid, o) => S.dlAdmin(D, env, Object.assign({ op: 'publish', lid, bookId: 'cam21', testId: 't4', part: 2 }, o));
+    await S.dlStaff(D, env, staff, { op: 'save', lid: X.lid, title: 'Club', script: SCRIPT, checked: true, audio: '/api/audio/AAAAAAAAAAAAAAAAAAAAAA' }); await S.dlAdmin(D, env, { op: 'approve', lid: X.lid, n: 2, mode: 'homework' });
+    assert.strictEqual((await pub(X.lid)).status, 200, 'its own new version');
+    const sv = await S.dlStaff(D, env, staff, { op: 'save', script: SCRIPT }); const other = sv.data.lid; await S.dlAdmin(D, env, { op: 'approve', lid: other, n: 1, mode: 'practice' });
+    const no = await pub(other); assert.ok(no.status === 409 && no.data.code === 'slot_taken' && no.data.error.includes('Club')); assert.ok(!X.db.exercises['dl-' + other]);
+    assert.strictEqual((await pub(other, { part: 3 })).status, 200);
+    assert.strictEqual((await pub(other)).status, 409, 'moving into the taken slot');
+    assert.strictEqual((await pub(other, { bookId: 'xtra', testId: 'k_a', cat: 'A' })).status, 200);
+    await D.fsPut(null, 'exercises', 'custom', { skill: 'reading', bookId: 'cam20', testId: 't1', part: 1 });
+    assert.strictEqual((await pub(other, { bookId: 'cam20', testId: 't1', part: 1 })).status, 200, 'a Reading passage is another slot');
   });
   t('admin delete: assignments past the late pass time are not counted; a failed read is an error, not "0"', async () => {
     const X = await setup(); const D = X.D, env = X.env;

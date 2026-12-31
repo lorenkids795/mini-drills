@@ -137,6 +137,50 @@
     };
   }
 
+  // ONE set of rules for saving an assignment (teacher form and /api/hwa/asg).
+  // inp = {cls, name, start, due, ex[], ext[{id, link, src, note}]}; old = the saved record (start, due, ex, ext) or null;
+  // ctx = {now, exOf(id) -> {title, skill, kind, audio | hasAudio | dl, dlMode} or null}. -> {rec, err, at}
+  // rec has no ts / by. at = 'due' | 'name' | 'ex' | 'ext' | 'ext<index>'. What the old record already holds is never refused
+  // (long name, many parts, long link, a lesson without a recording), so an older assignment can still be edited and saved.
+  var MAX_NAME = 80, MAX_EX = 40, MAX_EXT = 10, MAX_LINK = 500;
+  function asgRec(inp, old, ctx) {
+    var r = inp || {}, o = old || null, now = (ctx && ctx.now) || Date.now(), exOf = (ctx && ctx.exOf) || function () { return null; };
+    var no = function (err, at) { return { rec: null, err: err, at: at }; };
+    var trim = function (v) { return String(v == null ? '' : v).trim(); };
+    var start = num(r.start), due = num(r.due), name = trim(r.name), hadEx = (o && o.ex) || [], hadExt = (o && Array.isArray(o.ext) && o.ext) || [];
+    if (!(start > 0 && due > start)) return no('The deadline must be after the send date.', 'due');
+    if (due < now && (!o || Math.abs(due - num(o.due)) >= 60000)) return no('This deadline has already passed. Pick a later date or time.', 'due');
+    if (name.length > MAX_NAME && name !== trim(o && o.name)) return no('The name can have at most ' + MAX_NAME + ' characters.', 'name');
+    var ex = [], seen = {}, i, id, e;
+    for (i = 0; i < (r.ex || []).length; i++) {
+      id = String(r.ex[i] || '');
+      if (!id || seen[id]) continue;
+      if (hadEx.indexOf(id) < 0) {
+        if (!/^[A-Za-z0-9_-]{1,100}$/.test(id)) return no('One exercise could not be read. Remove it and add it again.', 'ex');
+        e = /^c_/.test(id) ? exOf(id) : null; // built-in exercises have their own audio
+        if (e && e.kind === 'dictation' && !(e.dl ? e.dl.homework : e.dlMode === 'homework')) return no('“' + (e.title || id) + '” is a practice Dictation, so it cannot be given as homework.', 'ex');
+        if (e && e.skill === 'listening' && !(e.hasAudio === true || trim(e.audio || (e.dl && e.dl.audio)))) return no('“' + (e.title || id) + '” has no recording, so it cannot be given as homework.', 'ex');
+      }
+      seen[id] = 1; ex.push(id);
+    }
+    if (ex.length > MAX_EX && ex.length > hadEx.length) return no('At most ' + MAX_EX + ' exercises in one assignment.', 'ex');
+    var L = r.ext || [], ext = [], used = {};
+    if (L.length > MAX_EXT && L.length > hadExt.length) return no('At most ' + MAX_EXT + ' external tasks in one assignment.', 'ext');
+    for (i = 0; i < L.length; i++) {
+      var x = L[i] || {}, link = trim(x.link), xid = /^x\d{1,3}$/.test(String(x.id || '')) ? String(x.id) : 'x' + (i + 1);
+      var kept = hadExt.some(function (h) { return h && h.link === link; });
+      if (!/^https?:\/\/[^\s<>"']+$/i.test(link)) return no('External task ' + (i + 1) + ': paste the full link, starting with https://', 'ext' + i);
+      if (link.length > MAX_LINK && !kept) return no('External task ' + (i + 1) + ': this link is too long (' + MAX_LINK + ' characters at most).', 'ext' + i);
+      while (used[xid]) xid = 'x' + (Number(xid.slice(1)) + 1);
+      used[xid] = 1;
+      ext.push({ id: xid, link: link, src: trim(x.src).slice(0, 40), note: trim(x.note).slice(0, 600) });
+    }
+    if (!ex.length && !ext.length) return no('Add at least one exercise from the Library or one external task.', 'ex');
+    var rec = { cls: String(r.cls || ''), name: name, start: start, due: due, ex: ex, ext: ext, type: ext.length ? (ex.length ? 'mixed' : 'external') : 'mini' };
+    if (ext.length) { rec.link = ext[0].link; rec.src = ext[0].src; rec.note = ext[0].note; } // the first task also at the top level, for older app versions
+    return { rec: rec, err: '', at: '' };
+  }
+
   // one student, one assignment. o = {attempts, hw (hwdone record), pass (record or kind), now, ex (exercise ids to count),
   // out (notMine: joined the class after the deadline; once over and not finished: st 'none', n 0, out true)}
   // st: 'upcoming' (not sent yet) · 'none' (nothing to do) · 'done' · 'late' (all parts in, at least one late) ·
@@ -169,7 +213,7 @@
 
   // the window of each assignment for one student, to pass as o.sib: list = assignments of the student's class, passOf(id) = pass
   function sibOf(list, passOf) { return (list || []).map(function (a) { return { id: a.id, start: num(a.start), due: dueOf(a, passOf ? passOf(a.id) : null), ex: a.ex || [] }; }); }
-  var H = { BUILTIN: BUILTIN, liveEx: liveEx, PASS_DAYS: PASS_DAYS, attState: attState, exPart: exPart, extPart: extPart, shots: shots, asgEval: asgEval, dueOf: dueOf, nEm: nEm, ms: ms, tOf: tOf, linkOf: linkOf, sibOf: sibOf, clsWas: clsWas, notMine: notMine, liveUse: liveUse, extNext: extNext, asgDiff: asgDiff };
+  var H = { BUILTIN: BUILTIN, liveEx: liveEx, PASS_DAYS: PASS_DAYS, attState: attState, exPart: exPart, extPart: extPart, shots: shots, asgEval: asgEval, dueOf: dueOf, nEm: nEm, ms: ms, tOf: tOf, linkOf: linkOf, sibOf: sibOf, clsWas: clsWas, notMine: notMine, liveUse: liveUse, extNext: extNext, asgDiff: asgDiff, asgRec: asgRec };
   if (typeof module !== 'undefined' && module.exports) module.exports = H;
   else root.MDHW = H;
 })(typeof self !== 'undefined' ? self : this);

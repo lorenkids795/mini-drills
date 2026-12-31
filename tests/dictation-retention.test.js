@@ -39,7 +39,7 @@ const DAY = 864e5;
     NOW = realNow(); const X = mk(); const env = { DL_RAW_RETENTION: on ? (on === 'unset' ? undefined : 'on') : 'off', MD_KV: kv() }; X.env = env;
     await X.D.fsPut(null, 'roster', 'a@x.test', { email: 'a@x.test', name: 'An <img src=x onerror=alert(1)>', cls: 'C1', teacher: 'Cô Lan Nguyen' });
     await X.D.fsPut(null, 'roster', 'b@x.test', { email: 'b@x.test', name: 'Binh', cls: 'C2', teacher: 'Thầy Minh' });
-    const sv = await S.dlStaff(X.D, env, ADM, { op: 'save', title: 'Club', script: "ANNA: Hello, I would like to join the photography club.\n\nTOM: Great. We meet on Thursday evenings at seven o'clock.", checked: true }); X.lid = sv.data.lid;
+    const sv = await S.dlStaff(X.D, env, ADM, { op: 'save', title: 'Club', script: "ANNA: Hello, I would like to join the photography club.\n\nTOM: Great. We meet on Thursday evenings at seven o'clock.", checked: true, audio: '/api/audio/AAAAAAAAAAAAAAAAAAAAAA' }); X.lid = sv.data.lid;
     await S.dlAdmin(X.D, env, { op: 'approve', lid: X.lid, n: 1, mode: 'homework' }); X.exId = (await S.dlAdmin(X.D, env, { op: 'publish', lid: X.lid, bookId: 'cam21', testId: 't4', part: 2 })).data.exId;
     await X.D.fsPut(null, 'assignments', 'A1', { cls: 'C1', start: NOW - 3600e3, due: NOW + 30 * DAY, ex: ['c_' + X.exId] });
     await X.D.fsPut(null, 'assignments', 'A2', { cls: 'C2', start: NOW - 3600e3, due: NOW + 30 * DAY, ex: ['c_' + X.exId] });

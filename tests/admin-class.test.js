@@ -16,7 +16,7 @@ function server() {
   vm.runInContext(SRC + `;this.T={adminClass,onRequest,toFields,fromFields};
     var DB,W,V;this.set=function(d,w,v){DB=d;W=w;V=v};
     fsGet=async function(env,col,id){var c=DB[col]||{};return c[id]?{data:JSON.parse(JSON.stringify(c[id])),updateTime:'v'+(V[id]||0)}:null};
-    fsList=async function(env,col){var c=DB[col]||{};return Object.keys(c).map(function(k){return Object.assign({id:k},c[k])})};
+    fsPut=async function(env,col,id,o){(DB[col]=DB[col]||{})[id]=o};fsList=async function(env,col){var c=DB[col]||{};return Object.keys(c).map(function(k){return Object.assign({id:k},c[k])})};
     fsUpdate=async function(env,col,id,o,ut){if(ut&&ut!=='v'+(V[id]||0))return false;V[id]=(V[id]||0)+1;W.push({id:id,o:o,ut:ut});Object.assign(DB[col][id],fromFields(toFields(o)));return true};
     envGate=async function(){return {ok:true}};envScope=function(e){return e};`, ctx);
   ctx.set(DB, W, V);
@@ -93,6 +93,11 @@ const A = 'a@example.test';
     const S = server(); S.add(A); S.add('OLD-ID', { email: 'o@example.test' });
     await S.call({ email: A, cls: '15h' }); await S.call({ email: 'o@example.test', cls: '15h' });
     assert.ok(S.W.length === 2 && S.W.every((w) => w.ut));
+  });
+  await t('a new tester account gets the class written like every other class', async () => {
+    const S = server(); vm.runInContext('seedTester=async function(){return 0};savePassword=async function(){};this.T.adminTester=adminTester;', S.ctx);
+    const r = await S.ctx.T.adminTester(S.env, { op: 'create', email: 'n@example.test', password: 'secret1', cls: '15H' });
+    assert.strictEqual(JSON.parse(r.body).cls, '15h');
   });
   await t('admin only: /api/admin/class without a valid admin key is refused', async () => {
     const S = server(); S.add(A);

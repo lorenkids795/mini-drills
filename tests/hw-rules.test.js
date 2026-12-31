@@ -186,6 +186,28 @@ const CASES = [
     assert.deepStrictEqual(H.asgDiff(old, { start: 2e6, due: 8e6, ex: ['l1'], ext: [{ id: 'x2' }] }), { startLater: true, dueEarlier: true, exGone: ['c_a'], extGone: ['x1'] });
     assert.deepStrictEqual(H.asgDiff(null, old), none);
   });
+  await t('asgRec: one set of saving rules; nothing is silently cut; an older record can still be edited', () => {
+    const lib = { c_ok: { title: 'Ok', skill: 'listening', audio: 'u' }, c_mute: { title: 'Mute', skill: 'listening', audio: ' ' }, c_read: { title: 'Read', skill: 'reading' },
+      c_dl: { title: 'Dict', skill: 'listening', kind: 'dictation', dl: { homework: true, audio: 'u' } }, c_prac: { title: 'Prac', skill: 'listening', kind: 'dictation', dlMode: 'practice', hasAudio: true },
+      c_hw: { title: 'Server', skill: 'listening', hasAudio: true }, c_no: { title: 'NoFlag', skill: 'listening', hasAudio: false }, l1: { skill: 'listening' } };
+    const ctx = { now, exOf: (i) => lib[i] || null }, base = { cls: '7h30', name: ' HW ', start: now - DAY, due: now + DAY, ex: ['l1'], ext: [] };
+    const run = (p, old) => H.asgRec(Object.assign({}, base, p), old, ctx);
+    const ok = run({ ex: ['l1', 'c_ok', 'c_read', 'c_dl', 'c_hw', 'c_ok'] }); assert.strictEqual(ok.err, ''); assert.deepStrictEqual(ok.rec.ex, ['l1', 'c_ok', 'c_read', 'c_dl', 'c_hw']); assert.ok(ok.rec.name === 'HW' && ok.rec.type === 'mini' && !('link' in ok.rec) && !('ts' in ok.rec));
+    for (const [id, word] of [['c_mute', 'Mute'], ['c_no', 'NoFlag'], ['c_prac', 'Prac']]) { const r = run({ ex: [id] }); assert.ok(!r.rec && r.at === 'ex' && r.err.includes(word), id); }
+    const old = { start: now - 9 * DAY, due: now - 2 * DAY, ex: ['c_mute'], ext: [], name: 'n'.repeat(90) };
+    assert.strictEqual(run({ ex: ['c_mute'], due: old.due, start: old.start, name: old.name }, old).err, '', 'overdue, muted lesson, long name: kept');
+    assert.strictEqual(run({ due: now - DAY, start: now - 9 * DAY }).at, 'due', 'new with a past deadline');
+    assert.strictEqual(run({ due: now - DAY, start: now - 9 * DAY }, old).at, 'due', 'deadline moved, still in the past');
+    assert.strictEqual(run({ due: base.start }).at, 'due');
+    assert.strictEqual(run({ name: 'n'.repeat(81) }).at, 'name');
+    assert.strictEqual(run({ ex: Array.from({ length: 41 }, (_, i) => 'e' + i) }).at, 'ex');
+    const T = (n) => ({ id: 'x' + n, link: 'https://f.example.com/' + n });
+    assert.strictEqual(run({ ext: Array.from({ length: 11 }, (_, i) => T(i + 1)) }).at, 'ext');
+    assert.strictEqual(run({ ext: [T(1), { link: 'javascript:alert(1)' }] }).at, 'ext1');
+    assert.strictEqual(run({ ext: [{ link: 'https://f.example.com/' + 'a'.repeat(500) }] }).at, 'ext0');
+    assert.strictEqual(run({ ex: [] }).at, 'ex');
+    const two = run({ ext: [T(1), T(1)] }); assert.deepStrictEqual(two.rec.ext.map((x) => x.id), ['x1', 'x2']); assert.ok(two.rec.type === 'mixed' && two.rec.link === T(1).link);
+  });
   await t('class change: no moves = old result; a deadline before the move is not counted, at or after it is', () => {
     const mv = (at, from) => ({ from: from || '9h', to: '7h30', at });
     const ev = (moves, a, atts, pass) => H.asgEval(a, { attempts: atts || [], pass, now, out: H.notMine(moves, a) });

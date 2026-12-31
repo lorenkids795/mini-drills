@@ -89,7 +89,7 @@ function seed(S) {
     S.DB.exercises = { e1: { title: 'Five stage', skill: 'listening', bookId: 'cam21', testId: 't1', part: 2, lesson: { secret: 'SECRET' }, qs: [{ ans: 'SECRET' }], material: 'SECRET transcript', audio: '/api/audio/SECRET', answers: 'SECRET' },
       'dl-x': { title: 'Dict', skill: 'listening', kind: 'dictation', dlMode: 'homework', dlId: 'x', audio: '/api/audio/SECRET' }, r1: { title: 'R', skill: 'reading', rlesson: { text: 'SECRET' } } };
     const { d } = await S.call('hwaData'); assert.strictEqual(d.library.length, 3); assert.ok(!JSON.stringify(d).includes('SECRET'));
-    d.library.forEach((x) => assert.deepStrictEqual(Object.keys(x).sort(), ['bookId', 'cat', 'dlMode', 'id', 'kind', 'part', 'skill', 'testId', 'title']));
+    d.library.forEach((x) => assert.deepStrictEqual(Object.keys(x).sort(), ['bookId', 'cat', 'dlMode', 'hasAudio', 'id', 'kind', 'part', 'skill', 'testId', 'title']));
     assert.deepStrictEqual(d.library.map((x) => x.id + ':' + x.kind).sort(), ['dl-x:dictation', 'e1:lesson', 'r1:reading-ms']);
   });
   await t('server: a new external task never takes the id (and screenshot) of a removed one; saved tasks keep their ids', async () => {
@@ -104,6 +104,23 @@ function seed(S) {
     assert.strictEqual(S.DB.assignments.a3.ext.map((x) => x.id).join(), 'x1,x6,x5');
     await save('a3', S.DB.assignments.a3.ext); assert.strictEqual(S.DB.assignments.a3.ext.map((x) => x.id).join(), 'x1,x6,x5', 'saving again changes nothing');
     await save('a2', [T('x1', 1)]); assert.strictEqual(S.DB.assignments.a2.ext[0].id, 'x1');
+  });
+  await t('server: recordings, deadlines and retries follow the shared saving rules', async () => {
+    const S = server(); seed(S); S.DB.exercises = { mute: { title: 'No sound', skill: 'listening' }, ok: { title: 'Sound', skill: 'listening', audio: '/api/audio/x' } };
+    const rec = (p) => Object.assign({ cls: '7h30', name: 'n', start: now - DAY, due: now + DAY, ex: ['c_ok'] }, p), save = (id, p) => S.call('hwaAsg', { op: 'save', id, rec: rec(p) });
+    let r = await save('n1', { ex: ['c_mute'] }); assert.ok(r.status === 400 && r.d.error.includes('No sound') && !S.DB.assignments.n1);
+    assert.strictEqual((await save('n1', { start: now - 9 * DAY, due: now - DAY })).status, 400, 'new, already past');
+    S.DB.assignments.old = { cls: '7h30', name: 'o', start: now - 9 * DAY, due: now - 2 * DAY, ex: ['c_mute'] };
+    r = await save('old', { name: 'renamed', start: now - 9 * DAY, due: now - 2 * DAY, ex: ['c_mute'] }); assert.strictEqual(r.status, 200, JSON.stringify(r.d)); assert.strictEqual(S.DB.assignments.old.name, 'renamed');
+    const n = Object.keys(S.DB.assignments).length; await save('n2', {}); await save('n2', {}); assert.strictEqual(Object.keys(S.DB.assignments).length, n + 1, 'a retry replaces the same record');
+    S.KV.assist = JSON.stringify({ 'as@x.com': { name: 'A', classes: ['7h30', '9h'] } });
+    assert.strictEqual((await save('n2', { cls: '9h' })).status, 409); assert.strictEqual(S.DB.assignments.n2.cls, '7h30');
+    const lib = (await S.call('hwaData')).d.library; assert.deepStrictEqual(lib.map((x) => x.id + ':' + x.hasAudio).sort(), ['mute:false', 'ok:true']); assert.ok(!JSON.stringify(lib).includes('/api/audio'));
+  });
+  await t('server: an old weekStart assignment is due Sunday 22:00 Vietnam time, like in the app', async () => {
+    const S = server(); seed(S); S.DB.assignments = { w: { cls: '7h30', weekStart: new Date(now - 7 * DAY).toISOString().slice(0, 10), ex: ['l1'] } };
+    const a = (await S.call('hwaData', { days: 60 })).d.assignments[0], base = Date.parse(S.DB.assignments.w.weekStart + 'T00:00:00+07:00');
+    assert.ok(a.start === base && a.due === base + 6 * DAY + 22 * 3600e3);
   });
   await t('server: assignments only for own classes (forged class refused, other class assignment refused); cancel', async () => {
     const S = server(); seed(S); const rec = { cls: '9h', name: 'x', start: now, due: now + DAY, ex: ['l1'] };

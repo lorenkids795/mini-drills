@@ -129,6 +129,7 @@ export async function dlAdmin(D, env, body) {
     const n = Number(body.n); if (n !== Number(L.data.cur)) return D.fail('Only the newest version can be approved. Reload the lesson.', 409);
     const mode = body.mode === 'homework' ? 'homework' : 'practice'; const v = await loadVersion(D, env, lid, n); if (!v) return D.fail('Not found.', 404);
     if (mode === 'homework' && !v.audited) return D.json({ error: 'This script was not checked against the audio, so it can only be approved for practice. Tick “I checked the script against the audio” and save again.', code: 'not_audited' }, 409);
+    if (mode === 'homework' && !v.audio) return D.json({ error: '“' + (v.title || 'This dictation') + '” has no recording, so it can only be approved for practice. Add the audio and save again.', code: 'no_audio' }, 409);
     if (mode === 'practice' && v.approvedMode === 'homework') { const live = await liveFor(D, env, L.data.exId || 'dl-' + lid); if (live.length) return inUse(D, live); }
     if (!(await D.fsUpdate(env, 'dlVersions', vid(lid, n), { approvedMode: mode, approvedBy: by, approvedTs: now }))) return notSaved(D);
     if (!(await D.fsUpdate(env, 'dlLessons', lid, { approved: n, approvedMode: mode, ts: now }))) return notSaved(D);
@@ -146,6 +147,12 @@ export async function dlAdmin(D, env, body) {
       // a practice version must not replace (or come back over) an entry that is assigned homework
       const old = await D.fsGet(env, 'exercises', exId);
       if (!old || old.data.dlMode === 'homework') { const live = await liveFor(D, env, exId); if (live.length) return inUse(D, live); }
+    }
+    if (!xtra && part) { // one lesson per Listening slot; this lesson's own new version may stay where it is
+      const here = (e) => !!e && e.bookId === bookId && e.testId === testId && Number(e.part) === part;
+      const taken = (await D.fsList(env, 'exercises')).filter((e) => e.id !== exId && e.skill === 'listening' && here(e))[0];
+      const mine = await D.fsGet(env, 'exercises', exId);
+      if (taken && !here(mine && mine.data)) return D.json({ error: 'Part ' + part + ' of this test already has “' + (taken.title || 'a lesson') + '”. Pick a free slot.', code: 'slot_taken' }, 409);
     }
     await D.fsPut(env, 'exercises', exId, { title: v.title, skill: 'listening', kind: 'dictation', dlId: lid, dlVer: n, dlMode: L.data.approvedMode || 'practice', dlLabel: v.audited ? 'teacher_audited' : 'unverified_transcript', audio: v.audio || '', bookId, testId, part, ...(xtra ? { cat } : {}), hint: '', ts: now });
     if (!(await D.fsUpdate(env, 'dlLessons', lid, { published: n, exId, ts: now }))) return notSaved(D);
