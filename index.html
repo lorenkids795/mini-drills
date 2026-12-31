@@ -866,7 +866,7 @@ h4.tk.sect{font-size:1.3rem;font-weight:700;text-transform:none;letter-spacing:-
 .vpop.at::after{top:-6px;background:var(--elev);border-left:1px solid var(--line-strong);border-top:1px solid var(--line-strong)}.vpop.at.up::after{top:auto;bottom:-6px;transform:rotate(225deg)}.vpop.free::after{display:none}
 .vphd{padding:var(--sp-4) 56px var(--sp-2) var(--sp-4)}.vpw{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-2)}.vpw .spk{width:44px;height:44px}.vpop h3{margin:0;font-size:var(--fs-xl);line-height:var(--lh-tight);overflow-wrap:anywhere}
 .vpmeta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);margin:var(--sp-1) 0 0}.vpop .ipa{font-family:var(--mono);font-size:var(--fs-sm);color:var(--muted)}.vpop .pos{font-size:var(--fs-xs);color:var(--muted);border:1px solid var(--line);border-radius:var(--r-pill);padding:0 var(--sp-2)}
-.vpbd{overflow:auto;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:0 var(--sp-4) var(--sp-3);line-height:var(--lh-read)}.vpbd>*{margin:0}
+.vpbd{overflow:auto;min-height:0;display:flex;flex-direction:column;gap:var(--sp-3);padding:0 var(--sp-4) var(--sp-3);line-height:var(--lh-read)}.vpbd>*{margin:0;flex:none}.vpbd{background:linear-gradient(transparent,var(--elev) 70%) bottom/100% 32px no-repeat local,linear-gradient(transparent,color-mix(in srgb,var(--ink) 16%,transparent)) bottom/100% 12px no-repeat scroll}
 .vpdef{display:grid;grid-template-columns:auto 1fr;gap:var(--sp-1) var(--sp-3);align-items:baseline}.vpdef dt{font-size:var(--fs-xs);font-weight:700;color:var(--muted)}.vpdef dd{margin:0}.vpdef dd.vi{font-size:var(--fs-md);font-weight:700}
 .vpop .ex{border-left:3px solid var(--hl);padding-left:var(--sp-3)}.vprel{display:flex;flex-direction:column;gap:var(--sp-1)}.vprel>span{font-size:var(--fs-xs);color:var(--muted)}.vprel .wchips{margin:0}
 .vpft{padding:var(--sp-3) var(--sp-4) var(--sp-4);border-top:1px solid var(--line)}.vpft .btn{width:100%;min-height:44px;display:flex;align-items:center;justify-content:center;gap:var(--sp-2)}.vpft .vpsave:disabled{opacity:1;background:none;border-color:var(--good);color:var(--good)}
@@ -1117,33 +1117,29 @@ button.stepbtn{min-height:44px}.stepbtn[aria-current="step"]{background:var(--in
 .lsc .ex{margin:6px 0;font-style:italic}.lsc .ex b{background:var(--hl-soft);padding:0 .15em;border-radius:var(--r-xs)}
 .lsq{margin:10px 0 6px;font-weight:600;font-size:var(--fs-body)}.lsh{font-size:1.05rem;margin:18px 0 var(--sp-1)}
 .lsseg{line-height:2;background:var(--bg);border-radius:var(--r-sm);padding:var(--sp-2) 10px}.lscl{line-height:2.4}
-.lshw{cursor:pointer;border-radius:var(--r-xs);padding:1px 2px}.lshw.on{background:var(--hl);color:#14213d}.lshw.tg{outline:2px solid var(--good);background:var(--good-bg)}.lshw.wr{background:var(--bad-bg);text-decoration:line-through}
+.lshw{cursor:pointer;border-radius:var(--r-xs);padding:1px 2px}.lshw.on{background:var(--hl);color:#14213d}.lshw.tg{outline:2px dashed var(--good);background:var(--good-bg)}.lshw.wr{background:var(--bad-bg);text-decoration:line-through}
 .lsc .opts{gap:2px}.lsc .opt{border-color:transparent;padding:.4rem .8rem}.lsc .opt:hover{border-color:transparent;background:var(--hl-soft)}
 .lsc .opt:has(input:checked){border-color:transparent}.lsc .opt.good,.lsc .opt.bad{border-color:transparent}
 .lsseg .gap{margin:.2em .15em;padding:.15em .35em;vertical-align:middle}.lsseg.lscl{line-height:2.6}
 .lsflash{margin-top:10px;font-size:var(--fs-body);color:var(--accent)}.lsflash .lsfh{font-size:var(--fs-xl);font-weight:700;line-height:1.25;margin:0 0 2px}.lsflash .lsfd{margin:0 0 var(--sp-2)}.lsflash .lsfl{font-weight:700;margin:6px 0 2px}.lsflash .lsfu{list-style:none;margin:0;padding:0 0 0 22px}.lsflash .lsfu li{margin:2px 0}.lsflash .lsfe{margin-top:10px;font-style:italic}.lsflash b,.lsflash small,.lsflash i{color:var(--accent)}.lsexp{font-style:italic;color:var(--accent);margin:6px 0 0}
 .lsc .opt.good,.lsc .opt.good:has(input:checked){background:var(--good-bg);border-color:var(--good);color:var(--good);font-weight:600}.lsc .opt.bad,.lsc .opt.bad:has(input:checked){background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
-.lsw b{font-size:1.2rem}.lsscore{cursor:default;display:inline-block}.lshw.tg.on{background:var(--good);color:var(--bg)}
+.lsw b{font-size:1.2rem}.lsscore{cursor:default;display:inline-block}.lshw.tg.on{outline-style:solid;background:var(--good-bg);color:var(--good)}
 .cpxc{display:inline-flex;align-items:stretch}.cpxc .cptp{border-top-right-radius:0;border-bottom-right-radius:0;border-right:0}.cpxdel{min-width:40px;min-height:44px;padding:0 10px;font:inherit;font-size:var(--fs-lg);line-height:1;border:1px solid var(--line-2);border-radius:0 var(--r-md) var(--r-md) 0;background:var(--surface);color:var(--muted);cursor:pointer}.cpxdel:hover,.cpxdel:focus-visible{color:var(--bad);border-color:var(--bad)}.cpxc.on .cpxdel{border-color:var(--accent)}
 .cpxnew{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}.cpxnew input{min-height:40px;padding:6px 10px;border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);font:inherit;min-width:0;width:15em;max-width:100%}.cpxl{margin-top:var(--sp-3)}.cpxlist{margin:var(--sp-2) 0;padding-left:1.2em}.cpxd summary{cursor:pointer;color:var(--muted);min-height:44px;display:flex;align-items:center}
 .attcap{margin:18px 0 var(--sp-2);font-size:var(--fs-sm);display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
-.dlsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:var(--sp-1) 0 14px}.dlsum div{border:1px solid var(--line);border-radius:var(--r-md);padding:10px var(--sp-3);background:var(--surface)}.dlsum b{display:block;font-size:var(--fs-lg)}.dlsum span{color:var(--muted);font-size:var(--fs-sm)}
 .dlta{width:100%;box-sizing:border-box;padding:var(--sp-3) 14px;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);color:var(--ink);resize:vertical}.dlaud{margin:0 0 var(--sp-3)}
 .dlraw{border:1px solid var(--line);border-radius:var(--r-md);padding:10px var(--sp-3)}.dlraw summary{cursor:pointer;min-height:32px}.dlri{padding:6px 0;border-top:1px solid var(--line);line-height:1.6}.dlans{white-space:pre-wrap;word-break:break-word}
 /* Dictation result (.dlres): scoped, so the Writing feedback (aiHTML) is unchanged. Gap --sp-5 between blocks. */
 #dlAud:not(:empty){margin-bottom:var(--sp-5)}
 .dlres{display:flex;flex-direction:column;gap:var(--sp-5)}
-.dlres .dlsum{margin:0;gap:var(--sp-3)}.dlres .dlsum div{padding:var(--sp-4);border-radius:var(--r-md)}
-.dlres .dlsum b{font-size:var(--fs-lg);line-height:1.3}
-.dlres .dlsum div>span{display:block;margin-top:var(--sp-1);color:var(--muted);font-size:var(--fs-sm)}
 .dlres h4.tk.sect{margin:0 0 var(--sp-2)}.dlres .cxnote{margin:0 0 var(--sp-3)}.dlres .essay{margin:0;padding:var(--sp-4)}
 .dlres .fxl{margin:var(--sp-4) 0 0}.dlres .cxc{display:none}
 .dlres details.aisect{margin:0}.dlres details.aisect summary{min-height:44px;display:flex;align-items:center}.dlres details.aisect summary:hover{background:var(--surface-2)}
 .dlres .dlnote,.dlres .banner,.dlres .saved{margin:0}.dlres .dlnote{color:var(--muted);font-size:var(--fs-sm);line-height:1.6}
-.dlres .okmsg,.dlres .cpwarn{margin:0}.dlres h3{margin:0 0 var(--sp-2);font-size:var(--fs-md)}.dlres .dlcta{display:flex;flex-wrap:wrap;gap:var(--sp-2);justify-content:flex-start;margin:0}.dlres .dlcta .btn{min-height:44px}
+.dlres .okmsg,.dlres .cpwarn{margin:0}.dlres h3{margin:0 0 var(--sp-2);font-size:var(--fs-md)}.dlres .dlcta{display:flex;flex-wrap:wrap;gap:var(--sp-2);justify-content:flex-end;margin:0}.dlres .actions{justify-content:flex-end}.dlres .result{margin:0}.dlres .rstate{margin:0}.dlres .rstate .pill{white-space:nowrap}.dlres .dlcta .btn{min-height:44px}
 #dlRaw:not(:empty){margin-top:var(--sp-6);padding-top:var(--sp-5);border-top:1px solid var(--line)}
 #dlRaw h3{margin:0 0 var(--sp-2)}#dlRaw .dlnote{margin:0 0 var(--sp-3);color:var(--muted);font-size:var(--fs-sm)}.dlraw{margin:0 0 var(--sp-2)}.dlraw summary{min-height:44px;display:flex;align-items:center;flex-wrap:wrap;gap:0 var(--sp-1)}
-@media (max-width:640px){.dlres .dlsum{grid-template-columns:1fr 1fr}.dlres .dlsum div:nth-child(3){grid-column:1/-1}.dlres .dlcta .btn{width:100%;min-height:48px}.dlres .actions .btn{flex:1 1 100%}}
+@media (max-width:640px){.dlres .dlcta .btn{width:100%;min-height:48px}.dlres .actions .btn{flex:1 1 100%}}
 .lsdemo{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;font-size:var(--fs-sm);color:var(--muted)}
 /* ---- Lesson layout shared by Listening (.ls) and Reading (.rm): one type scale (passage 1.06rem / 1.8–1.9, questions 1rem,
    small text >= .82rem), touch targets >= 44px with 8px gaps, sticky stage bar, full-width sticky actions on phones ---- */
@@ -1160,7 +1156,7 @@ button.stepbtn{min-height:44px}.stepbtn[aria-current="step"]{background:var(--in
 .ls .lsc .opt:has(input:checked),.rm .lsc .opt:has(input:checked){border-color:var(--accent);background:var(--hl-soft)}
 .ls .lsc .opt.good,.ls .lsc .opt.good:has(input:checked),.rm .lsc .opt.good,.rm .lsc .opt.good:has(input:checked){border-color:var(--good);background:var(--good-bg);color:var(--good)}
 .ls .lsc .opt.bad,.ls .lsc .opt.bad:has(input:checked),.rm .lsc .opt.bad,.rm .lsc .opt.bad:has(input:checked){border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
-.ls .lsc .opt.good span::before{content:'✓ ';font-weight:700}.ls .lsc .opt.bad span::before{content:'✗ ';font-weight:700} /* Reading writes ✓ / ✗ in the text */
+.ls .lsc .opt.good span::before{content:'✓\00a0';font-weight:700}.ls .lsc .opt.bad span::before{content:'✗\00a0';font-weight:700} /* Reading writes ✓ / ✗ in the text */
 .ls .lshw{padding:.3em .2em;border-radius:var(--r-xs)}
 .ls .gap,.rm .gap{min-height:44px;font-size:var(--fs-md)}
 .rm .rmp{line-height:1.9}.rm .rmpn{padding:.3em .45em}
@@ -2299,7 +2295,6 @@ body.bye .app{pointer-events:none}
 .lsflash,.lsexp{color:var(--ink);background:var(--bg);border-radius:var(--r-sm);padding:var(--sp-3) var(--sp-4);font-style:normal}
 .lsflash .lsfh{font-size:var(--fs-md)}.lsflash b,.lsflash small,.lsflash i{color:inherit}.lsflash .lsfl{color:var(--muted);font-size:var(--fs-sm)}.lsflash .lsfe{font-style:normal;color:var(--muted)}
 .result .tag{border-color:var(--line);color:var(--ink);background:var(--bg)}.result .saved:empty{display:none}
-.dlres .dlsum b{font:500 var(--fs-2xl)/1.2 var(--mono)}.dlres .dlsum .pill{font-family:var(--font)}
 @media (min-width:1280px){.rm:not(.rmwide) .lsc .opts:not(.h){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media (max-width:640px){
   .abar .arow{flex-wrap:wrap;gap:var(--sp-2)}.abar #aRange{order:-1;flex:1 1 100%;min-height:28px}.abar .atime{margin-left:auto}
@@ -2312,6 +2307,12 @@ body.bye .app{pointer-events:none}
 @media (max-width:640px){.modal.cpPv{padding:0}
   #cpAddTop p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}#cpAddTop p.okmsg,#cpAddTop p.cperr{white-space:normal}#cpAddTop .btn{flex:1 1 0;min-width:0;padding-inline:var(--sp-2);white-space:nowrap}#cpAddTop .btn.pri{flex:1.4 1 0}#cpAddTop .cprdy{display:none}}
 @media (max-height:420px){.dlw:has(#dlText) .dlaud{position:static}} /* very low screen: a pinned player would cover the writing box */
+/* one audio player look (as in Dictation): flat card, round buttons */
+.pane .abar{background:var(--surface)!important;border-color:var(--line);box-shadow:none}
+.abar .abtn{width:44px;height:44px;padding:0;border-radius:50%;border-color:var(--line-2)}.abar .abtn.play{width:52px;height:52px}
+.nw{white-space:nowrap}
+.actions>.lsgate{flex:1 1 100%;margin:0;font-size:var(--fs-sm)}
+@media (max-width:640px){.opts.rmtf .opt{gap:var(--sp-1);padding-inline:var(--sp-1)}}
 </style>
 
 <div class="app">
@@ -4447,12 +4448,12 @@ function dlDraw(){var m=$('#dlMain'),W=DLW;if(!m||!W.ex)return;
 }
 // the result, drawn with the Writing feedback (corrections numbered in the text, corrected text, vocabulary with + Flashcard)
 function dlResultHTML(R,S,script,mode){S=S||R||{};var w=S.words||{},pct=+S.pct||0,low=!!(R&&(R.empty||R.tooDifferent||pct<10));
-  var h='<div class="dlsum"><div><b>'+pct+'%</b><span>Words right</span></div><div><b><span class="pill '+(S.passed?'ok':'bad')+'">'+(S.passed?'✓ Passed':'✗ Not passed')+'</span></b><span>Pass mark 70%</span></div><div><b>'+(+w.right||0)+' / '+(+w.script||0)+'</b><span>Words in the recording</span></div></div>';
+  var h='<div class="result"><div class="score"><b>'+pct+'%</b><span class="muted">Words right: '+(+w.right||0)+' of '+(+w.script||0)+'</span></div><p class="rstate"><span class="pill '+(S.passed?'ok':'bad')+'">'+(S.passed?'✓ Passed':'✗ Not passed')+'</span> <span class="muted">Pass mark: 70%.</span></p></div>';
   var mine=mode==='hw'||mode==='pr',at=mine&&DLW.ex?dlSubsOf(DLW.ex.id).filter(function(s){return mode==='hw'?s.asg===DLW.asg:!s.asg})[0]:null;
   if(mine)h='<p class="okmsg">✓ Submitted'+(at&&at.ts?' on '+fmtDM(at.ts):'')+'. You can submit only once. This is your result. Your teacher can see it.</p>'+h; /* one submission per student: no redo */
   if(mode==='prac')h='<p class="cpwarn">Practice only. Your mark stays the same.</p>'+h;
   var again=mode==='pv'?'<div class="dlcta"><button class="btn pri" type="button" data-act="dl-again">Write it again</button></div>':
-    mode==='prac'?'<div class="dlcta"><button class="btn pri" type="button" data-act="dl-again">Write again</button><button class="btn" type="button" data-act="dl-back">Back to my result</button></div>':''; /* the one main action, right under the marks */
+    mode==='prac'?'<div class="dlcta"><button class="btn" type="button" data-act="dl-back">Back to my result</button><button class="btn pri" type="button" data-act="dl-again">Write again</button></div>':''; /* the one main action, right under the marks */
   var body='',sc=(R&&R.script)||script;
   if(R){
     if(R.empty)h+='<p class="banner">You did not write anything, so the score is 0.</p>';
@@ -4469,7 +4470,7 @@ function dlResultHTML(R,S,script,mode){S=S||R||{};var w=S.words||{},pct=+S.pct||
   if(sc)h+='<details class="aisect"><summary><h4 class="tk sect">Script of the recording</h4></summary><div class="essay">'+esc(sc)+'</div></details>';
   var nx=mode==='hw'&&U&&U.role==='student'&&!PV?hwNextHTML():'';
   var redo=mine&&sc&&DLW.ex&&DLW.ex.dl&&(DLW.ex.dl.audio||(DLW.info&&DLW.info.audio))?'<button class="btn" type="button" data-act="dl-practise">Practise again</button>':'';
-  if(nx||redo)h+='<div class="actions">'+nx+redo+'</div>';
+  if(nx||redo)h+='<div class="actions">'+redo+nx+'</div>';
   return '<div class="dlres">'+h+'</div>';
 }
 function dlSubmit(t){var W=DLW,ta=$('#dlText');if(!W.ex||W.busy||!ta)return;var txt=ta.value;
@@ -8031,7 +8032,10 @@ function vpPlace(p){
   var vw=window.innerWidth,vh=window.innerHeight,w=p.offsetWidth||360;
   if(vw<=640){if(!VP.placed){var d=r.bottom-(vh-p.offsetHeight-16);if(d>0&&window.scrollBy)window.scrollBy(0,d)}VP.placed=true;return}
   var cx=r.left+r.width/2,x=Math.max(8,Math.min(vw-w-8,cx-w/2)),sb=vh-r.bottom-18,sa=r.top-18;
-  if(!VP.placed)VP.up=!(sb>=360||sb>=sa);VP.placed=true;
+  if(!VP.placed){var need=p.offsetHeight||360;VP.up=!(sb>=need||sb>=sa);
+    /* neither above nor below holds the whole card: put it beside the word, so nothing is hidden */
+    VP.side=need>sb&&need>sa&&need<=vh-16?(r.left+r.width+12+w<=vw-8?r.left+r.width+12:r.left-12-w>=8?r.left-12-w:0):0;VP.top=Math.max(8,Math.min(r.top-40,vh-need-8))}VP.placed=true;
+  if(VP.side){if(p.classList)p.classList.add('free');p.style.left=VP.side+'px';p.style.top=VP.top+'px';p.style.maxHeight=(vh-VP.top-8)+'px';return}
   p.style.left=x+'px';if(VP.up){if(p.classList)p.classList.add('up');p.style.top='auto';p.style.bottom=(vh-r.top+10)+'px'}else p.style.top=(r.bottom+10)+'px';
   p.style.maxHeight=Math.max(220,VP.up?sa:sb)+'px';if(p.style.setProperty)p.style.setProperty('--ax',Math.max(18,Math.min(w-18,cx-x))+'px');
 }
@@ -9303,7 +9307,7 @@ function xSave(t){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-31zg'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2026-12-31zh'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;
@@ -9553,7 +9557,7 @@ function lsRadios(id,opts,order,correct){
 }
 function lsGap(id,ans){
   var chk=LS.chk[LS.st],lock=chk||LS.fail===LS.st,g=LS.ans[id]==null?'':LS.ans[id],ok=chk&&LS.res[id];
-  return '<input class="gap'+(chk?(ok?' ok':' bad'):'')+'" data-id="'+id+'" style="--w:'+gapW({ans:[ans]})+'ch" value="'+esc(g)+'"'+(lock?' readonly':'')+' autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer'+(chk?(ok?', correct':', wrong'):'')+'">'+(chk?'<span class="fix">'+(ok?'✓':'✗ → '+esc(ans))+'</span>':'');
+  return (chk&&ok?'<span class="nw">':'')+'<input class="gap'+(chk?(ok?' ok':' bad'):'')+'" data-id="'+id+'" style="--w:'+gapW({ans:chk?[ans,g]:[ans]})+'ch" value="'+esc(g)+'"'+(lock?' readonly':'')+' autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer'+(chk?(ok?', correct':', wrong'):'')+'">'+(chk?'<span class="fix">'+(ok?'✓':'✗ → '+esc(ans))+'</span>'+(ok?'</span>':''):'');
 }
 function lsLab(s){return esc(s).replace(/(^|\n)([A-Z][A-Z .]{0,20}):/g,'$1<b>$2:</b>').replace(/\n/g,'<br>')}
 function lsText(s,fn){
@@ -9613,7 +9617,7 @@ function lsDraw(){
     return PV?'<button type="button" class="stepbtn lsstep'+(i===st?' cur':(LS.chk[i]?' dn':''))+'" data-act="ls-goto" data-i="'+i+'"'+(i===st?' aria-current="step"':'')+' title="'+n+'">'+lb+'</button>':'<span class="stepbtn lsstep'+(i===st?' cur':(LS.chk[i]?' dn':''))+'"'+(i===st?' aria-current="step"':'')+' title="'+n+'">'+lb+'</span>'}).join('')+'</div>';
   var ids=lsIds(st),sc=ids.filter(function(x){return LS.res[x]}).length,chk=LS.chk[st],act;
   var rv=chk&&!LS.final?reviewBtnHTML(ids.length-sc):'',chip='<span class="pill lsscore">Stage '+(st+1)+': '+sc+'/'+ids.length+'</span> ',demo=!chk?demoBarHTML('ls'):'';
-  if(LS.fail===st)act='<div class="actions exdock">'+chip+'<button class="btn" data-act="ls-retry" type="button">Try again</button></div><p class="muted" style="margin:6px 0 0">You need at least 70% to move on. The correct answers stay hidden until you reach it, so listen again and retry.</p>';
+  if(LS.fail===st)act='<div class="actions exdock">'+chip+'<p class="muted lsgate">You need at least 70% to move on. The correct answers stay hidden until you reach it, so listen again and retry.</p><button class="btn pri" data-act="ls-retry" type="button">Try again</button></div>';
   else if(!chk)act='<div class="actions exdock">'+(PV&&st<4?'<button class="btn" data-act="ls-goto" data-i="'+(st+1)+'" type="button">Next: '+STG[st+1]+' →</button>':'')+'<button class="btn pri" data-act="ls-check" type="button">Check answers</button></div>';
   else act='<div class="actions exdock">'+chip+rv+(st<4?'<button class="btn pri" data-act="ls-next" type="button">Next: '+STG[st+1]+' →</button>':'')+'</div>';
   var old=$('#aud'),same=!!old&&LS.aSt===st; /* a redraw of the same stage (Check, Try again) must not stop the recording */
@@ -10046,7 +10050,7 @@ function rmOutOk(){var t=RM.wtext.trim(),n=wordCount(t),u=rmUsed(t).length;retur
 function rmRadios(name,opts,order,cur,correct,chk,lock){
   return '<div class="opts">'+order.map(function(k){
     var cl='opt'+(chk?(k===correct?' good':(cur===k?' bad':'')):'');
-    return '<label class="'+cl+'"><input type="radio" name="'+name+'" value="'+k+'"'+(cur===k?' checked':'')+(lock?' disabled':'')+'><span>'+(chk&&k===correct?'✓ ':(chk&&cur===k?'✗ ':''))+hlEl('o_'+name+'_'+k,String(opts[k]))+'</span></label>'}).join('')+'</div>';
+    return '<label class="'+cl+'"><input type="radio" name="'+name+'" value="'+k+'"'+(cur===k?' checked':'')+(lock?' disabled':'')+'><span>'+(chk&&k===correct?'✓\u00a0':(chk&&cur===k?'✗\u00a0':''))+hlEl('o_'+name+'_'+k,String(opts[k]))+'</span></label>'}).join('')+'</div>';
 }
 // a passage paragraph of Pronouns: plain text (highlightable) + one button per question word (its number is not text)
 function rmPara(i,chips){
@@ -10239,7 +10243,7 @@ function rmStage1(){
       h+=sec(ttl,'k')+'<p class="muted rmins" data-hl="ins_k">'+hlHTML('ins_k',String(Q.comp.ins))+'</p><div class="lsc">'+Q.comp.items.map(function(x,i){
         var v=RM.k[i]||'',ok=chk&&RM.res['k'+i],pt=x.q.split(/_{2,}/);
         var inp='<input type="text" class="gap rmk'+(chk?(ok?' ok':' bad'):'')+'" data-i="'+i+'" value="'+esc(v)+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer '+(i+1)+(chk?(ok?', correct':', wrong'):'')+'" aria-describedby="rmkw'+i+'"'+(lock?' readonly':'')+'>';
-        return '<div class="qrow" data-rmq="k'+i+'"><span class="qn">'+rmNo('k'+i)+'</span><span>'+hlEl('k'+i+'a',String(pt[0]))+inp+hlEl('k'+i+'b',String(pt.slice(1).join(' ')))+(chk?' <span class="fix">'+(ok?'✓':'✗ → '+esc(x.a[0]))+'</span>':'')+
+        return '<div class="qrow" data-rmq="k'+i+'"><span class="qn">'+rmNo('k'+i)+'</span><span>'+hlEl('k'+i+'a',String(pt[0]))+inp+hlEl('k'+i+'b',String(pt.slice(1).join(' ')))+(chk?'&nbsp;<span class="fix">'+(ok?'✓':'✗ → '+esc(x.a[0]))+'</span>':'')+
           '<small class="rmkw" id="rmkw'+i+'" aria-live="polite">'+(lock?'':esc(rmLimMsg(v)))+'</small></span></div>'}).join('')+'</div>';
     }
     if(Q.tfng){
@@ -10347,7 +10351,7 @@ function rmDraw(){
   var pv=!!RM.root;
   var chip='<span class="pill lsscore">Stage '+(st+1)+': '+rmScore(st)+'</span> ',act,rv=chk?reviewBtnHTML(rmIds(D,st).filter(function(x){return !RM.res[x]}).length):'';
   if(RM.fin)act='';
-  else if(RM.fail===st)act='<div class="actions exdock">'+chip+'<button class="btn" data-act="rm-retry" type="button">Try again</button></div><p class="muted" style="margin:6px 0 0">You need at least 70% to move on. The correct answers stay hidden until you reach it, so read again and retry.</p>';
+  else if(RM.fail===st)act='<div class="actions exdock">'+chip+'<p class="muted lsgate">You need at least 70% to move on. The correct answers stay hidden until you reach it, so read again and retry.</p><button class="btn pri" data-act="rm-retry" type="button">Try again</button></div>';
   else if(!chk)act=rmDockHTML('<div class="actions rmdact">'+(pv&&st<3?'<button class="btn" data-act="rm-next" type="button">Next: '+RST[st+1]+' →</button>':'')+'<button class="btn pri" data-act="rm-check" type="button">Check answers</button></div><p class="err" id="rmMsg" role="alert"></p>');
   else if(st<3)act='<div class="actions exdock">'+chip+rv+(pv?'<button class="btn" data-act="rm-retry" type="button">Try this stage again</button>':'')+'<button class="btn pri" data-act="rm-next" type="button">Next: '+RST[st+1]+' →</button></div>';
   else{var s=rmOutOk();act='<div class="actions exdock">'+chip+rv+'<button class="btn pri" id="rmFin" data-act="rm-finish" type="button"'+(s.ok?'':' disabled')+'>Finish lesson</button></div><p class="muted" id="rmWhy" aria-live="polite">'+esc(s.why)+'</p>'}
