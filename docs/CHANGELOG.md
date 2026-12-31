@@ -900,3 +900,10 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - Dictation (`mountAuthor`): một nút Add làm đủ lưu, duyệt và xuất bản; có Try again; không tạo nháp trùng; khóa nút khi đang lưu; bỏ câu trả lời Edit về muộn (`S.seq`).
    - Look up: thanh chọn chữ mở thẻ nghĩa (`openVocab`, `lookupWord`, nút `rm-look` "Look up").
    - Component học sinh thống nhất: Traps, Try again khi chưa đạt 70%, trình phát bài, kết quả Dictation (`dlResultHTML`, `dl-again`, `dl-practise`).
+
+168. **Admin: chỉnh nhỏ sau bản mới (31/12/2026)** (`APP_VERSION` `2026-12-31zi`; chỉ `index.html`; test mới `tests/admin-followup.test.js`; không đổi server, rules, dữ liệu, quyền). Kết quả QA: PASS 92/92, Chrome demo; chưa thử server thật.
+   - Rời khỏi Admin thì xóa khung mật khẩu vừa tạo (`adForgetPw`, `adMade`, `stgAcc`).
+   - Số đếm ở Clean up và voucher check được ép về số.
+   - Đóng Edit class bằng Cancel hoặc Esc thì focus quay về nút đã mở (`dlgNote`, nút có `data-email`).
+   - Diagnostics ở staging: một nút đậm.
+   - `.dockbar` không còn dính (sticky) khi đang focus ô số.

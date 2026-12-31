@@ -59,3 +59,4 @@
 | D20 | Giao bài Learning Materials | Chưa có trong form giao bài. Chờ chủ dự án quyết | M |
 | D21 | Giáo viên thường TẠO BÀI TẬP trong Create | Hiện chỉ admin thấy Create. Chờ chủ dự án quyết | L |
 | D22 | Dictation: `save` tạo được version nhưng ghi `dlLessons` lỗi thì bài bị kẹt, lần lưu sau luôn trả 409 `busy` | Cần sửa ở server (dictation-server.js) | S |
+| D23 | Admin: sau Save class, focus về nút ⋮ rồi mất khi `adLoad(true)` vẽ lại danh sách; đóng Change password và Delete account cũng vậy | Cách sửa: nhớ `data-act` và `data-email` của nút đang focus trước khi vẽ, rồi focus lại sau khi vẽ | S |
