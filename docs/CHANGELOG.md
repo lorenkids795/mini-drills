@@ -895,7 +895,7 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - Hộp Edit class (`adModalHTML`): phần chính hiện trước, luật bài về nhà nằm trong `details`.
    - CSS dùng chung (`.pagehd`, `.xcard`, `.cardhd`, `.subtabs`, `.seg`, `.xfold`, `.dockbar`, `.tcards`) chỉ khai báo một lần, dùng cho Admin và Create.
 
-167. **Create, Dictation, Look up: giao diện mới (31/12/2026)** (`APP_VERSION` `2026-12-31zh`; `index.html`, `dictation/ui.js`, `dictation/bridge.js`; không đổi server, rules, dữ liệu, quyền). Spec: `docs/specs/2026-12-31-create-dictation-ui.md`, `docs/specs/2026-12-31-lookup-ui.md`. Kết quả QA: PASS 91/91, headless 390/1280 sáng/tối với server giả; điểm, attempts, XP giống bản trước; chưa thử server thật, máy thật, AI thật.
+167. **Create, Dictation, Look up: giao diện mới (31/12/2026)** (`APP_VERSION` `2026-12-31zh`; `index.html`, `dictation/ui.js`, `dictation/bridge.js`; không đổi server, rules, dữ liệu, quyền). Spec: `docs/specs/2026-12-31-create-dictation-ui.md`, `docs/specs/2026-12-31-lookup-ui.md`. Kết quả QA và pentester: PASS 91/91, headless 390/1280 sáng/tối với server giả; điểm, attempts, XP giống bản trước; chưa thử server thật, máy thật, AI thật.
    - Create: bốn ô chọn loại bài (`cp-skill`), các bước đánh số, một thanh Add dưới cùng (`cpAddBarHTML`, `cpPvBtnHTML`, `renderAddTop`); chọn slot bằng `cp-slot`.
    - Dictation (`mountAuthor`): một nút Add làm đủ lưu, duyệt và xuất bản; có Try again; không tạo nháp trùng; khóa nút khi đang lưu; bỏ câu trả lời Edit về muộn (`S.seq`).
    - Look up: thanh chọn chữ mở thẻ nghĩa (`openVocab`, `lookupWord`, nút `rm-look` "Look up").
