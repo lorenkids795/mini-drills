@@ -834,3 +834,9 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - Học sinh đang mở app được chuyển lớp ngay, bài đang làm dở không mất. Import CSV gộp dòng, không làm mất giáo viên và lịch sử.
    - Giới hạn: học sinh chuyển lớp trước bản này không được miễn hồi tố. Bài Dictation làm dở của lớp cũ vẫn ở trên máy. Chưa thử Firestore thật.
    - Trợ lý (Homework Assistant) ghi `assignments.by = 'assistant'`.
+158. **Flashcards, Inventory, Settings: giao diện mới (phiên bản app đặt khi phát hành)**. Spec: `docs/specs/2026-12-31-settings-cards-inventory.md`. Kết quả QA: chưa thử máy cảm ứng thật.
+   - Flashcards: chồng thẻ và số đến hạn ở đầu trang; thanh tiến độ 4 đoạn; danh sách "Due now" và "Later" dạng thẻ; màn ôn có mặt thẻ lật, tổng kết kiểu vòng tròn. Không đổi lịch ôn (`INTV`, `rateCard`).
+   - Inventory: hàng đầu cho biết món dùng được ngay (Ready to use), có nhóm "With your teacher" và "History"; thẻ cùng hàng cao bằng nhau; tài liệu có nút Open file mở đúng link. Hạng hiện màu riêng; 🧋 hiển thị thành ☕.
+   - Settings: thẻ hồ sơ ở đầu trang; chọn sáng/tối bằng hai nút hình thu nhỏ (`st-theme`); gõ chưa lưu hiện "Not saved yet.".
+   - Không đổi XP, spin, dữ liệu, server, rules.
+   - Test: cập nhật `redesign-6a`, `ui-student`, `redesign-2` theo giao diện mới.

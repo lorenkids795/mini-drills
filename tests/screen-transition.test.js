@@ -37,9 +37,9 @@ body.children = [q('one', 'grey')]; P.click('dnext'); body.children = [q('two', 
 const pane = body.children[0]; assert.deepStrictEqual([pane.anim.length, pane.children[0].anim.length, pane.children[1].anim.length, pane.children[2].anim.length], [0, 0, 0, 1]); assert.strictEqual(pane.children[1].children[0].anim.length, 1);
 // a card with an icon that was also there before, and a line with its own words beside an unchanged button: each fades as one piece
 const ic = () => n('ico', '*'.repeat(200), { tag: 'svg' }), card = (t) => n('card', [n('pc', '0%'), n('b', t), n('h', [ic()])]), ipa = (w) => n('ipa', [n('spk', 'say', { tag: 'button' })], { words: w });
-body.children = [card('one'), ipa('/a/'), bar(0)]; P.click('rv-yes'); body.children = [card('two'), ipa('/b/'), bar(0)]; P.paint();
+body.children = [card('one'), ipa('/a/'), bar(0)]; P.click('dnext'); body.children = [card('two'), ipa('/b/'), bar(0)]; P.paint();
 assert.deepStrictEqual(body.children.map((c) => [c.anim.length, moved(c)]), [[1, 1], [1, 1], [0, 0]]);
-body.children = [card('one'), ipa('/a/')]; body.anim = []; P.click('rv-yes'); body.children = [card('two'), ipa('/b/')]; P.paint(); assert.deepStrictEqual([body.anim.length, moved(body)], [1, 1], 'all new: one fade for the whole block');
+body.children = [card('one'), ipa('/a/')]; body.anim = []; P.click('dnext'); body.children = [card('two'), ipa('/b/')]; P.paint(); assert.deepStrictEqual([body.anim.length, moved(body)], [1, 1], 'all new: one fade for the whole block');
 // another section (sidebar tab): all of its content fades; nothing changed / a question opened: nothing moves
 const S2 = n('sec', [n('pad', 'cards'), n('x', 'y', { hidden: true })], { id: 'v-cards' }); P.click('tab'); P.secs = [S2]; P.paint(); assert.deepStrictEqual(S2.children.map((c) => c.anim.length), [1, 0]);
 P.click('tab'); P.paint(); assert.strictEqual(S2.children[0].anim.length, 1);

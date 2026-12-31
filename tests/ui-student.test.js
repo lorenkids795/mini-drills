@@ -103,7 +103,7 @@ t('S11 only "I\'m done!" is solid; S12 the stage score is a pill', () => {
 t('S14 Remove on a flashcard asks; S15 no Wheel words for students without the Wheel', () => {
   const x = app(); x.B.T.renderCards(); x.B.press({ act: 'card-del', id: 'c1' }); assert.strictEqual(x.B.asking(), 'Remove this word?'); x.B.cancel();
   x.B.T.renderBag(); const h = x.B.el('v-bag').innerHTML; assert.ok(!/Lucky Wheel|Spins/.test(h), h); assert.ok(/Prizes you receive show up here|class="inv"/.test(h));
-  assert.ok(/\.cardt\{min-width:0\}/.test(css) && !/color:var\(--more\)">Due now/.test(html));
+  assert.ok(/\.wtile\{[^}]*min-width:0;overflow-wrap:anywhere/.test(css) && !/color:var\(--more\)">Due now/.test(html));
 });
 t('S17 changing the photo keeps what was typed; S18 S19 wording and the delete link', () => {
   const x = app(); x.B.T.showTab('set'); x.B.el('stName').value = 'Typed name'; x.B.el('stPhone').value = '090'; x.B.press({ act: 'st-avclr' });

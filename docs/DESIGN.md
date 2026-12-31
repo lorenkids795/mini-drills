@@ -90,6 +90,13 @@ Thêm (31/12/2026): `.upb` = thanh tiến độ upload (`upBarHTML(id,p)`; `.new
 - **Library** (`bookCoverHTML`, mọi vai): lưới bìa sách; học sinh và giáo viên chỉ thấy cuốn có bài, Admin thấy cả cuốn trống; tiến độ học sinh hiện trên bìa; bìa đã xong ghi "✓ Done". Home học sinh không có sách.
 - **Màn làm bài** (Listening, Reading, Learning Materials, Writing, Speaking): đầu bài `exHeadHTML` (nút quay lại một hàng riêng, không chip, không nền); thanh bước `.stepbar` dùng chung (bước hiện tại đủ tên, bước khác chỉ số ở 390); thanh hành động `.exdock` (tiến độ trái, nút chính phải); kết quả chung `resultStateHTML`; "Review mistakes (N)" sau khi chấm; Reading dưới 900px có tab Passage / Questions; khung làm bài tối đa 1080px, Writing hai cột từ 1024px.
 
+## Màn học sinh: Flashcards, Inventory, Settings (CHANGELOG 158)
+- `.xcard`: khung thẻ chung (nền `--surface`, viền `--line`, bo `--r-md`, padding `--sp-4`, ≥1024px `--sp-5`); không thêm biến màu.
+- `.deck`: chồng thẻ ở màn Flashcards (số đến hạn, hai lớp lệch phía sau). `.wtile`: thẻ từ trong danh sách Due now / Later. `.fface`: mặt thẻ ôn (min-height 320px, viền trên 4px `--sk-y`).
+- `.bhero`: hàng hồ sơ đầu Inventory. `.sethero`: thẻ hồ sơ đầu Settings (sticky từ 1024px).
+- `.thpick`: nút chọn sáng/tối (cao ≥88px, `aria-pressed`). Hình thu nhỏ vẽ bằng CSS, màu viết cứng có chủ đích, không theo theme: sáng `#f2f4f8/#fff/#14213d/#2347d6`, tối `#11121b/#1b1d2a/#eef0f8/#a3b0ff`.
+- Hạng ở Inventory: thẻ có màu riêng (`t1`–`t4`); chữ phụ trên nền hạng ≥ 5.8:1 sáng, ≥ 7.2:1 tối.
+
 ## Responsive
 Điện thoại `@media (max-width:640px)`, thử 390px; máy tính ≥ 1280px. Sidebar ≥ 1024px cột 208px, < 1024px drawer. Sticky ở đáy điện thoại không được che ô nhập (`:has(…:focus)`).
 
