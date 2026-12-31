@@ -1024,3 +1024,7 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 - [ ] Bật giảm chuyển động: không có lật/trượt; Tab bằng bàn phím thấy viền focus.
 - [ ] Điện thoại thật, trong tấm Choose exercises chạm ô tìm để bàn phím mở: vẫn thấy được ít nhất vài dòng bài.
 - [ ] Marking: mở bài Writing/Speaking của một bài tập đã xóa: thấy bài làm và dòng "This exercise was removed", đóng bằng × hoặc Esc.
+
+## Dictation theo bài giao (app 2026-12-31x)
+- [ ] Một Dictation homework ở 2 bài giao đang mở, đã nộp 1: mở từ Library ra ô viết của bài còn lại; nộp xong vẫn đứng ở kết quả vừa nộp.
+- [ ] Đã luyện tập bài practice, sau đó bài thành homework nhưng chưa giao: mở từ Library thấy "Open it from your homework list", không còn "Bad request".
