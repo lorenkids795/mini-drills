@@ -33,7 +33,7 @@
 4. [ ] Đăng ký một học sinh (chọn lớp, tên, nhập email, mật khẩu) → vào app được. Tải lại trang đăng ký → tên đó **không còn** trong danh sách. Admin → Users thấy học sinh đó với lớp 17h, Grade 10.
 5. [ ] Hai máy cùng chọn một tên rồi bấm gần như cùng lúc → chỉ một máy thành công, máy kia báo "That name was just taken".
 6. [ ] Thêm một dòng mới vào Sheet → bấm **Refresh now** (hoặc chờ 5 phút) → tên mới hiện ở form đăng ký.
-7. [ ] Admin → Users → **Edit class** một học sinh đã đăng ký → lớp đổi trong Users; học sinh tải lại app thấy bài về nhà của lớp mới.
+7. [ ] Admin → Users → **Edit class** một học sinh đã đăng ký → lớp đổi trong Users; app học sinh tự đổi lớp (không tải lại), Home hiện bài lớp mới.
 8. [ ] Giáo viên thường → tab Students: khung CSV đã ẩn, thấy dòng "Class list comes from Google Sheet (managed by Admin)". Admin thấy thêm nút "Open Admin › Google Sheet".
 9. [ ] Học sinh cũ (đăng ký trước khi nối Sheet) vẫn đăng nhập được.
 10. [ ] **Unlink** → form đăng ký quay về danh sách cũ; nối lại → hoạt động như trước.
@@ -974,8 +974,9 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 ## Đợt 7: dọn CSS (app 2026-12-31k)
 - [ ] Lướt nhanh Home, một bài Reading, Admin và Create trên máy thật: nhìn như trước, chỉ chữ "ready" ở nút Preview đổi sang xanh.
 
-## Edit class ở Admin › Users (app 2026-12-31l)
-- [ ] ⋯ → Edit class chỉ có ở học sinh đang hoạt động/tester; gõ lớp lạ có cảnh báo; "15H", "15:00" lưu thành 15h; để trống/không đổi thì báo trong hộp.
-- [ ] Sau khi chuyển: học sinh tải lại app, Home hiện bài lớp mới; bài quá hạn chưa làm ghi Missing và bài tập đó bị khóa trong Library (kể cả đã làm ở lớp cũ).
-- [ ] (Firestore thật, tài khoản nháp) Đang mở app lúc bị chuyển rồi nộp bài lớp cũ: báo "Not saved"; Writing/Speaking còn bản nháp sau khi tải lại.
-- [ ] GV cũ, GV mới, trợ lý: kiểm danh sách lớp. roster.teacher không đổi nên GV cũ có thể thấy thêm cả lớp mới.
+## Edit class: chuyển lớp an toàn (app 2026-12-31n; thử trên staging)
+- [ ] Bài quá hạn của lớp mới không ghi Missing (Home, Dashboard "–", trợ lý "Joined later") và không bị khóa trong Library; bài còn hạn làm và nộp được.
+- [ ] GV cũ không còn thấy lớp mới, GV mới thấy học sinh (nếu học sinh cuối cùng mang tên GV cũ rời đi thì GV cũ thấy mọi lớp: hành vi có sẵn).
+- [ ] Học sinh đang làm Reading dở lúc bị chuyển: hiện thông báo, câu trả lời còn nguyên, nộp được, XP cộng một lần; Writing/Speaking/Dictation giữ chữ.
+- [ ] Chuyển đi rồi chuyển lại: bài thiếu thật trước đó vẫn thiếu. Ô Teacher gợi ý theo lớp, đã tự chọn thì không bị ghi đè.
+- [ ] Import CSV không làm mất Teacher / lịch sử chuyển lớp.

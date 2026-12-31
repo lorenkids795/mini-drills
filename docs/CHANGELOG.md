@@ -821,3 +821,10 @@ Các thay đổi đã có trong code. **Không đảo ngược** nếu không đ
    - Số trùng đúng token đổi thành `--sp-*`, `--r-*`, `--fs-*` (khoảng cách viết tay 1151 → 760, cỡ chữ 127 → 118, bo góc 24 → 21). Không làm: số lệch token (6/10/14px, .76–.9rem) và đổi `style=""` thành class, vì đổi pixel hoặc phải đụng JS.
    - Ảnh trước/sau (`tests/shots.js --compare`): không khác, trừ chữ "ready" ở Create nay có màu xanh (`.cprdy` dùng `var(--good)`, trước là biến `--ok` chưa khai báo).
    - Test: `tests/redesign-7.test.js` (mới).
+
+156. **Edit class trở lại; lịch sử chuyển lớp (31/12/2026)** (`APP_VERSION` `2026-12-31n`; `API_VERSION` `2026-12-31a` trong `functions/api/[[path]].js`; không đổi rules, route, claims). Spec: `docs/specs/2026-12-31-edit-class.md`. Kết quả QA: chưa thử Firestore thật.
+   - Hộp Edit class có ô Teacher (chọn từ danh sách giáo viên). Đổi lớp ghi lịch sử `roster.moves` (20 mục cuối, chỉ server ghi).
+   - Bài của lớp mới có hạn trước lúc chuyển không tính là thiếu, không khóa, không vào danh sách nợ. Bài còn hạn: làm bình thường. Bài làm, XP và flashcard giữ nguyên.
+   - Học sinh đang mở app được chuyển lớp ngay, bài đang làm dở không mất. Import CSV gộp dòng, không làm mất giáo viên và lịch sử.
+   - Giới hạn: học sinh chuyển lớp trước bản này không được miễn hồi tố. Bài Dictation làm dở của lớp cũ vẫn ở trên máy. Chưa thử Firestore thật.
+   - Trợ lý (Homework Assistant) ghi `assignments.by = 'assistant'`.
