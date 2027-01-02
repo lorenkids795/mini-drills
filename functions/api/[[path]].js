@@ -763,32 +763,6 @@ function hwaShots(hw) {
   if (hw && hw.shots && typeof hw.shots === 'object') Object.keys(hw.shots).forEach((k) => { if (ok(hw.shots[k])) o[k] = hw.shots[k]; });
   return o;
 }
-// gives every external task of `list` its id (x1..x999; a stored id of an older form is kept as long as its task is there).
-// Stored ids are all given out first, then new numbers, so the order of the list does not matter. A task sent without an id
-// (older client) takes the old task with the same link, else the old task at its place. A new number is never one of another
-// task or of a screenshot already sent (also for a removed task). false = no number is left.
-function hwaExtIds(had, list, docs) {
-  const shot = {}, taken = {}, got = new Map(), link = (x) => String((x && x.link) || '').trim();
-  docs.forEach((d) => Object.keys(hwaShots(d)).forEach((k) => { shot[k] = 1; }));
-  const old = (id) => had.some((o) => o.id === id);
-  const take = (x, id) => { if (got.has(x) || taken[id]) return; got.set(x, id); taken[id] = 1; };
-  const sent = (x) => String(x.id || '');
-  const bare = list.filter((x) => !sent(x));
-  list.forEach((x) => { if (old(sent(x))) take(x, sent(x)); });
-  list.forEach((x) => { if (/^x[1-9]\d{0,2}$/.test(sent(x)) && !shot[sent(x)]) take(x, sent(x)); });
-  const free = (o) => !taken[o.id];
-  bare.forEach((x) => { const m = had.find((o) => free(o) && link(o) === link(x)); if (m) take(x, m.id); });
-  bare.forEach((x) => { const id = 'x' + (list.indexOf(x) + 1); if (old(id)) take(x, id); });
-  list.forEach((x) => { if (got.has(x)) x.id = got.get(x); });
-  return list.every((x) => {
-    if (got.has(x)) return true;
-    // numbers already given out and the stored ones; what was sent for a task still waiting for its number does not count
-    const n = MDHW.extNext(had.concat(list.filter((y) => got.has(y))), docs);
-    if (!n) return false;
-    x.id = 'x' + n; got.set(x, x.id);
-    return true;
-  });
-}
 function hwaNormAsg(a) {
   const x = Object.assign({}, a);
   if (x.start == null && x.weekStart) { const s = new Date(x.weekStart + 'T00:00:00+07:00'); x.start = s.getTime(); x.due = s.getTime() + 6 * 864e5 + 22 * 3600e3; }
@@ -901,7 +875,7 @@ async function hwaAsg(env, request, body) {
   // screenshots are read whenever a task may need a new number: not a stored id, or the same id sent twice
   const fresh = new Set(list.map((x) => x.id)).size < list.length || list.some((x) => !had.some((o) => o.id === x.id));
   const docs = old && fresh ? await fsQueryDocs(env, 'hwdone', 'asgId', id) : [];
-  if (!hwaExtIds(had, list, docs)) return fail('No free number is left for another external task. Create a new assignment.');
+  if (!MDHW.extAssign(had, list, docs)) return fail('No free number is left for another external task. Create a new assignment.');
   const made = MDHW.asgRec({ cls, name: r.name, start: r.start, due: r.due, ex: exIn, ext: list }, prev, { now: Date.now(), exOf: (x) => lib[x] || null });
   if (made.err) return fail(made.err);
   const rec = Object.assign(made.rec, { ts: Date.now(), by: 'assistant' });

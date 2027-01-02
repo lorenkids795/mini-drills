@@ -85,7 +85,7 @@ Hàm thêm ở đợt 122 (xem CHANGELOG 122):
 |---|---|
 | md-config.js | `window.MD_CONFIG = {demo:false, teachers[], api:'/api', firebase:{…}}` |
 | md-backend.js | adapter `window.claude.use('db')`, nạp Firebase compat, UI đăng nhập (`ui()`), `onAuthStateChanged` + `/api/whoami`, `/api/status` 10 phút/lần (Bearer token), form đăng ký bằng mã lớp (`findClass`), `/api/env` (staging), join link |
-| md-hw.js | luật bài về nhà dùng chung app + server: `attState`, `asgEval`, `BUILTIN` |
+| md-hw.js | luật bài về nhà dùng chung app + server: `attState`, `asgEval`, `BUILTIN`, `extAssign` (cấp id external task) |
 | md-ntf.js | (170) luật chuông thông báo, không DOM: `student`, `staff`, `hwa` (dựng danh sách), `merge`, `prune`, `unseen` (đếm chưa xem), `clean`; gắn `window.MDNTF` |
 | md-chart.js | phân tích biểu đồ đường, `chGetVerifiedFacts` |
 | lm-content.js / lm-engine.js / lm-unit0.js / lm-unit2.js | Learning Materials: metadata, `LMX.lmCheck`, nội dung Unit 0/2 |

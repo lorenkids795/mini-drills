@@ -127,21 +127,29 @@
     for (n = 1; n <= 999; n++) if (!used[n]) return n;
     return 0;
   }
-  // gives every external task of `list` its id (x1..x999), in place. A task keeps the id it had; a new one never takes the id of
-  // another task or of a screenshot already sent (also for a removed task). had = the saved tasks. false = no number is left.
-  // Same result as hwaExtIds() in the server.
+  // gives every external task of `list` its id, in place (the ONE rule, used by the teacher form and the server). had = the saved
+  // tasks, docs = the hwdone records of this assignment. Ids are x1..x999; a stored id of an older form is kept as long as its
+  // task is there. Stored ids are all given out first, then new numbers, so the order of the list does not matter; the same id
+  // is never given twice. A task sent without an id takes the saved task with the same link, else the saved task at its place.
+  // A new number is never one of another task or of a screenshot already sent (also for a removed task). false = none left.
   function extAssign(had, list, docs) {
-    var shot = {}, seen = {}, link = function (x) { return String((x && x.link) || '').trim(); };
+    var shot = {}, taken = {}, got = [];
+    var link = function (x) { return String((x && x.link) || '').trim(); };
+    var sent = function (x) { return String(x.id || ''); };
+    var old = function (v) { return had.some(function (o) { return o.id === v; }); };
+    var take = function (i, id) { if (!got[i] && !taken[id]) { got[i] = id; taken[id] = 1; } };
     (docs || []).forEach(function (d) { Object.keys(shots(d)).forEach(function (k) { shot[k] = 1; }); });
+    list.forEach(function (x, i) { if (old(sent(x))) take(i, sent(x)); });
+    list.forEach(function (x, i) { if (/^x[1-9]\d{0,2}$/.test(sent(x)) && !shot[sent(x)]) take(i, sent(x)); });
+    list.forEach(function (x, i) { if (!sent(x)) had.some(function (o) { if (taken[o.id] || link(o) !== link(x)) return false; take(i, o.id); return true; }); });
+    list.forEach(function (x, i) { if (!sent(x) && old('x' + (i + 1))) take(i, 'x' + (i + 1)); });
+    list.forEach(function (x, i) { if (got[i]) x.id = got[i]; });
     return list.every(function (x, i) {
-      var id = /^x[1-9]\d{0,2}$/.test(String(x.id || '')) ? String(x.id) : '', was = function (v) { return had.some(function (o) { return o.id === v; }); };
-      if (!id && had.some(function (o) { return o.id === 'x' + (i + 1) && link(o) === link(x); })) id = 'x' + (i + 1); // no id: same task, same place
-      if (!id || seen[id] || (!was(id) && shot[id])) {
-        var n = extNext(had.concat(list), docs);
-        if (!n) return false;
-        id = 'x' + n;
-      }
-      seen[id] = 1; x.id = id;
+      if (got[i]) return true;
+      // numbers already given out and the saved ones; what was sent for a task still waiting for its number does not count
+      var n = extNext(had.concat(list.filter(function (y, j) { return !!got[j]; })), docs);
+      if (!n) return false;
+      x.id = got[i] = 'x' + n;
       return true;
     });
   }
