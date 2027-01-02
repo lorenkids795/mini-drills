@@ -762,20 +762,29 @@ function hwaShots(hw) {
   if (hw && hw.shots && typeof hw.shots === 'object') Object.keys(hw.shots).forEach((k) => { if (ok(hw.shots[k])) o[k] = hw.shots[k]; });
   return o;
 }
-// gives every external task of `list` its id (x1..x999). A task keeps the id it had; a new one never takes the id of another
+// gives every external task of `list` its id (x1..x999; a stored id of an older form is kept as long as its task is there).
+// Stored ids are all given out first, then new numbers, so the order of the list does not matter. A task sent without an id
+// (older client) takes the old task with the same link, else the old task at its place. A new number is never one of another
 // task or of a screenshot already sent (also for a removed task). false = no number is left.
 function hwaExtIds(had, list, docs) {
-  const shot = {}, seen = {}, link = (x) => String((x && x.link) || '').trim();
+  const shot = {}, taken = {}, got = new Map(), link = (x) => String((x && x.link) || '').trim();
   docs.forEach((d) => Object.keys(hwaShots(d)).forEach((k) => { shot[k] = 1; }));
-  return list.every((x, i) => {
-    let id = /^x[1-9]\d{0,2}$/.test(String(x.id || '')) ? String(x.id) : '';
-    if (!id && had.some((o) => o.id === 'x' + (i + 1) && link(o) === link(x))) id = 'x' + (i + 1); // sent without ids: same task, same place
-    if (!id || seen[id] || (!had.some((o) => o.id === id) && shot[id])) {
-      const n = MDHW.extNext(had.concat(list), docs);
-      if (!n) return false;
-      id = 'x' + n;
-    }
-    seen[id] = 1; x.id = id;
+  const old = (id) => had.some((o) => o.id === id);
+  const take = (x, id) => { if (got.has(x) || taken[id]) return; got.set(x, id); taken[id] = 1; };
+  const sent = (x) => String(x.id || '');
+  const bare = list.filter((x) => !sent(x));
+  list.forEach((x) => { if (old(sent(x))) take(x, sent(x)); });
+  list.forEach((x) => { if (/^x[1-9]\d{0,2}$/.test(sent(x)) && !shot[sent(x)]) take(x, sent(x)); });
+  const free = (o) => !taken[o.id];
+  bare.forEach((x) => { const m = had.find((o) => free(o) && link(o) === link(x)); if (m) take(x, m.id); });
+  bare.forEach((x) => { const id = 'x' + (list.indexOf(x) + 1); if (old(id)) take(x, id); });
+  list.forEach((x) => { if (got.has(x)) x.id = got.get(x); });
+  return list.every((x) => {
+    if (got.has(x)) return true;
+    // numbers already given out and the stored ones; what was sent for a task still waiting for its number does not count
+    const n = MDHW.extNext(had.concat(list.filter((y) => got.has(y))), docs);
+    if (!n) return false;
+    x.id = 'x' + n; got.set(x, x.id);
     return true;
   });
 }

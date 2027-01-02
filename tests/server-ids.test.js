@@ -89,6 +89,34 @@ async function save(oldExt, ext, shots) {
     assert.strictEqual(await save(old, [task('x999', 'a'), task('x1', 'b')], ['x1']), 'x999 x2');
   });
 
+  const three = [task('x1', 'a'), task('x2', 'b'), task('x3', 'c')], bare = (l) => task(null, l);
+  await t('without ids: a changed link keeps the id of the task at that place', async () => {
+    assert.strictEqual(await save([task('x1', 'a')], [bare('new')], ['x1']), 'x1');
+    assert.strictEqual(await save(three, [bare('a'), bare('new'), bare('c')], ['x1', 'x2', 'x3']), 'x1 x2 x3');
+  });
+  await t('without ids: tasks moved or removed are found by their link', async () => {
+    assert.strictEqual(await save(three, [bare('c'), bare('a'), bare('b')], ['x1', 'x2', 'x3']), 'x3 x1 x2');
+    assert.strictEqual(await save(three, [bare('b'), bare('c')], ['x1', 'x2', 'x3']), 'x2 x3');
+    assert.strictEqual(await save(three, [bare('new'), bare('a')], ['x1', 'x2', 'x3']), 'x4 x1');
+    assert.strictEqual(await save([task('x1', 'a'), task('x2', 'a')], [bare('a'), bare('a')], ['x1']), 'x1 x2');
+  });
+  await t('stored ids are given out before new numbers, wherever they are in the list', async () => {
+    assert.strictEqual(await save(three, [bare('new'), task('x1', 'a')], []), 'x4 x1'); // place 1 is taken by the task that has the id; x2, x3 were stored
+    assert.strictEqual(await save([task('x1', 'a')], [bare('new'), task('x1', 'a')], []), 'x2 x1');
+    assert.strictEqual(await save([task('x1', 'a')], [task('x1000', 'new'), task('x1', 'a')], []), 'x2 x1');
+  });
+  await t('a stored id of an older form is kept while its task is there', async () => {
+    assert.strictEqual(await save([task('x0', 'a')], [task('x0', 'a'), bare('new')], ['x0']), 'x0 x1');
+    assert.strictEqual(await save([task('x0', 'a')], [bare('a')], ['x0']), 'x0');
+    assert.strictEqual(await save([task('x1', 'a')], [task('x1', 'a'), task('x0', 'new')], []), 'x1 x2');
+  });
+  await t('a new assignment without ids gets x1, x2, x3 in order', async () => {
+    const S = server(); S.c.who({ em: 'as@x.com', role: 'assistant' });
+    const r = await S.c.T.hwaAsg(S.env, {}, { op: 'save', rec: asg([bare('a'), bare('b'), bare('c')]) });
+    assert.strictEqual(r.status, 200, r.body);
+    assert.strictEqual(S.c.puts.find((p) => p.col === 'assignments').data.ext.map((x) => x.id).join(' '), 'x1 x2 x3');
+  });
+
   const req = (type, n) => ({ headers: { get: (h) => (h === 'Content-Type' ? type : h === 'Content-Length' ? String(n) : null) }, arrayBuffer: async () => new Uint8Array(n).buffer, method: 'GET' });
   await t('POST /api/audio: a student saves a speaking recording and it can be played', async () => {
     const S = server(); S.c.who({ em: 's@x.com', role: 'student' });
