@@ -97,6 +97,14 @@ const ODD = [['map', ODD_MAP], ['null', null], ['number', 5], ['text', 'x'], ['l
     assert.strictEqual(S.c.T.toValue(1e300).integerValue, String(Number.MAX_SAFE_INTEGER));
   });
 
+  await t('a number field holding a Timestamp is read as milliseconds', async () => {
+    const at = '2026-12-30T03:04:05.123456Z', ts = { raw: { timestampValue: at } };
+    S.c.set(WHOS.admin, rest({ attempts: { a: { ts, score: '2026-12-30', total: '30 December 2026 10:00' } }, hwdone: { h: { updatedAt: ts, shots: { x1: { url: 'u', ts } } } } }));
+    const a = (await S.c.T.fsGet(S.env, 'attempts', 'a')).data, h = (await S.c.T.fsGet(S.env, 'hwdone', 'h')).data;
+    assert.strictEqual(a.ts, Date.parse(at)); assert.strictEqual(h.updatedAt, Date.parse(at)); assert.strictEqual(h.shots.x1.ts, Date.parse(at));
+    assert.strictEqual(a.score, 0); assert.strictEqual(a.total, 0); // no time of day, or not that form
+  });
+
   for (const entry of CALLS) await t(entry[0] + ': one odd field never stops the whole call', async () => {
     const base = (await call(entry, rest(db()))).status;
     assert.ok(base < 500, 'base ' + base);

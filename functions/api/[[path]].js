@@ -273,7 +273,9 @@ const REC_F = {
 Object.values(REC_F).forEach((f) => Object.keys(f).forEach((k) => { f[k] = f[k].split(' '); }));
 const isMap = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
 // missing, null and '' (how this server stores null) keep their meaning
-const asNum = (x) => (x == null || x === '' || typeof x === 'number' || typeof x === 'boolean' ? x : typeof x === 'string' && isFinite(x) ? inRange(Number(x)) : 0);
+const ISO_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/; // how a Timestamp is read over REST
+const asNum = (x) => (x == null || x === '' || typeof x === 'number' || typeof x === 'boolean' ? x
+  : typeof x !== 'string' ? 0 : isFinite(x) ? inRange(Number(x)) : ISO_TIME.test(x) ? Date.parse(x) || 0 : 0);
 const asText = (x) => (x === undefined || typeof x === 'string' ? x : typeof x === 'number' || typeof x === 'boolean' ? String(x) : '');
 function fix(o, k, as) { const v = as(o[k]); if (v !== o[k]) o[k] = v; }
 // one screenshot of hwdone: {id, url, ts}
