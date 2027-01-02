@@ -61,4 +61,3 @@
 | D22 | Dictation: `save` tạo được version nhưng ghi `dlLessons` lỗi thì bài bị kẹt, lần lưu sau luôn trả 409 `busy` | Cần sửa ở server (dictation-server.js) | S |
 | D23 | Admin: sau Save class, focus về nút ⋮ rồi mất khi `adLoad(true)` vẽ lại danh sách; đóng Change password và Delete account cũng vậy | Cách sửa: nhớ `data-act` và `data-email` của nút đang focus trước khi vẽ, rồi focus lại sau khi vẽ | S |
 | D25 | Nhận xét Writing chỉ có chú thích chưa báo được cho học sinh | Chuông thông báo (CHANGELOG 170) báo "bài đã chấm" theo giờ chấm, nhưng nhận xét chỉ có chú thích không lưu giờ chấm nên không báo được. Cần lưu giờ khi GV lưu nhận xét (đổi dữ liệu, chủ dự án quyết) | S |
-| D26 | Đầu trang 641px với tên rất dài + "Not sent yet" cao 3 hàng | Ẩn chữ "Dark mode" dưới 700px | S |
