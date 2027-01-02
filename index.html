@@ -2445,6 +2445,7 @@ html:has(body.ptr){overscroll-behavior-y:contain}
 #stNtf .ntfpref{padding-inline:0}
 #stNtf .ntfpref:last-child{border-bottom:0}
 @media (max-width:420px){#who{display:none}}
+@media (max-width:699px){#themeBtn .lt{display:none}#themeBtn .lt+.thsw{margin-left:0}}
 @media (max-width:380px){.top.top{gap:var(--sp-1)}.top .right{gap:var(--sp-1)}}
 @media (max-width:640px){
   .ntfbox{left:0;right:0;top:auto;bottom:0;width:auto;max-height:85vh;border-radius:var(--r-lg) var(--r-lg) 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -2588,7 +2589,7 @@ html:has(body.ptr){overscroll-behavior-y:contain}
 
 <script src="md-config.js?v=2026-11-04b"></script>
 <script src="md-backend.js?v=2026-12-26c"></script>
-<script src="md-chart.js?v=2026-11-04b"></script><script src="md-hw.js?v=2026-12-31d"></script><script src="md-ntf.js?v=2027-01-02f"></script>
+<script src="md-chart.js?v=2026-11-04b"></script><script src="md-hw.js?v=2027-01-02h"></script><script src="md-ntf.js?v=2027-01-02f"></script>
 <script src="lm-content.js?v=2026-11-04b"></script>
 <script src="lm-engine.js?v=2026-11-04b"></script>
 <script src="lm-unit2.js?v=2026-11-04b"></script>
@@ -5719,14 +5720,20 @@ function agWhen(f){var S=agSundays();return f.dt!=='22:00'?'other':f.dd===S[0]?'
 /* the book the class was given homework from last */
 function pkRecent(cls){var L=(U&&U.role==='assistant'?(HWA.data&&HWA.data.assignments)||[]:allAsgs()).filter(function(a){return a.cls===cls}).sort(function(a,b){return b.start-a.start});
   for(var i=0;i<L.length;i++)for(var j=0;j<(L[i].ex||[]).length;j++){var l=locOf(L[i].ex[j]);if(l)return l}return null}
+/* the number of the next external task added in the form. Once x999 is taken, counting up could land on a removed task's number:
+   the form then hands out numbers past 999, and saving replaces them with free ones (MDHW.extAssign) */
+function agNid(ext,docs,min){
+  var full=ext.some(function(x){return x.id==='x999'})||docs.some(function(d){return !!MDHW.shots(d).x999});
+  return full?1000:Math.max(+min||0,MDHW.extNext(ext,docs)||1000);
+}
 /* opt: {ex, ext} = what the new assignment starts with, from = the tab to go back to */
 function openForm(cls,a,opt){
   opt=opt||{};AS.sel={};AS.pk=null;AG.done=null;var at=null;
   if(a){a=normAsg(a);a.ex.forEach(function(i){AS.sel[i]=1});var du=new Date(a.due),X=a.ext.map(function(x){return {id:x.id,link:x.link,src:x.src,note:x.note}});
-    AG.form={id:a.id,cls:a.cls,classes:[a.cls],nm:a.name||'',sd:inDate(new Date(a.start)),dd:inDate(du),dt:pad(du.getHours())+':'+pad(du.getMinutes()),ext:X,nid:Math.max(+a.extNext||0,MDHW.extNext(a.ext,asgShots(a.id)))}; /* above every id that already has a screenshot */
+    AG.form={id:a.id,cls:a.cls,classes:[a.cls],nm:a.name||'',sd:inDate(new Date(a.start)),dd:inDate(du),dt:pad(du.getHours())+':'+pad(du.getMinutes()),ext:X,nid:agNid(a.ext,asgShots(a.id),a.extNext)}; /* above every id that already has a screenshot */
     at=a.ex.length?locOf(a.ex[0]):null}
   else{(opt.ex||[]).forEach(function(i){AS.sel[i]=1});var E=(opt.ext||[]).map(function(x){return {id:x.id,link:x.link,src:x.src,note:x.note}});
-    AG.form={id:null,cls:cls,classes:cls?[cls]:[],nm:'',sd:inDate(new Date()),dd:agSundays()[0],dt:'22:00',ext:E,nid:MDHW.extNext(E,[])};
+    AG.form={id:null,cls:cls,classes:cls?[cls]:[],nm:'',sd:inDate(new Date()),dd:agSundays()[0],dt:'22:00',ext:E,nid:agNid(E,[])};
     at=(opt.ex&&opt.ex.length&&locOf(opt.ex[0]))||pkRecent(cls)}
   var f=AG.form;f.pick=false;f.saved=[];f.ids={};f.from=opt.from||'';f.when=agWhen(f);
   if(at&&pickBooks().some(function(b){return b.id===at.book}))AS.pk={book:at.book,test:at.test,skill:'all',q:''};
@@ -6075,9 +6082,8 @@ function saveAsg(t){
   var L=f.id?[f.cls]:f.classes.filter(function(c){return f.saved.indexOf(c)<0});
   if(!L.length)return say('Choose at least one class.');
   var as=U&&U.role==='assistant',old=f.id?asgFind(f.id):null;
-  if(old&&!as){ /* a task added now must not take the id of a removed one that has a screenshot (the server does the same for assistants) */
-    var docs=asgShots(f.id),shot={},next=MDHW.extNext(old.ext.concat(X),docs);docs.forEach(function(d){Object.keys(MDHW.shots(d)).forEach(function(k){shot[k]=1})});
-    X.forEach(function(x){if(shot[x.id]&&!old.ext.some(function(o){return o.id===x.id}))x.id='x'+next++})}
+  /* a task added now must not take the id of a removed one that has a screenshot, and no two tasks share one (the server does the same for assistants) */
+  if(!MDHW.extAssign(old?old.ext:[],X,old&&!as?asgShots(f.id):[]))return say('No free number is left for another external task. Create a new assignment.');
   var recs=[],i,res;
   for(i=0;i<L.length;i++){res=MDHW.asgRec({cls:L[i],name:$('#fNm').value,start:start,due:due,ex:ids,ext:X},old,{exOf:exOf});
     if(res.err)return say(res.err,res.at==='due'?'fDd':res.at==='name'?'fNm':/^ext\d/.test(res.at)?'fXl'+res.at.slice(3):'');
@@ -10055,7 +10061,7 @@ function xSave(t){
     if(XED===E&&JSON.stringify(E.data)!==sent){E.orig=sent;if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2027-01-02g'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2027-01-02h'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;

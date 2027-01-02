@@ -127,6 +127,24 @@
     for (n = 1; n <= 999; n++) if (!used[n]) return n;
     return 0;
   }
+  // gives every external task of `list` its id (x1..x999), in place. A task keeps the id it had; a new one never takes the id of
+  // another task or of a screenshot already sent (also for a removed task). had = the saved tasks. false = no number is left.
+  // Same result as hwaExtIds() in the server.
+  function extAssign(had, list, docs) {
+    var shot = {}, seen = {}, link = function (x) { return String((x && x.link) || '').trim(); };
+    (docs || []).forEach(function (d) { Object.keys(shots(d)).forEach(function (k) { shot[k] = 1; }); });
+    return list.every(function (x, i) {
+      var id = /^x[1-9]\d{0,2}$/.test(String(x.id || '')) ? String(x.id) : '', was = function (v) { return had.some(function (o) { return o.id === v; }); };
+      if (!id && had.some(function (o) { return o.id === 'x' + (i + 1) && link(o) === link(x); })) id = 'x' + (i + 1); // no id: same task, same place
+      if (!id || seen[id] || (!was(id) && shot[id])) {
+        var n = extNext(had.concat(list), docs);
+        if (!n) return false;
+        id = 'x' + n;
+      }
+      seen[id] = 1; x.id = id;
+      return true;
+    });
+  }
   // what saving `rec` over `old` can take away from students (both with start, due, ex, ext). Times within a minute = the same
   function extIds(a) { return Array.isArray(a.ext) ? a.ext.map(function (x, i) { return String((x && x.id) || 'x' + (i + 1)); }) : (a.type === 'external' ? ['x1'] : []); }
   function asgDiff(old, rec) {
@@ -218,7 +236,7 @@
 
   // the window of each assignment for one student, to pass as o.sib: list = assignments of the student's class, passOf(id) = pass
   function sibOf(list, passOf) { return (list || []).map(function (a) { return { id: a.id, start: num(a.start), due: dueOf(a, passOf ? passOf(a.id) : null), ex: a.ex || [] }; }); }
-  var H = { BUILTIN: BUILTIN, liveEx: liveEx, PASS_DAYS: PASS_DAYS, attState: attState, exPart: exPart, extPart: extPart, shots: shots, asgEval: asgEval, dueOf: dueOf, nEm: nEm, ms: ms, tOf: tOf, linkOf: linkOf, sibOf: sibOf, clsWas: clsWas, notMine: notMine, liveUse: liveUse, extNext: extNext, asgDiff: asgDiff, asgRec: asgRec };
+  var H = { BUILTIN: BUILTIN, liveEx: liveEx, PASS_DAYS: PASS_DAYS, attState: attState, exPart: exPart, extPart: extPart, shots: shots, asgEval: asgEval, dueOf: dueOf, nEm: nEm, ms: ms, tOf: tOf, linkOf: linkOf, sibOf: sibOf, clsWas: clsWas, notMine: notMine, liveUse: liveUse, extNext: extNext, extAssign: extAssign, asgDiff: asgDiff, asgRec: asgRec };
   if (typeof module !== 'undefined' && module.exports) module.exports = H;
   else root.MDHW = H;
 })(typeof self !== 'undefined' ? self : this);
