@@ -2449,6 +2449,9 @@ html:has(body.ptr){overscroll-behavior-y:contain}
 }
 @media (prefers-reduced-motion:no-preference){
   .ntfbox{animation:uxMenu var(--t-med) var(--ease) backwards;transform-origin:top right}
+  #bellBtn.ring svg{animation:bellRing .6s var(--ease) backwards;transform-origin:50% 2px}
+  .ring .bellbdg{animation:uxPop var(--t-slow) var(--ease) backwards}
+  @keyframes bellRing{20%{transform:rotate(14deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}
 }
 @media (prefers-reduced-motion:no-preference) and (max-width:640px){
   .ntfbox{animation:ntfUp var(--t-slow) var(--ease) backwards}
@@ -7574,10 +7577,11 @@ function ntfHwaData(now){
   return {now:now,asgs:D.assignments.filter(function(a){return a.due>now-14*DAYMS&&a.due<=now+DAYMS}).map(function(a){var c=hwaCnt(a),over=a.due<=now;
     return {id:a.id,cls:classTitle(a.cls),name:asgName(a),due:a.due,owe:over?c.missing:c.missing+c.pending,of:c.n}})};
 }
-function ntfList(now){
+function ntfList(now,off){
   var N=window.MDNTF;
   if(ntfState()!=='ok')return null;
-  return U.role==='assistant'?N.hwa(ntfHwaData(now)):U.role==='student'?N.student(ntfStudentData(now)):N.staff(ntfStaffData(now));
+  var d=U.role==='assistant'?ntfHwaData(now):U.role==='student'?ntfStudentData(now):ntfStaffData(now);d.off=off;
+  return U.role==='assistant'?N.hwa(d):U.role==='student'?N.student(d):N.staff(d);
 }
 /* the saved "seen" mark: this tab + this device + the server. null = the server's copy has not arrived yet (do not count) */
 function ntfMark(){
@@ -7601,17 +7605,20 @@ function ntfSoon(){if(!NTF.t)NTF.t=setTimeout(function(){NTF.t=0;ntfRun()},800)}
 function ntfRun(){
   var N=window.MDNTF;if(!N||!U||PV)return;
   if(NTF.who!==U.email){NTF.who=U.email;NTF.items=null;NTF.mem=null;NTF.count=null}
-  var now=Date.now(),L=ntfList(now),m=ntfMark();
+  var now=Date.now(),m=ntfMark(),L=ntfList(now,m&&m.off);
   if(L)NTF.items=L;
   NTF.err=ntfState()==='err';
   if(NTF.items&&m){
     var un=N.unseen(NTF.items,m,now);
     if(NTF.open&&NTF.view==='list'&&un.length){ /* on screen = seen; the New label stays until the panel is closed */
       un.forEach(function(i){NTF.fresh[i.id]=1;m.seen[i.id]=i.ts});m.ts=now;ntfSave(N.prune(m,now));un=[]}
-    if(NTF.count!==null&&un.length>NTF.count&&!NTF.open)srSay(plural(un.length-NTF.count,'new notification'));
-    NTF.count=un.length}
+    var more=NTF.count!==null&&!NTF.open?un.length-NTF.count:0; /* the first count of a visit is not news */
+    NTF.count=un.length;
+    if(more>0){srSay(plural(more,'new notification'));ntfBell();ntfRing()}}
   ntfBell();ntfDraw();
 }
+/* the bell shakes once when the number grows; not while an exercise or a box has the reader's attention */
+function ntfRing(){var b=$('#bellBtn');if(!b||!b.classList||uxBusy())return;b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring')}
 function ntfBell(){
   var b=$('#bellBtn');if(!b)return;b.hidden=!U;
   var n=U&&NTF.who===U.email&&NTF.count||0,g=b.querySelector&&b.querySelector('.bellbdg');
@@ -7631,8 +7638,9 @@ function ntfItemHTML(i,isNew,now){
     '<span class="ntftx"><b>'+esc(i.title)+'</b>'+(i.line||when?'<span>'+esc(i.line)+(i.line&&when?' · ':'')+when+'</span>':'')+'</span>'+(isNew?'<span class="pill ntfnew">New</span>':'')+'</button></li>';
 }
 /* the switches: students (Settings card), teachers and admin (inside the panel). The assistant has none. */
+/* one switch per kind of line this account can get: the whole-centre view (admin, or a teacher with no class) has no late pass lines */
 function ntfGroups(){return U.role==='student'?[['hw','Homework',1],['marks','Marks and feedback'],['prizes','Prizes and season']]:
-  [['marking','Marking'],['hw','Homework'],['pass','Late passes'],['join','New students']].concat(U.adm?[['prizes','Prizes and season']]:[])}
+  [['marking','Marking'],['hw','Homework']].concat(U.adm||!myCls()?[]:[['pass','Late passes']],[['join','New students']],U.adm?[['prizes','Prizes and season']]:[])}
 function ntfPrefsHTML(){
   var m=NTF.who===U.email&&window.MDNTF&&ntfMark();
   return ntfGroups().map(function(g){var on=!!g[2]||!(m&&m.off[g[0]]);
@@ -7735,8 +7743,11 @@ function ntfAct(a,t){
     return true}
   if(a==='ntf-set'){
     var m=ntfMark(),g=t.dataset.v,card=!!(t.closest&&t.closest('#stNtf'));if(!m)return true;
-    if(m.off[g])delete m.off[g];else m.off[g]=1;m.ts=Date.now();ntfSave(m);
-    NTF.count=window.MDNTF.unseen(NTF.items||[],m,Date.now()).length;ntfBell();
+    var now=Date.now(),on=!!m.off[g],N=window.MDNTF;
+    if(on)delete m.off[g];else m.off[g]=1;
+    var L=ntfList(now,m.off);if(L)NTF.items=L;else if(!on)NTF.items=(NTF.items||[]).filter(function(i){return N.GROUP[i.type]!==g});
+    if(on)(NTF.items||[]).forEach(function(i){if(N.GROUP[i.type]===g)m.seen[i.id]=i.ts}); /* switched back on: what is already there is old news */
+    m.ts=now;ntfSave(N.prune(m,now));NTF.count=N.unseen(NTF.items||[],m,now).length;ntfBell();
     if(card){var s=$('#stNtf');if(s){s.innerHTML='<h3 tabindex="-1">Notifications</h3>'+ntfPrefsHTML();uiFocus(s.querySelector&&s.querySelector('[data-v="'+g+'"]'))}}
     else{ntfDraw();var bx=$('#ntfBox');uiFocus(bx&&bx.querySelector&&bx.querySelector('[data-v="'+g+'"]'))}
     return true}
@@ -8263,10 +8274,11 @@ document.addEventListener('click',function(e){
   var pal=a!=='theme'&&a.indexOf('ntf-')!==0&&!!(t.closest&&t.closest('#cmdGo')),ng=!!t.dataset.go&&((a==='ntf-go'&&ntfLeaves(t.dataset.id))||(a==='ntf-prefs'&&!!U&&U.role==='student'));
   var leaves=a==='tab'||a==='nav'||a==='next'||a==='daily'||pal||ng,ru=(leaves||a==='lx')&&recUnsaved(),wd=leaves&&!ru&&workDraft(),
     fd=pal&&!(a==='tab'||a==='nav'||a==='cmd-user')&&agDirty(), /* those three keep the assignment form */
-    xd=pal&&!!XED&&!(a==='cmd-user'||a==='cmd-cls'||(a==='tab'&&TAB!=='library')); /* those keep the exercise being edited */
+    xd=pal&&xedDirty()&&!(a==='cmd-user'||a==='cmd-cls'||(a==='tab'&&!(TAB==='library'&&t.dataset.tab==='library'))); /* those keep the exercise being edited */
   if(ru||wd||fd||xd){var q=ru?{title:'Leave without saving the recording?',text:REC_LEAVE,ok:'Leave',danger:true,cancel:'Stay'}:wd?LEAVE_Q:
       {title:fd?'Discard this assignment?':'Discard your changes to this exercise?',text:fd?'What you filled in is lost.':'They are not saved.',ok:'Discard',danger:true,cancel:'Keep editing'};
-    if(pal&&(ru||wd)&&(fd||agDirty()&&a==='cmd-cls'))q={title:q.title,text:q.text+' The assignment you filled in is lost too.',ok:q.ok,danger:true,cancel:q.cancel};
+    var too=(pal&&(ru||wd)&&(fd||agDirty()&&a==='cmd-cls')?' The assignment you filled in is lost too.':'')+(xd&&(ru||wd||fd)?' Your changes to the exercise you are editing are lost too.':''); /* one box names everything */
+    if(too)q={title:q.title,text:q.text+too,ok:q.ok,danger:true,cancel:q.cancel};
     if(uiGate(t,q))return}
   // an error inside a handler must never look like "the button does nothing": show it, keep it in the Console
   try{if(extAct(a,t))return}catch(err){actFail(a,err);return}
@@ -9959,6 +9971,8 @@ function renderEditor(){
   $('#libBody').innerHTML='<div class="pane single xed"><div class="phead"><span class="chip">Editing</span><h2>'+esc(x.title)+'</h2></div><p class="muted">Change anything below, then save. Students see the update right away.</p>'+bar+'<div id="xerr"></div>'+body+'<div style="margin-top:12px"></div>'+bar+'</div>';
 }
 document.addEventListener('input',function(e){var t=e.target;if(!XED||!t||!t.dataset||t.dataset.xp==null)return;xSet(XED.data,t.dataset.xp,t.type==='number'?(t.value===''?0:+t.value):t.value)});
+/* something typed in the exercise editor that is not saved */
+function xedDirty(){return !!XED&&JSON.stringify(XED.data)!==XED.orig}
 function xSave(t){
   var r=parseAI(JSON.stringify(XED.data));
   if(r.errs.length){$('#xerr').innerHTML='<ul class="errs">'+r.errs.map(function(e){return '<li>'+esc(e)+'</li>'}).join('')+'</ul>';window.scrollTo&&window.scrollTo(0,0);return}
@@ -9971,7 +9985,7 @@ function xSave(t){
   if(!E.docId)return done();
   var btn=$('[data-act="xed-save"]'),sent=JSON.stringify(E.data);if(btn)btn.disabled=true;
   saveDoc(function(){return dbh.doc('exercises/'+E.docId).set(upd)},function(){
-    if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
+    if(XED===E&&JSON.stringify(E.data)!==sent){E.orig=sent;if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
 var APP_VERSION='2027-01-02f'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
@@ -10003,7 +10017,7 @@ function extAct(a,t){
   if(a==='xed-cancel'){XED=null;renderLib();return true}
   if(a==='lx-create'){CP.book=t.dataset.b;CP.test=t.dataset.t;CP.skill=t.dataset.s;CP.slot=null;CP.msg='';showTab('create');renderCpPrompt();return true}
   if(a==='ex-dl'){CP.skill='listening';CP.ltype='dl';showTab('create');renderCpPrompt();return true}
-  if(a==='ex-edit'){var d=rawEx(t.dataset.ex);if(!d||d.kind==='dictation')return true;XED={id:d.id,docId:d.docId||null,ts:d.ts,bookId:d.bookId,testId:d.testId,cat:String(d.cat||''),part:+d.part||0,title:d.title,data:JSON.parse(JSON.stringify(exJSON(d)))};renderLib();window.scrollTo&&window.scrollTo(0,0);return true}
+  if(a==='ex-edit'){var d=rawEx(t.dataset.ex);if(!d||d.kind==='dictation')return true;XED={id:d.id,docId:d.docId||null,ts:d.ts,bookId:d.bookId,testId:d.testId,cat:String(d.cat||''),part:+d.part||0,title:d.title,data:JSON.parse(JSON.stringify(exJSON(d)))};XED.orig=JSON.stringify(XED.data);renderLib();window.scrollTo&&window.scrollTo(0,0);return true}
   if(a==='ex-del'){
     var id=t.dataset.ex,r=rawEx(id),use=useNow([id]);
     if(!use||r&&r.kind==='dictation')return true; /* a Dictation entry is managed in Create */

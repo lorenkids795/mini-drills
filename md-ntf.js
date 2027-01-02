@@ -46,15 +46,15 @@
   }
 
   /* newest first, at most MAX. A time in the future (a wrong or forged clock) counts as "no time": never new, never on top */
-  function finish(list, now) {
-    var out = list.filter(Boolean);
+  function finish(list, now, off) { /* a switched-off group is left out before the cut, so it never takes a line from another */
+    var out = list.filter(function (i) { return !!i && !(off && off[GROUP[i.type]]); });
     out.forEach(function (i) { var t = typeof i.ts === 'number' && isFinite(i.ts) ? i.ts : 0; i.ts = t > now + SKEW || t < 0 ? 0 : t; });
     out.sort(function (a, b) { return b.ts - a.ts || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); });
     return out.slice(0, MAX);
   }
 
   /* d = {now, asgs: [hwItem x], graded: [{id, title, ts, band}], prizes: [{id, label, ts}], season: {id, name, start, rank},
-     moves: [{at, cls (title)}]} */
+     moves: [{at, cls (title)}], off: the switched-off groups of the mark (all three builders take it)} */
   function student(d) {
     var now = d.now, L = (d.asgs || []).map(function (x) { return hwItem(x, now); }), s = d.season;
     (d.graded || []).forEach(function (g) {
@@ -67,7 +67,7 @@
     (d.moves || []).forEach(function (m) {
       if (num(m.at) && m.cls) L.push(item('cl:' + m.at, 'class', 'You are now in ' + m.cls, 'Home shows the homework of this class.', num(m.at), { to: 'home' }));
     });
-    return finish(L, now);
+    return finish(L, now, d.off);
   }
 
   /* group rows by key, keeping the order they arrive in */
@@ -125,7 +125,7 @@
       var s = d.season;
       if (s && s.id && num(s.start) && now - num(s.start) >= SEASON_LEN) L.push(item('sx:' + s.id, 'season_end', 'Time for a new season', (s.name || s.id) + ' has run for about 3 months.', num(s.start) + SEASON_LEN, { to: 'season' }));
     }
-    return finish(L, now);
+    return finish(L, now, d.off);
   }
 
   /* Homework Assistant: d = {now, asgs: [{id, cls, name, due, owe, of}]} from the data already on screen */
@@ -136,7 +136,7 @@
       if (!(a.owe > 0) || due <= now - RECENT || due - DAY > now) return null;
       return item('as:' + a.id, over ? 'asg_over' : 'asg_soon', a.cls + ': ' + a.owe + ' of ' + a.of + (over ? ' did not finish' : ' not finished yet'),
         a.name + (over ? ' closed ' : ' is due ') + when(due), over ? due : due - DAY, { to: 'hwa', id: String(a.id), mode: over ? 'overdue' : 'reminder' });
-    }), now);
+    }), now, d.off);
   }
 
   /* a saved mark, whatever is in it -> {from, seen, off, ts}; null = there is none */

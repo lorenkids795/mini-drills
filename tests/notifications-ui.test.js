@@ -118,10 +118,25 @@ test('teacher: own class only, no tester work; admin: the centre in one line', (
   a.open();
   assert.ok(a.panel().indexOf('data-act="ntf-prefs"') > 0);
   a.press({ act: 'ntf-prefs', _in: ['#ntfBox'] });
-  assert.strictEqual((a.panel().match(/role="switch"/g) || []).length, 5);
+  assert.strictEqual((a.panel().match(/role="switch"/g) || []).length, 4);
+  assert.ok(a.panel().indexOf('Late passes') < 0, 'admin gets no late pass lines, so no switch for them');
   a.press({ act: 'ntf-set', v: 'marking', _in: ['#ntfBox'] });
   assert.strictEqual(marks(a).pop()[1].off.marking, 1);
   assert.ok(/aria-checked="false"/.test(a.panel()));
+});
+
+test('a switched-off kind leaves the panel; switched on again it comes back as already seen', () => {
+  const w = world(ADM, { att: [sub('a', 's@x.com', '7h30')], cards: [{ email: 'a@x.com', kind: 'ntf', from: NOW - 30 * D, seen: {}, off: { marking: 1 }, ts: 1 }] });
+  w.run(); w.open();
+  assert.ok(w.panel().indexOf('to mark') < 0);
+  assert.strictEqual(w.label(), 'Notifications');
+  w.press({ act: 'ntf-prefs', _in: ['#ntfBox'] });
+  w.press({ act: 'ntf-set', v: 'marking', _in: ['#ntfBox'] });
+  assert.strictEqual(w.label(), 'Notifications', 'no jump in the number');
+  assert.strictEqual(w.NTF().items.filter((i) => i.id === 'mk:all').length, 1);
+  assert.ok(marks(w).pop()[1].seen['mk:all'] > 0);
+  w.press({ act: 'ntf-prefs', v: 'list', _in: ['#ntfBox'] });
+  assert.ok(w.panel().indexOf('1 submission to mark') > 0 && w.panel().indexOf('ntfnew">New') < 0);
 });
 
 test('Homework Assistant: its own screen data only, nothing on Firestore', () => {
@@ -173,6 +188,28 @@ test('wiring: delivered time, one data-act each, bell hidden when signed out, fl
   assert.ok(/id="bellBtn" data-act="ntf-open"[^>]* hidden>/.test(html));
   assert.ok(html.includes('#themeBtn .thsw{view-transition-name:thsw}'));
   assert.ok(html.includes('md-ntf.js?v='));
+});
+
+test('the bell shakes only when the number grows, and not during an exercise', () => {
+  const w = world(STU, { asg: [asg('1', '7h30')], cards: [{ email: 's@x.com', kind: 'ntf', from: NOW - 30 * D, seen: {}, off: {}, ts: 1 }] });
+  const got = []; w.el('bellBtn').classList = { add: (c) => got.push(c), remove() {}, toggle() {}, contains: () => false };
+  w.run(); assert.strictEqual(got.length, 0, 'first count of the visit');
+  w.T.ev('uxBusy=function(){return false};asgDocs.push(' + JSON.stringify(asg('2', '7h30')) + ')');
+  w.run(); w.run(); assert.strictEqual(got.join(), 'ring');
+  w.T.ev('uxBusy=function(){return true};asgDocs.push(' + JSON.stringify(asg('3', '7h30')) + ')');
+  w.run(); assert.strictEqual(got.join(), 'ring'); assert.strictEqual(w.label(), 'Notifications, 3 new');
+});
+
+test('quick search: the exercise editor is asked about only when text changed and would be lost', () => {
+  const edit = (w, changed) => w.T.ev('XED={id:"x",data:{title:"A"},orig:JSON.stringify({title:"A"})};' + (changed ? 'XED.data.title="B";' : '') + 'TAB="library"');
+  const go = (w, d) => w.press(Object.assign({ _in: ['#cmdGo'] }, d));
+  let w = world(ADM, {}); edit(w, false); go(w, { act: 'nav' }); assert.strictEqual(w.asking(), '', 'nothing changed');
+  w = world(ADM, {}); edit(w, true); go(w, { act: 'tab', tab: 'dash' }); assert.strictEqual(w.asking(), '', 'the exercise is still there');
+  assert.strictEqual(w.T.ev('!!XED'), true);
+  w = world(ADM, {}); edit(w, true); go(w, { act: 'tab', tab: 'library' }); assert.strictEqual(w.asking(), 'Discard your changes to this exercise?');
+  w = world(ADM, {}); edit(w, true); w.T.ev('recUnsaved=function(){return true}'); go(w, { act: 'nav' });
+  assert.strictEqual(w.asking(), 'Leave without saving the recording?');
+  assert.ok(w.el('uiDlg').innerHTML.indexOf('exercise you are editing are lost too') > 0);
 });
 
 console.log('notifications-ui: ' + n + ' tests OK');

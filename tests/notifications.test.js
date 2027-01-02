@@ -69,6 +69,11 @@ test('a mark is per item: seeing one thing never swallows another that arrives l
   assert.strictEqual(N.unseen(L, { from: mark.from, seen: {}, off: { marks: 1 } }, now).length, 0);
 });
 
+test('a switched-off group is left out before the list is cut to 30', () => {
+  const now = DUE, d = { now, graded: many(40, now), moves: [{ at: now - 50 * H, cls: '17h' }], off: { marks: 1 } };
+  assert.deepStrictEqual(N.student(d).map((i) => i.type), ['class']);
+});
+
 test('a time in the future or a broken time is never new and never on top', () => {
   const now = DUE, mark = { from: now - D, seen: {}, off: {} };
   const L = N.student({ now, graded: [{ id: 'f', title: 'F', ts: now + D }, { id: 'x', title: 'X', ts: 'soon' }, { id: 'ok', title: 'OK', ts: now - H }] });

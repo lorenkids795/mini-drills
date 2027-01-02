@@ -163,7 +163,7 @@ function pending(rec, dirty, xed) {
   const B = app({ user: ADM }); const c = B.T.classListAll()[0]; B.T.showTab('create');
   if (dirty) { B.T.AG.cur = c; B.T.openForm(c); B.T.AS.sel = { r1: 1 }; }
   if (rec) B.T.REC.q = { st: 'rec', opts: { max: 60 } };
-  if (xed) B.T.setXED({ id: 'x' });
+  if (xed) B.T.setXED({ id: 'x', data: { title: 'changed' }, orig: '{"title":"A"}' }); /* with unsaved text */
   const go = (d) => B.press(Object.assign({ _in: ['#cmdGo'] }, d));
   const kept = () => (!rec || !!B.T.REC.q) && (!dirty || !!B.T.AG.form) && (!xed || !!B.T.XED) && B.T.TAB === 'create';
   return { B, c, go, kept };
