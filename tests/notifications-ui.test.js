@@ -213,3 +213,25 @@ test('quick search: the exercise editor is asked about only when text changed an
 });
 
 console.log('notifications-ui: ' + n + ' tests OK');
+{
+  // marked work opens the version that was marked, not the newest one
+  const old = { id: 'v1', email: 's@x.com', cls: '7h30', ex: 'w1', kind: 'submission', text: 'first', ts: NOW - 2 * D, score: 0, total: 0, items: [], overallComment: 'ok', grade: { ts: NOW - H, overall: 6 } };
+  const w = world(STU, { att: [old, Object.assign({}, old, { id: 'v2', text: 'second', ts: NOW - D, overallComment: '', grade: undefined })] });
+  w.run();
+  w.T.ev('locOf=function(){return {book:"cam14",test:"t1",skill:"writing"}}');
+  w.press({ act: 'ntf-go', id: 'gr:v1', go: '1' });
+  assert.strictEqual(w.T.ev('WVER&&WVER.id'), 'v1');
+
+  // signed up by themself after a deadline: nothing about that homework, and the teacher does not count them for it
+  const late = roster.map((r) => (r.email === 's@x.com' ? Object.assign({}, r, { self: true, ts: NOW - H }) : r));
+  const past = [asg('1', '7h30', { due: NOW - 2 * H })];
+  const s = world(STU, { roster: late, asg: past }); s.run(); assert.strictEqual(s.NTF().items.filter((i) => /^hw_/.test(i.type)).length, 0);
+  const t = world(TEA, { roster: late, asg: past }); t.run(); assert.strictEqual(t.NTF().items.filter((i) => i.type === 'asg_over').length, 0);
+  const t2 = world(TEA, { asg: past }); t2.run(); assert.strictEqual(t2.NTF().items.filter((i) => i.type === 'asg_over').length, 1);
+
+  // the minute tick waits for the next moment a line can change
+  const k = world(STU, { asg: [asg('1', '7h30')] }); k.run();
+  assert.ok(k.NTF().next > Date.now() && k.NTF().next <= Date.now() + H + 1000);
+  assert.ok(html.includes('setInterval(ntfTick,60000)') && html.includes("redDocs=toDocs(s,'redeems');ntfSoon();"));
+  console.log('notifications-ui: marked version, late sign-up, minute tick OK');
+}

@@ -1548,6 +1548,9 @@ body.rmdragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .avf{position:absolute;inset:-4px;border-radius:50%;border:3px solid;pointer-events:none}
 .avfi{position:absolute;left:50%;top:50%;width:140%;height:140%;transform:translate(-50%,-50%);object-fit:contain;pointer-events:none;max-width:none}
 #whoName{display:inline-flex;align-items:center;gap:var(--sp-2)}
+#whoName b{display:inline-block;max-width:16ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brand b{white-space:nowrap}
+@media (max-width:1023px){#whoName b{max-width:10ch}}
 .sbwho{display:none}
 .rkl{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px;margin-top:10px}
 .rkc{display:flex;flex-direction:column;align-items:center;gap:var(--sp-2);text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:30px 10px var(--sp-3);overflow:visible} /* room for wide frames (wings, crowns) */
@@ -2442,6 +2445,7 @@ html:has(body.ptr){overscroll-behavior-y:contain}
 #stNtf .ntfpref{padding-inline:0}
 #stNtf .ntfpref:last-child{border-bottom:0}
 @media (max-width:420px){#who{display:none}}
+@media (max-width:380px){.top.top{gap:var(--sp-1)}.top .right{gap:var(--sp-1)}}
 @media (max-width:640px){
   .ntfbox{left:0;right:0;top:auto;bottom:0;width:auto;max-height:85vh;border-radius:var(--r-lg) var(--r-lg) 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}
   .ntfshade{display:block;position:fixed;inset:0;z-index:69;background:rgba(10,15,30,.55)}
@@ -2887,11 +2891,50 @@ function snap(key,next){if(SNAPK.indexOf(key)<0)SNAPK.push(key);return function(
    The confirmation is a metadata-only change, which snap() ignores: a changed set of pending ids is passed through anyway. */
 var ATTOK={},HWOK={},HWWAIT={},SYNC={cache:false,att:false,hw:false};
 function isPend(d){return !!(d.metadata&&d.metadata.hasPendingWrites)}
-function docRec(d){return Object.assign({},d.data(),{id:d.id,docId:d.id})}
-function attDocs(s){return s.docs.map(function(d){var o=docRec(d);
+function docRec(d,col){return safeRec(col,Object.assign({},d.data(),{id:d.id,docId:d.id}))}
+/* One place where saved records enter the app: a field of an unexpected type must never stop a page from being drawn. Nothing is
+   written back, and a well-formed record is left exactly as it was (Timestamps and unknown fields included).
+   REC_F: per collection, n = numbers, s = texts, o = maps, a = lists of maps, l = other lists. */
+var REC_F={attempts:{n:'ts score total answered required words wl',s:'email student course cls ex kind text notes asg skill link',o:'grade ai',a:'items audio annotations fixes',l:'stages'},
+  hwdone:{n:'ts updatedAt',s:'email asgId status',o:'shots shot'},passes:{n:'ts',s:'email asgId kind month item'},passq:{n:'ts',s:'email asgId kind month'},
+  redeems:{n:'ts doneTs',s:'email name cls kind label code note'},cards:{n:'box rev due last ts from',s:'email word kind',o:'data seen off'},
+  errors:{n:'box due reviews lapses createdAt lastPractice',s:'email student cls original corrected category explanation explanation_vi type context attemptId ex exTitle',l:'practice'},
+  profiles:{n:'xp streak best freezes spins peek xpLife xpAt peakXp peakIdx spinTs',s:'email last title season dname phone target exam avatar spinUsed',o:'earn awarded days exdone pity',a:'inv seasons'}};
+Object.keys(REC_F).forEach(function(c){var f=REC_F[c];Object.keys(f).forEach(function(k){f[k]=f[k].split(' ')})});
+var NUM_MAX=8.64e15; /* the largest time a Date can show */
+var OBJ_P=Object.getPrototypeOf({});
+function isMap(x){if(!x||typeof x!=='object')return false;var p=Object.getPrototypeOf(x);return p===OBJ_P||p===null||Object.getPrototypeOf(p)===null}
+/* at any depth: every value can be turned into text or a number, and no number is out of range. Class instances are not walked */
+function tidy(v,depth){
+  var k,x;
+  for(k in v){
+    if(k==='toString'||k==='valueOf'){delete v[k];continue}
+    x=v[k];
+    if(typeof x==='number'){if(!(x>=-NUM_MAX&&x<=NUM_MAX))v[k]=0}
+    else if(x&&typeof x==='object'&&depth<20&&(Array.isArray(x)||isMap(x)))tidy(x,depth+1);
+  }
+}
+function safeRec(col,o){
+  var f=REC_F[col];if(!f||!o)return o;
+  tidy(o,0);
+  var i,k,x,L,good;
+  for(i=0;f.n&&i<f.n.length;i++){k=f.n[i];x=o[k];if(x==null||typeof x==='number'||typeof x==='boolean')continue;
+    if(typeof x==='string'){if(!(Math.abs(+x)<=NUM_MAX))o[k]=0}
+    else o[k]=typeof x.toMillis==='function'?x.toMillis():0}
+  for(i=0;f.s&&i<f.s.length;i++){k=f.s[i];x=o[k];if(x===undefined||typeof x==='string')continue;
+    o[k]=typeof x==='number'||typeof x==='boolean'?String(x):''}
+  /* a profile is merged over the defaults of newProf(): an empty value there must give way to the default */
+  for(i=0;f.o&&i<f.o.length;i++){k=f.o[i];x=o[k];if(x!=null?!isMap(x):x===null&&col==='profiles')delete o[k]}
+  for(k=0;k<2;k++){L=k?f.l:f.a;for(i=0;L&&i<L.length;i++){x=o[L[i]];if(x===undefined)continue;
+    if(!Array.isArray(x)){delete o[L[i]];continue}
+    good=k?notNull:isMap;if(!x.every(good))o[L[i]]=x.filter(good)}}
+  return o;
+}
+function notNull(x){return x!=null}
+function attDocs(s){return s.docs.map(function(d){var o=docRec(d,'attempts');
   if(!isPend(d))ATTOK[d.id]=1;else if(!ATTOK[d.id])o._pending=1;
   return o})}
-function hwDocs(s){HWWAIT={};var out=[];s.docs.forEach(function(d){var o=docRec(d);
+function hwDocs(s){HWWAIT={};var out=[];s.docs.forEach(function(d){var o=docRec(d,'hwdone');
   if(!isPend(d)){HWOK[d.id]=o;return out.push(o)}
   var was=HWOK[d.id],had=was?hwShots(was):{},now=hwShots(o),k=o.asgId;
   Object.keys(now).forEach(function(x){if(!had[x]||had[x].url!==now[x].url)(HWWAIT[k]||(HWWAIT[k]={}))[x]=1});
@@ -2991,7 +3034,7 @@ function safeLink(u){u=String(u||'').trim();return /^https?:\/\/[^\s<>"']+$/i.te
 function upsertHwdone(did,rec){localHwdone=localHwdone.filter(function(x){return x.id!==did});localHwdone.push(Object.assign({id:did},rec))}
 // hwdoneDocs = everything the snapshot has, unconfirmed writes included: every WRITE starts from it (set() replaces the whole record).
 // hwSeen = the confirmed view (students), for what is SHOWN: ok = true.
-function hwRec(email,id,ok){var r=((ok&&hwSeen)||hwdoneDocs).concat(localHwdone).filter(function(d){return d.email===email&&d.asgId===id});return r.sort(function(a,b){return (b.updatedAt||b.ts||0)-(a.updatedAt||a.ts||0)})[0]||null}
+function hwRec(email,id,ok){var r=(DC&&DC.h&&!(ok&&hwSeen)?DC.h[email]||[]:((ok&&hwSeen)||hwdoneDocs).concat(localHwdone)).filter(function(d){return d.email===email&&d.asgId===id});return r.sort(function(a,b){return (b.updatedAt||b.ts||0)-(a.updatedAt||a.ts||0)})[0]||null}
 // screenshots of one hwdone record, by external task id (old records: "shot" = task x1)
 function hwShots(r){var o={};if(r&&r.shot&&r.shot.url)o.x1=r.shot;if(r&&r.shots&&typeof r.shots==='object')Object.keys(r.shots).forEach(function(k){var x=r.shots[k];if(x&&x.url)o[k]=x});return o}
 function hwImg(u){u=String(u||'');return safeImg(u)||(/^\/api\/image\/[A-Za-z0-9_-]{22}$/.test(u)||/^blob:/.test(u)?u:'')}
@@ -3012,7 +3055,7 @@ function asgDated(a){var ok=function(v){return typeof v==='number'&&Math.abs(v)<
 function allAsgs(){return DC?DC.a.slice():asgDocs.concat(localAsg).concat(demoAsgs()).map(normAsg).filter(asgDated)}
 function currentAsg(cls){var n=Date.now();return allAsgs().filter(function(a){return a.cls===cls&&a.start<=n&&a.due>=n}).sort(function(a,b){return b.start-a.start})[0]||null}
 // the Library part was turned in ("I'm done!"): done flag, or an old record without screenshots (written by I'm done before 10/2026)
-function hwDone(email,id){return (hwSeen||hwdoneDocs).concat(localHwdone).some(function(d){return d.email===email&&d.asgId===id&&(d.done===true||(!d.shot&&!d.shots))})}
+function hwDone(email,id){return (DC&&DC.h&&!hwSeen?DC.h[email]||[]:(hwSeen||hwdoneDocs).concat(localHwdone)).some(function(d){return d.email===email&&d.asgId===id&&(d.done===true||(!d.shot&&!d.shots))})}
 // status of one student for one assignment. Two separate things (11/2026):
 //  - completion = the real work: each Library exercise done before the deadline + a screenshot per external task.
 //    fin = every part done (libComp && extFin). This alone decides "complete", the % and "finished everything".
@@ -3158,7 +3201,7 @@ document.addEventListener('change',function(e){var f=e.target,aid=f&&f.getAttrib
       if(dbh)dbh.doc('hwdone/'+did).set(rec).then(loc,bad);else if(DBON)bad();else loc()})
     .catch(function(er){if(!sameUser(em)){HWUP[key]={};return}HWUP[key]={err:(er&&er.message)||'Upload failed. Try again.'};renderLib()})});
 var PASS={day:{label:'1-day pass',days:1},week:{label:'1-week pass',days:7}};
-function passesOf(email){return passDocs.concat(localPass,samplePass).filter(function(p){return p.email===email})}
+function passesOf(email){return (DC&&DC.p?DC.p[email]||[]:passDocs.concat(localPass,samplePass)).filter(function(p){return p.email===email})}
 function passFor(email,asgId){return passesOf(email).filter(function(p){return p.asgId===asgId})[0]||null}
 // (11/2026) the late-pass month is Vietnam time (UTC+7), the same month the Firestore rules compute from the server's clock
 function vnMonth(ts){var d=new Date(ts+7*36e5);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)}
@@ -5784,9 +5827,9 @@ function attHas(ts){return !ATT.db||!ATT.more||ts>=ATT.lo}
 function attNeed(ts,cb){if(attHas(ts)||ATT.busy){if(cb&&attHas(ts))cb();return}ATT.busy=true;ATT.err='';
   var q=ATT.db.collection('attempts').where('ts','<',ATT.since).orderBy('ts','desc');if(ATT.cur)q=q.startAfter(ATT.cur);
   q.limit(ATT_PAGE).get().then(function(s){var d=s.docs||[];ATT.busy=false;
-    ATT.old=ATT.old.concat(d.map(function(x){return docRec(x)}));
+    var older=d.map(function(x){return docRec(x,'attempts')});ATT.old=ATT.old.concat(older);
     if(d.length)ATT.cur=d[d.length-1];
-    if(d.length<ATT_PAGE){ATT.more=false;ATT.lo=0}else ATT.lo=+(d[d.length-1].data().ts)||0;
+    if(d.length<ATT_PAGE){ATT.more=false;ATT.lo=0}else ATT.lo=+older[older.length-1].ts||0;
     attMerge();refreshLive();if(ts!=null&&!attHas(ts))attNeed(ts,cb);else if(cb)cb()},
     function(){ATT.busy=false;ATT.err='Older work could not be loaded. Check the connection and try again.';refreshLive()})}
 // teacher note: what is loaded, and a way to load older work (nothing is lost, it is only not read yet)
@@ -5816,14 +5859,14 @@ function hwMatrixBody(a,only){
 }
 /* who has not finished, by the shared rules (md-hw.js through hwRows): missing = the deadline (with any late pass) is over and nothing
    was handed in; part = handed in but not complete; soon = still in time. Older unverified work is not counted as owed. Names only. */
-function asgOwe(a){a=normAsg(a);var o={missing:[],part:[],soon:[],n:0,m:0};
-  hwRows(a).rows.forEach(function(r){if(r.out)return;o.m++;if(r.fin||r.st==='unverified'||r.st==='upcoming'||r.st==='none')return;
+function asgOwe(a,skip){a=normAsg(a);var o={missing:[],part:[],soon:[],n:0,m:0};
+  hwRows(a).rows.forEach(function(r){if(r.out||(skip&&skip(r.email)))return;o.m++;if(r.fin||r.st==='unverified'||r.st==='upcoming'||r.st==='none')return;
     if(r.st==='incomplete'||r.sub)o.part.push(r.name);else if(r.st==='missing')o.missing.push(r.name);else o.soon.push(r.name+(r.pass?' (được gia hạn)':''));o.n++});
   return o}
 function asgOweText(a){var o=asgOwe(a),sec=function(lead,L){return L.length?'\n\n'+lead+'\n'+L.slice().sort(function(x,y){return x.localeCompare(y,'vi')}).map(function(n,i){return (i+1)+'. '+n}).join('\n'):''};
   return 'LỚP '+String(a.cls).toUpperCase()+' — '+asgName(a)+sec('Danh sách các bạn còn thiếu bài:',o.missing)+sec('Các bạn đã nộp nhưng chưa đủ bài:',o.part)+sec('Nhắc trước hạn nộp — các bạn chưa nộp bài (hạn '+hwaDue(new Date(a.due))+'):',o.soon)+'\n\nNếu có gặp vấn đề gì trong quá trình làm bài, các bạn nhắn anh nhé.'}
 // null = cannot be said yet (loading, not started, or its work is not loaded)
-function asgOweN(a){a=normAsg(a);if(liveState(['att','hwdone','roster'])!=='ok'||a.start>Date.now()||!attHas(a.start))return null;return asgOwe(a)}
+function asgOweN(a,skip){a=normAsg(a);if(liveState(['att','hwdone','roster'])!=='ok'||a.start>Date.now()||!attHas(a.start))return null;return asgOwe(a,skip)}
 // bare = only the button (the Dashboard bar above it already counts)
 function asgOweHTML(a,bare){a=normAsg(a);var o=asgOweN(a);if(!o||!o.m||bare&&!o.n)return '';
   return '<div class="asgowe">'+(bare?'':'<span role="status">'+(o.n?o.n+' of '+o.m+' not finished':'Everyone has finished')+'</span>')+(o.n?'<button class="btn sm" type="button" data-act="asg-copy" data-id="'+esc(a.id)+'">Copy missing list</button>':'')+
@@ -7533,17 +7576,23 @@ function ntfMobile(){return !!(window.matchMedia&&matchMedia('(max-width:640px)'
 function ntfKeys(){return U.role==='student'?HWK:HWK.concat(['subs','cls'])}
 function ntfState(){return U.role==='assistant'?(HWA.data?'ok':HWA.err?'err':'load'):liveState(ntfKeys())}
 function ntfWritable(){return !!dbh&&!DEMO&&U.role!=='assistant'&&LIVE.cards===1}
+/* one unreadable source must not switch the whole bell off */
+function ntfTry(f){try{f()}catch(e){try{console.error('[notifications]',e)}catch(x){}}}
+/* when a student signed up by themself (0 = added by the school): homework that closed before that is not theirs to be told about */
+function ntfJoined(r){return r&&r.self===true?MDHW.tOf({sts:r.ts}):0}
 function ntfStudentData(now){
-  var mine=allAsgs().filter(function(a){return a.cls===U.cls&&a.start<=now&&!a.tOnly&&a.due>now-22*DAYMS}).map(function(a){
+  var d={now:now,asgs:[],graded:[],prizes:[],season:null,moves:[]};
+  var joined=0;ntfTry(function(){var me=allRoster().filter(function(r){return r.email===U.email})[0];joined=ntfJoined(me)});
+  ntfTry(function(){allAsgs().filter(function(a){return a.cls===U.cls&&a.start<=now&&!a.tOnly&&a.due>now-22*DAYMS&&!(joined>a.due)}).forEach(function(a){ntfTry(function(){
     var S=asgState(a,U.email,now);
-    return {id:a.id,name:asgName(a),start:a.start,ts:+a.ts||0,due:S.due.getTime(),n:S.n,done:S.done,fin:S.fin,turned:S.turned,over:S.over,out:S.out,summary:asgSummary(a),
-      pass:!passFor(U.email,a.id)&&['day','week'].some(function(k){return !passUsed(U.email,k)&&a.due+PASS[k].days*864e5>now})}});
-  var graded=[];attemptsOf(U.email).forEach(function(x){var g=gradeOf(x),e=g&&exOf(x.ex);if(e)graded.push({id:x.id,title:e.title,ts:+g.ts||0,band:g.overall})});
-  var d={now:now,asgs:mine,graded:graded,prizes:[],season:null,moves:(movesOf(U.email)||[]).filter(function(m){return m&&m.to}).map(function(m){return {at:+m.at||0,cls:classTitle(m.to)}})};
-  if(liveState(['redeems'])==='ok')d.prizes=redDocs.concat(localRed).filter(function(r){return r.email===U.email&&r.done&&r.doneTs}).map(function(r){return {id:pzKey(r),label:r.label,ts:+r.doneTs||0}});
-  var c=liveState(['config','profiles'])==='ok'&&curSeason();
-  if(c&&c.id&&c.start){var p=profFor(U.email),L=p.seasons||[],last=L[L.length-1];
-    d.season={id:c.id,name:c.name||c.id,start:+c.start,rank:lvOf(seasonXp(p.season===c.id&&last?last.endXp:p.xp)).name}}
+    d.asgs.push({id:a.id,name:asgName(a),start:a.start,ts:+a.ts||0,due:S.due.getTime(),n:S.n,done:S.done,fin:S.fin,turned:S.turned,over:S.over,out:S.out,summary:asgSummary(a),
+      pass:!passFor(U.email,a.id)&&['day','week'].some(function(k){return !passUsed(U.email,k)&&a.due+PASS[k].days*864e5>now})})})})});
+  ntfTry(function(){attemptsOf(U.email).forEach(function(x){var g=gradeOf(x),e=g&&exOf(x.ex);if(e)d.graded.push({id:x.id,title:e.title,ts:+g.ts||0,band:g.overall})})});
+  ntfTry(function(){d.moves=(movesOf(U.email)||[]).filter(function(m){return m&&m.to}).map(function(m){return {at:+m.at||0,cls:classTitle(m.to)}})});
+  ntfTry(function(){if(liveState(['redeems'])==='ok')d.prizes=redDocs.concat(localRed).filter(function(r){return r.email===U.email&&r.done&&r.doneTs}).map(function(r){return {id:pzKey(r),label:String(r.label),ts:+r.doneTs||0}})});
+  ntfTry(function(){var c=liveState(['config','profiles'])==='ok'&&curSeason();
+    if(c&&c.id&&c.start){var p=profFor(U.email),L=p.seasons||[],last=L[L.length-1];
+      d.season={id:c.id,name:c.name||c.id,start:+c.start,rank:lvOf(seasonXp(p.season===c.id&&last?last.endXp:p.xp)).name}}});
   return d;
 }
 /* staff: only what this account may read and handle (own classes; tester work never) */
@@ -7551,23 +7600,30 @@ function ntfStaffData(now){
   var adm=!!U.adm,TE=testerEm(),M=acctMap(),real=function(e){return !TE[nEm(e)]},was=DC,dm={};
   var mine=myCls(),own=function(c){return !mine||mine.indexOf(c)>=0}; /* once: myCls() walks the whole roster */
   var d={now:now,all:adm||!mine,owner:adm,subs:[],asgs:[],passes:[],joins:[],claims:[],season:null};
-  realAttempts().forEach(function(x){var e=nEm(x.email);(dm[e]||(dm[e]=[])).push(x)});
-  DC={m:dm,a:allAsgs()};
+  var all=allAsgs(),near=function(a){return a.due>now-14*DAYMS&&a.due<=now+DAYMS},from=now,byH={},byP={},late={};
+  all.forEach(function(a){if(near(a)&&a.start<from)from=a.start});
+  /* only work that can count for one of those assignments; the lookups by student spare a scan of every record per student */
+  realAttempts().forEach(function(x){if(!(x.ts>=from||MDHW.tOf(x)>=from))return;var e=nEm(x.email);(dm[e]||(dm[e]=[])).push(x)});
+  hwdoneDocs.concat(localHwdone).forEach(function(x){(byH[x.email]||(byH[x.email]=[])).push(x)});
+  passDocs.concat(localPass,samplePass).forEach(function(x){(byP[x.email]||(byP[x.email]=[])).push(x)});
+  DC={m:dm,a:all};DC.h=byH;DC.p=byP;
   try{
-    d.passes=passDocs.concat(localPass,samplePass).filter(function(p){return real(p.email)}).map(function(p){return {asgId:p.asgId,ts:+p.ts||0}});
-    var used={};d.passes.forEach(function(p){if(p.ts>now-14*DAYMS)used[p.asgId]=1});
-    DC.a.forEach(function(a){
-      var near=a.due>now-14*DAYMS&&a.due<=now+DAYMS;
-      if(a.tOnly||!(near||used[a.id]||(a.by==='assistant'&&a.ts>now-14*DAYMS))||!own(a.cls))return;
-      var o=near?asgOweN(a):null;
-      d.asgs.push({id:a.id,cls:a.cls,clsName:classTitle(a.cls),name:asgName(a),due:a.due,ts:+a.ts||0,by:a.by,owe:o?o.n:null,of:o?o.m:0})});
-    d.subs=subsAll().filter(function(x){return !gradeOf(x)&&!mkIsTester(x,TE)&&own(mkCls(x,M))}).map(function(x){
+    var used={};
+    ntfTry(function(){students().forEach(function(r){var j=ntfJoined(r);if(j)late[r.email]=j})});
+    ntfTry(function(){d.passes=passDocs.concat(localPass,samplePass).filter(function(p){return real(p.email)}).map(function(p){return {asgId:p.asgId,ts:+p.ts||0}});
+      d.passes.forEach(function(p){if(p.ts>now-14*DAYMS)used[p.asgId]=1})});
+    DC.a.forEach(function(a){ntfTry(function(){
+      var soon=near(a);
+      if(a.tOnly||!(soon||used[a.id]||(a.by==='assistant'&&a.ts>now-14*DAYMS))||!own(a.cls))return;
+      var o=soon?asgOweN(a,function(e){return late[e]>a.due}):null;
+      d.asgs.push({id:a.id,cls:a.cls,clsName:classTitle(a.cls),name:asgName(a),due:a.due,ts:+a.ts||0,by:a.by,owe:o?o.n:null,of:o?o.m:0})})});
+    ntfTry(function(){d.subs=subsAll().filter(function(x){return !gradeOf(x)&&!mkIsTester(x,TE)&&own(mkCls(x,M))}).map(function(x){
       var c=mkCls(x,M),e=exOf(x.ex),w=e?e.skill==='writing'||e.kind==='writing':!!x.text;
-      return {cls:c,clsName:c?classTitle(c):'No class',type:w?'Writing':'Speaking',ts:MDHW.tOf(x)}});
-    d.joins=students().filter(function(r){return r.self===true&&r.cls&&r.tester!==true&&own(r.cls)}).map(function(r){return {cls:r.cls,clsName:classTitle(r.cls),name:r.name||r.email,ts:MDHW.tOf({sts:r.ts})}});
+      return {cls:c,clsName:c?classTitle(c):'No class',type:w?'Writing':'Speaking',ts:MDHW.tOf(x)}})});
+    ntfTry(function(){d.joins=students().filter(function(r){return r.self===true&&r.cls&&r.tester!==true&&own(r.cls)}).map(function(r){return {cls:r.cls,clsName:classTitle(r.cls),name:r.name||r.email,ts:MDHW.tOf({sts:r.ts})}})});
     if(adm){
-      if(liveState(['redeems'])==='ok')d.claims=redDocs.concat(localRed).filter(function(r){return !r.done&&real(r.email)}).map(function(r){return {student:r.name||r.email,label:r.label,ts:+r.ts||0}});
-      var s=liveState(['config'])==='ok'&&curSeason();if(s&&s.id)d.season={id:s.id,name:s.name||s.id,start:+s.start||0}}
+      ntfTry(function(){if(liveState(['redeems'])==='ok')d.claims=redDocs.concat(localRed).filter(function(r){return !r.done&&real(r.email)}).map(function(r){return {student:String(r.name||r.email),label:String(r.label),ts:+r.ts||0}})});
+      ntfTry(function(){var s=liveState(['config'])==='ok'&&curSeason();if(s&&s.id)d.season={id:s.id,name:s.name||s.id,start:+s.start||0}})}
   }finally{DC=was}
   return d;
 }
@@ -7601,7 +7657,16 @@ function ntfSave(m){
   var rec={email:U.email,kind:'ntf',from:m.from,seen:m.seen,off:m.off,ts:m.ts,word:'',data:{},box:0,rev:0,due:4102444800000};
   try{dbh.doc('cards/'+slug(U.email)+'_ntf').set(rec).then(function(){},function(){})}catch(e){}
 }
-function ntfSoon(){if(!NTF.t)NTF.t=setTimeout(function(){NTF.t=0;ntfRun()},800)}
+function ntfSoon(){if(!NTF.t)NTF.t=setTimeout(function(){var go=function(){NTF.t=0;ntfRun()};if(window.requestIdleCallback)requestIdleCallback(go,{timeout:2000});else go()},800)}
+/* the next moment a line can change by the clock alone: an assignment opening, 24 h / 3 h before a deadline (late passes included), the
+   deadline, midnight in Vietnam (today / tomorrow); at least once an hour. New data always recounts (liveDraw, hwaLoad). */
+function ntfNext(now){
+  var n=now+36e5,see=function(t){if(t>now&&t<n)n=t};
+  see(DAYMS*(Math.floor((now+7*36e5)/DAYMS)+1)-7*36e5);
+  (U.role==='assistant'?(HWA.data&&HWA.data.assignments)||[]:allAsgs()).forEach(function(a){see(a.start);[0,1,7].forEach(function(x){var due=a.due+x*DAYMS;see(due-DAYMS);see(due-3*36e5);see(due)})});
+  return n;
+}
+function ntfTick(){if(U&&!document.hidden&&(NTF.open||!NTF.next||Date.now()>=NTF.next))ntfSoon()}
 function ntfRun(){
   var N=window.MDNTF;if(!N||!U||PV)return;
   if(NTF.who!==U.email){NTF.who=U.email;NTF.items=null;NTF.mem=null;NTF.count=null}
@@ -7615,6 +7680,7 @@ function ntfRun(){
     var more=NTF.count!==null&&!NTF.open?un.length-NTF.count:0; /* the first count of a visit is not news */
     NTF.count=un.length;
     if(more>0){srSay(plural(more,'new notification'));ntfBell();ntfRing()}}
+  ntfTry(function(){NTF.next=L?ntfNext(now):0});
   ntfBell();ntfDraw();
 }
 /* the bell shakes once when the number grows; not while an exercise or a box has the reader's attention */
@@ -7681,12 +7747,12 @@ function ntfOpen(){
   NTF.open=true;NTF.view='list';NTF.fresh={};NTF.html='';
   document.body.insertAdjacentHTML('beforeend','<div class="ntfshade" id="ntfShade" aria-hidden="true"></div><div class="ntfbox" id="ntfBox" role="dialog" aria-labelledby="ntfH"></div>');
   document.body.classList.add('ntf-lock');
-  var box=$('#ntfBox');
-  if(box&&box.addEventListener)box.addEventListener('focusout',function(){setTimeout(ntfLeft,0)});
   ntfRun();ntfBell();ntfDraw();ntfPlace();uiFocus($('#ntfH'));
 }
-/* wide screens: not modal, so tabbing out of it closes it */
-function ntfLeft(){var box=$('#ntfBox'),a=document.activeElement;if(!NTF.open||!box||ntfMobile()||!a||a===document.body||box.contains(a)||a.id==='bellBtn'||(a.closest&&a.closest('#uiDlg')))return;ntfClose(false)}
+/* wide screens: not modal, so leaving it with the keyboard closes it. focusin = focus went somewhere else on the page; Tab from its
+   last control would leave the page (the box is the last thing in <body>) without any focusin: back to the bell instead */
+document.addEventListener('focusin',function(e){if(!NTF.open||ntfMobile())return;var t=e.target;if(!t||!t.closest||t.closest('#ntfBox,#bellBtn,#uiDlg,#toasts'))return;ntfClose(false)});
+document.addEventListener('keydown',function(e){if(!NTF.open||e.key!=='Tab'||e.shiftKey||ntfMobile())return;var box=$('#ntfBox');if(!box||!box.querySelectorAll)return;var L=box.querySelectorAll('button');if(L.length&&document.activeElement===L[L.length-1]){e.preventDefault();ntfClose(true)}});
 function ntfClose(focus){
   if(!NTF.open)return;NTF.open=false;NTF.fresh={};NTF.html='';
   ['ntfBox','ntfShade'].forEach(function(id){var el=document.getElementById(id);if(el)el.remove()});
@@ -7700,9 +7766,10 @@ function ntfWork(id){return attemptsOf(U.email).filter(function(x){return String
 /* a marked Writing with comments in the text opens its exercise page; other marked work opens the feedback box over the screen */
 function ntfPage(a){var e=a&&exOf(a.ex);return e&&(e.skill==='writing'||e.kind==='writing')&&((a.annotations&&a.annotations.length)||a.overallComment)?locOf(a.ex):null}
 function ntfLeaves(id){var i=ntfFind(id);return !!i&&(i.open.to!=='graded'||!!ntfPage(ntfWork(i.open.id)))}
-function ntfGo(i,t){
+/* these open Classes afresh; the click listener has already asked about a filled form */
+function ntfDropsForm(id){var i=ntfFind(id),to=i&&i.open.to;return to==='asg'||to==='join'||to==='classes'}
+function ntfGo(i){
   var o=i.open,to=o.to,el;
-  if((to==='asg'||to==='join'||to==='classes')&&agDrop(t))return;
   if(to==='hw'||to==='home'){
     DLW.prac=null;DY=null;if(CV&&CV.where==='daily')CV=null;LMV=null;XED=null;LIBV='home';NAV={book:null,test:null,skill:null,ex:null};showTab('library');
     if(to==='home'){window.scrollTo&&window.scrollTo(0,0);return}
@@ -7712,7 +7779,7 @@ function ntfGo(i,t){
     var a=ntfWork(o.id),l=ntfPage(a);
     if(!a){toast('This work is no longer available.');return}
     if(!l){showFb(o.id);return}
-    DLW.prac=null;XED=null;LIBV='lib';LIBX={book:l.book,test:l.test,skill:l.skill};NAV={book:l.book,test:l.test,skill:l.skill,ex:a.ex,asg:a.asg||null};PANE='q';showTab('library');window.scrollTo&&window.scrollTo(0,0);return}
+    DLW.prac=null;XED=null;LIBV='lib';LIBX={book:l.book,test:l.test,skill:l.skill};NAV={book:l.book,test:l.test,skill:l.skill,ex:a.ex,asg:a.asg||null};PANE='q';WVER={ex:a.ex,id:a.id};WNEW=null; /* the marked version, not the newest */showTab('library');window.scrollTo&&window.scrollTo(0,0);return}
   if(to==='settings'||to==='inventory'){if(to==='inventory')BAG.hist=true;showTab(to==='settings'?'set':'bag');return}
   if(to==='mark'){MK.cls=o.cls;return showTab('mark')}
   if(to==='asg'||to==='join'||to==='classes'){
@@ -7733,7 +7800,7 @@ function ntfAct(a,t){
   if(a==='ntf-close'){ntfClose(true);return true}
   if(a==='ntf-go'){
     if(!t.dataset.go){var id=t.dataset.id;ntfClose(true);cmdPress({act:'ntf-go',id:id,go:'1'});return true}
-    var i=ntfFind(t.dataset.id);if(i)ntfGo(i,t);return true}
+    var i=ntfFind(t.dataset.id);if(i)ntfGo(i);return true}
   if(a==='ntf-prefs'){
     if(U.role==='student'){
       if(!t.dataset.go){ntfClose(true);cmdPress({act:'ntf-prefs',go:'1'});return true}
@@ -7756,7 +7823,7 @@ function ntfAct(a,t){
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&NTF.open&&!UIA){e.preventDefault();e.stopImmediatePropagation&&e.stopImmediatePropagation();ntfClose(true)}});
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&U)ntfSoon()});
 if(window.addEventListener){window.addEventListener('resize',ntfPlace);window.addEventListener('storage',function(e){if(U&&e.key==='md-ntf:'+U.email)ntfSoon()})}
-setInterval(function(){if(U&&!document.hidden)ntfSoon()},60000);
+setInterval(ntfTick,60000);
 
 /* ---------- A student changes their own password (Settings, and a reminder on Home after a teacher / admin set it) ----------
    The box is a child of <body>, so live redraws never touch what is typed. MD_CHANGEPW (md-backend.js) asks the server;
@@ -8158,7 +8225,7 @@ function showTab(t){
   if(!U){var lv=$('#v-login');lv.hidden=false;lv.setAttribute('data-ready','');if(!DEMO&&lsGet('md-email')&&!window.MD_USER){lv.setAttribute('data-wait','');setTimeout(function(){if(lv.getAttribute('data-wait')==='')lv.setAttribute('data-wait','slow')},10000)}else lv.removeAttribute('data-wait');$('#tabs').hidden=true;$('#who').hidden=true;$('#sbBtn').hidden=true;document.body.classList.remove('nav-on');document.body.classList.add('lg');sbInit();uxStop();UXK='';return}
   $('#v-login').removeAttribute('data-wait');document.body.classList.remove('lg');
   if(t!=='library'&&!tabsFor().some(function(x){return x[0]===t})){t=tabsFor()[0][0];TAB=t} // a tab this role does not have
-  $('#tabs').hidden=tabsFor().length<2;document.body.classList.toggle('nav-on',!$('#tabs').hidden);$('#sbBtn').hidden=$('#tabs').hidden;sbSet(SB.open);/* keeps the open / closed state */$('#who').hidden=false;$('#sbWho').textContent=U.role==='student'?nameOf(U.email):U.name;$('#whoName').innerHTML=(U.role==='student'?avatarHTML(U.email,28,true)+' ':'')+'<b>'+esc(U.role==='student'?nameOf(U.email):U.name)+'</b>'+(lmTester()?' <span class="pill tst" title="Tester account: hidden from class lists, Dashboard and Leaderboard. Work is still saved.">Tester mode</span>':'')+(U.adm||U.role==='student'?'':'<span class="rl"> · '+(U.role==='assistant'?'Homework Assistant':U.role)+'</span>');
+  $('#tabs').hidden=tabsFor().length<2;document.body.classList.toggle('nav-on',!$('#tabs').hidden);$('#sbBtn').hidden=$('#tabs').hidden;sbSet(SB.open);/* keeps the open / closed state */$('#who').hidden=false;$('#sbWho').textContent=U.role==='student'?nameOf(U.email):U.name;$('#whoName').innerHTML=(U.role==='student'?avatarHTML(U.email,28,true)+' ':'')+'<b title="'+esc(U.role==='student'?nameOf(U.email):U.name)+'">'+esc(U.role==='student'?nameOf(U.email):U.name)+'</b>'+(lmTester()?' <span class="pill tst" title="Tester account: hidden from class lists, Dashboard and Leaderboard. Work is still saved.">Tester mode</span>':'')+(U.adm||U.role==='student'?'':'<span class="rl"> · '+(U.role==='assistant'?'Homework Assistant':U.role)+'</span>');
   tabsDraw(t);
   var id={library:'lib',cards:'cards',errors:'errors',ranks:'ranks',wheel:'wheel',bag:'bag',set:'set',prize:'prize',xps:'xps',dash:'dash',asg:'asg',mark:'mark',roster:'roster',create:'create',admin:'admin',hwa:'hwa','hwa-asg':'hwa','hwa-miss':'hwa','hwa-watch':'hwa'}[t];$('#v-'+id).hidden=false;updMarq();
   if(HWA_TABS[t]){HWA.view=HWA_TABS[t];HWA.msg='';renderHwa()}
@@ -8273,11 +8340,11 @@ document.addEventListener('click',function(e){
      without adding it here. One question names all that would be lost (two boxes in a row would ask each other again for ever). */
   var pal=a!=='theme'&&a.indexOf('ntf-')!==0&&!!(t.closest&&t.closest('#cmdGo')),ng=!!t.dataset.go&&((a==='ntf-go'&&ntfLeaves(t.dataset.id))||(a==='ntf-prefs'&&!!U&&U.role==='student'));
   var leaves=a==='tab'||a==='nav'||a==='next'||a==='daily'||pal||ng,ru=(leaves||a==='lx')&&recUnsaved(),wd=leaves&&!ru&&workDraft(),
-    fd=pal&&!(a==='tab'||a==='nav'||a==='cmd-user')&&agDirty(), /* those three keep the assignment form */
+    fd=((pal&&!(a==='tab'||a==='nav'||a==='cmd-user'))||(ng&&ntfDropsForm(t.dataset.id)))&&agDirty(), /* those three keep the assignment form */
     xd=pal&&xedDirty()&&!(a==='cmd-user'||a==='cmd-cls'||(a==='tab'&&!(TAB==='library'&&t.dataset.tab==='library'))); /* those keep the exercise being edited */
   if(ru||wd||fd||xd){var q=ru?{title:'Leave without saving the recording?',text:REC_LEAVE,ok:'Leave',danger:true,cancel:'Stay'}:wd?LEAVE_Q:
       {title:fd?'Discard this assignment?':'Discard your changes to this exercise?',text:fd?'What you filled in is lost.':'They are not saved.',ok:'Discard',danger:true,cancel:'Keep editing'};
-    var too=(pal&&(ru||wd)&&(fd||agDirty()&&a==='cmd-cls')?' The assignment you filled in is lost too.':'')+(xd&&(ru||wd||fd)?' Your changes to the exercise you are editing are lost too.':''); /* one box names everything */
+    var too=((pal||ng)&&(ru||wd)&&(fd||agDirty()&&a==='cmd-cls')?' The assignment you filled in is lost too.':'')+(xd&&(ru||wd||fd)?' Your changes to the exercise you are editing are lost too.':''); /* one box names everything */
     if(too)q={title:q.title,text:q.text+too,ok:q.ok,danger:true,cancel:q.cancel};
     if(uiGate(t,q))return}
   // an error inside a handler must never look like "the button does nothing": show it, keep it in the Console
@@ -9175,7 +9242,7 @@ function putProf(p,done){
   if(srv&&(srv.season||'')!==(p.season||'')){delete localProf[e];done(false);return}
   p._dirty=true;localProf[e]=p;
   if(dbh){var c=JSON.parse(JSON.stringify(p)),ref=dbh.doc('profiles/'+slug(e));delete c._dirty;
-    dbh.runTransaction(function(tx){return tx.get(ref).then(function(d){var o=d.exists?d.data():null,r='ok';if(o&&(o.season||'')!==(c.season||''))return 'season';
+    dbh.runTransaction(function(tx){return tx.get(ref).then(function(d){var o=d.exists?safeRec('profiles',d.data()):null,r='ok';if(o&&(o.season||'')!==(c.season||''))return 'season';
       if(o){if(o.pity)c.pity=o.pity; // pity counters belong to the server (Lucky Wheel)
         if((+o.spinTs||0)>(+c.spinTs||0)){ // this tab has not seen a spin the server made: keep its spins, prizes and counters
           c.spins=+o.spins||0;c.freezes=+o.freezes||0;c.spinTs=o.spinTs;c.spinUsed=o.spinUsed||'';if(o.spinUsed==='xp'){c.xp=Math.min(+c.xp||0,+o.xp||0);if(o.xpAt)c.xpAt=o.xpAt}
@@ -9588,7 +9655,7 @@ function grantItem(tpl,p){
   if(tpl.kind==='freeze')p.freezes++;
   else p.inv.push(Object.assign({id:'i'+Date.now()+Math.floor(Math.random()*1000),used:false,ts:Date.now()},tpl));
 }
-function prizeName(it){return it.kind==='title'?'Title: '+it.text:((it.kind==='mat'||it.kind==='custom')?it.text:PZ[it.kind].n)}
+function prizeName(it){return it.kind==='title'?'Title: '+it.text:((it.kind==='mat'||it.kind==='custom')?it.text:(PZ[it.kind]?PZ[it.kind].n:'Item'))}
 function tick(){
   try{
     if(!actx){var C=window.AudioContext||window.webkitAudioContext;if(!C)return;actx=new C()}
@@ -9988,7 +10055,7 @@ function xSave(t){
     if(XED===E&&JSON.stringify(E.data)!==sent){E.orig=sent;if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2027-01-02f'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2027-01-02g'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;
@@ -11716,7 +11783,7 @@ function hwaOwe(r){if(!r)return '';if(r.st==='missing')return 'over';if(r.st==='
 var HWA_FU=[['none','Not contacted'],['sent','Reminder sent'],['waiting','Awaiting reply'],['resolved','Resolved']];
 function hwaApi(path,body){if(DEMO)return Promise.reject(new Error('The Homework Assistant workspace needs the live site (demo mode).'));
   return authHdr().then(function(h){return adPost(path,body,'',h)}).then(function(d){if(!d._ok){var e=new Error(d.error||'Something went wrong. Try again.');e.status=d._status;throw e}return d})}
-function hwaLoad(cb){HWA.loading=true;HWA.err='';renderHwa();hwaApi('hwa/data',{days:60}).then(function(d){if(Array.isArray(d.assignments))d.assignments=d.assignments.filter(function(a){return !!a&&asgDated(normAsg(a))});HWA.data=d;HWA.loading=false;if(Array.isArray(d.library)){customDocs=d.library;rebuildCustom()} /* names and places only: the assistant never reads the exercises */skHand(renderHwa);ntfSoon();if(cb)cb()},function(e){HWA.loading=false;HWA.err=e.message;renderHwa();ntfSoon()})}
+function hwaLoad(cb){HWA.loading=true;HWA.err='';renderHwa();hwaApi('hwa/data',{days:60}).then(function(d){tidy(d,0);if(Array.isArray(d.assignments))d.assignments=d.assignments.filter(function(a){return !!a&&asgDated(normAsg(a))});HWA.data=d;HWA.loading=false;if(Array.isArray(d.library)){customDocs=d.library;rebuildCustom()} /* names and places only: the assistant never reads the exercises */skHand(renderHwa);ntfSoon();if(cb)cb()},function(e){HWA.loading=false;HWA.err=e.message;renderHwa();ntfSoon()})}
 function hwaA(id){var D=HWA.data;return D?(D.assignments.filter(function(a){return a.id===id})[0]||null):null}
 function hwaSel(cls){return function(x){return cls==='all'||x.cls===cls}}
 // assignment-level numbers for one assignment
@@ -12130,27 +12197,27 @@ populateBookTest();
     // Homework Assistant: no Firestore at all (rules refuse it); its data comes from /api/hwa/* (class scope checked by the server)
     if(window.MD_USER&&window.MD_USER.role==='assistant'){dbReady=true;setStatus('saved');if(!U)signIn(String(window.MD_USER.email||'').toLowerCase());return}
     dbh=db;
-    var toDocs=function(snap){return snap.docs.map(docRec)};
+    var toDocs=function(snap,col){return snap.docs.map(function(d){return docRec(d,col)})};
     var myEm=String((window.MD_USER&&window.MD_USER.email)||lsGet('md-email')||'').toLowerCase(),isT=DEMO||!!(window.MD_USER&&window.MD_USER.role==='teacher');
     var own=function(c){return isT?db.collection(c):db.collection(c).where('email','==',myEm)};
     DBON=true;var onErr=function(k){return function(){LIVE[k]=-1;netSettle();netDraw();refreshLive()}};
     db.collection('roster').onSnapshot(SNAPOPT,snap('roster',function(s){rosterDocs=toDocs(s);dbReady=LIVE.roster===1||dbReady;clsSync();if(!U&&lsGet('md-email')){if(findUser(lsGet('md-email')))signIn(lsGet('md-email'));else if(LIVE.roster===1&&!signIn(lsGet('md-email'))){var am=$('#authMsg');if(am)am.textContent='This email is not on your class list. Ask your teacher.'}}refreshLive()}),function(){dbReady=true;LIVE.roster=-1;netSettle();netDraw();if(!U&&window.MD_USER)signIn(window.MD_USER.email);refreshLive()});
     db.collection('exercises').onSnapshot(SNAPOPT,snap('exercises',function(s){customDocs=toDocs(s);rebuildCustom();refreshLive()}),onErr('exercises'));
     db.collection('assignments').onSnapshot(SNAPOPT,snap('asg',function(s){asgDocs=toDocs(s);refreshLive()}),onErr('asg'));
-    own('hwdone').onSnapshot(SNAPOPT,isT?snap('hwdone',function(s){hwdoneDocs=toDocs(s);refreshLive()}):pendSnap('hwdone',function(s){hwdoneDocs=toDocs(s);hwSeen=hwDocs(s)}),onErr('hwdone'));
+    own('hwdone').onSnapshot(SNAPOPT,isT?snap('hwdone',function(s){hwdoneDocs=toDocs(s,'hwdone');refreshLive()}):pendSnap('hwdone',function(s){hwdoneDocs=toDocs(s,'hwdone');hwSeen=hwDocs(s)}),onErr('hwdone'));
     db.collection('classes').onSnapshot(SNAPOPT,snap('cls',function(s){classDocs=toDocs(s);classDocs.forEach(function(d){delete localClasses[d.docId]});refreshLive()}),onErr('cls'));
-    db.collection('profiles').onSnapshot(SNAPOPT,snap('profiles',function(s){profDocs=toDocs(s);profDocs.forEach(function(d){var lp=localProf[d.email];if(lp&&(!lp._dirty||(d.season||'')!==(lp.season||'')))delete localProf[d.email]});refreshLive()}),onErr('profiles'));
-    own('cards').onSnapshot(SNAPOPT,snap('cards',function(s){cardDocs=toDocs(s);refreshLive()}),onErr('cards'));
-    if(!isT)own('errors').onSnapshot(SNAPOPT,snap('errors',function(s){errorDocs=toDocs(s);refreshLive()}),onErr('errors'));
+    db.collection('profiles').onSnapshot(SNAPOPT,snap('profiles',function(s){profDocs=toDocs(s,'profiles');profDocs.forEach(function(d){var lp=localProf[d.email];if(lp&&(!lp._dirty||(d.season||'')!==(lp.season||'')))delete localProf[d.email]});refreshLive()}),onErr('profiles'));
+    own('cards').onSnapshot(SNAPOPT,snap('cards',function(s){cardDocs=toDocs(s,'cards');refreshLive()}),onErr('cards'));
+    if(!isT)own('errors').onSnapshot(SNAPOPT,snap('errors',function(s){errorDocs=toDocs(s,'errors');refreshLive()}),onErr('errors'));
     db.collection('wins').onSnapshot(SNAPOPT,snap('wins',function(s){winDocs=toDocs(s);updMarq()}),onErr('wins'));
     (window.MD_USER&&window.MD_USER.adm?db.collection('codes'):db.collection('codes').where('to','==',myEm)).onSnapshot(SNAPOPT,snap('codes',function(s){codeDocs=toDocs(s);if(TAB==='prize')refreshLive()}),onErr('codes'));
-    own('redeems').onSnapshot(SNAPOPT,snap('redeems',function(s){redDocs=toDocs(s);if(TAB==='prize'||TAB==='bag')refreshLive()}),onErr('redeems'));
+    own('redeems').onSnapshot(SNAPOPT,snap('redeems',function(s){redDocs=toDocs(s,'redeems');ntfSoon();if(TAB==='prize'||TAB==='bag')refreshLive()}),onErr('redeems'));
     db.collection('config').onSnapshot(SNAPOPT,snap('config',function(s){cfgDocs=toDocs(s);refreshLive()}),onErr('config'));
-    own('passes').onSnapshot(SNAPOPT,snap('passes',function(s){passDocs=toDocs(s);refreshLive()}),onErr('passes'));
+    own('passes').onSnapshot(SNAPOPT,snap('passes',function(s){passDocs=toDocs(s,'passes');refreshLive()}),onErr('passes'));
     var attFail=function(){dbh=null;setStatus('local');dbReady=true;NETOFF=true;LIVE.att=-1;netSettle();netDraw();refreshLive()};
     if(isT){ATT.db=db;ATT.since=Date.now()-ATT_DAYS*864e5;ATT.lo=ATT.since;
-      db.collection('attempts').where('ts','>=',ATT.since).onSnapshot(SNAPOPT,pendSnap('att',function(s){ATT.live=toDocs(s);attMerge();keepPurge()}),attFail);
-      db.collection('attempts').where('kind','==','submission').onSnapshot(SNAPOPT,snap('subs',function(s){ATT.subs=toDocs(s);attMerge();refreshLive()}),onErr('subs'))}
+      db.collection('attempts').where('ts','>=',ATT.since).onSnapshot(SNAPOPT,pendSnap('att',function(s){ATT.live=toDocs(s,'attempts');attMerge();keepPurge()}),attFail);
+      db.collection('attempts').where('kind','==','submission').onSnapshot(SNAPOPT,snap('subs',function(s){ATT.subs=toDocs(s,'attempts');attMerge();refreshLive()}),onErr('subs'))}
     else db.collection('attempts').where('email','==',myEm).onSnapshot(SNAPOPT,pendSnap('att',function(s){ATT.live=attDocs(s);attMerge();keepPurge()}),attFail);
   },function(){setStatus('local');dbReady=true});
 })();

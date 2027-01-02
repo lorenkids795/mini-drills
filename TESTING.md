@@ -1061,3 +1061,16 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 - [ ] Học sinh luyện hôm nay: chấm cuối đặc, streak/XP tăng thì lửa/thanh XP chạy một lần; giờ khuya gần 00:00 vẫn đúng ngày.
 - [ ] Máy thật: thu âm thấy cột sóng theo giọng, Stop thì đèn micro tắt, nghe lại và nộp được.
 - [ ] Assistant trên điện thoại: kéo xuống ở đầu trang tải lại; vai khác kéo không có gì.
+
+## Chuông thông báo (2027-01-02g)
+- [ ] Giáo viên giao bài, học sinh đang mở app: số tăng không cần tải lại; bấm mở đúng thẻ. Đang viết dở thì có hỏi, chọn Stay còn nguyên.
+- [ ] Chấm Writing bản 1 sau khi học sinh đã nộp bản 2: bấm thông báo phải mở đúng bản 1 có điểm.
+- [ ] Mở chuông trên điện thoại thì số trên máy tính tự về 0; tải lại trang không hiện lại. Mất mạng rồi mở: không có "Missed" lạ.
+- [ ] Đổi tài khoản trên cùng máy: không thấy mục, số của người trước; Flashcards không có thẻ trống.
+- [ ] Giáo viên, admin, assistant: bấm từng loại mục mở đúng lớp/bài/màn; tắt một nhóm, tải lại vẫn tắt.
+- [ ] Điện thoại thật 360-390px: đầu trang gọn khi có chuông; tấm trượt cuộn được, vuốt không cuộn trang nền.
+- [ ] Trang giáo viên lớp đông trên máy yếu: gõ và cuộn không khựng khi có bài nộp mới.
+- [ ] Tắt một nhóm thì mục của nhóm đó ẩn khỏi bảng; bật lại thì hiện như đã xem; giáo viên chưa gắn lớp và admin không có công tắc Late passes.
+- [ ] Máy tính: Tab qua hết bảng thì bảng đóng, focus về chuông; bấm Tab/Shift+Tab ra chỗ khác cũng đóng.
+- [ ] Tên rất dài: 360px chữ "Mini Drills" một dòng, 641px đầu trang tối đa 2 hàng; rê chuột vào tên thấy đủ.
+- [ ] Học sinh tự đăng ký sau hạn một bài: không có thông báo bài đó; giáo viên không đếm em đó trong "did not finish".
