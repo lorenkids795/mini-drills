@@ -36,7 +36,7 @@ function boot(opt) {
   // opt.rand = a seed: Math.random becomes a repeatable generator (answer options are shuffled with it), so two drawings of the same exercise can be compared;
   // the returned reseed(n) restarts the sequence. Without opt.rand nothing changes.
   if (opt.rand != null) vm.runInContext('var __rs=' + (opt.rand >>> 0) + ';Math.random=function(){__rs=(Math.imul(__rs,1664525)+1013904223)>>>0;return __rs/4294967296};', ctx);
-  ['md-chart.js', 'md-hw.js', 'lm-content.js', 'lm-engine.js', 'lm-unit2.js', 'lm-unit0.js'].forEach((f) => vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx));
+  ['md-chart.js', 'md-hw.js', 'md-ntf.js', 'lm-content.js', 'lm-engine.js', 'lm-unit2.js', 'lm-unit0.js'].forEach((f) => vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx));
   vm.runInContext(SRC, ctx, { filename: 'index.html#app' });
   const T = W.__T; T.setU(Object.assign({ cls: '' }, user));
   // press({act, ...}) = a click on a button with these data-*; btn.click() clicks it again (used by the app's confirm box, uiGate)
