@@ -10,7 +10,7 @@ const files = ['index.html', 'md-backend.js', 'dictation/ui.js', 'dictation/brid
 // not reading text (12px at least): [file, what the line holds, the value]
 const OK = [
   ['index.html', 'mark.wch::before', '12px'], ['index.html', '.rs-top .sq', '12px'], ['index.html', '.rmpn sup', '12px'], ['index.html', '.rmblank sup', '12px'],
-  ['index.html', '.mk.wn', '12px'], ['md-backend.js', 'position:fixed', '12px'], ['dictation/ui.js', '.dl-ibt', '12px'],
+  ['index.html', '.bellbdg', '12px'], ['index.html', '.mk.wn', '12px'], ['md-backend.js', 'position:fixed', '12px'], ['dictation/ui.js', '.dl-ibt', '12px'],
   ['index.html', '.dch text', '11px'], /* chart axis on wide screens; 23 viewBox units on phones */
   ['index.html', 'font-size="9.5"', '9.5'], /* SVG units on the wheel */
 ];
