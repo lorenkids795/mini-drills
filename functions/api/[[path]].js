@@ -298,7 +298,12 @@ function safeDoc(col, o) {
   return o;
 }
 const docOf = (col, doc) => safeDoc(col, fromFields(doc.fields)); // one REST document -> data
-const rowOf = (col, doc) => Object.assign({ id: decodeURIComponent(doc.name.split('/').pop()) }, docOf(col, doc));
+// one listed document with its id. For the records of REC_F the document's own id wins over a field called id.
+function rowOf(col, doc) {
+  const id = decodeURIComponent(doc.name.split('/').pop()), row = Object.assign({ id }, docOf(col, doc));
+  if (Object.prototype.hasOwnProperty.call(REC_F, col)) row.id = id;
+  return row;
+}
 
 async function fs(env, method, path, body) {
   const r = await fetch(fsBase(env) + path, {
@@ -757,6 +762,23 @@ function hwaShots(hw) {
   if (hw && hw.shots && typeof hw.shots === 'object') Object.keys(hw.shots).forEach((k) => { if (ok(hw.shots[k])) o[k] = hw.shots[k]; });
   return o;
 }
+// gives every external task of `list` its id (x1..x999). A task keeps the id it had; a new one never takes the id of another
+// task or of a screenshot already sent (also for a removed task). false = no number is left.
+function hwaExtIds(had, list, docs) {
+  const shot = {}, seen = {}, link = (x) => String((x && x.link) || '').trim();
+  docs.forEach((d) => Object.keys(hwaShots(d)).forEach((k) => { shot[k] = 1; }));
+  return list.every((x, i) => {
+    let id = /^x[1-9]\d{0,2}$/.test(String(x.id || '')) ? String(x.id) : '';
+    if (!id && had.some((o) => o.id === 'x' + (i + 1) && link(o) === link(x))) id = 'x' + (i + 1); // sent without ids: same task, same place
+    if (!id || seen[id] || (!had.some((o) => o.id === id) && shot[id])) {
+      const n = MDHW.extNext(had.concat(list), docs);
+      if (!n) return false;
+      id = 'x' + n;
+    }
+    seen[id] = 1; x.id = id;
+    return true;
+  });
+}
 function hwaNormAsg(a) {
   const x = Object.assign({}, a);
   if (x.start == null && x.weekStart) { const s = new Date(x.weekStart + 'T00:00:00+07:00'); x.start = s.getTime(); x.due = s.getTime() + 6 * 864e5 + 22 * 3600e3; }
@@ -865,17 +887,12 @@ async function hwaAsg(env, request, body) {
     const d = await fsGet(env, 'exercises', x.slice(2));
     if (d) lib[x] = d.data;
   }
-  const made = MDHW.asgRec({ cls, name: r.name, start: r.start, due: r.due, ex: exIn, ext: extIn }, prev, { now: Date.now(), exOf: (x) => lib[x] || null });
+  const had = old ? hwaExt(old.data) : [], list = extIn.map((x) => Object.assign({}, x));
+  const docs = old && list.some((x) => !had.some((o) => o.id === x.id)) ? await fsQueryDocs(env, 'hwdone', 'asgId', id) : [];
+  if (!hwaExtIds(had, list, docs)) return fail('No free number is left for another external task. Create a new assignment.');
+  const made = MDHW.asgRec({ cls, name: r.name, start: r.start, due: r.due, ex: exIn, ext: list }, prev, { now: Date.now(), exOf: (x) => lib[x] || null });
   if (made.err) return fail(made.err);
-  const rec = Object.assign(made.rec, { ts: Date.now(), by: 'assistant' }), ext = rec.ext;
-  // a task added now must not take the id of a removed task that students already sent a screenshot for
-  const had = old ? hwaExt(old.data) : [], added = old ? ext.filter((x) => !had.some((o) => o.id === x.id)) : [];
-  if (added.length) {
-    const docs = await fsQueryDocs(env, 'hwdone', 'asgId', id), shot = {};
-    docs.forEach((d) => Object.keys(hwaShots(d)).forEach((k) => { shot[k] = 1; }));
-    let n = MDHW.extNext(had.concat(ext), docs);
-    added.forEach((x) => { if (shot[x.id]) x.id = 'x' + n++; });
-  }
+  const rec = Object.assign(made.rec, { ts: Date.now(), by: 'assistant' });
   const nid = id || slug(cls) + '_' + Date.now();
   await fsPut(env, 'assignments', nid, rec);
   return json({ ok: true, id: nid });
@@ -1292,7 +1309,7 @@ async function rosterRow(env, email) {
 }
 
 // Shown in Admin → Users, so the admin can see that the latest functions/ folder is deployed. Change it with each server update.
-const API_VERSION = '2027-01-02a';
+const API_VERSION = '2027-01-02b';
 
 async function adminKick(env, body) {
   const email = normEmail(body.email);

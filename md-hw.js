@@ -117,12 +117,15 @@
   }
 
   // the number for a NEW external task (id 'x' + n): above every id in use and every id that already has a screenshot, so a
-  // new task never inherits the screenshot of a removed one. hwdones = the hwdone records of this assignment (all students)
+  // new task never inherits the screenshot of a removed one. hwdones = the hwdone records of this assignment (all students).
+  // Ids are x1..x999 (other keys are ignored): past 999 the lowest number still free is taken; 0 = none left.
   function extNext(ext, hwdones) {
-    var max = 0, see = function (id) { var m = /^x(\d{1,3})$/.exec(String(id || '')); if (m) max = Math.max(max, num(m[1])); };
+    var max = 0, n, used = {}, see = function (id) { var m = /^x([1-9]\d{0,2})$/.exec(String(id || '')); if (m) { used[m[1]] = 1; max = Math.max(max, num(m[1])); } };
     (ext || []).forEach(function (x) { if (x) see(x.id); });
     (hwdones || []).forEach(function (hw) { Object.keys(shots(hw)).forEach(see); });
-    return max + 1;
+    if (max < 999) return max + 1;
+    for (n = 1; n <= 999; n++) if (!used[n]) return n;
+    return 0;
   }
   // what saving `rec` over `old` can take away from students (both with start, due, ex, ext). Times within a minute = the same
   function extIds(a) { return Array.isArray(a.ext) ? a.ext.map(function (x, i) { return String((x && x.id) || 'x' + (i + 1)); }) : (a.type === 'external' ? ['x1'] : []); }
