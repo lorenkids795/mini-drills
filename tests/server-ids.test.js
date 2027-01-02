@@ -23,7 +23,7 @@ function server() {
   c.DB = DB; c.rv = (o) => rv(o).mapValue.fields;
   vm.runInContext(SRC + `
     var WHO = null, STAFF = '', PUTS = [];
-    this.T = { hwaData, hwaAsg, fsList, fsQueryDocs, audioUpload, audioServe };
+    this.T = { hwaData, hwaAsg, adminExtLegacy, fsList, fsQueryDocs, audioUpload, audioServe };
     this.who = function (w, staff) { WHO = w; STAFF = staff || ''; }; this.puts = PUTS;
     idUser = async function () { return WHO; }; staffEmail = async function () { return STAFF; };
     var doc = function (col, id) { return { name: 'p/documents/' + col + '/' + id, updateTime: 't', fields: rv(DB[col][id]) }; };
@@ -35,6 +35,7 @@ function server() {
       if (method === 'GET') return ok({ documents: all(col) });
       if (path === ':runQuery') { var q = body.structuredQuery, f = q.where && q.where.fieldFilter;
         return ok(all(q.from[0].collectionId).filter(function (d) { return !f || (d.fields[f.field.fieldPath] || {}).stringValue === f.value.stringValue; }).map(function (d) { return { document: d }; })); }
+      if (method === 'PATCH' && DB.broken === col + '/' + id.split('_')[1]) return ok({}, 500);
       if (method === 'PATCH') PUTS.push({ col: col, id: id, data: fromFields(body.fields) });
       return ok({});
     };`, c);
@@ -115,6 +116,29 @@ async function save(oldExt, ext, shots) {
     const r = await S.c.T.hwaAsg(S.env, {}, { op: 'save', rec: asg([bare('a'), bare('b'), bare('c')]) });
     assert.strictEqual(r.status, 200, r.body);
     assert.strictEqual(S.c.puts.find((p) => p.col === 'assignments').data.ext.map((x) => x.id).join(' '), 'x1 x2 x3');
+  });
+
+  await t('one id sent for two tasks: the second gets a number without a screenshot', async () => {
+    assert.strictEqual(await save([task('x1', 'a')], [task('x1', 'a'), task('x1', 'b')], ['x2']), 'x1 x3');
+  });
+
+  const ext = (id) => ({ id, kind: 'ext', used: false });
+  const profiles = () => ({ p1: { email: 'a@x.com', inv: [ext('i1')] }, p2: { email: 'b@x.com', inv: [ext('i2')] }, p3: { email: 'c@x.com', inv: [ext('i3')] } });
+  const retire = async (S) => { const r = await S.c.T.adminExtLegacy(S.env, { op: 'apply', confirm: 'RETIRE' }); return { status: r.status, d: JSON.parse(r.body), wrote: S.c.puts.filter((p) => p.col === 'profiles').map((p) => p.id).join(' ') }; };
+  for (const [what, broken] of [['backup', 'audit/p2'], ['write', 'profiles/bad']]) await t('extlegacy apply: a failed ' + what + ' is listed and the next profiles are still done', async () => {
+    const S = server(); S.DB.profiles = profiles();
+    if (what === 'write') S.DB.profiles = { p1: profiles().p1, p_bad: profiles().p2, p3: profiles().p3 };
+    S.DB.broken = broken;
+    const r = await retire(S);
+    assert.strictEqual(r.status, 200); assert.strictEqual(r.d.profilesChanged, 2); assert.strictEqual(r.d.failed.length, 1); assert.strictEqual(r.wrote, 'p1 p3');
+  });
+
+  await t('extlegacy apply: a list that reaches the row limit stops before anything is written', async () => {
+    const S = server(); S.DB.profiles = profiles(); S.DB.extitems = {};
+    for (let i = 0; i < 3000; i++) S.DB.extitems['e' + i] = { email: 'z@x.com' };
+    const r = await retire(S);
+    assert.strictEqual(r.status, 409); assert.ok(/nothing was changed/.test(r.d.error)); assert.strictEqual(S.c.puts.length, 0);
+    assert.strictEqual((await S.c.T.adminExtLegacy(S.env, { op: 'preview' })).status, 200);
   });
 
   const req = (type, n) => ({ headers: { get: (h) => (h === 'Content-Type' ? type : h === 'Content-Length' ? String(n) : null) }, arrayBuffer: async () => new Uint8Array(n).buffer, method: 'GET' });

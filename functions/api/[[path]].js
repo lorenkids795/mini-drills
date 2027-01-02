@@ -321,10 +321,11 @@ async function fsGet(env, col, id) {
   const d = await r.json();
   return { data: docOf(col, d), updateTime: d.updateTime };
 }
+const LIST_MAX = 3000; // fsList reads at most this many rows (10 pages of 300)
 async function fsList(env, col) {
   const out = [];
   let tok = '';
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < LIST_MAX / 300; i++) {
     const r = await fs(env, 'GET', '/' + col + '?pageSize=300' + (tok ? '&pageToken=' + encodeURIComponent(tok) : ''));
     if (!r.ok) throw new Error('firestore list ' + r.status + ' ' + (await r.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 120));
     const d = await r.json();
@@ -897,7 +898,9 @@ async function hwaAsg(env, request, body) {
     if (d) lib[x] = d.data;
   }
   const had = old ? hwaExt(old.data) : [], list = extIn.map((x) => Object.assign({}, x));
-  const docs = old && list.some((x) => !had.some((o) => o.id === x.id)) ? await fsQueryDocs(env, 'hwdone', 'asgId', id) : [];
+  // screenshots are read whenever a task may need a new number: not a stored id, or the same id sent twice
+  const fresh = new Set(list.map((x) => x.id)).size < list.length || list.some((x) => !had.some((o) => o.id === x.id));
+  const docs = old && fresh ? await fsQueryDocs(env, 'hwdone', 'asgId', id) : [];
   if (!hwaExtIds(had, list, docs)) return fail('No free number is left for another external task. Create a new assignment.');
   const made = MDHW.asgRec({ cls, name: r.name, start: r.start, due: r.due, ex: exIn, ext: list }, prev, { now: Date.now(), exOf: (x) => lib[x] || null });
   if (made.err) return fail(made.err);
@@ -3077,6 +3080,8 @@ async function adminExtLegacy(env, body) {
   const op = String(body.op || 'preview');
   if (op === 'apply' && body.confirm !== 'RETIRE') return fail('Type RETIRE to confirm.');
   const profs = await fsList(env, 'profiles'), led = await fsList(env, 'extitems'), passes = await fsList(env, 'passes');
+  // a cut-off list would make recorded items look unrecorded: nothing is written then
+  if (op === 'apply' && (led.length >= LIST_MAX || passes.length >= LIST_MAX)) return fail('Too many records to read in one go (' + LIST_MAX + ' at most), so nothing was changed.', 409);
   const ledger = {}; led.forEach((x) => { ledger[x.id] = x; });
   const rows = [], counts = { profiles: profs.length, extItems: 0, used: 0, server: 0, legacy: 0, retiredBefore: 0,
     extitems: led.length, extitemsUsed: led.filter((x) => x.used).length, itemPassesLegacy: 0, itemPassesServer: 0 };
@@ -3098,17 +3103,22 @@ async function adminExtLegacy(env, body) {
   if (op !== 'apply') return json({ ok: true, dry: true, counts, profilesToChange: rows.length, sample });
   let changed = 0, items = 0; const failed = [];
   for (const r of rows) {
-    const doc = await fsGet(env, 'profiles', r.id);
-    if (!doc) continue;
-    const inv = Array.isArray(doc.data.inv) ? doc.data.inv : [], ts = Date.now();
-    await fsPut(env, 'audit', 'extlegacy_' + r.id + '_' + ts, { profile: r.id, inv: JSON.stringify(inv), by: 'admin/extlegacy', ts });
-    let n = 0;
-    const next = inv.map((it) => {
-      if (it && it.kind === 'ext' && !it.used && !it.retired && r.items.indexOf(String(it.id || '')) >= 0) { n++; return Object.assign({}, it, { used: true, retired: 'legacy-ext', retiredTs: ts }); }
-      return it;
-    });
-    if (!n) continue;
-    if (await fsUpdate(env, 'profiles', r.id, { inv: next }, doc.updateTime)) { changed++; items += n; } else failed.push(r.ref);
+    try { // one profile that cannot be read, backed up or written is listed in failed; the others go on
+      const doc = await fsGet(env, 'profiles', r.id);
+      if (!doc) continue;
+      const inv = Array.isArray(doc.data.inv) ? doc.data.inv : [], ts = Date.now();
+      await fsPut(env, 'audit', 'extlegacy_' + r.id + '_' + ts, { profile: r.id, inv: JSON.stringify(inv), by: 'admin/extlegacy', ts }); // no backup = no write
+      let n = 0;
+      const next = inv.map((it) => {
+        if (it && it.kind === 'ext' && !it.used && !it.retired && r.items.indexOf(String(it.id || '')) >= 0) { n++; return Object.assign({}, it, { used: true, retired: 'legacy-ext', retiredTs: ts }); }
+        return it;
+      });
+      if (!n) continue;
+      if (await fsUpdate(env, 'profiles', r.id, { inv: next }, doc.updateTime)) { changed++; items += n; } else failed.push(r.ref);
+    } catch (e) {
+      console.log('[api] extlegacy', r.ref, String((e && e.message) || e).slice(0, 200));
+      failed.push(r.ref);
+    }
   }
   return json({ ok: true, dry: false, profilesChanged: changed, itemsRetired: items, failed });
 }
