@@ -221,18 +221,22 @@ function toValue(v) {
   if (v instanceof Date) return { timestampValue: v.toISOString() }; // e.g. dlRaw.expiresAt (usable by a Firestore TTL policy)
   if (typeof v === 'number') {
     if (!isFinite(v)) return { integerValue: '0' };
+    if (Number.isInteger(v) && !Number.isSafeInteger(v)) v = v > 0 ? Number.MAX_SAFE_INTEGER : Number.MIN_SAFE_INTEGER;
     return Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
   }
   if (Array.isArray(v)) return { arrayValue: { values: v.map(toValue) } };
   if (v && typeof v === 'object') return { mapValue: { fields: toFields(v) } };
   return { stringValue: String(v == null ? '' : v) };
 }
+const NUM_MAX = 8.64e15; // the largest time a Date can show (same limit as the app)
+const inRange = (n) => (Number.isNaN(n) ? 0 : Math.max(-NUM_MAX, Math.min(NUM_MAX, n)));
+const NO_KEYS = { toString: 1, valueOf: 1, __proto__: null }; // keys that would stop a value being read as text or a number
 function fromValue(v) {
   if (!v || typeof v !== 'object') return undefined;
   if ('stringValue' in v) return v.stringValue;
   if ('booleanValue' in v) return v.booleanValue;
-  if ('integerValue' in v) return Number(v.integerValue);
-  if ('doubleValue' in v) return Number(v.doubleValue);
+  if ('integerValue' in v) return inRange(Number(v.integerValue));
+  if ('doubleValue' in v) return inRange(Number(v.doubleValue));
   if ('timestampValue' in v) return v.timestampValue;
   if ('nullValue' in v) return null;
   if ('mapValue' in v) return fromFields(v.mapValue.fields);
@@ -247,11 +251,53 @@ function toFields(obj) {
 function fromFields(fields) {
   const o = {};
   Object.keys(fields || {}).forEach((k) => {
+    if (NO_KEYS[k] || k === '__proto__') return;
     const v = fromValue(fields[k]);
     if (v !== undefined) o[k] = v;
   });
   return o;
 }
+/* Records that students' browsers write: every reader below passes them through here, so a field of an unexpected type never
+   stops a route. Same table as REC_F / safeRec in index.html (n = numbers, s = texts, o = maps, a = lists of maps, l = other
+   lists). A well-formed record is returned as it was (unknown fields included) and nothing is written back by reading. */
+const REC_F = {
+  attempts: { n: 'ts score total answered required words wl', s: 'email student course cls ex kind text notes asg skill link', o: 'grade ai', a: 'items audio annotations fixes', l: 'stages' },
+  hwdone: { n: 'ts updatedAt', s: 'email asgId status', o: 'shots shot' },
+  passes: { n: 'ts', s: 'email asgId kind month' }, // item: true (older app) or the item id, both kept
+  passq: { n: 'ts', s: 'email asgId kind month' },
+  redeems: { n: 'ts doneTs', s: 'email name cls kind label code note' },
+  cards: { n: 'box rev due last ts from', s: 'email word kind', o: 'data seen off' },
+  errors: { n: 'box due reviews lapses createdAt lastPractice', s: 'email student cls original corrected category explanation explanation_vi type context attemptId ex exTitle', l: 'practice' },
+  profiles: { n: 'xp streak best freezes spins peek xpLife xpAt peakXp peakIdx spinTs', s: 'email last title season dname phone target exam avatar spinUsed', o: 'earn awarded days exdone pity', a: 'inv seasons' },
+};
+Object.values(REC_F).forEach((f) => Object.keys(f).forEach((k) => { f[k] = f[k].split(' '); }));
+const isMap = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
+// missing, null and '' (how this server stores null) keep their meaning
+const asNum = (x) => (x == null || x === '' || typeof x === 'number' || typeof x === 'boolean' ? x : typeof x === 'string' && isFinite(x) ? inRange(Number(x)) : 0);
+const asText = (x) => (x === undefined || typeof x === 'string' ? x : typeof x === 'number' || typeof x === 'boolean' ? String(x) : '');
+function fix(o, k, as) { const v = as(o[k]); if (v !== o[k]) o[k] = v; }
+// one screenshot of hwdone: {id, url, ts}
+function fixShot(o, k) {
+  if (!isMap(o[k])) { delete o[k]; return; }
+  fix(o[k], 'id', asText); fix(o[k], 'url', asText); fix(o[k], 'ts', asNum);
+}
+function safeDoc(col, o) {
+  const f = Object.prototype.hasOwnProperty.call(REC_F, col) ? REC_F[col] : null;
+  if (!f) return o;
+  (f.n || []).forEach((k) => fix(o, k, asNum));
+  (f.s || []).forEach((k) => fix(o, k, asText));
+  (f.o || []).forEach((k) => { if (o[k] !== undefined && !isMap(o[k])) delete o[k]; });
+  (f.a || []).forEach((k) => { if (o[k] === undefined) return; if (!Array.isArray(o[k])) delete o[k]; else if (!o[k].every(isMap)) o[k] = o[k].filter(isMap); });
+  (f.l || []).forEach((k) => { if (o[k] === undefined) return; if (!Array.isArray(o[k])) delete o[k]; else if (o[k].some((x) => x == null)) o[k] = o[k].filter((x) => x != null); });
+  if (col === 'hwdone') {
+    if (o.shot !== undefined) fixShot(o, 'shot');
+    if (o.shots !== undefined) Object.keys(o.shots).forEach((k) => fixShot(o.shots, k));
+  }
+  return o;
+}
+const docOf = (col, doc) => safeDoc(col, fromFields(doc.fields)); // one REST document -> data
+const rowOf = (col, doc) => Object.assign({ id: decodeURIComponent(doc.name.split('/').pop()) }, docOf(col, doc));
+
 async function fs(env, method, path, body) {
   const r = await fetch(fsBase(env) + path, {
     method,
@@ -266,7 +312,7 @@ async function fsGet(env, col, id) {
   if (r.status === 404) return null;
   if (!r.ok) throw new Error('firestore get ' + r.status);
   const d = await r.json();
-  return { data: fromFields(d.fields), updateTime: d.updateTime };
+  return { data: docOf(col, d), updateTime: d.updateTime };
 }
 async function fsList(env, col) {
   const out = [];
@@ -275,9 +321,7 @@ async function fsList(env, col) {
     const r = await fs(env, 'GET', '/' + col + '?pageSize=300' + (tok ? '&pageToken=' + encodeURIComponent(tok) : ''));
     if (!r.ok) throw new Error('firestore list ' + r.status + ' ' + (await r.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 120));
     const d = await r.json();
-    (d.documents || []).forEach((doc) => {
-      out.push(Object.assign({ id: decodeURIComponent(doc.name.split('/').pop()) }, fromFields(doc.fields)));
-    });
+    (d.documents || []).forEach((doc) => { out.push(rowOf(col, doc)); });
     tok = d.nextPageToken || '';
     if (!tok) break;
   }
@@ -1246,7 +1290,7 @@ async function rosterRow(env, email) {
 }
 
 // Shown in Admin → Users, so the admin can see that the latest functions/ folder is deployed. Change it with each server update.
-const API_VERSION = '2026-12-31e';
+const API_VERSION = '2027-01-02a';
 
 async function adminKick(env, body) {
   const email = normEmail(body.email);
@@ -1300,7 +1344,7 @@ async function fsQueryDocs(env, col, field, value) {
   const r = await fs(env, 'POST', ':runQuery', { structuredQuery: { from: [{ collectionId: col }], where: { fieldFilter: { field: { fieldPath: field }, op: 'EQUAL', value: { stringValue: String(value) } } }, limit: 3000 } });
   if (!r.ok) throw new Error('firestore query ' + col + ' ' + r.status);
   const rows = await r.json();
-  return (Array.isArray(rows) ? rows : []).filter((x) => x && x.document).map((x) => Object.assign({ id: decodeURIComponent(x.document.name.split('/').pop()) }, fromFields(x.document.fields)));
+  return (Array.isArray(rows) ? rows : []).filter((x) => x && x.document).map((x) => rowOf(col, x.document));
 }
 // lo < field <= hi (one field, so no composite index); used by the Dictation raw-answer cleanup
 async function fsQueryRange(env, col, field, lo, hi, limit) {
@@ -1308,7 +1352,7 @@ async function fsQueryRange(env, col, field, lo, hi, limit) {
   const r = await fs(env, 'POST', ':runQuery', { structuredQuery: { from: [{ collectionId: col }], where: { compositeFilter: { op: 'AND', filters: [f('GREATER_THAN', lo), f('LESS_THAN_OR_EQUAL', hi)] } }, limit: Math.max(1, Math.min(500, limit || 200)) } });
   if (!r.ok) throw new Error('firestore query ' + col + ' ' + r.status);
   const rows = await r.json();
-  return (Array.isArray(rows) ? rows : []).filter((x) => x && x.document).map((x) => Object.assign({ id: decodeURIComponent(x.document.name.split('/').pop()) }, fromFields(x.document.fields)));
+  return (Array.isArray(rows) ? rows : []).filter((x) => x && x.document).map((x) => rowOf(col, x.document));
 }
 async function fsDeleteNames(env, names) {
   let n = 0;
@@ -1468,7 +1512,7 @@ async function fsListTimed(env, col) {
     const r = await fs(env, 'GET', '/' + col + '?pageSize=300' + (tok ? '&pageToken=' + encodeURIComponent(tok) : ''));
     if (!r.ok) throw new Error('firestore list ' + r.status + ' ' + (await r.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 120));
     const d = await r.json();
-    (d.documents || []).forEach((doc) => out.push({ name: doc.name, updateTime: doc.updateTime, data: fromFields(doc.fields) }));
+    (d.documents || []).forEach((doc) => out.push({ name: doc.name, updateTime: doc.updateTime, data: docOf(col, doc) }));
     tok = d.nextPageToken || '';
     if (!tok) break;
   }
@@ -3137,7 +3181,7 @@ async function fsSelect(env, col, fields) {
   if (!r.ok) throw new Error('firestore query ' + col + ' ' + r.status);
   const rows = await r.json();
   if (!Array.isArray(rows) || rows.some((x) => x && x.error)) throw new Error('firestore query ' + col + ' incomplete');
-  return rows.filter((x) => x && x.document).map((x) => Object.assign(fromFields(x.document.fields), { id: decodeURIComponent(x.document.name.split('/').pop()) }));
+  return rows.filter((x) => x && x.document).map((x) => Object.assign(docOf(col, x.document), { id: decodeURIComponent(x.document.name.split('/').pop()) }));
 }
 async function adminIdCheck(env) {
   let profiles, hwdone, roster;
