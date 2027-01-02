@@ -2010,7 +2010,7 @@ body.wtaskopen{overflow:hidden}
   @keyframes uxRise{from{opacity:0;transform:translateY(8px)}}
   @keyframes uxFade{from{opacity:0}}
   @keyframes uxSheet{from{transform:translateY(100%)}}
-  @keyframes uxToast{from{opacity:0;transform:translate(-50%,-8px)}}
+  @keyframes uxToast{from{opacity:0;transform:translateY(-8px)}}
   @keyframes uxGrow{from{transform:scaleX(0)}}
   @keyframes uxGrowY{from{transform:scaleY(0)}}
   @keyframes uxSpin{to{transform:rotate(360deg)}}
@@ -2256,8 +2256,8 @@ body.bye .app{pointer-events:none}
 .stepno::before{content:counter(cps)}
 .xfold>summary{min-height:44px;display:flex;align-items:center;gap:var(--sp-2);font-weight:600;font-size:var(--fs-sm);cursor:pointer}
 .xfold>summary::-webkit-details-marker{display:none}
-.xfold>summary::before{content:"▸"}
-.xfold[open]>summary::before{content:"▾"}
+.xfold>summary::before{content:"▸";display:inline-block}
+.xfold[open]>summary::before{transform:rotate(90deg)}
 .xfold[open]>summary{margin-bottom:var(--sp-2)}
 .xcard>.xfold{border-top:1px solid var(--line)}
 .xacts{margin-top:var(--sp-3);gap:var(--sp-2)}
@@ -2327,6 +2327,91 @@ body.bye .app{pointer-events:none}
 .nw{white-space:nowrap}
 .actions>.lsgate{flex:1 1 100%;margin:0;font-size:var(--fs-sm)}
 @media (max-width:640px){.opts.rmtf .opt{gap:var(--sp-1);padding-inline:var(--sp-1)}}
+/* micro-interactions */
+.toasts{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:80;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-2);width:max-content;max-width:calc(100% - 24px);isolation:isolate;pointer-events:none}
+.toasts .toast{position:relative;left:auto;top:auto;transform:none;width:auto;max-width:100%;pointer-events:auto}.toasts>#toast{grid-area:1/1}
+.toasts:not(.open) .tback:not(.err){grid-area:1/1;min-height:0;height:0;min-block-size:100%;overflow:hidden;z-index:-1;color:transparent;pointer-events:none;transform:translateY(8px) scale(.95)}
+.toasts:not(.open) .tback:not(.err)~.tback:not(.err){z-index:-2;transform:translateY(16px) scale(.9)}
+.toasts:not(.open) .tback:not(.err) button{visibility:hidden}
+.toast.undo:not([hidden]){display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-1) var(--sp-2) var(--sp-1) var(--sp-3)}
+.undoring{width:24px;height:24px;position:relative;flex:none;display:grid;place-items:center;font-size:var(--fs-xs)}
+.undoring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.undoring circle{fill:none;stroke:currentColor;stroke-width:2.5;stroke-dasharray:62.84;stroke-dashoffset:62.84}
+.undobtn{flex:none;min-height:44px;min-width:44px;margin-left:auto;padding:0 var(--sp-3);border:1px solid currentColor;border-radius:var(--r-sm);background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.undoin{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);padding:var(--sp-1) var(--sp-3);border:1px dashed var(--line-strong);border-radius:var(--r-sm);margin-bottom:var(--sp-2);font-size:var(--fs-sm)}
+.status[data-off="1"],.status[data-s="send"],.status[data-s="unsent"],.status[data-s="cache"],.status[data-flash]{padding:var(--sp-1) var(--sp-3);border:1px solid var(--line);border-radius:var(--r-pill);background:var(--surface)}
+.status[data-flash="saved"]::after{content:"Saved ✓";margin-left:var(--sp-2);font-size:var(--fs-xs);font-weight:600;color:var(--good)}
+@media (max-width:640px){
+  .toasts{width:calc(100% - 24px)}
+  .status.status{position:relative;padding:var(--sp-1);border:0;background:none}
+  .status[data-off="1"]::after,.status[data-s="send"]::after,.status[data-s="unsent"]::after,.status[data-s="cache"]::after,.status[data-flash="saved"]::after{position:absolute;top:calc(100% + var(--sp-1));right:0;z-index:40;white-space:nowrap;margin:0;padding:var(--sp-1) var(--sp-3);border:1px solid var(--line);border-radius:var(--r-pill);background:var(--elev);box-shadow:var(--sh-2);pointer-events:none}
+}
+.toasts:not(.open) .told,.toasts.open .tmore{display:none}
+.tmore{cursor:pointer}
+.toasts.open{max-height:calc(100vh - 28px);overflow-y:auto}
+.tdots{display:inline-flex;gap:3px;margin-right:var(--sp-2);vertical-align:middle}
+.tdots i{width:6px;height:6px;border-radius:50%;background:currentColor}
+@media (prefers-reduced-motion:no-preference){
+  .tback{transition:transform var(--t-med) var(--ease)}
+  .undoring circle{animation:undoRing 5s linear backwards}@keyframes undoRing{from{stroke-dashoffset:0}}
+  .toasts.open .undoring circle{animation-play-state:paused}
+  .status[data-off="1"]::after,.status[data-s="send"]::after,.status[data-s="unsent"]::after,.status[data-s="cache"]::after,.status[data-flash="saved"]::after{transform-origin:right center;animation:isl var(--t-slow) var(--ease) backwards}@keyframes isl{from{opacity:.3;transform:scaleX(.4)}}
+  .tdots i{animation:tdot 1s ease-in-out infinite}.tdots i:nth-child(2){animation-delay:.15s}.tdots i:nth-child(3){animation-delay:.3s}@keyframes tdot{30%{transform:translateY(-3px);opacity:.5}}
+  .xfold>summary::before{transition:transform var(--t-fast) var(--ease)}
+  details.xin>:not(summary),.hwxd.xin,.adet.xin{animation:xinIn var(--t-med) var(--ease) backwards}@keyframes xinIn{from{opacity:0;transform:translateY(-4px)}}
+}
+@media (prefers-reduced-motion:reduce){.undoring circle{display:none}}
+.fdots{display:flex;gap:var(--sp-1);justify-content:center;flex:1 0 100%;margin-top:var(--sp-1)}
+.fdots i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--line-2)}
+.fdots i.on{background:var(--warn);border-color:var(--warn)}
+.fdots i.today{outline:2px solid var(--ink);outline-offset:1px}
+.flame.on svg{fill:color-mix(in srgb,var(--warn) 30%,transparent)}
+.prog.batt{height:10px;border-radius:var(--r-pill)}
+.prog.batt i{display:block;height:100%;position:relative;overflow:hidden;transform-origin:left}
+.recwave{flex:1 1 120px;max-width:220px;height:28px;display:flex;align-items:center;gap:2px;overflow:hidden}
+.recwave i{flex:1;height:100%;border-radius:var(--r-xs);background:var(--bad);transform:scaleY(.12)}
+@media (max-width:640px){.recwave{order:3;flex-basis:100%;max-width:none}}
+@media (prefers-reduced-motion:no-preference){
+  .flame.lit svg{animation:flameUp .5s var(--ease) backwards}@keyframes flameUp{50%{transform:scale(1.25) rotate(-4deg)}}
+  .ux-in .prog.batt i{animation:none}
+  .prog.batt.up i{animation:battFill .8s var(--ease) backwards}@keyframes battFill{from{transform:scaleX(var(--from))}}
+  .prog.batt.up i::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--surface) 55%,transparent),transparent);animation:battShine .9s ease-in-out 2}@keyframes battShine{to{transform:translateX(100%)}}
+  .recwave i{transition:transform .1s linear}
+  .bk,.lbcard,.bhero{transition:transform var(--t-fast) var(--ease),box-shadow var(--t-med) var(--ease)}
+}
+#cmdBtn{min-width:44px;min-height:44px;padding:0;display:inline-grid;place-items:center}
+.sbsearch{display:none}
+@media (max-width:640px){#cmdBtn{display:none}.sbsearch{display:block;width:100%;min-height:44px;margin-bottom:var(--sp-2);padding:0 var(--sp-3);text-align:left;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--surface);color:var(--muted)}}
+.modal.cmdk{place-items:start center;padding-top:12vh}
+.cmdk .mbox{width:min(640px,94vw);max-height:min(70vh,560px);padding:0;display:flex;flex-direction:column;overflow:hidden}
+.cmdhd{display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-2);border-bottom:1px solid var(--line)}
+.cmdin{min-height:48px;flex:1;min-width:0;border:0;border-radius:var(--r-sm);padding:0 var(--sp-3);font:inherit;font-size:var(--fs-md);background:transparent;color:var(--ink)}
+.cmdin:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.cmdhd .iconbtn{min-width:44px;min-height:44px}
+.cmdlist{overflow-y:auto;overscroll-behavior:contain;padding:var(--sp-2);min-height:0}
+.cmdg{font-size:var(--fs-xs);font-weight:600;color:var(--muted);padding:var(--sp-2) var(--sp-3) var(--sp-1)}
+.cmdi{min-height:44px;width:100%;display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-1) var(--sp-3);border:0;border-radius:var(--r-sm);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.cmdi[aria-selected="true"]{background:color-mix(in srgb,var(--accent) var(--tn-2),var(--surface));box-shadow:inset 3px 0 0 var(--accent)}
+.cmdnone{padding:var(--sp-3)}
+@media (max-width:640px){.modal.cmdk{padding:0}.cmdk .mbox{width:100%;height:100%;max-height:none;border-radius:0}}
+.xchip button.draghd,.draghd{flex:none;width:32px;height:32px;min-width:32px;min-height:32px;position:relative;display:inline-grid;place-items:center;padding:0;border:0;background:none;color:var(--muted);cursor:grab;touch-action:none}
+.draghd::after{content:"";position:absolute;inset:-6px}
+.xchip:has(.draghd){padding-left:var(--sp-1)}
+.afxth:has(.draghd){justify-content:flex-start}.afxth:has(.draghd) .btn{margin-left:auto}
+.dragging{position:relative;z-index:5;box-shadow:var(--sh-2);background:var(--surface);cursor:grabbing}
+.dropat{outline:2px dashed var(--accent);outline-offset:2px}
+[data-swipe]{position:relative;touch-action:pan-y}
+.swclip{overflow:hidden}
+.swlab{position:absolute;top:0;bottom:0;left:100%;width:160px;display:flex;align-items:center;padding-left:var(--sp-4);background:var(--bad);color:var(--bad-ink);font-weight:700}
+[data-swipe]:has(>.swlab){overflow:visible}
+@media (pointer:coarse){[data-lp]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}}
+html:has(body.ptr){overscroll-behavior-y:contain}
+.ptrbar{position:fixed;top:var(--sp-2);left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-1) var(--sp-3);border:1px solid var(--line);border-radius:var(--r-pill);background:var(--elev);color:var(--ink);font-size:var(--fs-sm);box-shadow:var(--sh-2);white-space:nowrap}
+.ptrbar i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line-2);border-top-color:var(--accent)}
+@media (prefers-reduced-motion:no-preference){
+  .cmdk .mbox{animation:uxMenu var(--t-med) var(--ease) backwards}
+  .swback{transition:transform var(--t-med) var(--ease)}
+}
 </style>
 
 <div class="app">
@@ -2337,6 +2422,7 @@ body.bye .app{pointer-events:none}
     <div class="right">
       <div class="who" id="who" hidden><span id="whoName"></span></div>
       <div class="status" id="status" data-s="wait" role="img" aria-label="Connecting…" title="Connecting…"><i></i></div>
+      <button class="iconbtn" id="cmdBtn" data-act="cmd-open" type="button" aria-label="Search (Ctrl K)" title="Search (Ctrl K)" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
       <button class="iconbtn" id="themeBtn" data-act="theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode"><span class="lt">Dark mode</span><span class="thsw" aria-hidden="true"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M21 14.5A9 9 0 119.5 3a7 7 0 0011.5 11.5z"/></svg></i></span></button>
       <button class="iconbtn" id="logoutBtn" data-act="logout" type="button" aria-label="Sign out"><span class="lt">Sign out</span><span class="ic">⎋</span></button>
     </div>
@@ -2346,6 +2432,7 @@ body.bye .app{pointer-events:none}
   <div class="shell">
   <aside class="side" id="sideNav" aria-label="Menu">
     <div class="sbhead"><span>Menu</span><button class="sbx" type="button" data-act="sb-close" aria-label="Close menu">×</button></div>
+    <button class="sbsearch" type="button" data-act="cmd-open" aria-haspopup="dialog">Search</button>
     <p class="sbwho" id="sbWho"></p>
     <nav class="tabs" id="tabs" role="tablist" aria-label="Sections" hidden></nav>
     <button class="sbout" type="button" data-act="logout"><span aria-hidden="true">⎋</span> Sign out</button>
@@ -2394,7 +2481,7 @@ body.bye .app{pointer-events:none}
   <section id="v-bag" hidden></section>
   <section id="v-prize" hidden></section>
   <section id="v-xps" hidden></section>
-  <div class="toast" id="toast" role="status" hidden></div>
+  <div class="toasts" id="toasts"><div class="toast" id="toast" role="status" hidden></div><div id="tbacks" style="display:contents"></div></div>
   <div class="sr" id="srSay" role="status" aria-atomic="true"></div>
   <section id="v-dash" hidden></section>
   <section id="v-asg" hidden></section>
@@ -2788,8 +2875,11 @@ function netDraw(){var el=$('#netBar');if(!el||OUT)return;var bad=Object.keys(LI
   var h=NETOFF?'<div class="banner netbar bad" role="alert"><span><b>Offline.</b> New work stays in this window only and is not saved. Check your internet, then reload.</span>'+btn+'</div>':bad?'<div class="banner netbar" role="alert"><span>Some information could not be loaded.</span>'+btn+'</div>':slow?'<div class="banner netbar" role="alert"><span>Still loading. Check your internet.</span>'+btn+'</div>':CLSMSG?'<div class="banner netbar" role="status"><span>'+esc(CLSMSG)+'</span><button type="button" class="btn sm" data-act="cls-ok">OK</button></div>':'';
   if(h!==NETHTML){el.innerHTML=h;NETHTML=h}} /* rewritten only when it changes: no repeated announcement, focus stays on Reload */
 var STTXT={saved:'Up to date. Your work is saved on the server.',send:'Sending your work. Keep this tab open.',unsent:'No connection. Keep this tab open until your work is sent.',cache:'Showing the last data received. It may be out of date.',local:'Not connected. New work is not saved.',wait:'Connecting…'};
+var STFL=0;
 function setStatus(s){if(OUT)return;
   var el=$('#status'),prev=el.getAttribute('data-s');s=s==='saved'?syncState():s==='local'?'local':'wait';el.setAttribute('data-s',s);
+  if(s!=='saved'){clearTimeout(STFL);el.removeAttribute('data-flash')} /* work that was on its way has arrived: say so once */
+  else if(prev==='send'||prev==='unsent'){clearTimeout(STFL);el.setAttribute('data-flash','saved');srSay('Saved');STFL=setTimeout(function(){el.removeAttribute('data-flash')},1800)}
   var sp=$('span',el);if(sp)sp.textContent='';
   el.title=STTXT[s];
   el.setAttribute('role','img');el.setAttribute('aria-label',el.title);el.setAttribute('data-off',s==='local'&&!DEMO?'1':'');
@@ -4047,7 +4137,7 @@ function recInner(rid){
   var file=o.upload?'<button class="btn sm" type="button" data-act="rec-file" data-rid="'+r+'">Upload a file</button><input type="file" accept="audio/*" class="recfile" id="recf_'+r+'" data-rid="'+r+'" hidden>':'';
   var err=R.err?'<p class="recerr" role="alert">'+esc(R.err)+'</p>':'';
   if(R.st==='rec')return h+'<div class="recrow recing" aria-live="polite"><span class="recdot on" aria-hidden="true"></span><span class="mono rect" id="rect_'+r+'">'+fmtT(Math.floor((Date.now()-R.t0)/1000))+' / '+mx+'</span>'+
-    '<span class="recmeter" aria-hidden="true"><i id="recm_'+r+'"></i></span><button class="btn sm" type="button" data-act="rec-stop" data-rid="'+r+'">■ Stop</button></div>';
+    (recWaved(R)?'<span class="recwave" aria-hidden="true" id="recw_'+r+'">'+new Array(25).join('<i></i>')+'</span>':'<span class="recmeter" aria-hidden="true"><i id="recm_'+r+'"></i></span>')+'<button class="btn sm" type="button" data-act="rec-stop" data-rid="'+r+'">■ Stop</button></div>';
   if(R.st==='done'&&o.local)return h+AT(R.url)+'<div class="recrow"><span class="saved">Listen to yourself, then record again or finish.</span>'+redo+'</div>'+err; // practice only: never uploaded
   if((R.st==='done'||R.st==='up'||R.st==='err')&&R.url)h+='<p><span class="pill pend">Not uploaded yet</span></p>'; // gone only when the server has it
   var kl=recKeepHTML(R),del=R.keep?'<button type="button" class="linkish recdel" data-act="rec-del" data-rid="'+r+'" aria-label="Delete recording, '+esc(o.part||'Recording')+'">Delete</button>':'';
@@ -4090,6 +4180,7 @@ function recStart(rid){
       mr.onstop=function(){recEnd(rid)};
       mr.start(1000);R.t0=Date.now();R.st='rec';RECV=rid;recMeter(R,stream);recRender(rid);
       R.tick=setInterval(function(){recTick(rid)},250);
+      if(recWaved(R)){R.lvls=[];while(R.lvls.length<24)R.lvls.push(0);R.wave=setInterval(function(){recWave(rid)},100)}
     },fail);
   }catch(e){fail(e)}
 }
@@ -4098,15 +4189,22 @@ function recMeter(R,stream){
     R.ac=new AC();var src=R.ac.createMediaStreamSource(stream);R.an=R.ac.createAnalyser();R.an.fftSize=256;R.abuf=new Uint8Array(R.an.fftSize);src.connect(R.an);
   }catch(e){R.an=null}
 }
+// 24 bars of the real sound, newest on the right; without an analyser, or with reduced motion, the single level bar stays
+function recWaved(R){return !!R.an&&!reducedMotion()}
+function recPeak(R){R.an.getByteTimeDomainData(R.abuf);var pk=0;for(var i=0;i<R.abuf.length;i++){var v=Math.abs(R.abuf[i]-128);if(v>pk)pk=v}return Math.min(1,pk/128*1.6)}
+function recWave(rid){
+  var R=REC[rid];if(!R||R.st!=='rec'||!R.an||!R.lvls)return;
+  try{R.lvls.push(recPeak(R));R.lvls.shift();var w=document.getElementById('recw_'+rid),B=w&&w.children;
+    if(B)for(var i=0;i<B.length;i++)B[i].style.transform='scaleY('+Math.max(.12,R.lvls[i]||0).toFixed(2)+')'}catch(e){}
+}
 function recTick(rid){
   var R=REC[rid];if(!R||R.st!=='rec')return;
   var s=(Date.now()-R.t0)/1000,t=document.getElementById('rect_'+rid);if(t)t.textContent=fmtT(Math.floor(s))+' / '+fmtT(R.opts.max);
-  if(R.an){try{R.an.getByteTimeDomainData(R.abuf);var pk=0;for(var i=0;i<R.abuf.length;i++){var v=Math.abs(R.abuf[i]-128);if(v>pk)pk=v}
-    var m=document.getElementById('recm_'+rid);if(m)m.style.width=Math.min(100,Math.round(pk/128*160))+'%'}catch(e){}}
+  var m=document.getElementById('recm_'+rid);if(m&&R.an){try{m.style.width=Math.round(recPeak(R)*100)+'%'}catch(e){}}
   if(s>=R.opts.max)recStop(rid);
 }
 function recRelease(R){
-  clearInterval(R.tick);R.tick=null;
+  clearInterval(R.tick);R.tick=null;clearInterval(R.wave);R.wave=null;
   if(R.stream)R.stream.getTracks().forEach(function(t){try{t.stop()}catch(e){}});R.stream=null;
   if(R.ac){try{R.ac.close()}catch(e){}}R.ac=null;R.an=null;
 }
@@ -4459,7 +4557,7 @@ function dlDraw(){var m=$('#dlMain'),W=DLW;if(!m||!W.ex)return;
   var t=lsGet(dlKey(W.ex,W.asg))||'',closed=W.mode==='hw'&&W.info.open===false;
   m.innerHTML='<p class="muted dllead">Write all you hear'+(W.info.words?' (about '+(+W.info.words)+' words)':'')+'. Capitals and punctuation don’t count.</p>'+
     (closed?'<p class="err">The deadline has passed. This homework can no longer be submitted.</p>':'')+
-    dlBoxHTML(t,'<button class="btn pri" type="button" data-act="dl-submit"'+(W.busy||closed?' disabled':'')+(W.busy?' aria-busy="true"':'')+'>'+(W.busy?'Checking… keep this page open':W.mode==='pv'?'Check (preview)':'Check and submit')+'</button>');
+    dlBoxHTML(t,'<button class="btn pri" type="button" data-act="dl-submit"'+(W.busy||closed?' disabled':'')+(W.busy?' aria-busy="true"':'')+'>'+(W.busy?dotsHTML()+'Checking… keep this page open':W.mode==='pv'?'Check (preview)':'Check and submit')+'</button>');
 }
 // the result, drawn with the Writing feedback (corrections numbered in the text, corrected text, vocabulary with + Flashcard)
 function dlResultHTML(R,S,script,mode){S=S||R||{};var w=S.words||{},pct=+S.pct||0,low=!!(R&&(R.empty||R.tooDifferent||pct<10));
@@ -5451,8 +5549,9 @@ function pkLock(id){var e=exOf(id);if(!e)return '';if(!dlAssignable(id))return '
   if(/^c_/.test(id)&&e.skill==='listening'&&!(e.hasAudio===true||String(e.audio||(e.dl&&e.dl.audio)||'').trim()))return 'No recording';return ''}
 function pickedHTML(fresh){
   var ids=Object.keys(AS.sel).filter(function(k){return AS.sel[k]});
-  return ids.map(function(id){var e=exOf(id),c='xchip'+(id===fresh?' new':'');return e?'<span class="'+c+'">'+esc(locLabel(locOf(id)))+' · '+esc(e.title)+'<button data-act="pk-rm" data-id="'+esc(id)+'" type="button" aria-label="Remove '+esc(e.title)+'">×</button></span>':
-    '<span class="'+c+' na">Exercise not available here<button data-act="pk-rm" data-id="'+esc(id)+'" type="button" aria-label="Remove exercise not available here">×</button></span>'}).join('');
+  var grip=function(id,name){return ids.length>1?gripHTML('ex','data-id="'+esc(id)+'"',name):''};
+  return ids.map(function(id){var e=exOf(id),c='xchip'+(id===fresh?' new':'');return e?'<span class="'+c+'">'+grip(id,e.title)+esc(locLabel(locOf(id)))+' · '+esc(e.title)+'<button data-act="pk-rm" data-id="'+esc(id)+'" type="button" aria-label="Remove '+esc(e.title)+'">×</button></span>':
+    '<span class="'+c+' na">'+grip(id,'exercise not available here')+'Exercise not available here<button data-act="pk-rm" data-id="'+esc(id)+'" type="button" aria-label="Remove exercise not available here">×</button></span>'}).join('');
 }
 // select / unselect act on the exercises the filters show (never on the whole assignment; that is "Remove all")
 function pkBulkHTML(){var L=[];pickIds().forEach(function(g){L=L.concat(g.ids)});var m=L.length,k=L.filter(function(i){return AS.sel[i]}).length;if(!m)return '';
@@ -5545,8 +5644,9 @@ function openForm(cls,a,opt){
   f.sig=agSig();
 }
 /* what the form holds, to know whether leaving it would lose something */
-function agSig(){var f=AG.form;return JSON.stringify([f.nm,f.sd,f.dd,f.dt,f.ext.map(function(x){return [x.link,x.src,x.note]}),agSel().sort(),f.classes.slice().sort()])}
-function agDrop(t){if(!AG.form)return false;agCollect();return agSig()!==AG.form.sig&&uiGate(t,{title:'Discard this assignment?',text:'What you filled in is lost.',ok:'Discard',danger:true,cancel:'Keep editing'})}
+function agSig(){var f=AG.form;return JSON.stringify([f.nm,f.sd,f.dd,f.dt,f.ext.map(function(x){return [x.link,x.src,x.note]}),agSel(),/* the order counts: students get the exercises in it */f.classes.slice().sort()])}
+function agDirty(){if(!AG.form)return false;agCollect();return agSig()!==AG.form.sig}
+function agDrop(t){return agDirty()&&uiGate(t,{title:'Discard this assignment?',text:'What you filled in is lost.',ok:'Discard',danger:true,cancel:'Keep editing'})}
 function asgStatus(a){var n=Date.now();return n<a.start?'Upcoming':(n>a.due?'Closed':'Active')}
 /* the classes a new assignment can go to: the assistant's own, or the active ones (and the one it was opened from) */
 function agClasses(){var f=AG.form,L=U&&U.role==='assistant'?((HWA.data&&HWA.data.classes)||[]).slice():classListAll().filter(function(c){return clsStatus(c)==='active'});
@@ -5566,7 +5666,7 @@ function formHTML(){
     '<div class="pkbody">'+(lib==='ok'?treeHTML():'')+'</div><div class="pkft"><button class="btn pri" type="button" id="pkDone" data-act="pk-toggle">Done · '+n+' selected</button></div></div>';
   // external tasks: as many as needed, each with its own link, source and instructions
   h+=(X.length?'<p class="muted afhelp">Students open the link, do the task, then upload a screenshot. The screenshot shows it was submitted; it is not marked right or wrong.</p>'+X.map(function(x,i){
-      return '<div class="afxt"><div class="afxth"><b>External task '+(i+1)+'</b><button class="btn sm" type="button" data-act="ax-rm" data-i="'+i+'" aria-label="Remove external task '+(i+1)+'">Remove</button></div>'+
+      return '<div class="afxt"><div class="afxth">'+(X.length>1?gripHTML('ext','data-i="'+i+'"','external task '+(i+1)):'')+'<b>External task '+(i+1)+'</b><button class="btn sm" type="button" data-act="ax-rm" data-i="'+i+'" aria-label="Remove external task '+(i+1)+'">Remove</button></div>'+
         '<div class="afgrid afext"><label class="field afnm" for="fXl'+i+'">Link<input type="url" id="fXl'+i+'" value="'+esc(x.link||'')+'" placeholder="https://…" inputmode="url" autocomplete="off"></label>'+
         '<label class="field" for="fXs'+i+'">Source (optional)<input type="text" id="fXs'+i+'" list="fSrcL" maxlength="40" value="'+esc(x.src||'')+'" placeholder="Google Form"></label>'+
         '<label class="field afnm" for="fXn'+i+'">Instructions for students (optional)<textarea id="fXn'+i+'" rows="2" maxlength="600" placeholder="e.g. Do all 20 questions, then take a screenshot of your score.">'+esc(x.note||'')+'</textarea></label></div></div>'}).join('')+
@@ -5689,7 +5789,7 @@ function asgRow(a){
   var hs=hwStatus(a),st=asgStatus(a),open=AG.open===a.id,ow=asgOweN(a);
   var r='<div><button class="alist" data-act="asg-open" data-id="'+esc(a.id)+'" aria-expanded="'+open+'"><span><b>'+esc(asgName(a))+'</b>'+(a.demo?' <small class="muted" style="display:inline">(demo)</small>':'')+'<small class="dts">Sent '+fmtShort(a.start)+' · Due '+fmtDue(new Date(a.due))+(ow&&ow.n?' · '+ow.n+' not finished':'')+'</small></span><span class="muted">'+esc(asgSummary(a))+'</span><div class="pct"><div class="bar"><i style="width:'+hs.pct+'%;background:var(--accent)"></i></div><span class="mono">'+hs.pct+'%</span></div><span class="pill'+(st==='Active'?' ok':'')+'">'+st+'</span></button>'+
     (a.demo?'':'<button class="iconbtn aedit" type="button" data-act="asg-edit" data-id="'+esc(a.id)+'" aria-label="Edit assignment: '+esc(asgName(a))+'" title="Edit assignment">'+ICO_EDIT+'</button>');
-  r='<div><div class="arow">'+r.slice(5); // the header row: the open / close button, then the pencil next to the status
+  r='<div><div class="arow" data-lp="'+(open?'Hide':'Show')+' students|Edit assignment">'+r.slice(5); // the header row: the open / close button, then the pencil next to the status
   r+='</div>';
   if(open)r+='<div class="adet">'+(a.demo||clsStatus(a.cls)==='archived'?'':'<div class="adact"><button class="btn sm" type="button" data-act="asg-again" data-id="'+esc(a.id)+'">Assign again</button></div>')+asgOweHTML(a)+hwMatrixHTML(a)+'</div>';
   return r+'</div>';
@@ -5703,7 +5803,7 @@ function classCard(c,bare){
   var cst=clsStatus(c),pill=cst==='active'?'':'<span class="pill cst '+cst+'">'+(cst==='pending'?'Pending':'Archived')+'</span> ';
   var foot='<span class="cfoot">'+pill+n+' student'+(n===1?'':'s')+'<br>'+(cur?(cur.due>=Date.now()?'Active: ':'Closed: ')+esc(asgName(cur)):'No active assignment')+'</span>';
   if(bare)return '<div class="ccard">'+head+foot+'</div>';
-  return '<div class="ccard"><button class="cmain" data-act="cls-open" data-cls="'+esc(c)+'" type="button">'+head+foot+'</button><button class="cgear" data-act="cls-set" data-cls="'+esc(c)+'" type="button" aria-label="Class settings">'+ICO_GEAR+'</button>'+(cur?asgOweHTML(cur):'')+'</div>';
+  return '<div class="ccard" data-lp="Open class|Class settings"><button class="cmain" data-act="cls-open" data-cls="'+esc(c)+'" type="button">'+head+foot+'</button><button class="cgear" data-act="cls-set" data-cls="'+esc(c)+'" type="button" aria-label="Class settings">'+ICO_GEAR+'</button>'+(cur?asgOweHTML(cur):'')+'</div>';
 }
 var SAVE_FAIL='Could not save. Check your internet and try again.';
 /* success is told only after the write; the demo (no database) keeps the change in this tab */
@@ -5712,12 +5812,26 @@ function saveDoc(write,ok,fail){
   else if(DBON){toast(SAVE_FAIL,true);if(fail)fail()}
   else ok();
 }
-function saveClass(c,patch,okMsg){
+function saveClass(c,patch,okMsg,done){ /* done = called after a confirmed save, in place of the "Class saved." message */
   var cf=classCfg(c),id=slug(c),rec=Object.assign({cls:c,title:cf.title,color:cf.color,cover:cf.cover,coverPos:cf.coverPos,code:cf.code,removed:cf.removed,status:cf.status},patch);
   if(!rec.cover)rec.coverPos=null; // removing the picture removes its position too
-  saveDoc(function(){return dbh.doc('classes/'+id).set(rec)},function(){if(!dbh)localClasses[id]=rec;toast(okMsg||'Class saved.');csRedraw()},csRedraw); /* with a database, classDocs (its snapshot) is the truth */
+  saveDoc(function(){return dbh.doc('classes/'+id).set(rec)},function(){if(!dbh)localClasses[id]=rec;if(!done)toast(okMsg||'Class saved.');csRedraw();if(done)done()},csRedraw); /* with a database, classDocs (its snapshot) is the truth */
   renderAsg();
 }
+// Remove a student from a class, with Undo. A late Undo does nothing when the student was restored or removed again, or the class is gone.
+function csRemove(c,em){var k=c+'|'+em,n=RMSEQ[k]=(RMSEQ[k]||0)+1,kb=KBCLICK,who=U,r=allRoster().filter(function(x){return x.email===em})[0];
+  saveClass(c,{removed:classCfg(c).removed.concat([em])},'',function(){if(U!==who)return;
+    undoToast(((r&&r.name)||em)+' removed from the class.',function(){
+      if(U!==who||RMSEQ[k]!==n||!classRaw(c)||classCfg(c).removed.indexOf(em)<0){toast('Nothing to undo: the class has changed since.');return}
+      csRestore(c,em)});
+    if(kb)toastFocus()})}
+function csRestore(c,em){var k=c+'|'+em;RMSEQ[k]=(RMSEQ[k]||0)+1;saveClass(c,{removed:classCfg(c).removed.filter(function(e){return e!==em})})}
+// "Unselect N shown": Undo ticks them again, only while the same form still holds the same selection
+function pkUndo(off){var S=AS.sel,f=AG.form,kb=KBCLICK;
+  undoToast('Unselected '+off.length+' exercise'+(off.length===1?'':'s')+'.',function(){
+    if(!f||f.busy||AG.form!==f||AS.sel!==S){toast('Nothing to undo: the form has changed since.');return}
+    off.forEach(function(i){S[i]=1});pkChecks();syncTree()});
+  if(kb)toastFocus()}
 /* the answer of a slow save redraws Class settings: a class name typed meanwhile is kept */
 function csRedraw(){var n=$('#csName'),v=n&&n.defaultValue!==undefined&&n.value!==n.defaultValue?n.value:null,on=n&&document.activeElement===n;
   renderAsg();var m=v!==null&&$('#csName');if(m){m.value=v;if(on&&m.focus)m.focus()}}
@@ -5761,7 +5875,7 @@ function settingsHTML(c){
     '<button class="btn sm" data-act="cs-status" type="button">Save status</button><span class="pill cst '+clsStatus(c)+'">Now: '+({active:'Active',pending:'Pending',archived:'Archived'})[clsStatus(c)]+'</span></div>'+
     '<p class="saved" style="margin:0">Pending = in the Google Sheet, nobody signed up yet (turns Active with the first student). Archived classes are folded at the bottom of the list.</p></div>':'')+
   '<div class="sec" id="csS_stu"><h3>Students ('+live.length+')</h3><p class="saved" style="margin:4px 0 8px">New students are added automatically when your Google Sheet syncs. Removing a student here hides them from this class.</p>'+
-  (live.length?'<p class="saved" style="margin:0 0 6px">Reading level: the version of AI reading lessons each student gets (Beginner = Easy, Intermediate = Medium, Advanced = Hard).</p>'+live.map(function(r){var lv=SLV[r.level]?r.level:'';return '<div class="srow"><span>'+esc(r.name)+'<small>'+esc(r.email)+'</small></span>'+
+  (live.length?'<p class="saved" style="margin:0 0 6px">Reading level: the version of AI reading lessons each student gets (Beginner = Easy, Intermediate = Medium, Advanced = Hard).</p>'+live.map(function(r){var lv=SLV[r.level]?r.level:'';return '<div class="srow" data-swipe="cs-rm"><span>'+esc(r.name)+'<small>'+esc(r.email)+'</small></span>'+
     '<select class="cslv" data-email="'+esc(r.email)+'" aria-label="Reading level of '+esc(r.name)+'"><option value=""'+(lv?'':' selected')+'>Level: not set (Medium)</option>'+['beginner','intermediate','advanced'].map(function(k){return '<option value="'+k+'"'+(lv===k?' selected':'')+'>'+SLV_NAME[k]+'</option>'}).join('')+'</select>'+
     '<button class="btn sm" data-act="cs-rm" data-email="'+esc(r.email)+'" type="button">Remove</button></div>'}).join(''):'<p class="saved">No students in this class.</p>')+
   (gone.length?'<h4 style="margin:18px 0 4px;font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)">Removed</h4>'+gone.map(function(r){return '<div class="srow"><span>'+esc(r.name)+'<small>'+esc(r.email)+'</small></span><button class="btn sm" data-act="cs-restore" data-email="'+esc(r.email)+'" type="button">Restore</button></div>'}).join(''):'')+'</div>'+
@@ -6139,8 +6253,9 @@ function wcSorted(){return MK.wc.A.slice().sort(function(a,b){return a.s-b.s})}
 function wcTag(t){var cur=curSub(),e=cur&&exOf(cur.ex);return t==='cc'?'CC':(wcIsT2(e)?'TR':'TA')}
 function wcAnsHTML(){var W=MK.wc,o='',pos=0;wcSorted().forEach(function(x,i){o+=esc(W.T.slice(pos,x.s))+'<mark class="wch t-'+x.t+(x.id===W.act?' act':'')+'" data-wc="'+x.id+'" data-n="'+(i+1)+'" tabindex="0" role="button" aria-label="Comment '+(i+1)+' ('+wcTag(x.t)+')">'+esc(W.T.slice(x.s,x.e))+'</mark>';pos=x.e});return o+esc(W.T.slice(pos))}
 function wcCardsHTML(){
-  var L=wcSorted();if(!L.length)return '<div class="wcempty">Select a phrase or a whole sentence in the answer, then choose '+wcTag('ta')+' or CC. Your comment card appears here.</div>';
-  return L.map(function(x,i){return '<div class="wccd t-'+x.t+(x.id===MK.wc.act?' act':'')+'" data-wcc="'+x.id+'"><div class="ch"><span class="n">'+(i+1)+'</span><span class="tg">'+wcTag(x.t)+'</span><button type="button" class="x" data-act="wc-del" data-id="'+x.id+'" aria-label="Delete comment '+(i+1)+'">×</button></div>'+
+  var d=MK.wc.del,u=d?'<div class="undoin" id="wcUndo"><span>Comment '+d.n+' deleted</span><button type="button" class="undobtn" data-act="wc-undo">Undo (<b id="wcUndoN">'+d.secs+'</b>)</button></div>':'';
+  var L=wcSorted();if(!L.length)return u+'<div class="wcempty">Select a phrase or a whole sentence in the answer, then choose '+wcTag('ta')+' or CC. Your comment card appears here.</div>';
+  return u+L.map(function(x,i){return '<div class="wccd t-'+x.t+(x.id===MK.wc.act?' act':'')+'" data-swipe="wc-del" data-wcc="'+x.id+'"><div class="ch"><span class="n">'+(i+1)+'</span><span class="tg">'+wcTag(x.t)+'</span><button type="button" class="x" data-act="wc-del" data-id="'+x.id+'" aria-label="Delete comment '+(i+1)+'">×</button></div>'+
     '<p class="q">“'+esc(x.q)+'”</p><textarea data-wcm="'+x.id+'" aria-label="Comment '+(i+1)+'" placeholder="Private comment…">'+esc(x.c)+'</textarea></div>'}).join('');
 }
 function wcSumHTML(){var ta=MK.wc.A.filter(function(x){return x.t==='ta'}).length,n=MK.wc.A.length;return '<div class="wcsum"><span>'+n+' comment'+(n===1?'':'s')+'</span><span class="a">'+wcTag('ta')+' '+ta+'</span><span class="c">CC '+(n-ta)+'</span></div>'}
@@ -6167,11 +6282,21 @@ function wcTbShow(){
   WCP=o;var b=$('#wcTb');if(!b){var t2=wcTag('ta');document.body.insertAdjacentHTML('beforeend','<div id="wcTb" class="wctb" role="toolbar" aria-label="Comment on the selection"><button type="button" class="a" data-act="wc-add" data-t="ta">'+t2+' · '+(t2==='TR'?'Task Response':'Task Achievement')+'</button><button type="button" class="c" data-act="wc-add" data-t="cc">CC · Coherence &amp; Cohesion</button></div>');b=$('#wcTb')}
   var w=b.offsetWidth||300,x=Math.max(8,Math.min(window.innerWidth-w-8,o.rect.left+o.rect.width/2-w/2)),y=o.rect.top-50;if(y<8)y=o.rect.bottom+8;b.style.left=x+'px';b.style.top=y+'px';
 }
+// counts down without redrawing the cards (someone may be typing in one); waits while the line is hovered or focused
+function wcUndoTick(W,d){d.h=setTimeout(function(){if(MK.wc!==W||W.del!==d)return;var el=$('#wcUndo');
+  if(!(el&&el.matches&&(el.matches(':hover')||el.contains(document.activeElement))))d.secs--;
+  if(d.secs<1){W.del=null;if(el&&el.remove)el.remove();return}
+  var b=$('#wcUndoN');if(b)b.textContent=d.secs;wcUndoTick(W,d)},1000)}
 function wcAct(a,t){
   if(a.indexOf('wc-')!==0||!MK.wc)return false;var W=MK.wc;
   if(a==='wc-add'){if(!WCP)return true;var id=W.nid++;W.A.push({id:id,s:WCP.s,e:WCP.e,t:t.dataset.t==='cc'?'cc':'ta',c:'',q:W.T.slice(WCP.s,WCP.e)});W.act=id;W.dirty=true;
     try{window.getSelection().removeAllRanges()}catch(x){}wcTbHide();var m=$('#wcMsg');if(m)m.textContent='';wcDraw(id);return true}
-  if(a==='wc-del'){var d=+t.dataset.id;W.A=W.A.filter(function(x){return x.id!==d});if(W.act===d)W.act=null;W.dirty=true;wcDraw();return true}
+  if(a==='wc-del'){var d=+t.dataset.id,n=wcSorted().map(function(x){return x.id}).indexOf(d)+1,gone=W.A.filter(function(x){return x.id===d})[0];if(!gone)return true;
+    W.A=W.A.filter(function(x){return x.id!==d});if(W.act===d)W.act=null;W.dirty=true;if(W.del)clearTimeout(W.del.h);W.del={x:gone,n:n,secs:5};wcDraw();wcUndoTick(W,W.del);srSay('Comment '+n+' deleted. Undo is available.');
+    var ub=KBCLICK&&$('#wcUndo button');if(ub&&ub.focus)ub.focus();return true}
+  if(a==='wc-undo'){var dl=W.del;if(!dl)return true;W.del=null;clearTimeout(dl.h);
+    if(W.A.some(function(x){return dl.x.s<x.e&&dl.x.e>x.s})){wcDraw();toast('That part already has a new comment.');return true}
+    W.A.push(dl.x);W.act=dl.x.id;W.dirty=true;wcDraw(dl.x.id);return true}
   return true;
 }
 document.addEventListener('mousedown',function(e){if(e.target.closest&&e.target.closest('#wcTb'))e.preventDefault()});
@@ -6768,7 +6893,7 @@ function renderAutoL(){
 function alStatus(){
   var m=$('#alMsg'),g=$('#alGo');
   if(m){m.textContent=AL.msg||'';m.className='saved'+(AL.bad?' alerr':'')}
-  if(g){g.disabled=!!AL.busy;g.textContent=AL.busy&&AL.busy!=='tr'?'Generating…':(AL.bad&&AL.tried?'Try again':cpOk()?'Generate again':'Generate 5-stage lesson');g.className='btn'+(cpOk()?'':' pri')}
+  if(g){g.disabled=!!AL.busy;if(AL.busy&&AL.busy!=='tr')g.innerHTML=dotsHTML()+'Generating…';else g.textContent=AL.bad&&AL.tried?'Try again':cpOk()?'Generate again':'Generate 5-stage lesson';g.setAttribute('aria-busy',String(!!AL.busy&&AL.busy!=='tr'));g.className='btn'+(cpOk()?'':' pri')}
   var tb=$('#alTrn');if(tb){tb.disabled=!!AL.busy||!CP.aud;tb.title=CP.aud?'':'Upload or record the audio first (Audio box above).';tb.textContent=AL.busy==='tr'?'Transcribing…':'Transcribe from audio (AI)'}
 }
 // the AI writes the transcript of the audio in the Audio box; the teacher can edit it before generating
@@ -6826,7 +6951,7 @@ function rdStatus(){
   var m=$('#rdMsg'),g=$('#rdGo'),c=$('#rdCnt');
   if(c)c.innerHTML=rdCountHTML();
   if(m){m.textContent=RD.msg||'';m.className='saved'+(RD.bad?' alerr':'')}
-  if(g){g.disabled=!!RD.busy;g.textContent=RD.busy?'Generating…':(RD.job?'Generate again (all parts)':'Generate reading lesson')}
+  if(g){g.disabled=!!RD.busy;if(RD.busy)g.innerHTML=dotsHTML()+'Generating…';else g.textContent=RD.job?'Generate again (all parts)':'Generate reading lesson';g.setAttribute('aria-busy',String(!!RD.busy))}
   ['#rdTx','#rdTitle'].forEach(function(q){var x=$(q);if(x)x.readOnly=!!RD.busy}); // the parts must all come from the same passage
   renderAddTop();cpWideSync();
 }
@@ -7084,7 +7209,7 @@ function rdVersHTML(J){var busy=!!(RD.busy||RV.busy);
   return '<ul class="rdvers" aria-label="Versions"><li class="rdv ok"><b>Medium</b><span>✓ Approved</span></li>'+['easy','hard'].map(function(l){var v=rdVerState(J,l),btn='';
     if(!busy){if(v.k==='old')btn='<button type="button" class="btn sm" data-act="rd-der" data-v="'+l+'">Generate again</button><button type="button" class="btn sm" data-act="rd-keep" data-v="'+l+'">Keep this version</button>'}
     var why=v.k==='err'?RD_PARTS.filter(function(k){return J.pt[l][k].st==='err'}).map(function(k){return '<small class="alerr rdperr">'+RLV_NAME[l]+' · '+RD_PNAME[k]+': '+esc(J.pt[l][k].msg||'Failed.')+'</small>'}).join(''):'';
-    return '<li class="rdv '+v.k+'"><b>'+RLV_NAME[l]+'</b><span>'+({ok:'✓ ',err:'✗ ',busy:'… ',old:'! ',none:'○ '})[v.k]+esc(v.t)+'</span>'+btn+why+'</li>'}).join('')+'</ul>'}
+    return '<li class="rdv '+v.k+'"><b>'+RLV_NAME[l]+'</b><span'+(v.k==='busy'?' role="status"':'')+'>'+(v.k==='busy'?dotsHTML():({ok:'✓ ',err:'✗ ',old:'! ',none:'○ '})[v.k])+esc(v.t)+'</span>'+btn+why+'</li>'}).join('')+'</ul>'}
 function rdRvHTML(){var J=RD.job;if(!J||!rdMedDone(J))return '';
   var I=rdIssues(),sig=rdMedSig(J),st=rdStage(J),bl=I.errs.length>0,lo=I.left.length>0&&J.ackLeft!==sig,busy=!!(RD.busy||RV.busy),P=J.prop;
   if(st!=='review'&&!rdApproved())RV.edit=false;
@@ -7310,7 +7435,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.repeat&&e.
    dlgSync() compares what is on screen with DLG: a box that appeared takes the focus (unless its own code already did), a box that
    went away gives it back; a box that is only redrawn is left alone. It runs from a MutationObserver, so no open / close path can
    forget it. Modal boxes keep Tab inside; #vpop is a small non-modal popup. Esc stays with each box's own listener. */
-var DLG_IDS=['pwModal','stfModal','adModal','enModal','rmSheet','mkSheet','fbBox','mkModal','vpop'],DLG={},DLGF=[]; /* topmost first; DLGF = recent focus */
+var DLG_IDS=['pwModal','cmdk','stfModal','adModal','enModal','rmSheet','mkSheet','fbBox','mkModal','vpop'],DLG={},DLGF=[]; /* topmost first; DLGF = recent focus */
 var DLG_Q='button,[href],input,select,textarea,summary,audio[controls],[tabindex]';
 function dlgShown(el){var n=el;while(n&&n!==document.body){if(n.hidden)return false;n=n.parentNode}return true}
 function dlgEl(id){var el=document.getElementById(id);return el&&dlgShown(el)?el:null}
@@ -7420,7 +7545,7 @@ document.addEventListener('keydown',function(e){if(!PW||UIA)return;
   else if(e.key==='Enter'&&e.target&&PW_IDS.indexOf(e.target.id)>=0){e.preventDefault();pwSend()}});
 document.addEventListener('input',function(e){if(PW&&e.target&&PW_IDS.indexOf(e.target.id)>=0)pwClear(e.target.id)});
 /* unsaved things kept in memory for the signed-in person (marking box, assignment form, notes, new passwords) */
-function dropDrafts(){if(CLSMSG){CLSMSG='';netDraw()}AD.made=null;AG.copy=null;MK.open=false;MK.dirty=false;AG.form=null;AG.done=null;AG.cur=null;AG.open=null;AG.sub='list';HWA.draft={};HWA.busy={}}
+function dropDrafts(){toastClear(function(x){return !!x.undo});cmdClose();if(CLSMSG){CLSMSG='';netDraw()}AD.made=null;AG.copy=null;MK.open=false;MK.dirty=false;AG.form=null;AG.done=null;AG.cur=null;AG.open=null;AG.sub='list';HWA.draft={};HWA.busy={}}
 /* ---------- Shell ---------- */
 function setThemeLbl(d){$('#themeBtn').setAttribute('aria-checked',String(!!d));$$('[data-act="st-theme"]').forEach(function(x){x.setAttribute('aria-pressed',String((x.dataset.v==='dark')===!!d))})} /* the switch stays in place, so its knob can slide */
 function applyTheme(t){document.documentElement.setAttribute('data-theme',t);lsSet('md-theme',t);setThemeLbl(t==='dark')}
@@ -7542,12 +7667,17 @@ var TABK='';function tabsDraw(t){if(t==='library'&&U.role==='student'&&LIBV==='l
   TABK=k;$('#tabs').innerHTML=L.map(function(x){return '<button role="tab" data-act="tab" data-tab="'+x[0]+'"'+(tabI(x[0])?' style="--c:var(--sk-'+tabI(x[0])[0]+')"':'')+' aria-selected="'+(x[0]===t)+'">'+tabIco(x[0])+'<span>'+x[1]+'</span></button>'}).join('');tabsCount()}
 /* The mark of the chosen tab glides to the new one (all tab bars and joined buttons). A copy of the mark (.glp) moves for GL_MS while the real one is
    hidden; the bar itself never moves. Listens after scrWatch, so the two never see each other's changes. */
-var GL_BAR='.seg,.subtabs,.ptabs,.mode,.tabs,.ltabs,.dl-seg',GL_MS=220;
+var GL_BAR='.seg,.subtabs,.ptabs,.mode,.tabs,.ltabs,.dl-seg',GL_MS=260;
 function glBtns(b){return [].slice.call(b.querySelectorAll('button'))}
 function glSel(b){return b.querySelector('[aria-selected="true"],[aria-pressed="true"]')}
 function glKey(b){return glBtns(b).map(function(x){return x.textContent}).join('|')}
 function glRect(bar,x){var a=bar.getBoundingClientRect(),r=x.getBoundingClientRect();
   return {left:r.left-a.left-bar.clientLeft+bar.scrollLeft+'px',top:r.top-a.top-bar.clientTop+bar.scrollTop+'px',width:r.width+'px',height:r.height+'px'}}
+// halfway the mark covers both tabs, then draws itself in: along a row, or down the sidebar. Tabs on different rows and columns: none.
+function glMid(a,b){var n=function(k,r){return parseFloat(r[k])},span=function(p,s){var lo=Math.min(n(p,a),n(p,b));return [lo+'px',Math.max(n(p,a)+n(s,a),n(p,b)+n(s,b))-lo+'px']},x,m=null;
+  if(Math.abs(n('top',a)-n('top',b))<2){x=span('left','width');m={left:x[0],width:x[1],top:b.top,height:b.height}}
+  else if(Math.abs(n('left',a)-n('left',b))<2&&Math.abs(n('width',a)-n('width',b))<2){x=span('top','height');m={top:x[0],height:x[1],left:b.left,width:b.width}}
+  if(m)m.offset=.5;return m}
 function glNone(c){return !c||c==='transparent'||/^rgba\(.*, 0\)$/.test(c)}
 function glPlay(bar,btn,from,col){
   if(bar._gl)bar._gl();bar.classList.add('gl0'); /* no colour transitions while the colours are read */
@@ -7562,7 +7692,7 @@ function glPlay(bar,btn,from,col){
   if(getComputedStyle(bar).position==='static')bar.classList.add('glr');
   var ink=c.color;bar.classList.add(fill?'gl1':'gl2');bar.appendChild(p);bar._gl=end;
   btn.animate([{color:col},{color:ink}],{duration:GL_MS,easing:'ease-out'});
-  a=p.animate([from,to],{duration:GL_MS,easing:'cubic-bezier(.2,.7,.2,1)'});a.onfinish=end;setTimeout(end,GL_MS+100);
+  var mid=glMid(from,to);a=p.animate(mid?[from,mid,to]:[from,to],{duration:GL_MS,easing:'cubic-bezier(.2,.7,.2,1)'});a.onfinish=end;setTimeout(end,GL_MS+100);
 }
 if(window.addEventListener)window.addEventListener('click',function(e){
   var t=e.target&&e.target.closest&&e.target.closest('button'),bar=t&&!t.disabled&&t.closest(GL_BAR);
@@ -7582,6 +7712,139 @@ document.addEventListener('pointermove',function(e){
   var r=b.getBoundingClientRect(),lim=function(v){return Math.max(-6,Math.min(6,v))};
   MG.x=lim((e.clientX-(r.left+r.width/2-MG.x))*.12);MG.y=lim((e.clientY-(r.top+r.height/2-MG.y))*.25);
   b.style.transform='translate('+MG.x.toFixed(1)+'px,'+MG.y.toFixed(1)+'px)'},{passive:true});
+/* Tilt: a book cover, a 2nd / 3rd place card and the Inventory profile card lean at most 5 degrees towards the mouse. Mouse only; decoration only. */
+var TILT='.bk,.lbcard,.bhero',TL=null;
+function tiltOff(){if(TL){TL.style.transform='';TL=null}}
+document.addEventListener('pointermove',function(e){
+  var c=e.pointerType==='mouse'&&e.target&&e.target.closest?e.target.closest(TILT):null;
+  if(!c||reducedMotion())return tiltOff();
+  if(TL!==c){tiltOff();TL=c}
+  var r=c.getBoundingClientRect(),at=function(v){return Math.max(-.5,Math.min(.5,v))};if(!r.width||!r.height)return;
+  c.style.transform='perspective(700px) rotateX('+(-10*at((e.clientY-r.top)/r.height-.5)).toFixed(2)+'deg) rotateY('+(10*at((e.clientX-r.left)/r.width-.5)).toFixed(2)+'deg)'+(c.classList.contains('bk')?' translateY(-3px)':'')},{passive:true});
+document.addEventListener('pointerleave',tiltOff);
+/* ---------- quick actions: reorder, swipe, long press, search (Ctrl K), pull to refresh ----------
+   None of them does anything a button on the screen cannot: they press the real button, so a hold-to-confirm box still asks. */
+var GRIP='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01"/></svg>';
+function gripHTML(kind,attr,name){return '<button type="button" class="draghd" data-act="drag-menu" data-k="'+kind+'" '+attr+' aria-label="Reorder '+esc(name)+'" aria-haspopup="menu">'+GRIP+'</button>'}
+function dragAt(h){return h.dataset.k==='ex'?agSel().indexOf(h.dataset.id):+h.dataset.i}
+function dragCount(kind){return kind==='ex'?agSel().length:AG.form.ext.length}
+// the new order lives in the open form only; it is written by Save / Assign like every other change
+function reorder(kind,from,to){
+  var f=AG.form;if(!f||f.busy)return false;if(kind==='ext')agCollect();
+  var L=kind==='ex'?agSel():f.ext,n=L.length;if(from===to||from<0||to<0||from>=n||to>=n)return false;
+  var it=L.splice(from,1)[0];L.splice(to,0,it);
+  if(kind==='ex'){var S={};L.forEach(function(i){S[i]=1});AS.sel=S;syncTree()}else{f.live=false;renderAsg()}
+  var h=kind==='ex'?actBtn('drag-menu','id',it):actBtn('drag-menu','i',String(to));if(h&&h.focus)h.focus();
+  srSay('Moved to position '+(to+1)+' of '+n);return true}
+function dragMenu(h){
+  if(Date.now()-DRAGGED<400||!AG.form)return; /* the click that ends a drag */
+  var k=h.dataset.k,i=dragAt(h),n=dragCount(k),I=[],add=function(label,to){I.push(['',label,0,null,function(){reorder(k,i,to)}])};
+  if(i>0)add('Move up',i-1);if(i<n-1)add('Move down',i+1);if(i>1)add('Move to top',0);
+  adMenuShow(h,I,h.getAttribute('aria-label')||'Reorder','')}
+var DRAG=null,DRAGGED=0;
+function dragItems(k){return $$(k==='ex'?'#pkSel .xchip':'.afform .afxt')}
+function dragOver(e){var L=DRAG.L,i,r;for(i=0;i<L.length;i++){if(L[i]===DRAG.el)continue;r=L[i].getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)return i}return -1}
+function dragEnd(e,drop){
+  var d=DRAG;if(!d)return;var to=d.on&&drop?dragOver(e):-1;DRAG=null;if(!d.on)return;DRAGGED=Date.now();
+  d.el.style.transform='';d.el.classList.remove('dragging');d.L.forEach(function(x){x.classList.remove('dropat')});
+  if(to<0)return;
+  var old=d.L.map(function(x){return x.getBoundingClientRect()}),from=d.from;
+  if(!reorder(d.k,from,to)||reducedMotion())return;
+  var order=old.map(function(x,i){return i});order.splice(to,0,order.splice(from,1)[0]);
+  dragItems(d.k).forEach(function(el,i){var a=old[order[i]],b=el.getBoundingClientRect();if(a&&el.animate&&(a.left!==b.left||a.top!==b.top))el.animate([{transform:'translate('+(a.left-b.left)+'px,'+(a.top-b.top)+'px)'},{transform:'none'}],{duration:180,easing:'cubic-bezier(.2,.7,.2,1)'})})}
+document.addEventListener('pointerdown',function(e){
+  var h=e.button>0?null:e.target&&e.target.closest&&e.target.closest('.draghd');if(!h||!AG.form)return;
+  var k=h.dataset.k,el=h.closest(k==='ex'?'.xchip':'.afxt');if(el)DRAG={h:h,k:k,el:el,from:dragAt(h),x:e.clientX,y:e.clientY,id:e.pointerId,on:false}});
+document.addEventListener('pointermove',function(e){
+  var d=DRAG;if(!d||e.pointerId!==d.id)return;var dx=e.clientX-d.x,dy=e.clientY-d.y;
+  if(!d.on){if(Math.abs(dx)<6&&Math.abs(dy)<6)return;d.on=true;d.L=dragItems(d.k);d.el.classList.add('dragging');try{d.h.setPointerCapture(e.pointerId)}catch(x){}}
+  d.el.style.transform='translate('+dx+'px,'+dy+'px)';var over=dragOver(e);d.L.forEach(function(x,i){x.classList.toggle('dropat',i===over)})},{passive:true});
+document.addEventListener('pointerup',function(e){dragEnd(e,true)});document.addEventListener('pointercancel',function(e){dragEnd(e,false)});
+
+/* swipe a row to the left (touch only): past 72px = press the row's own button */
+var SWLAB={'cs-rm':'Remove','card-del':'Remove','wc-del':'Delete'},SW=null,EAT=null;
+function swEnd(go){
+  var s=SW;SW=null;if(!s||!s.on)return;var far=go&&s.dx<-72,row=s.row,lab=s.lab,box=row.parentNode;
+  row.classList.add('swback');row.style.transform='';
+  setTimeout(function(){row.classList.remove('swback');if(box&&box.classList)box.classList.remove('swclip');if(lab&&lab.parentNode)lab.parentNode.removeChild(lab)},200);
+  if(far){var b=row.querySelector('[data-act="'+s.act+'"]');if(b)b.click()}
+  EAT={row:row,till:Date.now()+400}}
+document.addEventListener('pointerdown',function(e){
+  var t=e.target;EAT=null;if(e.pointerType!=='touch'||!t||!t.closest)return;var row=t.closest('[data-swipe]');
+  if(!row||t.closest('input,select,textarea')||e.clientX<24||e.clientX>window.innerWidth-24)return; /* the screen edges belong to the system's back gesture */
+  SW={row:row,act:row.getAttribute('data-swipe'),x:e.clientX,y:e.clientY,id:e.pointerId,dx:0,on:false}});
+document.addEventListener('pointermove',function(e){
+  var s=SW;if(!s||e.pointerId!==s.id)return;var dx=e.clientX-s.x,dy=e.clientY-s.y;
+  if(!s.on){if(Math.abs(dy)>12&&Math.abs(dy)*1.5>=Math.abs(dx)){SW=null;return}
+    if(!(dx<-12&&-dx>1.5*Math.abs(dy)))return;s.on=true;s.lab=document.createElement('span');s.lab.className='swlab';s.lab.setAttribute('aria-hidden','true');s.lab.textContent=SWLAB[s.act]||'';s.row.appendChild(s.lab);if(s.row.parentNode.classList)s.row.parentNode.classList.add('swclip')}
+  s.dx=Math.max(-160,Math.min(0,dx));s.row.style.transform='translateX('+s.dx+'px)'},{passive:true});
+document.addEventListener('pointerup',function(){swEnd(true)});document.addEventListener('pointercancel',function(){swEnd(false)});
+
+/* long press (or right click / the Menu key) on a class card or an assignment row: a menu of the buttons that are in it */
+var LP=null;
+function lpOpen(row){
+  var B=row.querySelectorAll('button'),I=[];String(row.getAttribute('data-lp')||'').split('|').forEach(function(name,i){var b=B[i];if(b&&name)I.push(['',name,0,null,function(){if(b.isConnected===false){toast('The page changed. Try again.');return}b.click()}])});
+  if(I.length&&!uxBusy())adMenuShow(B[0],I,'Actions','')}
+function lpStop(){if(LP){clearTimeout(LP.t);LP=null}}
+document.addEventListener('pointerdown',function(e){
+  lpStop();if(e.pointerType==='mouse'||!e.target||!e.target.closest)return;var row=e.target.closest('[data-lp]');if(!row)return;
+  LP={x:e.clientX,y:e.clientY,t:setTimeout(function(){LP=null;EAT={row:row,till:Date.now()+1500};lpOpen(row)},500)}});
+document.addEventListener('pointermove',function(e){if(LP&&(Math.abs(e.clientX-LP.x)>10||Math.abs(e.clientY-LP.y)>10))lpStop()},{passive:true});
+document.addEventListener('pointerup',lpStop);document.addEventListener('pointercancel',lpStop);
+document.addEventListener('contextmenu',function(e){var row=e.target&&e.target.closest&&e.target.closest('[data-lp]');if(!row||uxBusy())return;e.preventDefault();lpStop();
+  if(!ADM){EAT={row:row,till:Date.now()+800};lpOpen(row)}});
+/* the click made by letting go after a swipe or a long press does nothing */
+if(window.addEventListener)window.addEventListener('click',function(e){if(EAT&&e.detail!==0&&Date.now()<EAT.till&&e.target&&e.target.closest&&EAT.row.contains(e.target)){e.preventDefault();e.stopPropagation();EAT=null}},true);
+
+/* quick search (Ctrl K): only places this role already has a button for; nothing that deletes */
+var CMD=null;
+function cmdItems(q){
+  q=String(q||'').trim();var words=q.toLowerCase().split(/\s+/),hit=function(s){s=String(s).toLowerCase();return words.every(function(w){return s.indexOf(w)>=0})};
+  var T=tabsFor(),has=function(k){return T.some(function(x){return x[0]===k})},go=[],cl=[],ex=[],act=[];
+  T.forEach(function(x){if(hit(x[1]))go.push({g:'Go to',t:x[1],d:{act:'tab',tab:x[0]}})});
+  if(q&&has('asg'))classListAll().forEach(function(c){var n=classTitle(c);if(cl.length<4&&hit(n))cl.push({g:'Classes',t:n,d:{act:'cmd-cls',cls:c}})});
+  var lib=has('books')?'books':has('library')?'library':'';
+  if(q&&lib)BOOKS.concat([XBOOK]).forEach(function(b){testsOf(b.id).forEach(function(t){SKILLS.forEach(function(s){exIds(b.id,t,s).forEach(function(id){if(ex.length>=8)return;var e=exOf(id);if(!e)return;
+    var name=e.title+' · '+bookShort(b.id)+' · '+tName(t)+' · '+SNAME[s];if(hit(name))ex.push({g:'Exercises',t:name,d:{act:'nav',book:b.id,test:t,skill:s,ex:id}})})})})});
+  if(hit('Dark mode'))act.push({g:'Actions',t:'Dark mode',d:{act:'theme'}});
+  if(q&&U&&U.adm&&has('admin'))act.push({g:'Actions',t:'Find “'+q+'” in Users',d:{act:'cmd-user',q:q}});
+  return go.concat(cl,ex).slice(0,8-act.length).concat(act)}
+// press a real data-act button (a hidden one made for the purpose; it stays in the page so a confirm box can press it again)
+function cmdPress(d){var box=$('#cmdGo');if(!box){box=document.createElement('div');box.id='cmdGo';box.hidden=true;document.body.appendChild(box)}
+  box.innerHTML='';var b=document.createElement('button');b.type='button';Object.keys(d).forEach(function(k){b.setAttribute('data-'+k,d[k])});box.appendChild(b);b.click()}
+function cmdRun(i){var x=CMD&&CMD.L[i];if(!x)return;cmdClose();cmdPress(x.d)} /* one result = one press, so one question at most */
+function cmdOpen(){
+  if(CMD)return;if(SB.open)sbSet(false);if(uxBusy())return;adMenuClose(false);
+  document.body.insertAdjacentHTML('beforeend','<div class="modal cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label="Search"><div class="mbox"><div class="cmdhd"><input class="cmdin" id="cmdIn" type="text" role="combobox" aria-expanded="true" aria-controls="cmdList" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Search…" aria-label="Search"><button class="iconbtn" type="button" data-act="cmd-close" aria-label="Close search">×</button></div><div class="cmdlist" id="cmdList" role="listbox" aria-label="Results"></div></div></div>');
+  var back=document.activeElement;if(back&&back.closest&&back.closest('#sideNav'))back=$('#sbBtn'); /* the drawer is closed again */
+  CMD={i:0,L:[],back:back};cmdDraw('');var f=$('#cmdIn');if(f&&f.focus)f.focus()}
+function cmdClose(){if(!CMD)return;var back=CMD.back;CMD=null;var el=document.getElementById('cmdk');if(el&&el.parentNode)el.parentNode.removeChild(el);
+  if(!back||!back.getClientRects||!back.getClientRects().length)back=$('#sbBtn');if(back&&back.focus)back.focus()}
+function cmdDraw(q){var box=$('#cmdList');if(!CMD||!box)return;CMD.L=cmdItems(q);CMD.i=0;var g='';
+  box.innerHTML=CMD.L.length?CMD.L.map(function(x,i){var h=x.g!==g?'<div class="cmdg" role="presentation">'+esc(g=x.g)+'</div>':'';return h+'<button type="button" class="cmdi" id="cmdo'+i+'" role="option" tabindex="-1" data-act="cmd-run" data-i="'+i+'">'+esc(x.t)+'</button>'}).join(''):'<p class="muted cmdnone">Nothing matches “'+esc(q)+'”.</p>';
+  cmdMark();if(String(q).trim())srSay(CMD.L.length+(CMD.L.length===1?' result':' results'))}
+function cmdMark(){var inp=$('#cmdIn');$$('#cmdList .cmdi').forEach(function(b,i){var on=i===CMD.i;b.setAttribute('aria-selected',String(on));if(on&&b.scrollIntoView)b.scrollIntoView({block:'nearest'})});
+  if(inp){if(CMD.L.length)inp.setAttribute('aria-activedescendant','cmdo'+CMD.i);else inp.removeAttribute('aria-activedescendant')}}
+document.addEventListener('input',function(e){if(CMD&&e.target&&e.target.id==='cmdIn')cmdDraw(e.target.value)});
+document.addEventListener('keydown',function(e){
+  if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&(e.key==='k'||e.key==='K')){if(CMD){e.preventDefault();cmdClose()}else if(!uxBusy()){e.preventDefault();cmdOpen()}return}
+  if(!CMD)return;var n=CMD.L.length;
+  if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();cmdClose()}
+  else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&n){e.preventDefault();CMD.i=(CMD.i+(e.key==='ArrowDown'?1:n-1))%n;cmdMark()}
+  else if(e.key==='Enter'&&e.target&&e.target.id==='cmdIn'){e.preventDefault();cmdRun(CMD.i)}},true);
+
+/* pull down at the top of a Homework Assistant page = the Refresh button (the other roles get new data by themselves) */
+var PTR=null;
+function ptrOk(){return !!(U&&U.role==='assistant'&&HWA_TABS[TAB]&&!AG.form&&!AG.done&&!HWA.loading&&!(window.scrollY>0)&&!uxBusy())}
+function ptrHide(){var b=document.getElementById('ptrBar');if(b&&b.parentNode)b.parentNode.removeChild(b)}
+document.addEventListener('touchstart',function(e){PTR=e.touches.length===1&&ptrOk()?{x:e.touches[0].clientX,y:e.touches[0].clientY,d:0}:null},{passive:true});
+document.addEventListener('touchmove',function(e){if(!PTR)return;var dx=e.touches[0].clientX-PTR.x,dy=e.touches[0].clientY-PTR.y;
+  if(Math.abs(dx)>Math.abs(dy)&&PTR.d<12){PTR=null;return}PTR.d=dy;if(dy<12){ptrHide();return}
+  var b=document.getElementById('ptrBar');if(!b){b=document.createElement('div');b.id='ptrBar';b.className='ptrbar';b.setAttribute('aria-hidden','true');b.innerHTML='<i></i><span></span>';document.body.appendChild(b)}
+  b.firstChild.style.transform='rotate('+Math.round(Math.min(dy,160)*3)+'deg)';b.lastChild.textContent=dy>=72?'Release to refresh':'Pull to refresh'},{passive:true});
+function ptrEnd(go){var p=PTR;PTR=null;ptrHide();if(!go||!p||p.d<72||!ptrOk())return;var b=$('[data-act="hwa-ref"]');if(b&&!b.disabled){b.click();srSay('Refreshing')}}
+document.addEventListener('touchend',function(){ptrEnd(true)});document.addEventListener('touchcancel',function(){ptrEnd(false)});
+
 /* Sliders with a value (marking, rank frame, cover zoom; not the audio position): the value shows in a bubble above the thumb while it moves; the bubble leans against the movement, then swings back */
 var VT=null;
 function vtOff(){if(VT){clearTimeout(VT.t);clearTimeout(VT.h);if(VT.el.parentNode)VT.el.parentNode.removeChild(VT.el);VT=null}}
@@ -7604,6 +7867,7 @@ function showTab(t){
   if(t==='books'){LIBV='lib';t='library'}
   if(t==='mark')MK.f=null;
   TAB=t;stopAudio();clearTimer();MK.open=false;recClearAll();if(t!=='create')cpPvClose();
+  document.body.classList.toggle('ptr',!!(U&&U.role==='assistant'&&HWA_TABS[t]));
   if(t!=='admin'){adForgetPw();AD.modal=null;var amr=document.getElementById('adModalRoot');if(amr)amr.innerHTML=''} // leaving Admin closes its confirm box
   ['login','lib','cards','errors','ranks','wheel','bag','set','prize','xps','dash','asg','mark','roster','create','admin','hwa'].forEach(function(n){$('#v-'+n).hidden=true});
   if(!U){var lv=$('#v-login');lv.hidden=false;lv.setAttribute('data-ready','');if(!DEMO&&lsGet('md-email')&&!window.MD_USER){lv.setAttribute('data-wait','');setTimeout(function(){if(lv.getAttribute('data-wait')==='')lv.setAttribute('data-wait','slow')},10000)}else lv.removeAttribute('data-wait');$('#tabs').hidden=true;$('#who').hidden=true;$('#sbBtn').hidden=true;document.body.classList.remove('nav-on');document.body.classList.add('lg');sbInit();uxStop();UXK='';return}
@@ -7707,6 +7971,7 @@ function populateBookTest(){
 
 document.addEventListener('click',function(e){
   if(e.target.id==='cpPv')return cpPvClose();
+  if(e.target.id==='cmdk')return cmdClose();
   if(e.target.id==='mkModal')return mkTryClose();
   if(e.target.id==='adModal')return closeAdModal();
   if(e.target.id==='enModal'){EN.confirm=false;return renderErrorsKeep()}
@@ -7718,8 +7983,16 @@ document.addEventListener('click',function(e){
   if(a==='cls-ok'){CLSMSG='';netDraw();return}
   if(a==='sb-toggle'){sbSet(!SB.open,true);return}
   if(a==='sb-close'){sbSet(false,true);return}
-  var leaves=a==='tab'||a==='nav'||a==='next'||a==='daily',ru=(leaves||a==='lx')&&recUnsaved(),wd=leaves&&!ru&&workDraft();
-  if((ru||wd)&&uiGate(t,ru?{title:'Leave without saving the recording?',text:REC_LEAVE,ok:'Leave',danger:true,cancel:'Stay'}:LEAVE_Q))return;
+  /* Every press made by the quick search (#cmdGo, theme aside) counts as leaving, whatever its data-act: a new kind of result is covered
+     without adding it here. One question names all that would be lost (two boxes in a row would ask each other again for ever). */
+  var pal=a!=='theme'&&!!(t.closest&&t.closest('#cmdGo'));
+  var leaves=a==='tab'||a==='nav'||a==='next'||a==='daily'||pal,ru=(leaves||a==='lx')&&recUnsaved(),wd=leaves&&!ru&&workDraft(),
+    fd=pal&&!(a==='tab'||a==='nav'||a==='cmd-user')&&agDirty(), /* those three keep the assignment form */
+    xd=pal&&!!XED&&!(a==='cmd-user'||a==='cmd-cls'||(a==='tab'&&TAB!=='library')); /* those keep the exercise being edited */
+  if(ru||wd||fd||xd){var q=ru?{title:'Leave without saving the recording?',text:REC_LEAVE,ok:'Leave',danger:true,cancel:'Stay'}:wd?LEAVE_Q:
+      {title:fd?'Discard this assignment?':'Discard your changes to this exercise?',text:fd?'What you filled in is lost.':'They are not saved.',ok:'Discard',danger:true,cancel:'Keep editing'};
+    if(pal&&(ru||wd)&&(fd||agDirty()&&a==='cmd-cls'))q={title:q.title,text:q.text+' The assignment you filled in is lost too.',ok:q.ok,danger:true,cancel:q.cancel};
+    if(uiGate(t,q))return}
   // an error inside a handler must never look like "the button does nothing": show it, keep it in the Console
   try{if(extAct(a,t))return}catch(err){actFail(a,err);return}
   if(a==='tab'){if(SB.open)sbSet(false,!!t.closest('#sideNav'));DY=null;if(CV&&CV.where==='daily')CV=null;if(TAB==='library'&&t.dataset.tab===(U&&U.role==='student'&&LIBV==='lib'?'books':'library')){LMV=null;XED=null}if(t.dataset.tab==='library')LIBV='home';NAV={book:null,test:null,skill:null,ex:null};showTab(t.dataset.tab);window.scrollTo&&window.scrollTo(0,0);return}
@@ -7760,7 +8033,15 @@ document.addEventListener('click',function(e){
   if(a==='dasg'){if(agDrop(t))return;AG.cur=t.dataset.k;AG.sub='list';AG.form=null;AG.done=null;AG.open=t.dataset.id;showTab('asg');var da=actBtn('asg-open','id',t.dataset.id);return reveal(da,da)}
   if(a==='dtab'){F.tab=t.dataset.t;return renderDash()}
   if(a==='dmore'){F.more=!F.more;return renderDash()}
-  if(a==='toast-x'){$('#toast').hidden=true;return}
+  if(a==='toast-x'){toastDrop(+t.dataset.id||0);return}
+  if(a==='undo-go'){if(!(e.detail>1))toastUndo(+t.dataset.id);return} /* the second click of a double click would hit the Undo that moved up */
+  if(a==='pm-run'){var pm=ADM&&ADM.I&&ADM.I[+t.dataset.i];adMenuClose(false);if(pm&&pm[4])pm[4]();return}
+  if(a==='drag-menu')return dragMenu(t);
+  if(a==='cmd-open')return cmdOpen();
+  if(a==='cmd-close')return cmdClose();
+  if(a==='cmd-run')return cmdRun(+t.dataset.i);
+  if(a==='cmd-cls'){showTab('asg');AG.cur=t.dataset.cls;AG.sub='list';AG.form=null;AG.done=null;AG.open=null;return renderAsg()}
+  if(a==='cmd-user'){AD.q=t.dataset.q;AD.sub='users';return showTab('admin')}
   if(a==='theme')return themeFade();
   if(a==='logout'){keyDrop('md-akey');keyDrop('md-skey');dropDrafts();U=null;LIBV='home';VP=null;showPop();lsSet('md-email','');return DEMO?showTab('library'):outGo()}
   if(a==='demo'){$('#lgEmail').value=t.dataset.email;return signIn(t.dataset.email)}
@@ -7790,15 +8071,15 @@ document.addEventListener('click',function(e){
   if(a==='cs-jump'){var jt=document.getElementById(t.dataset.id);if(jt){if(jt.tagName==='DETAILS')jt.open=true;if(jt.scrollIntoView)jt.scrollIntoView({block:'start',behavior:'smooth'})}return true}
   if(a==='cs-code'){var oc=classCfg(AG.cur).code;if(oc&&uiGate(t,{title:'Make a new join code?',text:'The old link and code stop working at once.',ok:'Make a new code',danger:true}))return true;saveClass(AG.cur,{code:joinNew()},'Join link ready. Copy it and send it to the class.');return true}
   if(a==='cs-del'){if(U&&U.adm)clsDelete(AG.cur,t);return true}
-  if(a==='cs-rm'){var c1=classCfg(AG.cur).removed.slice();c1.push(t.dataset.email);return saveClass(AG.cur,{removed:c1})}
-  if(a==='cs-restore'){return saveClass(AG.cur,{removed:classCfg(AG.cur).removed.filter(function(e){return e!==t.dataset.email})})}
+  if(a==='cs-rm'){return csRemove(AG.cur,t.dataset.email)}
+  if(a==='cs-restore'){return csRestore(AG.cur,t.dataset.email)}
   if(a==='cs-copy'){var v=t.dataset.v,ok=function(){var m=$('#csMsg');if(m)m.textContent='Copied.'};try{navigator.clipboard.writeText(v).then(ok,function(){})}catch(x){}return}
   if(a==='asg-new'){if(agDrop(t))return;AG.cur=t.dataset.cls;openForm(t.dataset.cls);renderAsg();return afReveal()}
   if(a==='asg-edit'){if(AG.form&&AG.form.id===t.dataset.id)return renderAsg();if(agDrop(t))return;var ea=allAsgs().filter(function(x){return x.id===t.dataset.id})[0];if(ea)openForm(ea.cls,ea);renderAsg();return afReveal()}
   if(a==='asg-copy')return asgCopy(t.dataset.id);
-  if(a==='asg-open'){AG.open=AG.open===t.dataset.id?null:t.dataset.id;return renderAsg()}
+  if(a==='asg-open'){var aid=t.dataset.id;AG.open=AG.open===aid?null:aid;renderAsg();var ah=AG.open&&actBtn('asg-open','id',aid),ar=ah&&ah.closest&&ah.closest('.arow');if(ar)xinOn(ar.nextElementSibling);return}
   if(a==='asg-cancel'){if(agDrop(t))return;var fid=AG.form&&AG.form.id,from=AG.form&&AG.form.from;AG.form=null;document.body.classList.remove('pklock');if(from){showTab(from);return}renderAsg();var fb=fid?actBtn('asg-open','id',fid)||actBtn('hwa-edit','id',fid):$('[data-act="asg-new"],[data-act="hwa-new"]');return reveal(fb,fb,true)}
-  if(a==='hw-xopen'){var hk=t.dataset.k;HWX[hk]=!HWX[hk];renderLib();return true}
+  if(a==='hw-xopen'){var hk=t.dataset.k;HWX[hk]=!HWX[hk];renderLib();if(HWX[hk])xinOn(document.getElementById('hwxd_'+hk.replace('|','_')));return true}
   if(a==='hw-shot'){var hs=$('#hwShot_'+t.dataset.asg+'_'+(t.dataset.x||'x1'));if(hs){hs.value='';hs.click()}return true}
   // form sections: read the fields first, then change the content (live=false: the redraw must not read the old fields again)
   if(a==='asg-from'){asgOpen(t,'',{ex:[t.dataset.ex],from:t.dataset.from||'library'});return true}
@@ -7817,7 +8098,7 @@ document.addEventListener('click',function(e){
     if(a==='ax-add'){var nl=$('#fXl'+(AF.ext.length-1));if(nl&&nl.focus)try{nl.focus({preventScroll:false})}catch(x){}}
     return true}
   if(a==='pk-rm'){AS.sel[t.dataset.id]=0;pkChecks();syncTree();return}
-  if(a==='pk-all'||a==='pk-none'){pickIds().forEach(function(g){g.ids.forEach(function(i){AS.sel[i]=a==='pk-all'?1:0})});pkChecks();syncTree();return}
+  if(a==='pk-all'||a==='pk-none'){var off=[];pickIds().forEach(function(g){g.ids.forEach(function(i){if(a==='pk-none'&&AS.sel[i])off.push(i);AS.sel[i]=a==='pk-all'?1:0})});pkChecks();syncTree();if(off.length)pkUndo(off);return}
   if(a==='save-grade'){if(t.dataset.id&&t.dataset.id!==MK.sel)return;return saveGrade()} // a button saves only the work it was drawn for
   if(a==='save-asg')return saveAsg(t);
   if(a==='asg-del')return asgDelete(t);
@@ -7967,11 +8248,65 @@ function lookupWord(raw){
 }
 function hlWord(ex,w){var r=w.length>5?w.slice(0,w.length-2):w.slice(0,Math.max(3,w.length-1));return esc(ex).replace(new RegExp('\\b('+r.replace(/[^a-z]/g,'')+'[a-z]*)','ig'),'<b>$1</b>')}
 function speak(t){try{var s=window.speechSynthesis;if(!s)return false;s.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.9;s.speak(u);return true}catch(e){return false}}
-var toastT=null;
+/* toast clocks live in TQ */
 /* isErr = something was NOT saved: stays until it is closed (or the next message), with a close button */
-function toast(msg,isErr){var el=$('#toast');if(!el)return;clearTimeout(toastT);el.setAttribute('role',isErr?'alert':'status');el.classList.toggle('err',!!isErr);el.textContent=msg;el.hidden=false;
-  if(isErr)el.insertAdjacentHTML('beforeend','<button type="button" class="toastx" data-act="toast-x" aria-label="Dismiss message"></button>');
-  else toastT=setTimeout(function(){el.hidden=true},3200)}
+/* Toast stack: TQ[0] is the newest, drawn in #toast; the others lie behind it in #tbacks. An error stays until dismissed and is never
+   covered by a later message. Hover, focus or a touch opens the stack and stops every clock. */
+var TQ=[],TSEQ=0,TOPEN={},TPAUSE=false,KBCLICK=false,RMSEQ={};
+document.addEventListener('click',function(e){KBCLICK=e.detail===0},true);
+function toast(msg,isErr){toastPush({msg:String(msg),err:!!isErr})}
+// msg, then undo = the reverse action; the 5 seconds count only while it is the front message and the stack is closed
+function undoToast(msg,undo){return toastPush({msg:msg,err:false,undo:undo,secs:5})}
+function toastFind(id){for(var i=0;i<TQ.length;i++)if(TQ[i].id===id)return TQ[i];return null}
+function toastStop(x){if(x.h){clearTimeout(x.h);x.h=0;if(!x.undo)x.left=Math.max(800,x.left-(Date.now()-x.at))}}
+function toastArm(x){if(TPAUSE||x.err)return;x.at=Date.now();x.h=setTimeout(function(){toastTick(x)},x.undo?1000:x.left)}
+function toastTick(x){x.h=0;if(TQ.indexOf(x)<0)return;
+  if(!x.undo)return toastDrop(x.id);
+  if(TQ[0]===x){if(--x.secs<1)return toastDrop(x.id);var el=$('#toast'),b=el&&el.querySelector&&el.querySelector('.undoring b');if(b)b.textContent=x.secs}
+  toastArm(x)}
+function toastPush(x){var el=$('#toast'),i;if(!el)return null;
+  if(!x.undo)for(i=TQ.length-1;i>=0;i--)if(!TQ[i].undo&&TQ[i].msg===x.msg&&TQ[i].err===x.err){toastStop(TQ[i]);TQ.splice(i,1)} // the same words again: one message, a new clock
+  x.id=++TSEQ;x.left=3200;TQ.unshift(x);
+  for(i=TQ.length-1;i>0&&TQ.length>3;i--)if(!TQ[i].err){toastStop(TQ[i]);TQ.splice(i,1)}
+  toastArm(x);toastDraw();return x}
+function toastDrop(id){var i=id?TQ.indexOf(toastFind(id)):0;if(i<0||!TQ[i])return;toastStop(TQ[i]);TQ.splice(i,1);
+  TOPEN.focus=TOPEN.touch=0;if(!TQ.length)TOPEN={};toastState();toastDraw(true)}
+function toastClear(which){for(var i=TQ.length-1;i>=0;i--)if(which(TQ[i])){toastStop(TQ[i]);TQ.splice(i,1)}if(!TQ.length){TOPEN={};toastState()}toastDraw(true)}
+function toastUndo(id){var x=toastFind(id);if(!x||!x.undo)return;toastDrop(id);x.undo()}
+function toastFocus(){var b=$('#toast [data-act="undo-go"]');if(b&&b.focus)b.focus()}
+function toastBtnHTML(x){return x.err?'<button type="button" class="toastx" data-act="toast-x" aria-label="Dismiss message" data-id="'+x.id+'"></button>':
+  x.undo?'<button type="button" class="undobtn" data-act="undo-go" data-id="'+x.id+'">Undo</button>':''}
+// quiet = an older message comes back to the front: it is not read out again
+function toastDraw(quiet){var el=$('#toast'),back=$('#tbacks'),x=TQ[0];if(!el)return;
+  /* two errors are shown at most; older ones fold into one counted line until the stack is opened (none is dropped) */
+  var ne=x&&x.err?1:0,more=0,rows=TQ.slice(1).map(function(y){var old=y.err&&++ne>2;if(old)more++;return '<div class="toast tback'+(y.err?' err':y.undo?' undo':'')+(old?' told':'')+'">'+esc(y.msg)+toastBtnHTML(y)+'</div>'}).join('');
+  if(back)back.innerHTML=rows+(more?'<div class="toast tback err tmore">+'+more+' more not saved</div>':'');
+  if(!x){el.hidden=true;el.classList.remove('err');el.classList.remove('undo');return}
+  if(quiet&&el.getAttribute('data-id')===String(x.id))return;
+  if(quiet)el.setAttribute('aria-live','off');else el.removeAttribute('aria-live');
+  el.setAttribute('data-id',String(x.id));el.setAttribute('role',x.err?'alert':'status');el.classList.toggle('err',x.err);el.classList.toggle('undo',!!x.undo);el.textContent=x.msg;el.hidden=false;
+  if(x.undo)el.insertAdjacentHTML('afterbegin','<span class="undoring" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" style="animation-delay:-'+(5-x.secs)+'s"/></svg><b>'+x.secs+'</b></span>');
+  if(x.err||x.undo)el.insertAdjacentHTML('beforeend',toastBtnHTML(x))}
+function toastState(){var box=$('#toasts'),open=!!(TOPEN.hover||TOPEN.focus||TOPEN.touch)&&TQ.length>0;if(box&&box.classList)box.classList.toggle('open',open);
+  if(open===TPAUSE)return;TPAUSE=open;TQ.forEach(open?toastStop:toastArm)}
+function toastHold(k,v){TOPEN[k]=v;toastState()}
+(function(){var box=$('#toasts');if(!box||!box.addEventListener)return;
+  box.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')toastHold('hover',1)});
+  box.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')toastHold('hover',0)});
+  box.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'&&!(e.target.closest&&e.target.closest('.tmore')))toastHold('touch',1)});
+  box.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.tmore'))toastHold('touch',1)}); /* on click, so the tap cannot land on a close button that appears under it */
+  box.addEventListener('focusin',function(){toastHold('focus',1)});
+  box.addEventListener('focusout',function(e){if(!box.contains(e.relatedTarget))toastHold('focus',0)})})();
+document.addEventListener('pointerdown',function(e){if(TOPEN.touch&&!(e.target&&e.target.closest&&e.target.closest('#toasts')))toastHold('touch',0)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&TPAUSE){TOPEN={};toastState()}});
+
+/* the student (or someone typing a task) is at work: no extra motion, no quick search */
+function uxBusy(){return !U||!!(U.role==='student'&&TAB==='library'&&(NAV.ex||NAV.daily))||!!document.querySelector('.modal:not([hidden]),#uiDlg,#cpPv:not([hidden])')||DLG_IDS.some(function(id){return !!dlgEl(id)})} /* sheets that are not .modal */
+function dotsHTML(){return '<span class="tdots" aria-hidden="true"><i></i><i></i><i></i></span>'}
+// a section that the user has just opened fades in once; a redraw caused by new data does not
+function xinOn(el){if(!el||!el.classList)return;el.classList.add('xin');setTimeout(function(){el.classList.remove('xin')},250)}
+document.addEventListener('click',function(e){var s=e.target&&e.target.closest&&e.target.closest('summary'),d=s&&s.parentNode;
+  if(d&&!d.open&&!(U&&U.role==='student'&&TAB==='library'&&(NAV.ex||NAV.daily)))xinOn(d)});
 
 /* flashcard store */
 var cardDocs=[],localCards=[],sampleCards=[],INTV=[1,3,7],DAYMS=864e5;
@@ -8023,7 +8358,7 @@ function popHTML(){
   if(!e){
     h+='<div class="vphd"><div class="vpw"><h3>'+esc(w)+'</h3></div></div><div class="vpbd">'+
       (VP.busy?'<div class="vpsk" aria-hidden="true"><i></i><i></i></div>':VP.err?'<p class="err" role="alert">'+esc(VP.err)+'</p>':'<p class="muted">Not in the dictionary yet.</p>')+'</div><div class="vpft">'+
-      (VP.busy?'<button class="btn pri" type="button" disabled>Looking it up…</button>':'<button class="btn pri" data-act="vp-ai" type="button">Look it up with AI</button>')+'</div>';
+      (VP.busy?'<button class="btn pri" type="button" disabled aria-busy="true"><span role="status">'+dotsHTML()+'Looking it up…</span></button>':'<button class="btn pri" data-act="vp-ai" type="button">Look it up with AI</button>')+'</div>';
     return h+'</div>';
   }
   var saved=U&&U.role==='student'&&cardList(U.email).some(function(c){return c.word===e.w});
@@ -8168,7 +8503,7 @@ function renderCards(){
   '<div class="xcard mcard"><h3>Your '+L.length+' word'+(L.length===1?'':'s')+'</h3><div class="mbar" aria-hidden="true">'+n.map(function(v,i){return v?'<i class="m'+i+'" style="flex-grow:'+v+'"></i>':''}).join('')+'</div><ul class="mkey">'+n.map(function(v,i){return '<li class="m'+i+'">'+names[i]+' <b>'+v+'</b></li>'}).join('')+'</ul></div></div>';
   var tile=function(c,isLater){
     var e=c.data||{},w=isLater?dueWord(c.due):'';
-    return '<li class="wtile'+(isLater?'':' due')+'"><div class="ww"><b>'+esc(c.word)+'</b><small class="mono">'+esc(e.ipa||'')+'</small></div><div>'+esc(e.vi||e.en||'')+'</div>'+(e.vi&&e.en?'<div class="wen">'+esc(e.en)+'</div>':'')+
+    return '<li class="wtile'+(isLater?'':' due')+'" data-swipe="card-del"><div class="ww"><b>'+esc(c.word)+'</b><small class="mono">'+esc(e.ipa||'')+'</small></div><div>'+esc(e.vi||e.en||'')+'</div>'+(e.vi&&e.en?'<div class="wen">'+esc(e.en)+'</div>':'')+
       '<div class="wfoot"><span><span class="cdots" aria-hidden="true">'+[0,1,2].map(function(k){return '<i class="'+(c.box>k?'on':'')+'"></i>'}).join('')+'</span><span class="mono"> '+Math.min(+c.box||0,3)+'/3</span></span>'+(isLater?'<span class="wnext">'+w.charAt(0).toUpperCase()+w.slice(1)+'</span>':'')+
       '<button class="linkish" data-act="card-del" data-id="'+esc(c.id)+'" type="button" aria-label="Remove '+esc(c.word)+'">Remove</button></div></li>';
   };
@@ -8633,12 +8968,21 @@ function dcardHTML(act,k,title,sub,icon,done){
 var DKS=['wotd','syn','ra','dict','dcl','sp1','sp3'];
 function todaysTypes(email){var n=DKS.length,h=hashOf(email+todayKey()),a=h%n,b=(a+1+((h>>>3)%(n-1)))%n;return [DKS[a],DKS[b]]}
 var ICO_FLAME='<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.5 3-2.5 4.5-2.5 8a2.5 2.5 0 0 0 5 0c0-1-.4-1.8-.9-2.6 2.6 1.3 4.4 3.7 4.4 6.6a6 6 0 0 1-12 0c0-4.6 3.6-7.3 6-12z"/></svg>';
+// the last seven days, oldest first: a filled dot = practised that day (same day keys as markDaily)
+function weekHTML(days){var n=0,h='',d,i,on;for(i=6;i>=0;i--){d=new Date();d.setDate(d.getDate()-i);on=!!(days[iso(d)]||[]).length;if(on)n++;h+='<i class="'+(on?'on':'')+(i?'':' today')+'"></i>'}
+  return '<span class="fdots" role="img" aria-label="Practised '+n+' of the last 7 days">'+h+'</span>'}
+// what this screen showed last time, kept in this browser: a number that has grown since is worth a short movement (never the first time)
+function grewFrom(key,now){var k='md-'+key+':'+U.email,was=lsGet(k);lsSet(k,String(now));return was!==null&&now>+was?+was:null}
+// the XP bar: filled from the old level to the new one once, when XP has grown
+function battHTML(where,xp,lv,known,attr){var was=known?grewFrom('xp-'+where,+xp||0):null,o=was===null?null:lvOf(was),from=o&&o.idx===lv.idx&&lv.pct?Math.min(1,o.pct/lv.pct):0;
+  return '<div class="prog batt'+(o?' up':'')+'"'+(attr||'')+'><i style="width:'+(known?lv.pct:0)+'%'+(o?';--from:'+from.toFixed(3):'')+'"></i></div>'}
 function dailyHTML(){
   var p=myProf(),lv=lvOf(p.xp),done=p.days[todayKey()]||[],tt=todaysTypes(U.email),due=dueCards(U.email).length,edue=errList(U.email).filter(errDue).length;
   if(due||done.indexOf('review')>=0)tt.push('review');
   var known=liveState(['profiles'])==='ok'; // not loaded: no zeros that look real
-  return '<section class="daily" aria-label="Daily practice"><div class="dtop"><div class="dstat"><span class="flame'+(p.streak?' on':'')+'" aria-hidden="true">'+ICO_FLAME+'</span><b>'+(known?p.streak:'–')+'</b><small>day streak</small></div>'+
-  '<div class="dlv"><b>'+esc(lv.name)+(p.title?' <span class="ttl">'+esc(p.title)+'</span>':'')+'</b><div class="prog"><i style="width:'+(known?lv.pct:0)+'%"></i></div>'+(known?'<small>'+(lv.max?'Top rank':(lv.next-p.xp)+' XP to '+esc(TIERS[lv.idx+1].name))+'</small>':'')+'<div class="lad">'+LV.map(function(r,i){return '<span class="'+(i===lv.i?'on':(i<lv.i?'past':''))+'">'+(i<lv.i?'✓ ':'')+r[0]+'</span>'}).join('')+'</div></div></div>'+
+  var lit=known&&grewFrom('flame',+p.streak||0)!==null;
+  return '<section class="daily" aria-label="Daily practice"><div class="dtop"><div class="dstat"><span class="flame'+(p.streak?' on':'')+(lit?' lit':'')+'" aria-hidden="true">'+ICO_FLAME+'</span><b>'+(known?p.streak:'–')+'</b><small>day streak</small>'+(known?weekHTML(p.days):'')+'</div>'+
+  '<div class="dlv"><b>'+esc(lv.name)+(p.title?' <span class="ttl">'+esc(p.title)+'</span>':'')+'</b>'+battHTML('home',p.xp,lv,known)+(known?'<small>'+(lv.max?'Top rank':(lv.next-p.xp)+' XP to '+esc(TIERS[lv.idx+1].name))+'</small>':'')+'<div class="lad">'+LV.map(function(r,i){return '<span class="'+(i===lv.i?'on':(i<lv.i?'past':''))+'">'+(i<lv.i?'✓ ':'')+r[0]+'</span>'}).join('')+'</div></div></div>'+
   '<h2>Daily practice<small>5–10 min</small></h2><div class="dlist">'+tt.map(function(k){
     var d=DTYPES[k],dn=done.indexOf(k)>=0;
     return dcardHTML('dstart',k,d.t,k==='review'&&!dn?due+' card'+(due===1?'':'s')+' due':d.s,d.i,dn);
@@ -9062,7 +9406,7 @@ function renderBag(){
   var p=myProf(),lv=lvOf(p.xp),L=p.inv.slice().reverse();
   var num=function(v,label){return '<div><b>'+v+'</b><span>'+label+'</span></div>'};
   var h='<div class="pad"><div class="sechead"><h2>Inventory</h2></div>'+
-  '<div class="xcard bhero"><div class="bwho">'+avatarHTML(U.email,72)+'<div><b>'+esc(nameOf(U.email))+'</b>'+(p.title?'<span class="ttl">'+esc(p.title)+'</span>':'')+'<span class="saved">'+esc(lv.name)+' · '+(+p.xp||0)+' XP</span><div class="prog" aria-hidden="true"><i style="width:'+lv.pct+'%"></i></div></div></div>'+
+  '<div class="xcard bhero"><div class="bwho">'+avatarHTML(U.email,72)+'<div><b>'+esc(nameOf(U.email))+'</b>'+(p.title?'<span class="ttl">'+esc(p.title)+'</span>':'')+'<span class="saved">'+esc(lv.name)+' · '+(+p.xp||0)+' XP</span>'+battHTML('inv',p.xp,lv,liveState(['profiles'])==='ok',' aria-hidden="true"')+'</div></div>'+
   '<div class="bnums">'+num('<span aria-hidden="true">🧊 </span>'+(+p.freezes||0),'Streak Freezes')+(wheelOn()?num(+p.spins||0,'Spins'):'')+num(+p.best||0,'Best streak')+(p.peek?num('<span aria-hidden="true">👀 </span>'+(+p.peek||0),'Answer Peek ready'):'')+'</div></div>';
   var ready=[],auto=[],withT=[],hist=[];
   L.forEach(function(it){
@@ -9354,7 +9698,7 @@ function xSave(t){
     if(XED===E&&JSON.stringify(E.data)!==sent){if(btn)btn.disabled=false;toast('Saved. You changed something while saving: press Save again.');return}
     if(XED===E)done();else toast('Exercise updated.')},function(){if(btn)btn.disabled=false});
 }
-var APP_VERSION='2026-12-31zi'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
+var APP_VERSION='2027-01-02e'; // shown in Admin › Users next to the server version: proves which index.html the site really runs
 function actFail(a,err){try{console.error('[action '+a+']',err)}catch(x){}var m='Something went wrong ('+a+': '+((err&&err.message)||err)+'). Reload the page and try again.';toast(m);if(a.indexOf('ad-')===0)adSay(m)}
 function extAct(a,t){
   if(uiAct(a,t))return true;
@@ -10754,7 +11098,7 @@ function adUnlock(btn){
     function(e){adBusy(btn,false);adSay(e.message)});
 }
 function adBusy(btn,on,lbl){if(!btn)return;if(on){btn.setAttribute('data-lbl',btn.textContent);btn.disabled=true;btn.textContent=lbl||'Saving…'}else{btn.disabled=false;if(btn.getAttribute('data-lbl'))btn.textContent=btn.getAttribute('data-lbl')}}
-function adSay(m){AD.err=m||'';var el=$('#adMsg');if(el)el.textContent=AD.err;var to=$('#toast');if(m)toast(m,true);else if(to&&to.classList.contains('err'))to.hidden=true} /* #adMsg sits above the content; the toast is seen wherever the page is scrolled */
+function adSay(m){AD.err=m||'';var el=$('#adMsg');if(el)el.textContent=AD.err;if(m)toastPush({msg:String(m),err:true,ad:true});else toastClear(function(x){return x.ad})} /* #adMsg sits above the content; the toast is seen wherever the page is scrolled */
 var adLoading=null;
 var adAgain=false;
 function adLoad(force){
@@ -10833,7 +11177,7 @@ function adAiTestHTML(){
     '<details class="xfold"><summary>Limits</summary><p class="sub">You see it exactly as a student does. No student quota is used (200 tests a day).</p></details>'+
     '<label class="lbl" for="atTask">Task (optional, helps the AI judge off-topic sentences)</label><input class="linkin" id="atTask" autocomplete="off" value="'+esc(AT.task)+'" placeholder="e.g. The table shows the percentage of households with internet access…">'+
     '<label class="lbl" for="atText" style="margin-top:10px">Essay</label><textarea class="wbox" id="atText" spellcheck="false" placeholder="Paste or type an essay here">'+esc(AT.text)+'</textarea>'+
-    '<div class="actions" style="margin-top:8px"><button class="btn pri" data-act="ad-aitest" type="button"'+(AT.busy?' disabled':'')+'>'+(AT.busy?'Checking…':'Check with AI')+'</button>'+(AT.res||AT.err?'<button class="btn" data-act="ad-atclear" type="button">Clear result</button>':'')+
+    '<div class="actions" style="margin-top:8px"><button class="btn pri" data-act="ad-aitest" type="button"'+(AT.busy?' disabled aria-busy="true"':'')+'>'+(AT.busy?dotsHTML()+'Checking…':'Check with AI')+'</button>'+(AT.res||AT.err?'<button class="btn" data-act="ad-atclear" type="button">Clear result</button>':'')+
     '<span class="saved" aria-live="polite">'+(AT.busy?'Waiting for Gemini: usually 5 to 30 seconds, long essays up to a few minutes (limit 5 minutes)…':'')+'</span></div>'+
     (AT.err?'<p class="banner" style="background:var(--bad-bg);color:var(--bad);margin-top:10px">'+esc(AT.err)+'</p>':'')+'</div>';
   if(!AT.res)return h;
@@ -10976,15 +11320,17 @@ function adMenuItems(u,ctx){var I=[];if(!u)return I;
 function adMenuBtn(u,ctx){if(!adMenuItems(u,ctx).length)return '<span class="muted adprot">'+(u.role==='admin'?'Protected':'—')+'</span>';
   return '<button type="button" class="iconbtn admt" data-act="ad-menu" data-ctx="'+ctx+'" data-email="'+esc(u.email)+'" aria-haspopup="menu" aria-expanded="false" aria-label="Actions for '+esc(u.name||u.email)+'">'+ICO_DOTS+'</button>'}
 function adMenuClose(focus){if(!ADM)return;var m=document.getElementById('adMenu');if(m){if(m.remove)m.remove();else if(m.parentNode)m.parentNode.removeChild(m)}
-  if(ADM.btn){ADM.btn.setAttribute('aria-expanded','false');if(focus&&ADM.btn.focus)ADM.btn.focus()}ADM=null}
+  if(ADM.btn){if(ADM.was!=null)ADM.btn.setAttribute('aria-expanded',ADM.was);else if(ADM.btn.removeAttribute)ADM.btn.removeAttribute('aria-expanded');if(focus&&ADM.btn.focus)ADM.btn.focus()}ADM=null}
 function adMenuOpen(btn){var em=btn.dataset.email,ctx=btn.dataset.ctx||'users',u=(AD.users||[]).filter(function(x){return x.email===em})[0],I=adMenuItems(u,ctx);
   adMenuShow(btn,I,'Actions for '+((u&&u.name)||em),em)}
 function adAddOpen(btn){adMenuShow(btn,[['ad-add-go','Student',0,'student'],['ad-add-go','Teacher',0,'teacher'],['ad-add-go','Assistant',0,'assist'],['ad-add-go','Tester account',0,'tester']],'Add person','')}
 function adMenuShow(btn,I,label,em){
   adMenuClose(false);if(!I.length)return;
   var m=document.createElement('div');m.id='adMenu';m.className='admenu';m.setAttribute('role','menu');m.setAttribute('aria-label',label);
-  m.innerHTML=I.map(function(x){return '<button type="button" role="menuitem" class="admi'+(x[2]?' bad':'')+'" data-act="'+x[0]+'" data-email="'+esc(em)+'"'+(x[3]?' data-v="'+x[3]+'"':'')+'>'+esc(x[1])+'</button>'}).join('');
-  document.body.appendChild(m);ADM={btn:btn,email:em};btn.setAttribute('aria-expanded','true');
+  /* an item with a function in x[4] (reorder handle, long press) runs it; the others are Admin actions */
+  m.innerHTML=I.map(function(x,i){return '<button type="button" role="menuitem" class="admi'+(x[2]?' bad':'')+'" data-act="'+(x[4]?'pm-run" data-i="'+i:x[0])+'" data-email="'+esc(em)+'"'+(x[3]?' data-v="'+x[3]+'"':'')+'>'+esc(x[1])+'</button>'}).join('');
+  var was=btn.getAttribute('aria-expanded'); /* a row's own button may already say whether its row is open */
+  document.body.appendChild(m);ADM={btn:btn,email:em,I:I,was:was};btn.setAttribute('aria-expanded','true');
   var r=btn.getBoundingClientRect(),w=m.offsetWidth||200,h=m.offsetHeight||(I.length*44+12),W=window.innerWidth||1280,H=window.innerHeight||800;
   var left=Math.max(8,Math.min(r.right-w,W-w-8)),top=r.bottom+4;if(top+h>H-8){top=Math.max(8,r.top-h-4);m.style.transformOrigin='bottom right'}
   m.style.left=left+'px';m.style.top=top+'px';var f=m.querySelector('.admi');if(f&&f.focus)f.focus()}

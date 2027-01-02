@@ -87,7 +87,7 @@ const hasAtt = (B) => { try { return B.T.setAttempts; } catch (e) { return null;
   });
   await t('9b. class view: Edit = pencil next to the status (same edit flow), no Edit button at the bottom; demo rows have none', () => {
     const B = tea(); B.T.setAsg([MIX]); B.T.AG.cur = '7h30'; B.T.AG.open = 'm1'; B.T.renderAsg(); const h = B.el('v-asg').innerHTML;
-    assert.ok(/<div class="arow"><button class="alist" data-act="asg-open" data-id="m1"[\s\S]*?<span class="pill ok">Active<\/span><\/button><button class="iconbtn aedit" type="button" data-act="asg-edit" data-id="m1" aria-label="Edit assignment: HW MIX" title="Edit assignment">/.test(h));
+    assert.ok(/<div class="arow"[^>]*><button class="alist" data-act="asg-open" data-id="m1"[\s\S]*?<span class="pill ok">Active<\/span><\/button><button class="iconbtn aedit" type="button" data-act="asg-edit" data-id="m1" aria-label="Edit assignment: HW MIX" title="Edit assignment">/.test(h));
     assert.ok(!/<button class="btn sm" data-act="asg-edit"/.test(h) && !/finished everything/.test(h));
     B.press({ act: 'asg-edit', id: 'm1' }); assert.ok(B.T.AG.form && B.T.AG.form.id === 'm1' && B.T.AG.form.ext.length === 2, 'opens the same edit form');
   });

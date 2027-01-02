@@ -70,6 +70,32 @@ Nền giữ nút (`.btn.hold`, reduced motion): không chạy thanh trượt mà
 
 ## Component dùng chung
 Menu bên (`.side`): ≥ 1024px là dải icon cố định 64px (`--rail`) sát mép trái cửa sổ, rê chuột / focus bàn phím / ☰ thì mở rộng 232px **đè lên trang, không bao giờ đổi bố cục trang**; < 1024px là ngăn kéo. Không khối đen; mục đang mở = nền nhạt màu của chính nó (13%) + icon tô đặc; mọi trạng thái cùng độ đậm chữ để không xê dịch. `tabsDraw` chỉ đổi `aria-selected` khi danh sách tab không đổi.
+**Micro-interactions (02/01/2027, spec docs/specs/2027-01-02-micro-interactions.md, CHANGELOG 169).** Mọi chuyển động nằm trong `prefers-reduced-motion:no-preference` (khối `/* micro-interactions */`); JS kiểm `reducedMotion()`. Chỉ `transform`/`opacity`.
+
+| Mẫu | Class / hàm | Quy tắc |
+|---|---|---|
+| Toast chồng | `.toasts`, `.toast.tback`, `.tback.err`, `.tmore`; `toastPush`, `toastTick`, `toastFocus` | Tối đa 3 hiện; tin lỗi luôn hiện, không bị tin thường đè; quá 2 tin lỗi cũ thì gộp "+N more not saved". Rê/chạm/focus thì xòe (`.open`) |
+| Undo đếm ngược | `.undoring`, `.undobtn` (`data-act="undo-go"`), `.undoin`; `undoToast`, `toastUndo`, `wcUndoTick` | Chỉ cho việc **ghi ngay, không hỏi** (gỡ học sinh, bỏ chọn bài, xóa nhận xét). Việc đã có hộp giữ không có Undo. Hết giờ thì tự biến |
+| Chữ "Saved ✓" | `.status[data-flash]`; `setStatus` | Chớp 1.8s sau khi gửi xong; không chớp lúc mới tải |
+| Chấm chờ AI | `.tdots`; `dotsHTML()` | Đặt trước chữ đang chờ, giữ nguyên chữ. Không dùng cho tải dữ liệu thường (`.ux-skel`) hay upload (`.upb`) |
+| Accordion | `.xin` (gỡ sau 250ms); `xinOn(el)` | Chỉ khi người dùng bấm mở. Không animate chiều cao |
+| Streak | chấm 7 ngày (`.fdots`), `.flame.lit`; `dailyHTML` | Lửa phóng một lần khi streak tăng. Hình rỗng/đặc khác nhau, không chỉ màu |
+| Thanh XP | `.prog.batt`, `.batt.up`; `battHTML` | Phần đầy chạy từ mức cũ khi XP tăng; không tăng thì đứng yên |
+| Sóng ghi âm | `.recwave`; `recWave(rid)` | Thay thanh mức khi đang thu; không có AudioContext hoặc reduced motion thì giữ thanh cũ. `aria-hidden` |
+| Liquid tabs | `glPlay`, `GL_BAR` | Dấu chọn kéo dài rồi co lại, 260ms |
+| Nghiêng thẻ | `TILT` (`.bk,.lbcard,.bhero`); `tiltOff` | Chỉ chuột; tối đa 5deg; không áp cho flashcard, thẻ homework |
+| Ctrl K | `.modal.cmdk`, `.cmdi`, `.cmdin`; `cmdOpen`, `cmdItems`, `cmdDraw`, `cmdRun`, `cmdClose` | Không mở khi `uxBusy()`. Chỉ liệt kê thứ vai đó đã bấm được; không có xóa hay Sign out |
+| Kéo đổi thứ tự | `.draghd`, `.dragging`; `gripHTML`, `reorder`, `dragEnd`, `dragMenu` | Tay nắm là nơi duy nhất có `touch-action:none`. Bấm tay nắm mở menu Move up / down / to top |
+| Vuốt | `[data-swipe]`, `.swlab`; `swEnd` | Chỉ cảm ứng. Vuốt trái quá 72px = bấm hộ nút có sẵn; không vuốt khi bắt đầu từ ô nhập hay mép 24px |
+| Giữ lâu / chuột phải | `[data-lp]`; `lpOpen`, `lpStop` | Giữ 500ms hoặc chuột phải mở `.admenu` liệt kê đúng các nút trong dòng |
+| Kéo tải lại | `.ptrbar`; `ptrOk`, `ptrEnd` | Chỉ Homework Assistant, ở đầu trang, kéo ≥ 72px; bấm hộ `hwa-ref` |
+
+**Quy tắc chung:**
+- Vuốt, giữ lâu, Ctrl K **chỉ bấm hộ nút thật** (`button.click()`), nên mọi hộp giữ để xác nhận vẫn chạy.
+- Undo chỉ cho việc hiện không hỏi. Việc không hoàn tác được vẫn giữ 2s.
+- `uxBusy()` = đang làm bài (`NAV.ex||NAV.daily`), hoặc đang mở `.modal`, `#uiDlg`, `#cpPv`, hộp trong `DLG_IDS`, hoặc chưa đăng nhập. Trong lúc đó không thêm chuyển động mới, không mở Ctrl K, không kéo tải lại.
+- Mọi thao tác chạm/kéo có nút thay thế (menu hoặc nút có sẵn) để không ai bắt buộc phải kéo.
+
 Nhãn trạng thái (`#status`, `setStatus`): chỉ "Up to date" khi server xác nhận; "Not sent yet" ở Home cho bài đang chờ gửi; "Not synced" khi đọc từ cache; thanh `#netBar` (role=alert, nút Reload) sau 12 giây chưa có dữ liệu.
 `.btn` (`.sm`, `.sec`, `.bad`, `.iconbtn`; cao ≥ 40px, cảm ứng ≥ 44px) · `.pill` (`.role`, `.tst`, `.pend`) · `.seg` (nút liền) · `.lucard` · `.essay` (bài viết) · `.modal`/`.mbox` (`#pwModal` = popup đổi mật khẩu học sinh, 420px, 390px toàn màn hình) · `.banner.pwnote` (lời nhắc đổi mật khẩu ở Home, nút `.btn.sm` không `.pri`, × `.iconbtn`) · `#uiDlg` (hộp xác nhận chung `uiAsk`/`uiGate`) · `.msheet` (bottom sheet) · `.fxpop` (popover) · icon SVG nét (`ICO_EDIT`, `ICO_DEL`, `ICO_SPK`, `ICO_GEAR`, `ICO_FLAME`, `SKSVG`, `DICO`, `LM_ICO`).
 Thêm (31/12/2026): `.upb` = thanh tiến độ upload (`upBarHTML(id,p)`; `.new` chỉ khi p=0 để chữ hiện dần, không đổi chiều cao; min-height 40px, 34px trong `.rec`, 44px cảm ứng) · `.ux-skel` = khung chờ shimmer, vẽ bằng `skHTML(text)` và bọc bằng `skHand(draw)` (chỉ phần mới hiện, thanh tab giữ nguyên; màu shimmer `--shim`) · `heartHTML(id,on)` = tim lưu từ (đã lưu: tim đầy + "✓", nút khóa) · `.thsw` = công tắc sáng/tối (`#themeBtn`) · `.sxw` = ô tìm có icon, nở ra từ 641px.

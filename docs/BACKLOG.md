@@ -60,3 +60,4 @@
 | D21 | Giáo viên thường TẠO BÀI TẬP trong Create | Hiện chỉ admin thấy Create. Chờ chủ dự án quyết | L |
 | D22 | Dictation: `save` tạo được version nhưng ghi `dlLessons` lỗi thì bài bị kẹt, lần lưu sau luôn trả 409 `busy` | Cần sửa ở server (dictation-server.js) | S |
 | D23 | Admin: sau Save class, focus về nút ⋮ rồi mất khi `adLoad(true)` vẽ lại danh sách; đóng Change password và Delete account cũng vậy | Cách sửa: nhớ `data-act` và `data-email` của nút đang focus trước khi vẽ, rồi focus lại sau khi vẽ | S |
+| D24 | Ctrl K khi đang sửa đề | Hộp hỏi cần nhắc cả phần sửa đề khi cũng đang ghi âm; sang tab khác thì không cần hỏi vì đề vẫn còn; đề chưa đổi chữ nào thì không hỏi | S |

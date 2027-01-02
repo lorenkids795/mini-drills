@@ -1043,3 +1043,21 @@ Làm ở máy tính và điện thoại 390px, sáng + tối. "Mất mạng" = D
 
 ## Bản gộp zh (Admin, Create, học sinh)
 - [ ] Điện thoại thật: Admin > XP, bấm lần lượt các ô số khi bàn phím mở, nút "Save XP values" không che ô đang gõ; học sinh làm một stage sai rồi "Try again" ở chân bài.
+
+## Micro-interactions đợt 1 (5b29c46)
+- [ ] Ngắt mạng rồi lưu: tin lỗi đỏ ở lại dưới tin mới tới khi bấm ×; rê chuột/chạm vào chồng tin thì xòe ra.
+- [ ] Hơn hai tin lỗi cùng lúc (390px): thấy 2 lỗi mới nhất và dòng "+N more not saved"; chạm/rê thì xòe hết, đóng được từng tin.
+- [ ] Gỡ một học sinh rồi Undo (mạng thật): học sinh trở lại; tải lại trang vẫn đúng. Gỡ hai em rồi bấm đúp Undo: chỉ em gỡ sau được trả lại.
+- [ ] Marking: xóa một nhận xét rồi Undo; chuyển sang bài khác thì không còn Undo.
+- [ ] Giao bài: Unselect N shown rồi Undo; chọn lại đủ đúng các bài vừa bỏ.
+- [ ] Điện thoại thật: viên thuốc "Sending…/Saved ✓" dưới chấm không che nút; Undo bấm được, đồng hồ đếm 5s.
+- [ ] Bật giảm chuyển động: không nảy chấm, không vòng đếm, số giây vẫn đếm; học sinh đang làm bài không thấy chuyển động mới.
+
+## Micro-interactions đợt 3, 4 (48f9243)
+- [ ] Sửa bài giao đã có học sinh làm: đổi thứ tự bài và External task (kéo, và bàn phím Move up/down), Save; tải lại, điểm/ảnh chụp vẫn đúng mục, học sinh thấy đúng thứ tự mới.
+- [ ] Điện thoại thật: cuộn dọc qua danh sách học sinh/flashcard/thẻ lớp không bị vuốt hay mở menu nhầm; vuốt trái dòng học sinh có Undo, flashcard vẫn phải giữ nút.
+- [ ] Nhấn giữ thẻ lớp và dòng bài giao (iPhone + Android): menu hiện một lần, thả tay không bấm xuyên.
+- [ ] Ctrl K từng vai (học sinh, GV, Admin, Assistant); không mở khi đang làm bài hoặc đang mở hộp chấm.
+- [ ] Học sinh luyện hôm nay: chấm cuối đặc, streak/XP tăng thì lửa/thanh XP chạy một lần; giờ khuya gần 00:00 vẫn đúng ngày.
+- [ ] Máy thật: thu âm thấy cột sóng theo giọng, Stop thì đèn micro tắt, nghe lại và nộp được.
+- [ ] Assistant trên điện thoại: kéo xuống ở đầu trang tải lại; vai khác kéo không có gì.

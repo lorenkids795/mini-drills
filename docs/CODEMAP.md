@@ -73,6 +73,9 @@ Hàm thêm ở đợt 122 (xem CHANGELOG 122):
 | Admin › Assistants / Season / nav | 9135 | adAssistHTML, adAsAct, adSeasonHTML, adSeasonStart, adMeHTML, adNavHTML | | ad-as-*, ad-sea-*, ad-nav |
 | Environment / modal Admin | 9241 | envDiagHTML, adModalHTML, adModalRoot, adModalCheck, adAct | AD.modal | ad-stg-*, ad-ok, ad-copy |
 | Boot | 9382–9433 | sbInit, rebuildCustom, showTab, signIn, mọi `onSnapshot` | DEMO, ATT, *Docs | |
+| Micro-interactions (02/01/2027, CHANGELOG 169) | 7705–7845 (CSS khối `/* micro-interactions */` ~2333–2412) | magOff, tiltOff (`TILT`), gripHTML, reorder, dragAt, dragCount, dragItems, dragOver, dragEnd, dragMenu, swEnd, lpOpen, lpStop, cmdItems, cmdPress, cmdRun, cmdOpen, cmdClose, cmdDraw, cmdMark, ptrOk, ptrHide, ptrEnd | `DRAG`, `DRAGGED`, `SW`, `LP`, `CMD`, `PTR`, `TL`, `MG` | cmd-open, drag-menu, undo-go |
+| Toast stack + Undo + chấm chờ | 8248–8300 | toast, undoToast, toastPush, toastTick, toastUndo, toastFocus, toastFind, toastDrop, toastBtnHTML, uxBusy, dotsHTML, xinOn | `TQ` | undo-go |
+| Micro-interactions (khác) | 2879–2882, 4193–4211, 5823–5830, 8968–8970 | setStatus (chớp Saved), recWaved, recWave, recStop (dừng sóng), undo khi gỡ lớp / bỏ chọn bài (trong `cs-rm`, `pk-none`), battHTML, dailyHTML (streak, lửa) | `STFL`, `R.an`, `R.wave` | |
 
 **Ghi chú**: data-act ghép chuỗi (dòng ~2861, 6771, 8431, 8955) không thấy bằng grep chữ. Dòng > 1000 ký tự: ~2425. Chú thích `//` giữa dòng: đã kiểm, không che code (xem CHANGELOG mục 32 về rủi ro).
 
