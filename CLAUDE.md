@@ -23,6 +23,7 @@ index.html          ~9400 dòng: toàn bộ app (CSS + HTML + JS IIFE). Đa số
 md-config.js        MD_CONFIG {demo:false, teachers[], api, firebase}
 md-backend.js       adapter Firebase, UI đăng nhập, whoami/status/env
 md-hw.js            luật bài về nhà dùng chung app + server (attState/asgEval)
+md-ntf.js           luật chuông thông báo, không DOM (student/staff/hwa, unseen)
 md-chart.js         phân tích biểu đồ đường (fact đã kiểm)
 lm-*.js             Learning Materials (metadata, engine, Unit 0, Unit 2)
 dictation/          Dictation (ES module): ui.js (khung tạo bài + player), script.js (chấm), bridge.js
@@ -37,7 +38,7 @@ docs/               tài liệu chi tiết (xem đầu file)
 README.md (deploy), TESTING.md (checklist test tay), STAGING.md
 ai-worker.js        DEPRECATED, chưa xóa vì chưa được đồng ý
 ```
-Thứ tự nạp script: `md-config` → `md-backend` → `md-chart` → `md-hw` → `lm-content` → `lm-engine` → `lm-unit2` → `lm-unit0` → script inline (mọi `src` có `?v=`).
+Thứ tự nạp script: `md-config` → `md-backend` → `md-chart` → `md-hw` → `md-ntf` → `lm-content` → `lm-engine` → `lm-unit2` → `lm-unit0` → script inline (mọi `src` có `?v=`).
 
 ## 4. Kiến trúc tóm tắt (chi tiết: docs/DATA.md)
 - Đăng nhập: `/api/login` → custom token → `signInWithCustomToken` → `/api/whoami` so vai trò → `window.MD_USER`. Vai trò server `roleOf`: `ADMIN_EMAIL` → staff (KV) / `TEACHERS` → `assist` → `roster`.

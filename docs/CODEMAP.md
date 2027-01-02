@@ -4,7 +4,7 @@
 > `grep -n "/\* ----------" index.html` liệt kê ranh giới khối. Chi tiết lịch sử từng hàm: docs/CHANGELOG.md.
 
 ## Thứ tự nạp script (cuối index.html)
-`md-config.js` → `md-backend.js` → `md-chart.js` → `md-hw.js` → `lm-content.js` → `lm-engine.js` → `lm-unit2.js` → `lm-unit0.js` → `<script>` inline (IIFE `'use strict'`). Mọi `src` có `?v=<phiên bản>`. Dictation nạp động `dictation/bridge.js` (ES module) khi cần.
+`md-config.js` → `md-backend.js` → `md-chart.js` → `md-hw.js` → `md-ntf.js` → `lm-content.js` → `lm-engine.js` → `lm-unit2.js` → `lm-unit0.js` → `<script>` inline (IIFE `'use strict'`). Mọi `src` có `?v=<phiên bản>`. Dictation nạp động `dictation/bridge.js` (ES module) khi cần.
 
 ## index.html (9434 dòng)
 
@@ -75,6 +75,7 @@ Hàm thêm ở đợt 122 (xem CHANGELOG 122):
 | Boot | 9382–9433 | sbInit, rebuildCustom, showTab, signIn, mọi `onSnapshot` | DEMO, ATT, *Docs | |
 | Micro-interactions (02/01/2027, CHANGELOG 169) | 7705–7845 (CSS khối `/* micro-interactions */` ~2333–2412) | magOff, tiltOff (`TILT`), gripHTML, reorder, dragAt, dragCount, dragItems, dragOver, dragEnd, dragMenu, swEnd, lpOpen, lpStop, cmdItems, cmdPress, cmdRun, cmdOpen, cmdClose, cmdDraw, cmdMark, ptrOk, ptrHide, ptrEnd | `DRAG`, `DRAGGED`, `SW`, `LP`, `CMD`, `PTR`, `TL`, `MG` | cmd-open, drag-menu, undo-go |
 | Toast stack + Undo + chấm chờ | 8248–8300 | toast, undoToast, toastPush, toastTick, toastUndo, toastFocus, toastFind, toastDrop, toastBtnHTML, uxBusy, dotsHTML, xinOn | `TQ` | undo-go |
+| Chuông thông báo (170) | 7525–7754 | ntfMobile, ntfKeys, ntfState, ntfWritable, ntfStudentData, ntfStaffData, ntfHwaData, ntfList, ntfMark, ntfSave, ntfSoon, ntfRun, ntfRing, ntfBell, ntfAgo, ntfItemHTML, ntfGroups, ntfPrefsHTML, ntfCardHTML, ntfPanelHTML, ntfDraw, ntfPlace, ntfOpen, ntfLeft, ntfClose, ntfReset, ntfFind, ntfGo, ntfAct (~7727) | `NTF`, `NTF_KIND`, `NTF_ICO` | ntf-open, ntf-close, ntf-go, ntf-prefs, ntf-set |
 | Micro-interactions (khác) | 2879–2882, 4193–4211, 5823–5830, 8968–8970 | setStatus (chớp Saved), recWaved, recWave, recStop (dừng sóng), undo khi gỡ lớp / bỏ chọn bài (trong `cs-rm`, `pk-none`), battHTML, dailyHTML (streak, lửa) | `STFL`, `R.an`, `R.wave` | |
 
 **Ghi chú**: data-act ghép chuỗi (dòng ~2861, 6771, 8431, 8955) không thấy bằng grep chữ. Dòng > 1000 ký tự: ~2425. Chú thích `//` giữa dòng: đã kiểm, không che code (xem CHANGELOG mục 32 về rủi ro).
@@ -85,6 +86,7 @@ Hàm thêm ở đợt 122 (xem CHANGELOG 122):
 | md-config.js | `window.MD_CONFIG = {demo:false, teachers[], api:'/api', firebase:{…}}` |
 | md-backend.js | adapter `window.claude.use('db')`, nạp Firebase compat, UI đăng nhập (`ui()`), `onAuthStateChanged` + `/api/whoami`, `/api/status` 10 phút/lần (Bearer token), form đăng ký bằng mã lớp (`findClass`), `/api/env` (staging), join link |
 | md-hw.js | luật bài về nhà dùng chung app + server: `attState`, `asgEval`, `BUILTIN` |
+| md-ntf.js | (170) luật chuông thông báo, không DOM: `student`, `staff`, `hwa` (dựng danh sách), `merge`, `prune`, `unseen` (đếm chưa xem), `clean`; gắn `window.MDNTF` |
 | md-chart.js | phân tích biểu đồ đường, `chGetVerifiedFacts` |
 | lm-content.js / lm-engine.js / lm-unit0.js / lm-unit2.js | Learning Materials: metadata, `LMX.lmCheck`, nội dung Unit 0/2 |
 | dictation/ui.js | `mountAuthor` (khung tạo bài, admin; CSS trong `css()`), `audioPlayer`, `mountPractice/Homework` (cũ) |

@@ -70,6 +70,14 @@ Nền giữ nút (`.btn.hold`, reduced motion): không chạy thanh trượt mà
 
 ## Component dùng chung
 Menu bên (`.side`): ≥ 1024px là dải icon cố định 64px (`--rail`) sát mép trái cửa sổ, rê chuột / focus bàn phím / ☰ thì mở rộng 232px **đè lên trang, không bao giờ đổi bố cục trang**; < 1024px là ngăn kéo. Không khối đen; mục đang mở = nền nhạt màu của chính nó (13%) + icon tô đặc; mọi trạng thái cùng độ đậm chữ để không xê dịch. `tabsDraw` chỉ đổi `aria-selected` khi danh sách tab không đổi.
+**Chuông và bảng thông báo (170, CHANGELOG 170).** Chuông `#bellBtn` (`.iconbtn` 44px, trong `.top .right` sau `#status`) có `aria-label` "Notifications" hoặc "Notifications, N new"; số chưa xem là `.bellbdg` (9+ khi quá 9). Lắc một lần chỉ khi số tăng (`ntfRing`), không lắc khi đang làm bài (`uxBusy()`).
+- Bảng `#ntfBox.ntfbox`: ≥ 641px là bảng nổi dưới chuông, không modal, `Tab` ra khỏi bảng thì đóng (`ntfLeft`). ≤ 640px là tấm từ đáy, nền `.ntfshade`, `Esc`/× /bấm ngoài đóng và focus về chuông.
+- Mỗi mục là một nút `.ntfm` (`data-act="ntf-go"`), có nhãn `.ntfnew` cho mục mới, icon tròn `.ntfico` theo loại (`NTF_KIND`).
+- Mở bảng = đã xem hết (`ntfOpen`, `ntfMark`); nhãn New còn tới khi đóng.
+- Cài đặt thông báo: học sinh ở Settings (`#stNtf`, thẻ "Notifications"); GV/Admin bấm "Notification settings" trong bảng. Công tắc `.ntfpref[role="switch"]` dùng `.thsw`, bật/tắt áp ngay, không có nút Save. Nhóm tắt thì mục thuộc nhóm đó ẩn (lọc trong `md-ntf.js`, hàm `finish`).
+- Quy tắc: chữ lấy từ dữ liệu qua `esc()`; không mở được mục (bài đang làm, quyền không đủ) thì nút chỉ đưa tới nơi hợp lệ, không bấm thay người dùng.
+- Mục `hwa`, `hw_*`, `asg_*` không có dòng giờ phụ (đã có hạn trong chữ).
+
 **Micro-interactions (02/01/2027, spec docs/specs/2027-01-02-micro-interactions.md, CHANGELOG 169).** Mọi chuyển động nằm trong `prefers-reduced-motion:no-preference` (khối `/* micro-interactions */`); JS kiểm `reducedMotion()`. Chỉ `transform`/`opacity`.
 
 | Mẫu | Class / hàm | Quy tắc |
